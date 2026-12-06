@@ -40,6 +40,10 @@ header.top { position: sticky; top: 0; z-index: 10; background: #000; padding-to
 .bar-in { max-width: var(--measure); margin: 0 auto; padding: 8px 14px 8px; }
 .brandrow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; margin: 0 0 6px; }
 .brand { font-size: 1.35em; font-weight: 700; color: #fff; text-decoration: none; line-height: 1.3; }
+.brand { display: inline-flex; align-items: center; gap: 14px; }
+.logo { display: inline-grid; place-items: center; width: 48px; height: 48px; border: 2px solid #fff; flex: none; }
+.logo>img { display: block; width: 100%; height: 100%; object-fit: cover; border: 0; }
+
 nav.tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
 nav.tabs a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 4px 2px; font-size: .9em; line-height: 1.2;
   color: #fff; background: #000; border: 2px solid #fff; border-radius: 10px; text-decoration: none; text-align: center; touch-action: manipulation; }

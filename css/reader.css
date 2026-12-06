@@ -66,3 +66,4 @@ hr{margin:36px 48px;border:0;border-top:var(--stroke) solid var(--line)}
 .result-list a{font-weight:700}
 .result-list p{margin:6px 0 4px;font-size:22px;line-height:1.6;max-width:56ch}
 .words-of-christ{color:#FF3333}
+.logo>img{display:block;width:100%;height:100%;object-fit:cover;border:0}

@@ -6,7 +6,7 @@
 
   var MARK = 'bd-credits-v1';
   var LICENSE_HREF = '/A-father-of-the-fatherless/streak-test/LICENSE-ARMORER.txt';
-  var ARMORER_HREF = 'https://github.com/glitchassassin/armorer';
+  var ARMORER_HREF = 'https://armorer.io';
 
   function kjvLine() {
     return 'King James Version text from the Biblia Dyslexia verified repository. Public domain.';

@@ -1,0 +1,113 @@
+/* Reading streak on the tracker test copy. Off-white only; no accent colour. */
+:root{
+  --bd-streak:#f4f1ea;
+}
+.bd-streak-slot{
+  display:flex;
+  align-items:center;
+  flex:0 0 auto;
+}
+.bd-streak-btn{
+  box-sizing:border-box;
+  display:inline-flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:8px;
+  min-height:44px;
+  min-width:44px;
+  margin:0;
+  padding:4px 12px 4px 10px;
+  border:var(--stroke,2px) solid var(--bd-streak);
+  border-radius:var(--radius,10px);
+  background:var(--bg,#000);
+  color:var(--bd-streak);
+  font-family:OpenDyslexic,system-ui,sans-serif;
+  font-size:.9em;
+  font-weight:400;
+  line-height:1.2;
+  cursor:pointer;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+  white-space:nowrap;
+}
+.bd-streak-btn:active{background:#222}
+.bd-streak-btn:focus-visible{
+  outline:3px solid var(--bd-streak);
+  outline-offset:2px;
+}
+.bd-streak-flame{
+  width:22px;
+  height:22px;
+  flex:none;
+  display:block;
+}
+.bd-streak-label{line-height:1.2}
+
+@media (max-width:600px){
+  header.top .row > h1.grow{
+    flex:1 0 100% !important;
+  }
+  .bd-streak-slot{
+    flex:1 0 100%;
+    justify-content:flex-start;
+  }
+}
+
+.bd-streak-backdrop{
+  position:fixed;
+  inset:0;
+  z-index:80;
+  background:rgba(0,0,0,.72);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+}
+.bd-streak-dialog{
+  box-sizing:border-box;
+  width:min(36rem, 100%);
+  max-height:100%;
+  overflow:auto;
+  background:#000;
+  color:var(--bd-streak);
+  border:2px solid var(--bd-streak);
+  border-radius:12px;
+  padding:20px 20px 24px;
+  font-family:OpenDyslexic,system-ui,sans-serif;
+  position:relative;
+}
+.bd-streak-dialog h2{
+  margin:0 40px 16px 0;
+  font-size:1.35em;
+  font-weight:700;
+  color:var(--bd-streak);
+  text-align:left;
+}
+.bd-streak-dialog p{
+  margin:0 0 12px;
+  font-size:1.05em;
+  line-height:1.5;
+  color:var(--bd-streak);
+}
+.bd-streak-dialog p:last-child{margin-bottom:0}
+.bd-streak-dialog .bd-streak-note{color:#bbb}
+.bd-streak-close{
+  position:absolute;
+  top:12px;
+  right:12px;
+  box-sizing:border-box;
+  min-width:44px;
+  min-height:44px;
+  margin:0;
+  padding:0;
+  border:2px solid var(--bd-streak);
+  border-radius:10px;
+  background:#000;
+  color:var(--bd-streak);
+  font-family:inherit;
+  font-size:1.4em;
+  line-height:1;
+  cursor:pointer;
+  touch-action:manipulation;
+}
+.bd-streak-close:active{background:#222}

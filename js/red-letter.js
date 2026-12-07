@@ -1,7 +1,7 @@
 /* Words of Christ in red. Spans come from Database bot's annex
    /home/box/kjv-repository-annex/red-letter/red-letter.json (offsets into the
    verified repository `text` field). KJV wording is never changed. */
-const DATA_URL = '/A-father-of-the-fatherless/data/red-letter.json';
+const DATA_URL = '/data/red-letter.json';
 const CLASS_NAME = 'words-of-christ';
 
 let entries = null;

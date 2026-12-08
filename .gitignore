@@ -1,9 +1,3 @@
-# Old KJV reading site data, now under tools/data/ (scripts/check-no-kjv-text.py pins these).
-tools/data/*
-!tools/data/kjv-crosswire.json
-!tools/data/openbible-cross-references.txt
-!tools/data/manifest.json
-!tools/data/README.md
 # No recordings or rendered media in the repo.
 *.wav
 *.mp3

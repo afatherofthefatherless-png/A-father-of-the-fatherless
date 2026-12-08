@@ -1,19 +1,22 @@
-# Biblia Dyslexia
+# A Father of the Fatherless (test side)
 
-The King James Bible, in large, clear OpenDyslexic letters. This is the live GitHub Pages site for A Father of the Fatherless Ministry, served at:
+This repository is the test side of the Biblia Dyslexia project. It is served at:
 
-https://afatherofthefatherless-png.github.io/A-father-of-the-fatherless/
+https://afatherofthefatherless-png.github.io/A-father-of-the-fatherless/test-copy/reader/
 
-The homepage is the Bible: a short welcome, the verse of the day, and Old and New Testament book lists. Search on the homepage goes to a verse or shows results on the same page. A chapter opens at verse 1. The Study button on the homepage links to the other pages.
+## Folders
 
-Verse text comes from the verified KJV repository (`text` field). The wording is unchanged. The verse of the day uses the same 150-verse list and date rule as the daily email: the Europe/London calendar date, counting days since 1 January 2026, then taking that number modulo 150.
+- `test-copy/` — the Test Copy: a mirror of the live site bibliadyslexia.com (the reader homepage, the book and chapter pages, and the Reading Tracker), and the sandbox where changes are tried and tested first.
+- `cross-refs/` — the Cross-References page.
+- `concordance-of-even/` — the Concordance of Even page.
+- `js/red-letter.js`, `data/red-letter.json`, `assets/logo/` — root files that the Cross-References and Concordance pages load.
 
-## Paths
+The live site itself is in the separate `biblia-dyslexia` repository.
 
-- `/` — Biblia Dyslexia homepage
-- `/old-testament/`, `/new-testament/`, `/genesis/`, `/genesis/1/` — book and chapter pages
-- `/tools/` — the older KJV reading site (Record, Stitch, Cross refs)
-- `/concordance-of-even/` — Concordance of Even
-- `/home-test/` — earlier test build of the homepage, kept for now
+## How new pages are built
 
-Nothing else should be published or deleted without Robin's explicit yes.
+1. Any new page is built here, alongside the Test Copy.
+2. It is then merged into the Test Copy and tested there.
+3. Only after it is proven working there, and only with Robin's yes, does it go live on bibliadyslexia.com.
+
+Nothing is published or deleted without Robin's explicit yes.

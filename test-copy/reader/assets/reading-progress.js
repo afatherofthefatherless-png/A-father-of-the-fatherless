@@ -1,6 +1,6 @@
 /* Biblia Dyslexia reading-progress tracker.
-   Dot grid, colours and canvas layout are taken from the original
-   Bible Reading Tracker (KJV) at /workspace/bible-reading-tracker.html
+   Based on the original Bible Reading Tracker (KJV) at
+   /workspace/bible-reading-tracker.html
    (identical to /workspace/onepage-plan/src/xwzn961.html,
    SHA-256 c22348d55f6b27311d74962ac090f3bcc1dbbf2b06b0b6743c82f99fcf083e63,
    the ShareHTML xwzn961 app).
@@ -15,29 +15,15 @@ var COUNTS = [["Genesis",[31,25,24,26,32,22,24,22,29,32,32,20,18,24,21,16,27,33,
   var READER_BASE = '/A-father-of-the-fatherless/test-copy/reader/';
   var TRACKER_URL = READER_BASE + 'tracker/';
   var STORAGE_KEY = 'biblia-dyslexia-reading-progress.v1';
-  var SESSION_SKIP = 'biblia-dyslexia-reading-progress-skip';
   var LAST_CHAPTER_KEY = 'biblia-dyslexia-last-chapter.v1';
 
   /* ---- verse index (same as the original tracker) ---- */
-  var N = 0, OFF = [], BSTART = [], BTOT = [], BOOK_SLUG = [], SLUG_TO_BI = Object.create(null);
+  var N = 0, BOOK_SLUG = [], SLUG_TO_BI = Object.create(null);
   function slugOf(name) { return String(name).toLowerCase().replace(/\s+/g, '-'); }
   COUNTS.forEach(function (bk, bi) {
-    BSTART[bi] = N;
-    var o = [];
-    bk[1].forEach(function (n) { o.push(N); N += n; });
-    OFF.push(o);
-    BTOT[bi] = N - BSTART[bi];
+    bk[1].forEach(function (n) { N += n; });
     BOOK_SLUG[bi] = slugOf(bk[0]);
     SLUG_TO_BI[BOOK_SLUG[bi]] = bi;
-  });
-  var VB = new Uint8Array(N), VC = new Uint16Array(N), VV = new Uint16Array(N);
-  COUNTS.forEach(function (bk, bi) {
-    bk[1].forEach(function (n, ci) {
-      for (var v = 1; v <= n; v++) {
-        var g = OFF[bi][ci] + v - 1;
-        VB[g] = bi; VC[g] = ci + 1; VV[g] = v;
-      }
-    });
   });
   function fmtNum(n) { return n.toLocaleString('en-GB'); }
   function esc(s) {
@@ -46,26 +32,12 @@ var COUNTS = [["Genesis",[31,25,24,26,32,22,24,22,29,32,32,20,18,24,21,16,27,33,
     });
   }
   function displayBook(bi) { var n = COUNTS[bi][0]; return n === 'Psalms' ? 'Psalm' : n; }
-  function vref(g) { return displayBook(VB[g]) + ' ' + VC[g] + ':' + VV[g]; }
 
   /* ---- storage: never reads or writes the old coverage-tracker keys ---- */
-  var COV = new Uint8Array(N), covered = 0, chapters = Object.create(null), storageOK = true;
+  var chapters = Object.create(null), storageOK = true;
 
   function chapterKey(bi, c) { return BOOK_SLUG[bi] + ':' + c; }
 
-  function rebuildCoverage() {
-    COV.fill(0);
-    covered = 0;
-    Object.keys(chapters).forEach(function (k) {
-      var p = k.split(':'), bi = SLUG_TO_BI[p[0]], c = +p[1];
-      if (bi == null || !c) return;
-      var nch = COUNTS[bi][1].length;
-      if (c < 1 || c > nch) return;
-      var a = OFF[bi][c - 1], n = COUNTS[bi][1][c - 1];
-      for (var g = a; g < a + n; g++) COV[g] = 1;
-    });
-    for (var g = 0; g < N; g++) if (COV[g]) covered++;
-  }
 
   function normalizeChapterKey(k) {
     if (typeof k !== 'string') return null;
@@ -95,7 +67,6 @@ var COUNTS = [["Genesis",[31,25,24,26,32,22,24,22,29,32,32,20,18,24,21,16,27,33,
       var nk = normalizeChapterKey(k);
       if (nk) chapters[nk] = 1;
     });
-    rebuildCoverage();
   }
 
   function loadProgress() {
@@ -108,7 +79,6 @@ var COUNTS = [["Genesis",[31,25,24,26,32,22,24,22,29,32,32,20,18,24,21,16,27,33,
         if (data && Array.isArray(data.chapters)) applyChapterList(data.chapters);
       } catch (e) { /* unreadable: start fresh, do not touch other keys */ }
     }
-    rebuildCoverage();
     /* If older key shapes were found, rewrite in the live slug format without dropping marks. */
     try {
       if (raw) {
@@ -143,18 +113,10 @@ var COUNTS = [["Genesis",[31,25,24,26,32,22,24,22,29,32,32,20,18,24,21,16,27,33,
 
   function isChapterRead(bi, c) { return !!chapters[chapterKey(bi, c)]; }
 
-  function markChapterRead(bi, c) {
-    chapters[chapterKey(bi, c)] = 1;
-    rebuildCoverage();
-    saveProgress();
-    notifyChange();
-  }
-
   function toggleChapterRead(bi, c) {
     var k = chapterKey(bi, c);
     if (chapters[k]) delete chapters[k];
     else chapters[k] = 1;
-    rebuildCoverage();
     saveProgress();
     notifyChange();
   }
@@ -191,104 +153,6 @@ var COUNTS = [["Genesis",[31,25,24,26,32,22,24,22,29,32,32,20,18,24,21,16,27,33,
     return { name: COUNTS[bi][0], nCh: nCh, rCh: rCh };
   }
 
-  function bookCovered(bi) {
-    var k = 0;
-    for (var g = BSTART[bi]; g < BSTART[bi] + BTOT[bi]; g++) if (COV[g]) k++;
-    return k;
-  }
-
-  /* ---- original map: one 5px dot per verse, one canvas per book ---- */
-  var DOT = 5, PITCH = 7, mapW = 0, mapDirty = true, mapBooks = [], mapSel = -1;
-  var DOT_COL = ['#ffffff', '#22c55e']; /* unread = original white; read = original complete/green */
-
-  function layoutMap() {
-    var el = document.getElementById('map');
-    if (!el) return false;
-    var W = el.clientWidth; if (!W) return false;
-    var dpr = window.devicePixelRatio || 1;
-    if (W !== mapW || dpr !== layoutMap.dpr) {
-      var cols = Math.max(1, Math.floor((W + PITCH - DOT) / PITCH));
-      mapBooks.forEach(function (b, bi) {
-        var rows = Math.ceil(BTOT[bi] / cols), w = cols * PITCH - (PITCH - DOT), hh = rows * PITCH - (PITCH - DOT);
-        b.cols = cols;
-        b.cv.style.width = w + 'px';
-        b.cv.style.height = hh + 'px';
-        b.cv.width = Math.round(w * dpr);
-        b.cv.height = Math.round(hh * dpr);
-      });
-      mapW = W; layoutMap.dpr = dpr; mapDirty = true;
-    }
-    return true;
-  }
-
-  function dotState(g) { return COV[g] ? 1 : 0; }
-
-  function drawBook(bi) {
-    var b = mapBooks[bi], c = b.cv.getContext('2d'), dpr = b.cv.width / parseFloat(b.cv.style.width), s0 = BSTART[bi], n = BTOT[bi], r = DOT / 2;
-    c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, b.cv.width, b.cv.height);
-    for (var k = 0; k < DOT_COL.length; k++) {
-      c.beginPath();
-      for (var i = 0; i < n; i++) {
-        if (dotState(s0 + i) !== k) continue;
-        var x = (i % b.cols) * PITCH + r, y = Math.floor(i / b.cols) * PITCH + r;
-        c.moveTo(x + r, y); c.arc(x, y, r, 0, 6.2832);
-      }
-      c.fillStyle = DOT_COL[k]; c.fill();
-    }
-    b.ct.textContent = fmtNum(bookCovered(bi)) + ' / ' + fmtNum(n);
-  }
-
-  function showDot(g) {
-    var info = document.getElementById('mapInfo');
-    if (!info) return;
-    var bi = VB[g], st = dotState(g);
-    mapBooks[bi].el.appendChild(info);
-    info.innerHTML = '<b>' + esc(vref(g)) + '</b> · ' + ['Not read', 'Read'][st];
-  }
-
-  function renderMap() {
-    mapDirty = true;
-    if (!layoutMap()) return;
-    for (var bi = 0; bi < COUNTS.length; bi++) drawBook(bi);
-    mapDirty = false;
-    if (mapSel >= 0) showDot(mapSel);
-  }
-
-  function renderHeader() {
-    var pct = covered / N * 100;
-    var text = document.getElementById('progText');
-    var pctl = document.getElementById('progPct');
-    var bar = document.getElementById('progBar');
-    if (text) text.textContent = 'Read ' + fmtNum(covered) + ' of ' + fmtNum(N) + ' verses';
-    if (pctl) pctl.textContent = (pct === 0 ? '0' : pct < 10 ? pct.toFixed(2) : pct.toFixed(1)) + '%';
-    if (bar) bar.style.width = covered ? 'max(3px, ' + Math.min(100, pct) + '%)' : '0';
-  }
-
-  function initMap() {
-    var M = document.getElementById('map');
-    if (!M) return;
-    var h = '';
-    COUNTS.forEach(function (bk, bi) {
-      h += '<div class="mbook" data-bi="' + bi + '"><div class="mhead"><span class="nm">' + esc(bk[0]) + '</span><span class="ct"></span></div><canvas role="img" aria-label="' + esc(bk[0]) + '"></canvas></div>';
-    });
-    M.innerHTML = h + '<div id="mapInfo" class="mapinfo" aria-live="polite"></div>';
-    mapBooks = [];
-    M.querySelectorAll('.mbook').forEach(function (el) {
-      var bi = +el.getAttribute('data-bi');
-      mapBooks[bi] = { el: el, cv: el.querySelector('canvas'), ct: el.querySelector('.ct'), cols: 1 };
-    });
-    M.addEventListener('click', function (e) {
-      var cv = e.target.closest('canvas'); if (!cv) return;
-      var bi = +cv.parentNode.getAttribute('data-bi'), b = mapBooks[bi], rc = cv.getBoundingClientRect();
-      var col = Math.floor((e.clientX - rc.left) / PITCH), row = Math.floor((e.clientY - rc.top) / PITCH), i = row * b.cols + col;
-      if (col < 0 || col >= b.cols || i < 0 || i >= BTOT[bi]) return;
-      mapSel = BSTART[bi] + i; showDot(mapSel);
-    });
-    window.addEventListener('resize', function () { renderMap(); });
-    renderHeader();
-    renderMap();
-  }
-
   /* ---- reader path helpers ---- */
   function readerParts() {
     var parts = location.pathname.split('/').filter(Boolean);
@@ -313,17 +177,6 @@ var COUNTS = [["Genesis",[31,25,24,26,32,22,24,22,29,32,32,20,18,24,21,16,27,33,
     }
     return null;
   }
-
-  function skipKey(loc) { return loc.slug + ':' + loc.c; }
-
-  function readSkipSet() {
-    try { return JSON.parse(sessionStorage.getItem(SESSION_SKIP) || '{}'); }
-    catch (e) { return {}; }
-  }
-  function writeSkipSet(s) {
-    try { sessionStorage.setItem(SESSION_SKIP, JSON.stringify(s)); } catch (e) {}
-  }
-
 
   /* ---- Firebase Auth + Realtime Database (TEST project biblia-dyslexia-test) ----
      The original Bible Reading Tracker uses this same project only for save-code

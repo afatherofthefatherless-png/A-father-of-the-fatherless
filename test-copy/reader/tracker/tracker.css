@@ -72,32 +72,7 @@ header.top{
   text-decoration:none;touch-action:manipulation;white-space:nowrap;cursor:pointer;
 }
 .btnlink:active{background:#333}
-
-.mock-tag{margin:2px 0 8px;color:var(--muted);font-size:.85em}
-.example-banner{
-  margin:12px 0 8px;padding:10px 12px;
-  background:var(--panel);border:var(--stroke) solid var(--text);
-  border-radius:var(--radius);font-size:.9em;
-}
 .help{margin:8px 0 12px;font-size:.9em;color:#eee}
-
-.mark-demo{margin:0 0 18px}
-.mark-demo-label{margin:0 0 6px;font-size:.8em;color:var(--muted)}
-.reader-mark-read{
-  width:100%;max-width:560px;
-  display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;
-  background:var(--bg);color:var(--text);
-  border:var(--stroke) solid var(--text);border-radius:var(--radius);
-  padding:8px 10px;
-}
-.reader-mark-read-q{flex:1 1 auto;min-width:8em;font-weight:700}
-.reader-mark-read button{
-  font:inherit;color:var(--text);background:var(--bg);
-  border:var(--stroke) solid var(--text);border-radius:6px;
-  min-height:var(--header-tap);min-width:var(--header-tap);
-  padding:0 16px;cursor:pointer;touch-action:manipulation;flex:0 0 auto;
-}
-.reader-mark-read button:active{background:var(--panel)}
 
 .legend{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:0 0 14px;font-size:.9em}
 .legend .leg{display:inline-flex;align-items:center;gap:8px}
@@ -113,15 +88,6 @@ header.top{
   color:var(--text);
 }
 button.ch:active{background:#222}
-.ch-dot{
-  width:12px;height:12px;border-radius:50%;
-  box-sizing:border-box;
-  border:2px solid var(--text);
-  background:transparent;
-  display:block;
-}
-.ch.is-read .ch-dot{background:var(--done);border-color:var(--done)}
-
 .ch.is-numbered{
   border:var(--stroke) solid var(--text);
   border-radius:8px;
@@ -143,64 +109,9 @@ button.ch:active{background:#222}
 .legend{gap:20px}
 .legend .ch.is-numbered{margin:0}
 
-/* Book blocks (A) */
-.mbook{margin:0 0 8px;padding:0 0 8px;border-bottom:1px solid var(--line)}
-.mhead{
-  display:flex;justify-content:space-between;align-items:center;gap:8px;
-  min-height:var(--header-tap);padding:4px 0;
-}
-.mhead .nm{font-weight:700;font-size:1em}
-.mhead .ct{font-size:.9em;color:#ccc;white-space:nowrap}
-
 /* Book rows with progress bars (B) */
 .testament{margin:8px 0 22px}
 .testament h2{margin:16px 0 10px;padding-bottom:6px;border-bottom:var(--stroke) solid var(--line);text-align:left}
-
-.brow{
-  width:100%;
-  min-height:var(--header-tap);
-  padding:10px 12px;
-  margin:0 0 8px;
-  background:var(--panel);
-  border:var(--stroke) solid var(--line);
-  border-radius:var(--radius);
-  color:var(--text);
-  text-align:left;
-  display:grid;
-  grid-template-columns:minmax(0,1fr) auto;
-  grid-template-rows:auto auto;
-  column-gap:10px;row-gap:6px;
-  align-items:center;
-  cursor:pointer;
-}
-.brow.is-open{border-color:var(--text)}
-.brow .nm{font-weight:700;grid-column:1;grid-row:1}
-.brow .ct{color:#ccc;font-size:.9em;grid-column:2;grid-row:1;white-space:nowrap}
-.brow .pbar{
-  grid-column:1 / -1;grid-row:2;
-  height:10px;border:var(--stroke) solid var(--text);
-  border-radius:8px;overflow:hidden;background:var(--bg);
-}
-.brow .pbar > i{display:block;height:100%;background:var(--done)}
-.brow.has-progress{border-color:#888}
-.expand-panel{
-  margin:-4px 0 10px;
-  padding:8px 4px 10px;
-  background:var(--panel);
-  border:var(--stroke) solid var(--text);
-  border-top:0;
-  border-radius:0 0 var(--radius) var(--radius);
-}
-.brow.is-open{border-bottom-left-radius:0;border-bottom-right-radius:0;margin-bottom:0}
-
-/* C: verse grid + chapter summary bar */
-.cbook{margin:0 0 14px}
-.cbook .mhead{margin:0}
-.csum{display:flex;align-items:center;gap:8px;margin:0 0 6px}
-.csum .pbar{flex:1 1 auto;height:12px;border:var(--stroke) solid var(--text);border-radius:8px;overflow:hidden;background:var(--bg);min-width:0}
-.csum .pbar > i{display:block;height:100%;background:var(--done)}
-.csum .ct{font-size:.8em;color:#ccc;white-space:nowrap}
-.cbook canvas{display:block;margin:2px 0 0}
 
 /* D: collapsible book boxes — strongest layout */
 .d-list{display:flex;flex-direction:column;gap:8px}
@@ -275,9 +186,6 @@ main.wrap h2{margin-top:8px}
   .btnlink{padding:4px 8px;font-size:.8em;flex:1 1 0;min-width:0}
   .prog{font-size:.85em}
   #progPct{display:none}
-  .mark-demo{display:none}
-  .mock-tag{margin:2px 0 6px}
-  .example-banner{margin:8px 0 6px;padding:8px 10px}
   .help{margin:6px 0 8px}
   .legend{margin:0 0 8px}
   .d-head{
@@ -288,7 +196,7 @@ main.wrap h2{margin-top:8px}
   .d-head .ct{grid-column:1;grid-row:2;justify-self:start;font-size:.9em}
   .d-head .chev{grid-column:2;grid-row:1 / span 3}
   .d-head .pbar{grid-column:1;grid-row:3}
-  .example-banner,.help{font-size:.85em}
+  .help{font-size:.85em}
 }
 
 /* Sign-in panel (same idea as on the reader) */
@@ -301,18 +209,10 @@ main.wrap h2{margin-top:8px}
   padding:16px;box-sizing:border-box;
 }
 .reader-sign-in h2{margin:0 0 12px;font-size:1.15em}
-.reader-sign-in label{display:block;margin:10px 0 4px}
-.reader-sign-in input{
-  width:100%;min-height:var(--header-tap);
-  border:var(--stroke) solid var(--text);background:var(--panel);color:var(--text);
-  font:inherit;border-radius:var(--radius);padding:0 12px;box-sizing:border-box;
-}
 .reader-sign-in button{
   width:100%;margin:6px 0 0;
   min-height:var(--header-tap);min-width:var(--header-tap);
 }
-.reader-sign-in .reader-sign-row{display:flex;gap:8px}
-.reader-sign-in .reader-sign-row button{flex:1}
 .reader-sign-in .reader-sign-msg{min-height:1.4em;margin:10px 0 0}
 .reader-sign-in .muted{color:var(--muted);margin:12px 0 0}
 @media (max-width:620px){

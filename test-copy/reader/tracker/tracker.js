@@ -207,13 +207,6 @@
     }
   }
 
-  function refreshFromStorage() {
-    B.loadProgress();
-    var y = window.scrollY;
-    render();
-    window.scrollTo(0, y);
-  }
-
   render();
   document.getElementById('app').addEventListener('click', onClick);
   document.addEventListener('biblia-progress-changed', function () {

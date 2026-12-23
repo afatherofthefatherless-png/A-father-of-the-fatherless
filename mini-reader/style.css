@@ -167,13 +167,32 @@ button[disabled] {
   margin: 18px 0 8px 0;
   clear: both;
 }
-.book-choice {
+.book-cols {
+  text-align: left;
+  max-width: 740px;
+  margin: 0 auto;
+}
+.book-col {
   display: inline-block;
-  width: 46%;
+  vertical-align: top;
+  width: 48%;
+  margin: 0 1%;
+}
+.book-choice {
+  display: block;
+  width: 100%;
   min-height: 56px;
-  margin: 4px 1%;
+  margin: 0 0 8px 0;
+  padding: 8px 14px;
   font-size: 20px;
-  vertical-align: middle;
+  text-align: left;
+}
+.book-num {
+  display: inline-block;
+  min-width: 34px;
+  margin-right: 10px;
+  color: #FACC15;
+  font-weight: bold;
 }
 
 .chapter-grid { padding: 12px 8px 40px 8px; text-align: center; }
@@ -197,7 +216,8 @@ button[disabled] {
   .bar-chapter { width: 38%; }
   .bar-size { width: 22%; font-size: 20px; }
   .reading { padding: 140px 12px 40px 12px; }
-  .book-choice { width: 96%; font-size: 20px; }
+  .book-col { display: block; width: 100%; margin: 0; }
+  .book-choice { width: 100%; font-size: 20px; }
   .overlay-bar { padding-left: 112px; padding-right: 104px; }
   .overlay-title { font-size: 20px; line-height: 26px; padding: 13px 0; }
 }

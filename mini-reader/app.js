@@ -341,27 +341,58 @@
     $('chaptersOverlay').style.display = 'none';
   }
 
+  function padBook(index) {
+    var n = index + 1;
+    return n < 10 ? '0' + n : String(n);
+  }
+
+  function makeBookButton(index) {
+    var b = document.createElement('button');
+    var num = document.createElement('span');
+    b.type = 'button';
+    b.className = 'book-choice';
+    num.className = 'book-num';
+    num.appendChild(document.createTextNode(padBook(index)));
+    b.appendChild(num);
+    b.appendChild(document.createTextNode(BOOKS[index][1]));
+    if (index === state.book) { addClass(b, 'current'); }
+    on(b, 'click', function () {
+      state.pickBook = index;
+      openChapterPicker();
+    });
+    return b;
+  }
+
+  function appendBookGroup(list, title, start, end) {
+    var hd = document.createElement('h2');
+    var cols = document.createElement('div');
+    var leftCol = document.createElement('div');
+    var rightCol = document.createElement('div');
+    var count = end - start;
+    var split = start + Math.ceil(count / 2);
+    var i;
+    hd.className = 'group-title';
+    hd.appendChild(document.createTextNode(title));
+    list.appendChild(hd);
+    cols.className = 'book-cols';
+    leftCol.className = 'book-col';
+    rightCol.className = 'book-col';
+    for (i = start; i < split; i++) {
+      leftCol.appendChild(makeBookButton(i));
+    }
+    for (i = split; i < end; i++) {
+      rightCol.appendChild(makeBookButton(i));
+    }
+    cols.appendChild(leftCol);
+    cols.appendChild(rightCol);
+    list.appendChild(cols);
+  }
+
   function buildBookList() {
     var list = $('bookList');
-    var i, group = null;
     clearNode(list);
-    for (i = 0; i < BOOKS.length; i++) {
-      if (BOOKS[i][3] !== group) {
-        group = BOOKS[i][3];
-        var hd = document.createElement('h2');
-        hd.className = 'group-title';
-        hd.appendChild(document.createTextNode(group === 'OT' ? 'Old Testament' : 'New Testament'));
-        list.appendChild(hd);
-      }
-      (function (index) {
-        var b = makeButton('book-choice', bookLabel(index), function () {
-          state.pickBook = index;
-          openChapterPicker();
-        });
-        if (index === state.book) { addClass(b, 'current'); }
-        list.appendChild(b);
-      })(i);
-    }
+    appendBookGroup(list, 'Old Testament', 0, 39);
+    appendBookGroup(list, 'New Testament', 39, BOOKS.length);
   }
 
   function openBookPicker() {

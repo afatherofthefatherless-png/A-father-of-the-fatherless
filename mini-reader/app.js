@@ -474,9 +474,16 @@
   ac.addEventListener('error', function () {
     if (ac.status === ac.IDLE || ac.status === ac.UPDATEREADY) {
       setNote('Saved for offline reading');
+    } else {
+      setNote('Offline copy not saved yet — reload on Wi-Fi');
     }
   }, false);
   if (ac.status === ac.IDLE) {
     setNote('Saved for offline reading');
+  } else if (ac.status === ac.UPDATEREADY) {
+    try { ac.swapCache(); } catch (err) {}
+    setNote('Updated for offline reading');
+  } else if (ac.status === ac.CHECKING || ac.status === ac.DOWNLOADING) {
+    setNote('Checking offline copy...');
   }
 })();

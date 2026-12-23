@@ -115,13 +115,6 @@
   function addClass(el, name) {
     if (!hasClass(el, name)) { el.className = el.className ? el.className + ' ' + name : name; }
   }
-  function removeClass(el, name) {
-    var parts = el.className.split(' '), out = [], i;
-    for (i = 0; i < parts.length; i++) {
-      if (parts[i] && parts[i] !== name) { out.push(parts[i]); }
-    }
-    el.className = out.join(' ');
-  }
 
   function on(el, type, fn) {
     if (el.addEventListener) { el.addEventListener(type, fn, false); }

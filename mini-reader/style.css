@@ -63,9 +63,11 @@ button[disabled] {
   margin: 0 3px;
   overflow: hidden;
 }
-.bar-book { width: 38%; text-align: center; }
-.bar-chapter { width: 24%; text-align: center; }
-.bar-size { width: 13%; font-size: 24px; font-weight: bold; }
+.bar-sword { width: 52px; padding: 4px; background: #000000; }
+.bar-sword img { display: block; width: 40px; height: 40px; margin: 0 auto; }
+.bar-book { width: 34%; text-align: center; }
+.bar-chapter { width: 23%; text-align: center; }
+.bar-size { width: 11%; font-size: 24px; font-weight: bold; }
 
 /* Reading area */
 .reading {
@@ -212,8 +214,10 @@ button[disabled] {
 @media (max-width: 600px) {
   .topbar { white-space: normal; padding: 6px 4px; }
   .bar-btn { font-size: 18px; margin: 3px 2px; padding: 0 4px; }
-  .bar-book { width: 56%; }
-  .bar-chapter { width: 38%; }
+  .bar-sword { width: 48px; padding: 4px; }
+  .bar-sword img { width: 36px; height: 36px; }
+  .bar-book { width: 46%; }
+  .bar-chapter { width: 32%; }
   .bar-size { width: 22%; font-size: 20px; }
   .reading { padding: 140px 12px 40px 12px; }
   .book-col { display: block; width: 100%; margin: 0; }

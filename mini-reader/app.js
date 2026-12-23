@@ -423,6 +423,7 @@
     restore();
     applySize();
 
+    on($('swordBtn'), 'click', openBookPicker);
     on($('bookBtn'), 'click', openBookPicker);
     on($('chapterBtn'), 'click', function () { state.pickBook = state.book; openChapterPicker(); });
     on($('smaller'), 'click', function () { changeSize(-1); });

@@ -87,9 +87,101 @@ button[disabled] {
 }
 .status { text-align: center; color: #F5F5F0; display: none; }
 .verse {
-  margin: 0 0 0.7em 0;
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  margin: 0;
+  padding: 0;
+}
+.verse-main {
+  display: table-cell;
+  vertical-align: top;
   padding-left: 2.3em;
   position: relative;
+}
+.verse-block { margin: 0 0 0.7em 0; }
+
+/* Right-hand note box: a table cell, so it is always as tall as its verse. */
+.note-cell {
+  display: table-cell;
+  width: 52px;
+  vertical-align: top;
+  padding: 0 0 0 8px;
+  position: relative;
+}
+.note-box {
+  display: block;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 8px;
+  right: 0;
+  width: auto;
+  height: auto;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 2px solid #3A3A3A;
+  border-radius: 8px;
+  background: #141414;
+  color: #C8C8C0;
+  text-align: center;
+  overflow: hidden;
+}
+.note-box svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+}
+.note-box.note-saved {
+  background: #15803d;
+  border-color: #22c55e;
+  color: #FFFFFF;
+}
+
+/* Note editor under the verse */
+.note-editor {
+  display: none;
+  margin: 8px 0 4px 0;
+  padding-left: 2.3em;
+}
+.note-text {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  min-height: 120px;
+  margin: 0;
+  padding: 10px;
+  font-family: 'OpenDyslexic', sans-serif;
+  font-size: 20px;
+  line-height: 1.5;
+  color: #F5F5F0;
+  background: #141414;
+  border: 2px solid #3A3A3A;
+  border-radius: 10px;
+  resize: vertical;
+  -webkit-appearance: none;
+}
+.note-warning {
+  margin: 8px 0 0 0;
+  padding: 8px 10px;
+  font-size: 18px;
+  line-height: 1.4;
+  color: #000000;
+  background: #FACC15;
+  border-radius: 8px;
+}
+.note-close {
+  display: inline-block;
+  min-height: 48px;
+  min-width: 110px;
+  margin: 8px 0 0 0;
+  font-size: 20px;
 }
 .verse-number {
   position: absolute;
@@ -220,6 +312,9 @@ button[disabled] {
   .bar-chapter { width: 32%; }
   .bar-size { width: 22%; font-size: 20px; }
   .reading { padding: 140px 12px 40px 12px; }
+  .note-cell { width: 48px; padding-left: 4px; }
+  .note-box { left: 4px; }
+  .note-editor { padding-left: 0; }
   .book-col { display: block; width: 100%; margin: 0; }
   .book-choice { width: 100%; font-size: 20px; }
   .overlay-bar { padding-left: 112px; padding-right: 104px; }

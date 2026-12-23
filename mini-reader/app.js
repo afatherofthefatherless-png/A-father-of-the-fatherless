@@ -209,10 +209,193 @@
     if (pos < text.length) { parent.appendChild(document.createTextNode(text.substring(pos))); }
   }
 
+  /* ---------- per-verse notes (saved on this device only) ---------- */
+
+  var NOTE_PREFIX = 'kjb_mini_note_';
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+
+  function trimText(s) {
+    return String(s).replace(/^\s+|\s+$/g, '');
+  }
+
+  function removeClass(el, name) {
+    var parts = (' ' + el.className + ' ').split(' ' + name + ' ');
+    el.className = trimText(parts.join(' ')).replace(/\s+/g, ' ');
+  }
+
+  function noteKey(bookIndex, chapter, verse) {
+    return NOTE_PREFIX + BOOKS[bookIndex][0] + '_' + chapter + '_' + verse;
+  }
+
+  /* Returns the saved note, or '' when there is none or storage cannot be read. */
+  function readNote(key) {
+    var v;
+    try { v = window.localStorage.getItem(key); } catch (e) { return ''; }
+    if (v === null || v === undefined) { return ''; }
+    return String(v);
+  }
+
+  function hasNote(key) {
+    return trimText(readNote(key)) !== '';
+  }
+
+  /* Saves the note; an empty (or spaces-only) note deletes the key. Returns true on success. */
+  function writeNote(key, value) {
+    try {
+      if (trimText(value) === '') {
+        window.localStorage.removeItem(key);
+      } else {
+        window.localStorage.setItem(key, String(value));
+      }
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function saveErrorText(e) {
+    var name = e && e.name ? String(e.name) : '';
+    if (e && (e.code === 22 || e.code === 1014 || name.indexOf('QuotaExceeded') !== -1)) {
+      return 'This note could not be saved: the storage on this iPad is full.';
+    }
+    return 'This note could not be saved: storage is blocked on this iPad (Private Browsing or cookies turned off).';
+  }
+
+  /* Like writeNote, but also says why it failed. */
+  function writeNoteWhy(key, value) {
+    try {
+      if (trimText(value) === '') {
+        window.localStorage.removeItem(key);
+      } else {
+        window.localStorage.setItem(key, String(value));
+      }
+      return null;
+    } catch (e) {
+      return saveErrorText(e);
+    }
+  }
+
+  function penIcon() {
+    var svg = document.createElementNS(SVG_NS, 'svg');
+    var path = document.createElementNS(SVG_NS, 'path');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('width', '18');
+    svg.setAttribute('height', '18');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+    path.setAttribute('fill', 'currentColor');
+    path.setAttribute('d', 'M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34a.9959.9959 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z');
+    svg.appendChild(path);
+    return svg;
+  }
+
+  function setNoteColour(btn, saved) {
+    if (saved) { addClass(btn, 'note-saved'); }
+    else { removeClass(btn, 'note-saved'); }
+  }
+
+  function showNoteWarning(warn, text) {
+    warn.firstChild.nodeValue = text || '';
+    warn.style.display = text ? 'block' : 'none';
+  }
+
+  function closeNoteEditor(editor, area) {
+    var key = editor.getAttribute('data-key');
+    var btn = editor.noteButton;
+    var why;
+    if (area) {
+      why = writeNoteWhy(key, area.value);
+      if (why) { showNoteWarning(editor.noteWarning, why); }
+    }
+    editor.style.display = 'none';
+    if (btn) {
+      setNoteColour(btn, hasNote(key));
+      btn.setAttribute('aria-expanded', 'false');
+    }
+  }
+
+  function makeNoteParts(bookIndex, chapter, verse) {
+    var key = noteKey(bookIndex, chapter, verse);
+    var ref = BOOKS[bookIndex][1] + ' ' + chapter + ':' + verse;
+    var cell = document.createElement('div');
+    var btn = document.createElement('button');
+    var editor = document.createElement('div');
+    var area = document.createElement('textarea');
+    var warn = document.createElement('p');
+    var close = document.createElement('button');
+
+    cell.className = 'note-cell';
+    btn.type = 'button';
+    btn.className = 'note-box';
+    btn.setAttribute('aria-label', 'Note for ' + ref);
+    btn.setAttribute('aria-expanded', 'false');
+    btn.appendChild(penIcon());
+    setNoteColour(btn, hasNote(key));
+    cell.appendChild(btn);
+
+    editor.className = 'note-editor';
+    editor.style.display = 'none';
+    editor.setAttribute('data-key', key);
+    area.className = 'note-text';
+    area.setAttribute('rows', '4');
+    area.setAttribute('placeholder', 'Write a note for ' + ref + '...');
+    area.setAttribute('aria-label', 'Note for ' + ref);
+    area.setAttribute('autocorrect', 'on');
+    area.setAttribute('spellcheck', 'true');
+    warn.className = 'note-warning';
+    warn.style.display = 'none';
+    warn.appendChild(document.createTextNode(''));
+    close.type = 'button';
+    close.className = 'note-close';
+    close.appendChild(document.createTextNode('Close'));
+    editor.appendChild(area);
+    editor.appendChild(warn);
+    editor.appendChild(close);
+    editor.noteButton = btn;
+    editor.noteWarning = warn;
+
+    function saveNow() {
+      var why = writeNoteWhy(key, area.value);
+      showNoteWarning(warn, why);
+      setNoteColour(btn, hasNote(key));
+    }
+    on(area, 'input', saveNow);
+    on(area, 'change', saveNow);
+    on(area, 'blur', saveNow);
+    on(btn, 'click', function () {
+      if (editor.style.display === 'none') {
+        area.value = readNote(key);
+        showNoteWarning(warn, null);
+        editor.style.display = 'block';
+        btn.setAttribute('aria-expanded', 'true');
+        try { area.focus(); } catch (e) {}
+      } else {
+        closeNoteEditor(editor, area);
+      }
+    });
+    on(close, 'click', function () {
+      closeNoteEditor(editor, area);
+    });
+    return { cell: cell, editor: editor };
+  }
+
+  /* Save any open note editors before the chapter is redrawn or left. */
+  function saveOpenNotes() {
+    var list = $('verses').getElementsByTagName('div');
+    var i, ed;
+    for (i = 0; i < list.length; i++) {
+      ed = list[i];
+      if (ed.className === 'note-editor' && ed.style.display !== 'none') {
+        writeNote(ed.getAttribute('data-key'), ed.getElementsByTagName('textarea')[0].value);
+      }
+    }
+  }
+
   function drawChapter(data) {
     var box = $('verses');
     var verses = data.chapters[state.chapter - 1] || [];
-    var i, v, text, spans, title, p, num, body, h;
+    var i, v, text, spans, title, p, num, body, h, wrap, main, parts;
+    saveOpenNotes();
     clearNode(box);
     h = document.createElement('h1');
     h.className = 'chapter-title';
@@ -238,17 +421,26 @@
           }
         }
       }
-      p = document.createElement('p');
+      wrap = document.createElement('div');
+      wrap.className = 'verse-block';
+      p = document.createElement('div');
       p.className = 'verse';
+      main = document.createElement('div');
+      main.className = 'verse-main';
       num = document.createElement('span');
       num.className = 'verse-number';
       num.appendChild(document.createTextNode(String(i + 1)));
-      p.appendChild(num);
+      main.appendChild(num);
       body = document.createElement('span');
       body.className = 'verse-text';
       addVerseText(body, text, spans);
-      p.appendChild(body);
-      box.appendChild(p);
+      main.appendChild(body);
+      p.appendChild(main);
+      parts = makeNoteParts(state.book, state.chapter, i + 1);
+      p.appendChild(parts.cell);
+      wrap.appendChild(p);
+      wrap.appendChild(parts.editor);
+      box.appendChild(wrap);
     }
   }
 
@@ -300,6 +492,7 @@
     loadBook(book, function (err, data) {
       if (token !== loadToken) { return; }
       if (err) {
+        saveOpenNotes();
         clearNode($('verses'));
         $('status').firstChild.nodeValue = err;
         return;
@@ -428,6 +621,8 @@
     on($('booksClose'), 'click', closeOverlays);
     on($('chaptersClose'), 'click', closeOverlays);
     on($('chaptersBack'), 'click', openBookPicker);
+    on(window, 'pagehide', saveOpenNotes);
+    on(window, 'beforeunload', saveOpenNotes);
 
     show(state.book, state.chapter);
   }

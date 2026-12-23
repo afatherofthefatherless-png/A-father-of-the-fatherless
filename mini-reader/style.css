@@ -1,0 +1,203 @@
+/* KJB Reader for iOS 9.3.5 Safari: plain blocks and inline-block only. */
+@font-face {
+  font-family: 'OpenDyslexic';
+  src: url('fonts/OpenDyslexic-Regular.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'OpenDyslexic';
+  src: url('fonts/OpenDyslexic-Bold.woff') format('woff');
+  font-weight: bold;
+  font-style: normal;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #000000;
+  color: #F5F5F0;
+  font-family: 'OpenDyslexic', sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+body { font-size: 22px; }
+
+button {
+  font-family: 'OpenDyslexic', sans-serif;
+  -webkit-appearance: none;
+  appearance: none;
+  border: 2px solid #3A3A3A;
+  border-radius: 10px;
+  background: #141414;
+  color: #F5F5F0;
+  cursor: pointer;
+  margin: 0;
+  padding: 0 10px;
+  -webkit-tap-highlight-color: rgba(250, 204, 21, 0.35);
+}
+button[disabled] {
+  color: #5A5A5A;
+  border-color: #242424;
+  cursor: default;
+}
+
+/* Top bar */
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  background: #000000;
+  border-bottom: 2px solid #2A2A2A;
+  padding: 8px 8px;
+  text-align: center;
+  white-space: nowrap;
+}
+.bar-btn {
+  display: inline-block;
+  vertical-align: middle;
+  height: 52px;
+  line-height: 48px;
+  font-size: 20px;
+  margin: 0 3px;
+  overflow: hidden;
+}
+.bar-book { width: 38%; text-align: center; }
+.bar-chapter { width: 24%; text-align: center; }
+.bar-size { width: 13%; font-size: 24px; font-weight: bold; }
+
+/* Reading area */
+.reading {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 84px 18px 40px 18px;
+  font-size: 24px;
+  line-height: 1.75;
+}
+.chapter-title {
+  font-family: 'OpenDyslexic', sans-serif;
+  font-size: 1.25em;
+  font-weight: bold;
+  text-align: center;
+  margin: 14px 0 18px 0;
+  color: #F5F5F0;
+}
+.status { text-align: center; color: #F5F5F0; display: none; }
+.verse {
+  margin: 0 0 0.7em 0;
+  padding-left: 2.3em;
+  position: relative;
+}
+.verse-number {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2em;
+  text-align: right;
+  color: #FACC15;
+  font-weight: bold;
+  font-size: 0.8em;
+  line-height: 2.2;
+}
+.red { color: #FF3333; }
+.psalm-title {
+  margin: 0.4em 0 0.9em 0;
+  padding-left: 2.3em;
+  font-style: italic;
+  color: #C8C8C0;
+}
+
+/* Previous / Next */
+.nav { margin: 18px 0; overflow: hidden; }
+.nav-btn {
+  display: inline-block;
+  min-height: 56px;
+  min-width: 44%;
+  font-size: 0.85em;
+  padding: 6px 12px;
+  float: left;
+}
+.nav-next { float: right; }
+
+.footer-note {
+  clear: both;
+  text-align: center;
+  font-size: 0.7em;
+  color: #8A8A84;
+  margin-top: 30px;
+}
+
+/* Overlays */
+.overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  background: #000000;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+.overlay-bar {
+  position: relative;
+  background: #000000;
+  border-bottom: 2px solid #2A2A2A;
+  padding: 8px;
+  text-align: center;
+  min-height: 52px;
+}
+.overlay-title {
+  display: inline-block;
+  line-height: 52px;
+  font-size: 22px;
+  font-weight: bold;
+}
+.overlay-close { position: absolute; right: 8px; top: 8px; min-width: 84px; }
+.overlay-back { position: absolute; left: 8px; top: 8px; min-width: 96px; }
+
+.book-list { padding: 8px 8px 40px 8px; text-align: center; }
+.group-title {
+  font-family: 'OpenDyslexic', sans-serif;
+  font-size: 22px;
+  color: #FACC15;
+  margin: 18px 0 8px 0;
+  clear: both;
+}
+.book-choice {
+  display: inline-block;
+  width: 46%;
+  min-height: 56px;
+  margin: 4px 1%;
+  font-size: 20px;
+  vertical-align: middle;
+}
+
+.chapter-grid { padding: 12px 8px 40px 8px; text-align: center; }
+.chapter-choice {
+  display: inline-block;
+  width: 64px;
+  height: 64px;
+  line-height: 60px;
+  margin: 5px;
+  font-size: 22px;
+  padding: 0;
+  vertical-align: middle;
+}
+.current { border-color: #FACC15; color: #FACC15; }
+
+/* Phones: book and chapter on the first row, A- and A+ on a second row, so long names fit. */
+@media (max-width: 600px) {
+  .topbar { white-space: normal; padding: 6px 4px; }
+  .bar-btn { font-size: 18px; margin: 3px 2px; padding: 0 4px; }
+  .bar-book { width: 56%; }
+  .bar-chapter { width: 38%; }
+  .bar-size { width: 22%; font-size: 20px; }
+  .reading { padding: 140px 12px 40px 12px; }
+  .book-choice { width: 96%; font-size: 20px; }
+  .overlay-bar { padding-left: 112px; padding-right: 104px; }
+  .overlay-title { font-size: 20px; line-height: 26px; padding: 13px 0; }
+}

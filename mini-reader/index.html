@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="KJB Reader">
+<meta name="format-detection" content="telephone=no">
+<title>King James Bible</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="topbar" class="topbar">
+  <button type="button" id="bookBtn" class="bar-btn bar-book">Genesis</button>
+  <button type="button" id="chapterBtn" class="bar-btn bar-chapter">Chapter 1</button>
+  <button type="button" id="smaller" class="bar-btn bar-size" aria-label="Smaller text">A&#8722;</button>
+  <button type="button" id="bigger" class="bar-btn bar-size" aria-label="Larger text">A+</button>
+</div>
+
+<div id="reading" class="reading">
+  <div class="nav nav-top">
+    <button type="button" id="prevTop" class="nav-btn">&#8249; Previous</button>
+    <button type="button" id="nextTop" class="nav-btn nav-next">Next &#8250;</button>
+  </div>
+  <p id="status" class="status">Loading&#8230;</p>
+  <div id="verses"></div>
+  <div class="nav nav-bottom">
+    <button type="button" id="prevBottom" class="nav-btn">&#8249; Previous</button>
+    <button type="button" id="nextBottom" class="nav-btn nav-next">Next &#8250;</button>
+  </div>
+  <p class="footer-note">King James Bible</p>
+</div>
+
+<div id="booksOverlay" class="overlay">
+  <div class="overlay-bar">
+    <span class="overlay-title">Choose a book</span>
+    <button type="button" id="booksClose" class="bar-btn overlay-close">Close</button>
+  </div>
+  <div id="bookList" class="book-list"></div>
+</div>
+
+<div id="chaptersOverlay" class="overlay">
+  <div class="overlay-bar">
+    <button type="button" id="chaptersBack" class="bar-btn overlay-back">&#8249; Books</button>
+    <span id="chaptersTitle" class="overlay-title">Genesis</span>
+    <button type="button" id="chaptersClose" class="bar-btn overlay-close">Close</button>
+  </div>
+  <div id="chapterGrid" class="chapter-grid"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

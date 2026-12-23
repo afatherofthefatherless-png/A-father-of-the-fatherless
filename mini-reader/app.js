@@ -97,6 +97,11 @@
     return parseInt(value, 10);
   }
 
+  function bookLabel(index) {
+    var n = index + 1;
+    return (n < 10 ? '0' + n : String(n)) + ' ' + BOOKS[index][1];
+  }
+
   function findBook(code) {
     for (var i = 0; i < BOOKS.length; i++) {
       if (BOOKS[i][0] === code) { return i; }
@@ -218,7 +223,7 @@
     clearNode(box);
     h = document.createElement('h1');
     h.className = 'chapter-title';
-    h.appendChild(document.createTextNode(BOOKS[state.book][1] + ' ' + state.chapter));
+    h.appendChild(document.createTextNode(bookLabel(state.book) + ' ' + state.chapter));
     box.appendChild(h);
     for (i = 0; i < verses.length; i++) {
       v = verses[i];
@@ -256,7 +261,7 @@
 
   function updateChrome() {
     var b = BOOKS[state.book];
-    $('bookBtn').firstChild.nodeValue = b[1];
+    $('bookBtn').firstChild.nodeValue = bookLabel(state.book);
     $('chapterBtn').firstChild.nodeValue = 'Chapter ' + state.chapter;
     document.title = b[1] + ' ' + state.chapter + ' | King James Bible';
     var atStart = state.book === 0 && state.chapter === 1;
@@ -349,7 +354,7 @@
         list.appendChild(hd);
       }
       (function (index) {
-        var b = makeButton('book-choice', BOOKS[index][1], function () {
+        var b = makeButton('book-choice', bookLabel(index), function () {
           state.pickBook = index;
           openChapterPicker();
         });
@@ -368,7 +373,7 @@
     var grid = $('chapterGrid');
     var book = state.pickBook;
     var i;
-    $('chaptersTitle').firstChild.nodeValue = BOOKS[book][1];
+    $('chaptersTitle').firstChild.nodeValue = bookLabel(book);
     clearNode(grid);
     for (i = 1; i <= BOOKS[book][2]; i++) {
       (function (chapter) {

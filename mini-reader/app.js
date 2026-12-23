@@ -408,3 +408,38 @@
     on(document, 'DOMContentLoaded', start);
   }
 })();
+
+(function () {
+  var ac = window.applicationCache;
+  var note = document.getElementById('offlineNote');
+  if (!ac || !note) { return; }
+  function setNote(text) {
+    note.textContent = text;
+  }
+  ac.addEventListener('downloading', function () {
+    setNote('Saving Bible for offline reading...');
+  }, false);
+  ac.addEventListener('progress', function (e) {
+    if (e && e.lengthComputable && e.total > 0) {
+      setNote('Saving for offline reading (' + e.loaded + ' of ' + e.total + ')...');
+    }
+  }, false);
+  ac.addEventListener('cached', function () {
+    setNote('Saved for offline reading');
+  }, false);
+  ac.addEventListener('noupdate', function () {
+    setNote('Saved for offline reading');
+  }, false);
+  ac.addEventListener('updateready', function () {
+    try { ac.swapCache(); } catch (err) {}
+    setNote('Updated for offline reading');
+  }, false);
+  ac.addEventListener('error', function () {
+    if (ac.status === ac.IDLE || ac.status === ac.UPDATEREADY) {
+      setNote('Saved for offline reading');
+    }
+  }, false);
+  if (ac.status === ac.IDLE) {
+    setNote('Saved for offline reading');
+  }
+})();

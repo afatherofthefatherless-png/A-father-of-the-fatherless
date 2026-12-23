@@ -443,14 +443,36 @@
   var ac = window.applicationCache;
   var note = document.getElementById('offlineNote');
   if (!ac || !note) { return; }
+  var stage = 'starting';
+  var loadedCount = 0;
+  var totalCount = 0;
   function setNote(text) {
     note.textContent = text;
   }
+  function isStorageBlocked() {
+    try {
+      window.localStorage.setItem('_kjb_t', '1');
+      window.localStorage.removeItem('_kjb_t');
+      return false;
+    } catch (err) {
+      return true;
+    }
+  }
+  ac.addEventListener('checking', function () {
+    stage = 'checking';
+    setNote('Checking offline copy...');
+  }, false);
   ac.addEventListener('downloading', function () {
+    stage = 'downloading';
+    loadedCount = 0;
+    totalCount = 0;
     setNote('Saving Bible for offline reading...');
   }, false);
   ac.addEventListener('progress', function (e) {
+    stage = 'downloading';
     if (e && e.lengthComputable && e.total > 0) {
+      loadedCount = e.loaded;
+      totalCount = e.total;
       setNote('Saving for offline reading (' + e.loaded + ' of ' + e.total + ')...');
     }
   }, false);
@@ -464,12 +486,38 @@
     try { ac.swapCache(); } catch (err) {}
     setNote('Updated for offline reading');
   }, false);
-  ac.addEventListener('error', function () {
+  ac.addEventListener('error', function (e) {
     if (ac.status === ac.IDLE || ac.status === ac.UPDATEREADY) {
       setNote('Saved for offline reading');
-    } else {
-      setNote('Offline copy not saved yet — reload on Wi-Fi');
+      return;
     }
+    var parts = [];
+    if (e && e.reason) {
+      parts.push(String(e.reason));
+    }
+    if (e && e.message) {
+      parts.push(String(e.message));
+    }
+    if (e && typeof e.status === 'number' && e.status > 0) {
+      parts.push('HTTP ' + e.status);
+    }
+    if (e && e.url) {
+      var u = String(e.url);
+      var idx = u.indexOf('/mini/');
+      parts.push(idx !== -1 ? u.slice(idx) : u);
+    }
+    if (isStorageBlocked()) {
+      parts.push('storage blocked (Private Browsing or cookies off)');
+    }
+    if (totalCount > 0) {
+      parts.push('at ' + loadedCount + ' of ' + totalCount);
+    } else {
+      parts.push('while ' + stage);
+    }
+    if (navigator.onLine === false) {
+      parts.push('device offline');
+    }
+    setNote('Offline save failed: ' + parts.join(' - '));
   }, false);
   if (ac.status === ac.IDLE) {
     setNote('Saved for offline reading');

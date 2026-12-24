@@ -1,0 +1,46 @@
+"Note: save each recording in this folder. Any common audio format is fine (.m4a, .mp3, .wav), as long as the name before the dot matches the audio file name. Front audio is Robin reading the whole front of the card. Back audio is Robin reading the verses on the back."
+Card number,Sound symbol,Group,Anchor words,Card front file,Card back file,Front audio file name,Back audio file name,Front recorded,Back recorded
+1,/ɪ/,Short vowels,"sit, hymn, build, pretty",01-short-vowel-sit.png,01-short-vowel-sit-back.png,01-short-vowel-sit-front.m4a,01-short-vowel-sit-back.m4a
+2,/e/,Short vowels,"bed, bread, said, head",02-short-vowel-bed.png,02-short-vowel-bed-back.png,02-short-vowel-bed-front.m4a,02-short-vowel-bed-back.m4a
+3,/æ/,Short vowels,"cat, hat, bag, hand",03-short-vowel-cat.png,03-short-vowel-cat-back.png,03-short-vowel-cat-front.m4a,03-short-vowel-cat-back.m4a
+4,/ʌ/,Short vowels,"cup, love, touch, sun",04-short-vowel-cup.png,04-short-vowel-cup-back.png,04-short-vowel-cup-front.m4a,04-short-vowel-cup-back.m4a
+5,/ɒ/,Short vowels,"hot, what, dog, shop",05-short-vowel-hot.png,05-short-vowel-hot-back.png,05-short-vowel-hot-front.m4a,05-short-vowel-hot-back.m4a
+6,/ʊ/,Short vowels,"book, put, could, good",06-short-vowel-book.png,06-short-vowel-book-back.png,06-short-vowel-book-front.m4a,06-short-vowel-book-back.m4a
+7,/ə/,Short vowels,"about, taken, pencil, lesson, support",07-short-vowel-about.png,07-short-vowel-about-back.png,07-short-vowel-about-front.m4a,07-short-vowel-about-back.m4a
+8,/iː/,Long vowels,"see, sea, me, field, key",08-long-vowel-see.png,08-long-vowel-see-back.png,08-long-vowel-see-front.m4a,08-long-vowel-see-back.m4a
+9,/ɑː/,Long vowels,"father, car, calm, park",09-long-vowel-father.png,09-long-vowel-father-back.png,09-long-vowel-father-front.m4a,09-long-vowel-father-back.m4a
+10,/ɔː/,Long vowels,"lord, saw, sauce, walk, more",10-long-vowel-saw.png,10-long-vowel-saw-back.png,10-long-vowel-saw-front.m4a,10-long-vowel-saw-back.m4a
+11,/uː/,Long vowels,"food, truth, blue, new, soup",11-long-vowel-food.png,11-long-vowel-food-back.png,11-long-vowel-food-front.m4a,11-long-vowel-food-back.m4a
+12,/ɜː/,Long vowels,"bird, her, turn, learn, word",12-long-vowel-bird.png,12-long-vowel-bird-back.png,12-long-vowel-bird-front.m4a,12-long-vowel-bird-back.m4a
+13,/eɪ/,Diphthongs,"cake, rain, day, eight, they",13-diphthong-day.png,13-diphthong-day-back.png,13-diphthong-day-front.m4a,13-diphthong-day-back.m4a
+14,/aɪ/,Diphthongs,"time, my, light, pie",14-diphthong-light.png,14-diphthong-light-back.png,14-diphthong-light-front.m4a,14-diphthong-light-back.m4a
+15,/ɔɪ/,Diphthongs,"boy, toy, coin, join",15-diphthong-boy.png,15-diphthong-boy-back.png,15-diphthong-boy-front.m4a,15-diphthong-boy-back.m4a
+16,/aʊ/,Diphthongs,"house, cow, out, down",16-diphthong-house.png,16-diphthong-house-back.png,16-diphthong-house-front.m4a,16-diphthong-house-back.m4a
+17,/əʊ/,Diphthongs,"go, boat, snow, toe",17-diphthong-go.png,17-diphthong-go-back.png,17-diphthong-go-front.m4a,17-diphthong-go-back.m4a
+18,/ɪə/,Diphthongs,"near, ear, deer, here",18-diphthong-near.png,18-diphthong-near-back.png,18-diphthong-near-front.m4a,18-diphthong-near-back.m4a
+19,/eə/,Diphthongs,"care, hair, bear, there",19-diphthong-care.png,19-diphthong-care-back.png,19-diphthong-care-front.m4a,19-diphthong-care-back.m4a
+20,/ʊə/,Diphthongs,"pure, cure, tour, yours",20-diphthong-pure.png,20-diphthong-pure-back.png,20-diphthong-pure-front.m4a,20-diphthong-pure-back.m4a
+21,/p/,Consonants — pairs,"pen, pig, cup, happy",21-consonant-pen.png,21-consonant-pen-back.png,21-consonant-pen-front.m4a,21-consonant-pen-back.m4a
+22,/b/,Consonants — pairs,"bed, ball, web, rabbit",22-consonant-bed.png,22-consonant-bed-back.png,22-consonant-bed-front.m4a,22-consonant-bed-back.m4a
+23,/t/,Consonants — pairs,"top, letter, walked, cat",23-consonant-top.png,23-consonant-top-back.png,23-consonant-top-front.m4a,23-consonant-top-back.m4a
+24,/d/,Consonants — pairs,"dog, ladder, called, red",24-consonant-dog.png,24-consonant-dog-back.png,24-consonant-dog-front.m4a,24-consonant-dog-back.m4a
+25,/k/,Consonants — pairs,"cat, key, back, school",25-consonant-key.png,25-consonant-key-back.png,25-consonant-key-front.m4a,25-consonant-key-back.m4a
+26,/g/,Consonants — pairs,"go, gate, bag, egg",26-consonant-go.png,26-consonant-go-back.png,26-consonant-go-front.m4a,26-consonant-go-back.m4a
+27,/f/,Consonants — pairs,"fish, coffee, phone, enough",27-consonant-fish.png,27-consonant-fish-back.png,27-consonant-fish-front.m4a,27-consonant-fish-back.m4a
+28,/v/,Consonants — pairs,"van, vine, love, of",28-consonant-van.png,28-consonant-van-back.png,28-consonant-van-front.m4a,28-consonant-van-back.m4a
+29,/θ/,Consonants — pairs,"think, thumb, bath, three",29-consonant-think.png,29-consonant-think-back.png,29-consonant-think-front.m4a,29-consonant-think-back.m4a
+30,/ð/,Consonants — pairs,"this, that, them, mother",30-consonant-this.png,30-consonant-this-back.png,30-consonant-this-front.m4a,30-consonant-this-back.m4a
+31,/s/,Consonants — pairs,"sun, kiss, city, peace",31-consonant-sun.png,31-consonant-sun-back.png,31-consonant-sun-front.m4a,31-consonant-sun-back.m4a
+32,/z/,Consonants — pairs,"zoo, zip, buzz, nose",32-consonant-zoo.png,32-consonant-zoo-back.png,32-consonant-zoo-front.m4a,32-consonant-zoo-back.m4a
+33,/ʃ/,Consonants — pairs,"ship, nation, special, mission",33-consonant-ship.png,33-consonant-ship-back.png,33-consonant-ship-front.m4a,33-consonant-ship-back.m4a
+34,/ʒ/,Consonants — pairs,"measure, vision, beige, treasure",34-consonant-measure.png,34-consonant-measure-back.png,34-consonant-measure-front.m4a,34-consonant-measure-back.m4a
+35,/tʃ/,Consonants — pairs,"church, chair, lunch, watch",35-consonant-church.png,35-consonant-church-back.png,35-consonant-church-front.m4a,35-consonant-church-back.m4a
+36,/dʒ/,Consonants — pairs,"judge, gem, judgment, bridge",36-consonant-judge.png,36-consonant-judge-back.png,36-consonant-judge-front.m4a,36-consonant-judge-back.m4a
+37,/h/,Consonants — single sounds,"hat, who, hen, home",37-consonant-hat.png,37-consonant-hat-back.png,37-consonant-hat-front.m4a,37-consonant-hat-back.m4a
+38,/m/,Consonants — single sounds,"man, summer, lamb, moon",38-consonant-man.png,38-consonant-man-back.png,38-consonant-man-front.m4a,38-consonant-man-back.m4a
+39,/n/,Consonants — single sounds,"no, dinner, know, sun",39-consonant-no.png,39-consonant-no-back.png,39-consonant-no-front.m4a,39-consonant-no-back.m4a
+40,/ŋ/,Consonants — single sounds,"sing, drink, ring, song",40-consonant-sing.png,40-consonant-sing-back.png,40-consonant-sing-front.m4a,40-consonant-sing-back.m4a
+41,/l/,Consonants — single sounds,"light, leg, ball, yellow",41-consonant-light.png,41-consonant-light-back.png,41-consonant-light-front.m4a,41-consonant-light-back.m4a
+42,/r/,Consonants — single sounds,"red, carrot, write, run",42-consonant-red.png,42-consonant-red-back.png,42-consonant-red-front.m4a,42-consonant-red-back.m4a
+43,/w/,Consonants — single sounds,"way, what, quick, wet",43-consonant-way.png,43-consonant-way-back.png,43-consonant-way-front.m4a,43-consonant-way-back.m4a
+44,/j/,Consonants — single sounds,"yes, union, onion, you",44-consonant-yes.png,44-consonant-yes-back.png,44-consonant-yes-front.m4a,44-consonant-yes-back.m4a

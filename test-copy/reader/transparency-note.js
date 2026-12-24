@@ -9,6 +9,7 @@
   'use strict';
   var ID = 'site-transparency-note';
   var TEXT = 'We do our best to get it right. We check our sources and we share our findings. If we have made an error, please point out where, so we might investigate together.';
+  var TEXT2 = 'All glory to God the most high our Lord and Saviour Jesus Christ.';
 
   function note() {
     var n = document.getElementById(ID);
@@ -19,6 +20,9 @@
       var p = document.createElement('p');
       p.textContent = TEXT;
       n.appendChild(p);
+      var p2 = document.createElement('p');
+      p2.textContent = TEXT2;
+      n.appendChild(p2);
     }
     return n;
   }

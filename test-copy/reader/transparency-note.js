@@ -8,8 +8,8 @@
 (function () {
   'use strict';
   var ID = 'site-transparency-note';
-  var TEXT = 'We do our best to get it right. We check our sources and we share our findings. If we have made an error, please point out where, so we might investigate together.';
-  var TEXT2 = 'All glory to God the most high our Lord and Saviour Jesus Christ.';
+  var TEXT = 'We check our sources and share our work. Spot a mistake? Tell us, and we will check it with you.';
+  var TEXT2 = 'All glory to God the Most High, our Lord and Saviour Jesus Christ.';
 
   function note() {
     var n = document.getElementById(ID);

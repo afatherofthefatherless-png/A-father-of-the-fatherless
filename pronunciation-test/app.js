@@ -18,6 +18,9 @@
   var posEl = document.getElementById("practice-pos");
   var speechMsg = document.getElementById("speech-msg");
 
+  var VERSION = "6";
+  function v(url) { return url + "?v=" + VERSION; }
+
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
@@ -26,7 +29,7 @@
 
   function getJSON(url) {
     if (location.protocol === "file:" || typeof fetch !== "function") return Promise.reject(new Error("no fetch"));
-    return fetch(url, { cache: "no-cache" }).then(function (r) {
+    return fetch(v(url), { cache: "no-cache" }).then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
     });
@@ -146,8 +149,8 @@
   function listenSource(card, side) {
     var key = side === "back" ? card.backAudio : card.frontAudio;
     var file = state.manifest[key];
-    if (file) return { kind: "robin", src: "audio/" + file };
-    if (side === "front") return { kind: "ryan", src: card.ryanClip };
+    if (file) return { kind: "robin", src: v("audio/" + file) };
+    if (side === "front") return { kind: "ryan", src: v(card.ryanClip) };
     return null;
   }
 
@@ -239,9 +242,10 @@
     var tab = showing ? "" : ' tabindex="-1"';
     var listen = listenButton(c, side).replace("<button ", "<button " + tab);
     var flip = flipButton(c, side).replace("<button ", "<button " + tab);
+    var zoom = '<button type="button" class="zoom-open" data-enlarge="' + c.number + '"' + tab + ' aria-haspopup="dialog" aria-label="Enlarge card ' + c.number + ', ' + sideWord(side) + '"></button>';
     return '<div class="face face-' + side + '"' + hidden + '>' +
-      '<img class="card-img" src="' + esc(side === "back" ? c.back : c.front) + '" width="1200" height="800" alt="' + esc(side === "back" ? backText(c) : frontText(c)) + '" decoding="async"' + (side === "back" ? ' loading="lazy"' : '') + '>' +
-      listen + flip +
+      '<img class="card-img" src="' + esc(v(side === "back" ? c.back : c.front)) + '" width="1200" height="800" alt="' + esc(side === "back" ? backText(c) : frontText(c)) + '" decoding="async"' + (side === "back" ? ' loading="lazy"' : '') + '>' +
+      zoom + listen + flip +
     '</div>';
   }
 
@@ -325,12 +329,7 @@
   function byNumber(n) { return state.cards.filter(function (c) { return c.number === Number(n); })[0]; }
 
   /* Flip: turn the card over in place, keeping keyboard focus on the Flip spot of the side now showing. */
-  function flipCard(n, fromKeyboard) {
-    var card = grid.querySelector('.card[data-number="' + n + '"]');
-    if (!card) return;
-    stopSpeech();
-    var toBack = !state.flipped[n];
-    state.flipped[n] = toBack;
+  function applyFlip(card, n, toBack) {
     card.classList.toggle("is-flipped", toBack);
     var front = card.querySelector(".face-front");
     var back = card.querySelector(".face-back");
@@ -340,8 +339,27 @@
     hiddenFace.setAttribute("aria-hidden", "true");
     Array.prototype.forEach.call(shown.querySelectorAll("button"), function (b) { b.removeAttribute("tabindex"); });
     Array.prototype.forEach.call(hiddenFace.querySelectorAll("button"), function (b) { b.setAttribute("tabindex", "-1"); });
+    Array.prototype.forEach.call(card.querySelectorAll(".zoom-open"), function (b) {
+      b.setAttribute("aria-label", "Enlarge card " + n + ", " + (toBack ? "back" : "front"));
+    });
+    return shown;
+  }
+
+  /* Flip: turn the card over in place, keeping keyboard focus on the Flip spot of the side now showing. */
+  function flipCard(n, fromKeyboard, scope) {
+    var card = grid.querySelector('.card[data-number="' + n + '"]');
+    if (!card) return;
+    stopSpeech();
+    var toBack = !state.flipped[n];
+    state.flipped[n] = toBack;
+    var shown = applyFlip(card, n, toBack);
     var msg = card.querySelector(".card-side-msg");
     if (msg) msg.textContent = "Card " + n + ", " + (toBack ? "back" : "front") + " showing.";
+    if (scope && scope !== card) {
+      shown = applyFlip(scope, n, toBack);
+      var m2 = scope.querySelector(".card-side-msg");
+      if (m2) m2.textContent = "Card " + n + ", " + (toBack ? "back" : "front") + " showing.";
+    }
     var target = shown.querySelector(".spot-flip");
     if (target && (fromKeyboard || document.activeElement !== target)) {
       try { target.focus({ preventScroll: true }); } catch (e) { target.focus(); }
@@ -350,16 +368,130 @@
 
   function resetFlips() { state.flipped = {}; }
 
-  grid.addEventListener("click", function (e) {
+  /* ---------- Enlarged view ---------- */
+  var viewer = null;
+  var viewerOpener = null;
+  var viewerPushed = false;
+  var pageNodes = [];
+
+  function buildViewer() {
+    viewer = document.createElement("div");
+    viewer.className = "viewer";
+    viewer.id = "card-viewer";
+    viewer.hidden = true;
+    viewer.setAttribute("role", "dialog");
+    viewer.setAttribute("aria-modal", "true");
+    viewer.setAttribute("aria-labelledby", "viewer-title");
+    viewer.innerHTML = '<div class="viewer-bar">' +
+        '<h2 class="viewer-title" id="viewer-title"></h2>' +
+        '<button type="button" class="btn viewer-close" id="viewer-close" aria-label="Close the enlarged card">Close</button>' +
+      '</div>' +
+      '<div class="enlarged-stage" id="enlarged-stage"></div>';
+    document.body.appendChild(viewer);
+    viewer.addEventListener("click", function (e) {
+      if (e.target.closest("#viewer-close")) { requestClose(); return; }
+      onCardClick(e);
+    });
+  }
+
+  function setPageInert(on) {
+    if (on) {
+      pageNodes = Array.prototype.filter.call(document.body.children, function (el) {
+        return el !== viewer && !/^(SCRIPT|NOSCRIPT)$/.test(el.tagName);
+      });
+      pageNodes.forEach(function (el) { el.setAttribute("inert", ""); el.setAttribute("aria-hidden", "true"); });
+      document.body.classList.add("viewer-open");
+    } else {
+      pageNodes.forEach(function (el) { el.removeAttribute("inert"); el.removeAttribute("aria-hidden"); });
+      pageNodes = [];
+      document.body.classList.remove("viewer-open");
+    }
+  }
+
+  function openEnlarged(n, opener) {
+    var c = byNumber(n);
+    if (!c) return;
+    if (!viewer) buildViewer();
+    stopSpeech();
+    viewerOpener = opener || null;
+    var stage = viewer.querySelector("#enlarged-stage");
+    stage.innerHTML = cardHTML(c);
+    viewer.querySelector("#viewer-title").textContent = "Card " + c.number + " of 44, enlarged";
+    viewer.hidden = false;
+    setPageInert(true);
+    viewerPushed = false;
+    try { history.pushState({ pronViewer: Number(n) }, ""); viewerPushed = true; } catch (e) { viewerPushed = false; }
+    var close = viewer.querySelector("#viewer-close");
+    try { close.focus({ preventScroll: true }); } catch (e) { close.focus(); }
+  }
+
+  function closeEnlarged() {
+    if (!viewer || viewer.hidden) return;
+    stopSpeech();
+    viewer.hidden = true;
+    viewer.querySelector("#enlarged-stage").innerHTML = "";
+    setPageInert(false);
+    var back = viewerOpener;
+    viewerOpener = null;
+    if (back && document.contains(back)) {
+      /* the opener may sit on the side now hidden after a flip: use the same spot on the side showing */
+      if (back.getAttribute("tabindex") === "-1") {
+        var card = back.closest(".card");
+        var side = card && card.classList.contains("is-flipped") ? "back" : "front";
+        var alt = card && card.querySelector(".face-" + side + " .zoom-open");
+        if (alt) back = alt;
+      }
+      try { back.focus({ preventScroll: true }); } catch (e) { back.focus(); }
+    }
+  }
+
+  /* Close and Escape step back in history when we added an entry, so the phone's Back button and Close behave the same. */
+  function requestClose() {
+    if (!viewer || viewer.hidden) return;
+    if (viewerPushed) {
+      viewerPushed = false;
+      history.back();
+      setTimeout(function () { if (viewer && !viewer.hidden && !(history.state && history.state.pronViewer)) closeEnlarged(); }, 350);
+    } else {
+      closeEnlarged();
+    }
+  }
+
+  window.addEventListener("popstate", function () {
+    if (viewer && !viewer.hidden) { viewerPushed = false; closeEnlarged(); }
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (!viewer || viewer.hidden) return;
+    if (e.key === "Escape" || e.key === "Esc") { e.preventDefault(); requestClose(); return; }
+    if (e.key === "Tab") {
+      var f = Array.prototype.filter.call(viewer.querySelectorAll("button"), function (b) { return b.tabIndex !== -1 && !b.disabled; });
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      else if (!viewer.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  function onCardClick(e) {
+    var big = e.target.closest("[data-enlarge]");
+    if (big && big.closest(".enlarged-stage")) return;
+    if (big) { openEnlarged(big.getAttribute("data-enlarge"), big); return; }
     var flip = e.target.closest("[data-flip]");
-    if (flip) { flipCard(flip.getAttribute("data-flip"), e.detail === 0); return; }
+    if (flip) {
+      var scope = flip.closest(".enlarged-stage");
+      flipCard(flip.getAttribute("data-flip"), e.detail === 0, scope ? scope.querySelector(".card") : null);
+      return;
+    }
     var listen = e.target.closest("[data-listen]");
     if (listen) {
       if (listen.getAttribute("aria-disabled") === "true") return;
       var card = byNumber(listen.getAttribute("data-listen"));
       if (card) playListen(card, listen.getAttribute("data-side"), listen);
     }
-  });
+  }
+  grid.addEventListener("click", onCardClick);
 
   filtersEl.addEventListener("click", function (e) {
     var b = e.target.closest(".filter-btn");

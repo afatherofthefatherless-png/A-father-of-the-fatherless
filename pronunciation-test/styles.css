@@ -106,14 +106,14 @@ h3{font-size:26px;margin:22px 0 6px}
 
 /* Lowest ink above the spots on the left half: fronts y=544 (anchor words), backs y=657 (verses).
    So the targets start at y=640 on fronts and y=662 on backs and run to the bottom edge of the picture. */
-.face-front .spot{top:87%;height:13%}
-.face-front .spot-listen{left:2%;width:14.5%}
-.face-front .spot-flip{left:16.8%;width:10.5%}
+.face-front .spot{top:91.324%;height:44px;width:44px;transform:translate(-50%,-50%)}
+.face-front .spot-listen{left:9.196%;width:44px}
+.face-front .spot-flip{left:21.161%;width:44px}
 /* Backs: the back face is laid over the front face, which can be a pixel taller from rounding,
    so the back targets run a little past the picture's bottom edge (the card clips them there). */
-.face-back .spot{top:84.5%;height:8%}
-.face-back .spot-listen{left:1.5%;width:14.5%}
-.face-back .spot-flip{left:16.3%;width:10.5%}
+.face-back .spot{top:88.382%;height:44px;width:44px;transform:translate(-50%,-50%)}
+.face-back .spot-listen{left:8.720%;width:44px}
+.face-back .spot-flip{left:20.685%;width:44px}
 
 @media (prefers-reduced-motion: reduce){.flip-inner{transition:none}}
 
@@ -183,4 +183,14 @@ body.viewer-open{overflow:hidden}
     transform-origin:center center;
     border-radius:8px;
   }
+}
+
+/* Phone grid: Listen and Flip tap areas are 44x44 CSS px, centred on the printed spots.
+   The cards are widened slightly so the two centres are at least 44px apart, and the
+   tap areas may extend a little past the bottom edge, into the gap before the next card. */
+@media (max-width: 600px){
+  .card-grid{margin-left:-9px;margin-right:-9px}
+  .card{overflow:visible}
+  .card::before{border-radius:16px 16px 0 0}
+  .card-img{border-radius:0 0 16px 16px}
 }

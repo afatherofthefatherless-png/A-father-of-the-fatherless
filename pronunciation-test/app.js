@@ -18,7 +18,7 @@
   var posEl = document.getElementById("practice-pos");
   var speechMsg = document.getElementById("speech-msg");
 
-  var VERSION = "6";
+  var VERSION = "7";
   function v(url) { return url + "?v=" + VERSION; }
 
   function esc(s) {
@@ -244,7 +244,7 @@
     var flip = flipButton(c, side).replace("<button ", "<button " + tab);
     var zoom = '<button type="button" class="zoom-open" data-enlarge="' + c.number + '"' + tab + ' aria-haspopup="dialog" aria-label="Enlarge card ' + c.number + ', ' + sideWord(side) + '"></button>';
     return '<div class="face face-' + side + '"' + hidden + '>' +
-      '<img class="card-img" src="' + esc(v(side === "back" ? c.back : c.front)) + '" width="1200" height="800" alt="' + esc(side === "back" ? backText(c) : frontText(c)) + '" decoding="async"' + (side === "back" ? ' loading="lazy"' : '') + '>' +
+      '<img class="card-img" src="' + esc(v(side === "back" ? c.back : c.front)) + '" width="1680" height="1020" alt="' + esc(side === "back" ? backText(c) : frontText(c)) + '" decoding="async"' + (side === "back" ? ' loading="lazy"' : '') + '>' +
       zoom + listen + flip +
     '</div>';
   }

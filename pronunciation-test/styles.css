@@ -92,8 +92,8 @@ h3{font-size:26px;margin:22px 0 6px}
 .card-img{display:block;width:100%;height:auto}
 .face-back .card-img{height:100%;object-fit:fill}
 
-/* Tap targets laid over the printed spots. Positions are percentages of the 1200 x 800 card picture.
-   Front spots: Listen x 72-200, Flip x 255-352, centre y 716. Back spots: Listen x 64-192, Flip x 247-344, centre y 706.
+/* Tap targets laid over the printed spots. Positions are percentages of the 1680 x 1020 card picture.
+   Front spots: Listen and Flip x 72-414, y 915-948. Back spots: Listen and Flip x 64-406, y 885-918.
    The targets reach well past the printed words so they stay finger-sized on a phone. */
 .spot{position:absolute;z-index:2;margin:0;padding:0;border:3px solid transparent;border-radius:14px;background:transparent;cursor:pointer;-webkit-tap-highlight-color:rgba(242,239,233,.18);touch-action:manipulation}
 .spot:focus{outline:none}
@@ -106,14 +106,14 @@ h3{font-size:26px;margin:22px 0 6px}
 
 /* Lowest ink above the spots on the left half: fronts y=544 (anchor words), backs y=657 (verses).
    So the targets start at y=640 on fronts and y=662 on backs and run to the bottom edge of the picture. */
-.face-front .spot{top:80%;height:20%}
-.face-front .spot-listen{left:1.5%;width:17.75%}
-.face-front .spot-flip{left:19.25%;width:14.5%}
+.face-front .spot{top:87%;height:13%}
+.face-front .spot-listen{left:2%;width:14.5%}
+.face-front .spot-flip{left:16.8%;width:10.5%}
 /* Backs: the back face is laid over the front face, which can be a pixel taller from rounding,
    so the back targets run a little past the picture's bottom edge (the card clips them there). */
-.face-back .spot{top:82%;bottom:-3px;height:auto}
-.face-back .spot-listen{left:0.75%;width:17.5%}
-.face-back .spot-flip{left:18.75%;width:14.5%}
+.face-back .spot{top:84.5%;height:8%}
+.face-back .spot-listen{left:1.5%;width:14.5%}
+.face-back .spot-flip{left:16.3%;width:10.5%}
 
 @media (prefers-reduced-motion: reduce){.flip-inner{transition:none}}
 
@@ -155,7 +155,7 @@ body.viewer-open{overflow:hidden}
 .viewer-close{min-height:60px;min-width:130px;font-size:24px;background:#FFD400;color:#000;border-color:#FFD400}
 .viewer-close:hover{background:#FFE45C}
 .enlarged-stage{flex:1;display:flex;align-items:center;justify-content:center;padding:8px}
-.enlarged-stage .card{width:min(100%, calc((100dvh - 96px) * 1.5));border-radius:12px}
+.enlarged-stage .card{width:min(100%, calc((100dvh - 96px) * 1680 / 1020));border-radius:12px}
 .enlarged-stage .zoom-open{cursor:default}
 /* Landscape phones: fill the width */
 @media (orientation: landscape) and (max-height: 520px){
@@ -170,3 +170,17 @@ body.viewer-open{overflow:hidden}
 
 /* The side turned away must not catch taps: its full-card enlarge button would otherwise sit over the side showing */
 .face[aria-hidden="true"],.face[aria-hidden="true"] *{pointer-events:none}
+
+/* Portrait phones: turn the enlarged card 90 degrees so its long side runs down the screen.
+   That makes the writing larger than leaving it upright at the screen width, and larger than a sideways hint alone. */
+@media (orientation: portrait) {
+  .enlarged-stage{overflow:hidden;padding:0}
+  .enlarged-stage .card{
+    width:min(calc(100dvh - 110px), calc((100vw - 16px) * 1680 / 1020));
+    max-width:none;
+    flex:none;
+    transform:rotate(90deg);
+    transform-origin:center center;
+    border-radius:8px;
+  }
+}

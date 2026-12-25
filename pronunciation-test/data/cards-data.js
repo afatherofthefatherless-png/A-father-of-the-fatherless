@@ -64,7 +64,7 @@ window.PRONUNCIATION_CARDS = {
         "head"
       ],
       "spellings": "e, ea, ai",
-      "howToSay": "Open your mouth a little. Keep your tongue in the middle of your mouth. Use your voice.",
+      "howToSay": "Open your mouth a little. Keep the front of your tongue at middle height. Use your voice.",
       "everydayWords": [
         "ten",
         "heaven",
@@ -396,7 +396,7 @@ window.PRONUNCIATION_CARDS = {
         "more"
       ],
       "spellings": "or, aw, au, al, ore",
-      "howToSay": "Round your lips. Keep your tongue low and back. Hold the sound. Use your voice.",
+      "howToSay": "Round your lips. Keep your tongue back, at middle height. Hold the sound. Use your voice.",
       "everydayWords": [
         "morning",
         "law",
@@ -599,7 +599,7 @@ window.PRONUNCIATION_CARDS = {
         "pie"
       ],
       "spellings": "i, y, igh, ie",
-      "howToSay": "Start with the a in father. Glide to the i in sit. Use your voice.",
+      "howToSay": "Start with your mouth open wide and your tongue low, in the middle. Glide to the i in sit. Use your voice.",
       "everydayWords": [
         "five",
         "fly",
@@ -677,7 +677,7 @@ window.PRONUNCIATION_CARDS = {
         "down"
       ],
       "spellings": "ou, ow",
-      "howToSay": "Start with the a in father. Glide to the oo in book. Round your lips at the end. Use your voice.",
+      "howToSay": "Start with your mouth open wide and your tongue low. Glide to the oo in book. Round your lips at the end. Use your voice.",
       "everydayWords": [
         "mouth",
         "town"
@@ -802,7 +802,7 @@ window.PRONUNCIATION_CARDS = {
         "there"
       ],
       "spellings": "air, are, ear, ere",
-      "howToSay": "Start with the e in bed. Glide to the a in about. Use your voice.",
+      "howToSay": "Start with the a in cat. Glide to the a in about. Use your voice.",
       "everydayWords": [
         "chair",
         "share",
@@ -960,7 +960,7 @@ window.PRONUNCIATION_CARDS = {
         "cat"
       ],
       "spellings": "t, tt, ed",
-      "howToSay": "Put the tip of your tongue behind your top teeth. Stop the air, then let it go. Keep your voice off.",
+      "howToSay": "Touch the ridge behind your top teeth with the tip of your tongue. Stop the air, then let it go. Keep your voice off.",
       "everydayWords": [
         "tea",
         "butter",
@@ -1003,7 +1003,7 @@ window.PRONUNCIATION_CARDS = {
         "red"
       ],
       "spellings": "d, dd, ed",
-      "howToSay": "Put the tip of your tongue behind your top teeth. Stop the air, then let it go. Use your voice.",
+      "howToSay": "Touch the ridge behind your top teeth with the tip of your tongue. Stop the air, then let it go. Use your voice.",
       "everydayWords": [
         "door",
         "middle",
@@ -1272,7 +1272,7 @@ window.PRONUNCIATION_CARDS = {
         "peace"
       ],
       "spellings": "s, ss, c, ce",
-      "howToSay": "Bring your teeth close together. Push air over your tongue in a thin stream. Keep your voice off.",
+      "howToSay": "Bring your teeth close together. Lift your tongue near the ridge behind your top teeth. Push air through in a thin stream. Keep your voice off.",
       "everydayWords": [
         "sing",
         "grass",
@@ -1312,7 +1312,7 @@ window.PRONUNCIATION_CARDS = {
         "nose"
       ],
       "spellings": "z, s, zz",
-      "howToSay": "Bring your teeth close together. Push air over your tongue in a thin stream. Use your voice.",
+      "howToSay": "Bring your teeth close together. Lift your tongue near the ridge behind your top teeth. Push air through in a thin stream. Use your voice.",
       "everydayWords": [
         "zebra",
         "eyes",
@@ -1605,7 +1605,7 @@ window.PRONUNCIATION_CARDS = {
         "sun"
       ],
       "spellings": "n, nn, kn",
-      "howToSay": "Put the tip of your tongue behind your top teeth. Send the sound out through your nose. Use your voice.",
+      "howToSay": "Touch the ridge behind your top teeth with the tip of your tongue. Send the sound out through your nose. Use your voice.",
       "everydayWords": [
         "nine",
         "funny",
@@ -1682,7 +1682,7 @@ window.PRONUNCIATION_CARDS = {
         "yellow"
       ],
       "spellings": "l, ll",
-      "howToSay": "Put the tip of your tongue behind your top teeth. Let air flow past the sides of your tongue. Use your voice.",
+      "howToSay": "Touch the ridge behind your top teeth with the tip of your tongue. Let air flow past the sides of your tongue. Use your voice.",
       "everydayWords": [
         "love",
         "hill"
@@ -1716,7 +1716,7 @@ window.PRONUNCIATION_CARDS = {
         "run"
       ],
       "spellings": "r, rr, wr",
-      "howToSay": "Curl the tip of your tongue up and back. Keep your tongue off the roof of your mouth. Use your voice.",
+      "howToSay": "Lift the tip of your tongue towards the ridge behind your top teeth. Do not touch the roof of your mouth. Use your voice.",
       "everydayWords": [
         "rain",
         "carry",

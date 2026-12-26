@@ -61,7 +61,8 @@ h1 { font-size: 52px; line-height: 1.15; margin: 0 0 4px; font-weight: 700; colo
   var BASE_STEP = 120;     /* px between beats at zoom 1 (prototype) */
   var BASE_FONT = 40;      /* verse text px at zoom 1 (prototype) */
   var GUTTER = 78;         /* px before beat 0 at zoom 1 (prototype) */
-  var GAP = 12;            /* px gap between words at zoom 1 (prototype) */
+  var GAP = 12;            /* px gap between words at zoom 1 (prototype); default layout */
+  var THIN_GAP = 0.15 * BASE_FONT / BASE_STEP; /* 0.15 em, in beats, at every zoom */
   var MIN_ZOOM = 0.08;
   var MAX_ZOOM = 2.2;
   var MIN_BARS = 6;        /* lead-in + 4 + trailing, as the prototype's default */
@@ -184,6 +185,8 @@ h1 { font-size: 52px; line-height: 1.15; margin: 0 0 4px; font-weight: 700; colo
   function measureAll() {
     var seen = {}, i, j, span, fs = fontSize(), texts = [];
     measure.innerHTML = "";
+    /* Edited maps use one reference size, so saved positions and colours are the same at every zoom. */
+    if (edited) fs = BASE_FONT;
     measure.style.fontSize = fs + "px";
     for (i = 0; i < lines.length; i++) {
       for (j = 0; j < lines[i].words.length; j++) {
@@ -207,7 +210,7 @@ h1 { font-size: 52px; line-height: 1.15; margin: 0 0 4px; font-weight: 700; colo
     }
     widths = {};
     for (i = 0; i < spans.length; i++) {
-      widths[(spans[i].bold ? "b:" : "r:") + spans[i].tx] = spans[i].span.getBoundingClientRect().width;
+      widths[(spans[i].bold ? "b:" : "r:") + spans[i].tx] = spans[i].span.getBoundingClientRect().width * (edited ? zoom : 1);
     }
     measure.innerHTML = "";
   }
@@ -280,14 +283,60 @@ h1 { font-size: 52px; line-height: 1.15; margin: 0 0 4px; font-weight: 700; colo
     for (var i = 0; i < lines.length; i++) lines[i].words = settle(lines[i].words);
   }
 
-  /* Edited lines: keep every word on its own beat, but never let words overlap. */
+  /* Drawn edges in beat units, using the weight the word is actually drawn in. */
+  function atBeat(w, beat) { return { text: w.text, beat: beat, strong: w.strong, frac: w.frac }; }
+  function edges(w) {
+    var d = drawnLeft(w), l = beatOfX(d.left);
+    return { left: l, right: l + widthFor(w.text, d.yellow) / step(), yellow: d.yellow };
+  }
+
+  /* The beat at which w's drawn left edge is a thin space after prev's drawn right edge.
+     The word may change between regular and bold (yellow) as it moves, so try both. */
+  function thinBeat(prev, w) {
+    var target = edges(prev).right + THIN_GAP;
+    var cands = [], i;
+    for (i = 0; i < 2; i++) {
+      var c = target + w.frac * widthFor(w.text, !!i) / step();
+      var e = edges(atBeat(w, c));
+      if (Math.abs(e.left - target) < 1e-7) cands.push(c);
+    }
+    if (cands.length) return Math.min(cands[0], cands[cands.length - 1]);
+
+    /* The exact position falls where the word switches weight. Find the nearest
+       position to the right of the target that does not come closer than the thin space. */
+    var wr = widthFor(w.text, false) / step(), wb = widthFor(w.text, true) / step();
+    var lo = target + Math.min(w.frac * wr, w.frac * wb);
+    var hi = target + Math.max(w.frac * wr, w.frac * wb);
+    /* locate the switch by scanning a fine grid, then refine */
+    var prevB = lo, n = 200;
+    for (i = 1; i <= n; i++) {
+      var bb = lo + (hi - lo) * i / n;
+      if (edges(atBeat(w, bb)).left >= target - 1e-9) {
+        var a0 = prevB, a1 = bb;
+        for (var j = 0; j < 40; j++) {
+          var mid = (a0 + a1) / 2;
+          if (edges(atBeat(w, mid)).left >= target - 1e-9) a1 = mid; else a0 = mid;
+        }
+        return a1;
+      }
+      prevB = bb;
+    }
+    return hi;
+  }
+
+  /* Edited lines: keep every word where it is unless it actually overlaps the
+     word before it (for example after typing). Then move it just clear. */
   function noOverlap(words) {
-    var gap = GAP * zoom, prevEnd = -1e9, out = [], i;
+    var out = [], i;
     for (i = 0; i < words.length; i++) {
-      var w = words[i], wd = widthOf(w), left = leftOf(w);
-      if (left < prevEnd + gap) left = prevEnd + gap;
-      out.push({ text: w.text, strong: w.strong, frac: w.frac, beat: (left + w.frac * wd - gutter()) / step() });
-      prevEnd = left + wd;
+      var w = atBeat(words[i], words[i].beat);
+      if (i > 0) {
+        var prev = out[i - 1];
+        if (edges(w).left < edges(prev).right - 0.002) {
+          w.beat = thinBeat(prev, w);
+        }
+      }
+      out.push(w);
     }
     return out;
   }
@@ -425,7 +474,7 @@ h1 { font-size: 52px; line-height: 1.15; margin: 0 0 4px; font-weight: 700; colo
         var w = shown[wi];
         var dl = drawnLeft(w);
         var sp = el("span", "w" + (dl.yellow ? " s" : ""));
-        sp.style.left = px(dl.left);
+        sp.style.left = (edited ? String(dl.left) + "px" : px(dl.left));
         sp.style.top = px(rowH * 0.18);
         sp.style.fontSize = px(fs);
         sp.setAttribute("data-word", String(wi));
@@ -732,7 +781,7 @@ h1 { font-size: 52px; line-height: 1.15; margin: 0 0 4px; font-weight: 700; colo
      Pointer capture, 6 px move threshold, quarter-beat steps while moving.
      Robin's change: the grabbed word and every word to its right on the same
      line move together by the same amount; words to its left stay put.
-     On release the grabbed word snaps to the nearest whole beat.
+     On release the grabbed word snaps to the nearest quarter beat, or stops a thin space after the previous word.
      A short tap or click is left alone, so it places the text cursor. */
   var DRAG_THRESHOLD = 6;
   var drag = null;
@@ -751,20 +800,68 @@ h1 { font-size: 52px; line-height: 1.15; margin: 0 0 4px; font-weight: 700; colo
     }
     return null;
   }
-  /* leftmost beat the grabbed word may take: its left edge stays a gap after the previous word */
+  /* leftmost beat the grabbed word may take: its drawn left edge stays a thin space
+     after the previous word's drawn right edge */
   function minBeatFor(words, wi) {
     if (wi <= 0) return -gutter() / step() + 4 / step();
-    var prev = words[wi - 1];
-    var minLeft = leftOf(prev) + widthOf(prev) + GAP * zoom;
-    return (minLeft + words[wi].frac * widthOf(words[wi]) - gutter()) / step();
+    return thinBeat(words[wi - 1], words[wi]);
+  }
+  function dragLimit(d) {
+    var words = lines[d.li].words;
+    var minB = minBeatFor(words, d.wi);
+    /* Some default words already sit closer than a thin space. Do not force
+       such a word to the right when it is grabbed; it may stay or move right. */
+    if (d.wi > 0 && d.beats[d.wi] < minB) {
+      var start = atBeat(words[d.wi], d.beats[d.wi]);
+      if (edges(start).left >= edges(words[d.wi - 1]).right - 0.002) return d.beats[d.wi];
+    }
+    return minB;
+  }
+  function setShift(d, delta) {
+    var words = lines[d.li].words, i;
+    for (i = 0; i < words.length; i++) words[i].beat = i >= d.wi ? d.beats[i] + delta : d.beats[i];
+  }
+  /* Check the moving group: changing between regular and bold can make two
+     neighbouring words overlap. Existing close gaps are allowed if they do not overlap. */
+  function groupOverlaps(d) {
+    var words = lines[d.li].words, i;
+    for (i = Math.max(1, d.wi + 1); i < words.length; i++) {
+      var gap = edges(words[i]).left - edges(words[i - 1]).right;
+      if (gap < -0.002 && gap < d.gaps[i] - 1e-6) return true;
+    }
+    return false;
   }
   function applyShift(d, deltaBeats) {
-    var words = lines[d.li].words, i;
+    var words = lines[d.li].words;
     var target = d.beats[d.wi] + deltaBeats;
-    var minB = minBeatFor(words, d.wi);
+    var minB = dragLimit(d);
     if (target < minB) target = minB;
     var delta = target - d.beats[d.wi];
-    for (i = 0; i < words.length; i++) words[i].beat = i >= d.wi ? d.beats[i] + delta : d.beats[i];
+    setShift(d, delta);
+    if (groupOverlaps(d)) {
+      /* keep the whole group together: stop at the nearest safe position
+         between the starting point and the requested one */
+      var good = 0, bad = delta;
+      setShift(d, 0);
+      if (!groupOverlaps(d)) {
+        /* scan from the requested position back towards the start, so the
+           group gets as close as possible to where it was dragged */
+        var steps = Math.max(1, Math.ceil(Math.abs(delta) / 0.02)), i;
+        for (i = 1; i <= steps; i++) {
+          var cand = delta * (1 - i / steps);
+          setShift(d, cand);
+          if (!groupOverlaps(d)) { good = cand; break; }
+          bad = cand;
+        }
+        for (i = 0; i < 20; i++) {
+          var mid2 = (good + bad) / 2;
+          setShift(d, mid2);
+          if (groupOverlaps(d)) bad = mid2; else good = mid2;
+        }
+        delta = good;
+      }
+      setShift(d, delta);
+    }
     return delta;
   }
   function refreshLine(li) {
@@ -789,7 +886,7 @@ h1 { font-size: 52px; line-height: 1.15; margin: 0 0 4px; font-weight: 700; colo
     }
     var beats = [], i;
     for (i = 0; i < lines[li].words.length; i++) beats.push(lines[li].words[i].beat);
-    drag = { li: li, wi: wi, startX: e.clientX, startY: e.clientY, moved: false, pointerId: e.pointerId, beats: beats, span: sp };
+    drag = { li: li, wi: wi, startX: e.clientX, startY: e.clientY, moved: false, pointerId: e.pointerId, beats: beats, span: sp, gaps: [] };
     try { sp.setPointerCapture(e.pointerId); } catch (err) {}
   }
   function onPointerMove(e) {
@@ -798,6 +895,12 @@ h1 { font-size: 52px; line-height: 1.15; margin: 0 0 4px; font-weight: 700; colo
     var dx = e.clientX - d.startX, dy = e.clientY - d.startY;
     if (!d.moved && Math.sqrt(dx * dx + dy * dy) > DRAG_THRESHOLD) {
       d.moved = true;
+      /* use the same reference measurements while dragging and after saving */
+      d.wasEdited = edited;
+      edited = true;
+      measureAll();
+      var lw = lines[d.li].words;
+      for (var gi = 1; gi < lw.length; gi++) d.gaps[gi] = edges(lw[gi]).left - edges(lw[gi - 1]).right;
       /* a drag, not a text selection */
       try { window.getSelection().removeAllRanges(); } catch (err) {}
     }
@@ -819,11 +922,24 @@ h1 { font-size: 52px; line-height: 1.15; margin: 0 0 4px; font-weight: 700; colo
     if (!d.moved) return; /* a tap: leave the cursor where the browser put it */
     var words = lines[d.li].words;
     var cur = words[d.wi].beat;
-    var snap = Math.round(cur);
-    var minB = minBeatFor(words, d.wi);
-    if (snap < minB) snap = Math.ceil(minB - 1e-6);
-    var delta = snap - d.beats[d.wi];
-    applyShift(d, delta);
+    var minB = dragLimit(d);
+    var snap = Math.round(cur * 4) / 4;
+    /* the limit beside the previous word wins over the quarter-beat snap */
+    if (Math.abs(cur - minB) < 1e-7 || snap < minB) snap = minB;
+    if (snap !== minB) {
+      setShift(d, snap - d.beats[d.wi]);
+      if (groupOverlaps(d)) {
+        /* try the adjacent quarter beats, nearest first */
+        var options = [snap - 0.25, snap + 0.25];
+        if (Math.abs(options[1] - cur) < Math.abs(options[0] - cur)) options.reverse();
+        for (var oi = 0; oi < options.length; oi++) {
+          if (options[oi] < minB) continue;
+          setShift(d, options[oi] - d.beats[d.wi]);
+          if (!groupOverlaps(d)) { snap = options[oi]; break; }
+        }
+      }
+    }
+    applyShift(d, snap - d.beats[d.wi]);
     edited = true;
     save();
     render();
@@ -835,6 +951,7 @@ h1 { font-size: 52px; line-height: 1.15; margin: 0 0 4px; font-weight: 700; colo
     if (d.moved) {
       var words = lines[d.li].words, i;
       for (i = 0; i < words.length; i++) words[i].beat = d.beats[i];
+      if (d.wasEdited === false) edited = false;
       render();
     }
   }

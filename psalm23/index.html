@@ -220,20 +220,29 @@ h1 { font-size: 52px; line-height: 1.15; margin: 0 0 4px; font-weight: 700; colo
   function widthOf(w) { return widthFor(w.text, w.strong); }
   function leftOf(w) { return beatX(w.beat) - w.frac * widthOf(w); }
 
-  /* Colour follows position: yellow when the word's start sits on a beat 1.
-     Yellow words are drawn bold, so the bold width decides where the start is. */
-  var ON_BEAT_TOL = 0.08; /* beats */
-  function startOnBeatOne(left) {
-    var b = (left - gutter()) / step();
-    var k = Math.round(b);
-    return (k % 3 === 0) && Math.abs(b - k) <= ON_BEAT_TOL;
+  /* Colour follows position: yellow when a beat-1 line passes through the word,
+     from its drawn left edge to its drawn right edge. A line exactly on the
+     start counts. A word that starts just after a beat 1, within 0.1 beat,
+     also counts. All tests are in beat units, so zoom does not change them.
+     Yellow words are bold; a word is yellow if the beat-1 line passes through
+     it as drawn bold, or through it as drawn regular. */
+  var UNDER_TOL = 0.1; /* beats */
+  function beatOfX(x) { return (x - gutter()) / step(); }
+  function spanHasBeatOne(text, bold, beat, frac) {
+    var wpx = widthFor(text, bold);
+    var left = beatX(beat) - frac * wpx;
+    var l = beatOfX(left), r = beatOfX(left + wpx);
+    var k = Math.ceil(l - UNDER_TOL - 1e-9);
+    while (k <= r + 1e-9) {
+      if (((k % 3) + 3) % 3 === 0 && k >= l - UNDER_TOL - 1e-9) return true;
+      k++;
+    }
+    return false;
   }
   function drawnLeft(w) {
-    var lr = leftOf(w);
-    if (!startOnBeatOne(lr)) return { left: lr, yellow: false };
-    var lb = beatX(w.beat) - w.frac * widthFor(w.text, true);
-    if (startOnBeatOne(lb)) return { left: lb, yellow: true };
-    return { left: lr, yellow: false };
+    var yellow = spanHasBeatOne(w.text, true, w.beat, w.frac) || spanHasBeatOne(w.text, false, w.beat, w.frac);
+    var left = beatX(w.beat) - w.frac * widthFor(w.text, yellow);
+    return { left: left, yellow: yellow };
   }
 
   /* Prototype settle: strong words stay on their anchors, other words are

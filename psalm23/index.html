@@ -40,15 +40,33 @@ h1 { font-size: 52px; line-height: 1.15; margin: 0 0 4px; font-weight: 700; colo
 .foot { margin-top: 26px; font-size: 20px; color: #bdb7aa; }
 .foot a { color: #bdb7aa; text-decoration: underline; }
 .measure { position: absolute; left: -9999px; top: 0; visibility: hidden; white-space: pre; font-family: "OpenDyslexic", sans-serif; }
+ .controls .modes { display: inline-block; margin-left: 18px; vertical-align: middle; white-space: nowrap; }
+.controls .modes button { width: auto; min-width: 150px; padding: 0 26px; margin: 0; font-size: 34px; border: 4px solid #ffe81f; box-sizing: border-box; background: #0d0d0d; color: #ffe81f; border-radius: 0; }
+.controls .modes button:first-child { border-radius: 16px 0 0 16px; }
+.controls .modes button:last-child { border-radius: 0 16px 16px 0; margin-left: -4px; }
+.controls .modes button[aria-pressed="true"] { background: #ffe81f; color: #0d0d0d; position: relative; z-index: 1; }
+.controls .modes button:focus { outline: none; }
+.controls .modes button:focus-visible { outline: 3px solid #f5f0e6; outline-offset: 3px; }
+body.mode-move .canvas, body.mode-move .canvas * { -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; -webkit-touch-callout: none; }
+body.mode-move .line { cursor: default; }
+body.mode-move .line .w { cursor: grab; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; -webkit-touch-callout: none; -ms-touch-action: none; touch-action: none; }
+body.mode-move .line .w.drag { cursor: grabbing; outline: 2px solid rgba(245, 240, 230, 0.75); outline-offset: 2px; }
+/* larger touch area without changing the drawn word or the layout */
+body.mode-move .line .w::before { content: ""; position: absolute; top: -8px; bottom: -8px; left: -2px; right: -2px; left: var(--hit-left, -2px); right: var(--hit-right, -2px); }
+body.mode-type .line .w { cursor: text; }
 </style>
 </head>
-<body>
+<body class="mode-move">
 <div class="page">
   <h1>Psalm 23</h1>
   <p class="sub">King James Bible · 3/4 time</p>
   <div class="controls">
     <button type="button" id="zoomOut" aria-label="Zoom out">−</button>
     <button type="button" id="zoomIn" aria-label="Zoom in">+</button>
+    <div class="modes" role="group" aria-label="Move words or type text">
+      <button type="button" id="modeMove" aria-pressed="true">Move</button>
+      <button type="button" id="modeType" aria-pressed="false">Type</button>
+    </div>
   </div>
   <div class="scroller" id="scroller"><div class="canvas" id="canvas"></div></div>
   <p class="foot"><a href="#" id="reset">Reset to original</a></p>
@@ -58,6 +76,9 @@ h1 { font-size: 52px; line-height: 1.15; margin: 0 0 4px; font-weight: 700; colo
 /* Psalm 23 waltz rhythm map. ES5-safe JavaScript for iPad Safari. */
 (function () {
   var STORE_KEY = "psalm23-rhythm-map-v2";
+  var MODE_KEY = "psalm23-rhythm-map-mode";
+  var mode = "move";
+  try { if (window.localStorage.getItem(MODE_KEY) === "type") mode = "type"; } catch (errMode) {}
   var BASE_STEP = 120;     /* px between beats at zoom 1 (prototype) */
   var BASE_FONT = 40;      /* verse text px at zoom 1 (prototype) */
   var GUTTER = 78;         /* px before beat 0 at zoom 1 (prototype) */
@@ -457,7 +478,7 @@ h1 { font-size: 52px; line-height: 1.15; margin: 0 0 4px; font-weight: 700; colo
     for (var li = 0; li < lines.length; li++) {
       var row = el("div", "line");
       row.style.height = px(rowH);
-      row.setAttribute("contenteditable", "true");
+      row.setAttribute("contenteditable", mode === "type" ? "true" : "false");
       row.setAttribute("spellcheck", "false");
       row.setAttribute("autocorrect", "off");
       row.setAttribute("autocapitalize", "off");
@@ -479,6 +500,20 @@ h1 { font-size: 52px; line-height: 1.15; margin: 0 0 4px; font-weight: 700; colo
         sp.style.fontSize = px(fs);
         sp.setAttribute("data-word", String(wi));
         sp.style.webkitTouchCallout = "none";
+        if (mode === "move" && sp.style.setProperty) {
+          var rightEdge = dl.left + widthFor(w.text, dl.yellow);
+          var hitL = 6, hitR = 6;
+          if (wi > 0) {
+            var pw = shown[wi - 1], pd = drawnLeft(pw);
+            hitL = Math.max(0, Math.min(6, (dl.left - (pd.left + widthFor(pw.text, pd.yellow))) / 2));
+          }
+          if (wi + 1 < shown.length) {
+            var nd = drawnLeft(shown[wi + 1]);
+            hitR = Math.max(0, Math.min(6, (nd.left - rightEdge) / 2));
+          }
+          sp.style.setProperty("--hit-left", (-hitL) + "px");
+          sp.style.setProperty("--hit-right", (-hitR) + "px");
+        }
         sp.appendChild(document.createTextNode(w.text));
         if (wi > 0) row.appendChild(document.createTextNode(" "));
         row.appendChild(sp);
@@ -708,6 +743,7 @@ h1 { font-size: 52px; line-height: 1.15; margin: 0 0 4px; font-weight: 700; colo
   }
 
   function onKeyDown(e) {
+    if (mode !== "type") return;
     var row = e.target;
     while (row && row !== canvas && !(row.className === "line")) row = row.parentNode;
     if (!row || row === canvas) return;
@@ -734,6 +770,7 @@ h1 { font-size: 52px; line-height: 1.15; margin: 0 0 4px; font-weight: 700; colo
   }
 
   function onInput(e) {
+    if (mode !== "type") return;
     var row = e.target;
     while (row && row !== canvas && !(row.className === "line")) row = row.parentNode;
     if (!row || row === canvas) return;
@@ -749,6 +786,7 @@ h1 { font-size: 52px; line-height: 1.15; margin: 0 0 4px; font-weight: 700; colo
   }
 
   function onBlur(e) {
+    if (mode !== "type") return;
     var row = e.target;
     if (!row || row.className !== "line") return;
     if (rendering || !canvas.contains(row)) return; /* ignore events caused by a re-render */
@@ -770,6 +808,7 @@ h1 { font-size: 52px; line-height: 1.15; margin: 0 0 4px; font-weight: 700; colo
   canvas.addEventListener("focusout", onBlur, false);
   /* paste as plain text */
   canvas.addEventListener("paste", function (e) {
+    if (mode !== "type") { e.preventDefault(); return; }
     var cd = e.clipboardData || window.clipboardData;
     if (!cd) return;
     e.preventDefault();
@@ -778,13 +817,13 @@ h1 { font-size: 52px; line-height: 1.15; margin: 0 0 4px; font-weight: 700; colo
   }, false);
 
   /* ---------- drag (ported from Designer's prototype) ----------
-     Pointer capture, 6 px move threshold, quarter-beat steps while moving.
+     Move mode only: pointer capture, grabbed immediately, quarter-beat steps while moving.
      Robin's change: the grabbed word and every word to its right on the same
      line move together by the same amount; words to its left stay put.
      On release the grabbed word snaps to the nearest quarter beat, or stops a thin space after the previous word.
-     A short tap or click is left alone, so it places the text cursor. */
-  var DRAG_THRESHOLD = 6;
+     In Type mode there is no dragging; a tap or click places the text cursor. */
   var drag = null;
+  var pinching = false;
 
   function wordSpanOf(node) {
     while (node && node !== canvas) {
@@ -868,7 +907,14 @@ h1 { font-size: 52px; line-height: 1.15; margin: 0 0 4px; font-weight: 700; colo
     /* redraw everything (bars may grow) */
     render();
   }
+  function clearSelection() {
+    try {
+      var sel = window.getSelection();
+      if (sel && (sel.rangeCount || sel.type !== "None")) sel.removeAllRanges();
+    } catch (err) {}
+  }
   function onPointerDown(e) {
+    if (mode !== "move" || pinching) return;
     if (e.pointerType === "mouse" && e.button !== 0) return;
     if (drag) return;
     if (e.isPrimary === false) return;
@@ -887,13 +933,17 @@ h1 { font-size: 52px; line-height: 1.15; margin: 0 0 4px; font-weight: 700; colo
     var beats = [], i;
     for (i = 0; i < lines[li].words.length; i++) beats.push(lines[li].words[i].beat);
     drag = { li: li, wi: wi, startX: e.clientX, startY: e.clientY, moved: false, pointerId: e.pointerId, beats: beats, span: sp, gaps: [] };
+    /* grab at once: no movement threshold and no text cursor in Move mode */
+    if (e.cancelable) e.preventDefault();
+    clearSelection();
+    sp.className += " drag";
     try { sp.setPointerCapture(e.pointerId); } catch (err) {}
   }
   function onPointerMove(e) {
     var d = drag;
     if (!d || d.pointerId !== e.pointerId) return;
-    var dx = e.clientX - d.startX, dy = e.clientY - d.startY;
-    if (!d.moved && Math.sqrt(dx * dx + dy * dy) > DRAG_THRESHOLD) {
+    var dx = e.clientX - d.startX;
+    if (!d.moved && dx !== 0) {
       d.moved = true;
       /* use the same reference measurements while dragging and after saving */
       d.wasEdited = edited;
@@ -919,7 +969,13 @@ h1 { font-size: 52px; line-height: 1.15; margin: 0 0 4px; font-weight: 700; colo
     var d = drag;
     if (!d || d.pointerId !== e.pointerId) return;
     drag = null;
-    if (!d.moved) return; /* a tap: leave the cursor where the browser put it */
+    clearSelection();
+    if (!d.moved) {
+      /* released without moving: keep the word exactly where it was */
+      if (d.span && canvas.contains(d.span)) d.span.className = d.span.className.replace(/\s*drag\b/g, "");
+      else render();
+      return;
+    }
     var words = lines[d.li].words;
     var cur = words[d.wi].beat;
     var minB = dragLimit(d);
@@ -959,13 +1015,79 @@ h1 { font-size: 52px; line-height: 1.15; margin: 0 0 4px; font-weight: 700; colo
   canvas.addEventListener("pointermove", onPointerMove, false);
   canvas.addEventListener("pointerup", onPointerUp, false);
   canvas.addEventListener("pointercancel", onPointerCancel, false);
-  /* while a word is held and moved, stop the page scrolling or selecting */
+  /* while a word is held, stop the page scrolling or selecting */
   canvas.addEventListener("touchmove", function (e) {
-    if (drag && drag.moved && e.cancelable) e.preventDefault();
-  }, false);
+    if (drag && e.cancelable) e.preventDefault();
+  }, { passive: false });
+  canvas.addEventListener("touchstart", function (e) {
+    if (mode === "move" && e.touches.length === 1 && wordSpanOf(e.target)) {
+      clearSelection();
+      if (e.cancelable) e.preventDefault();
+    }
+  }, { passive: false });
   document.addEventListener("selectstart", function (e) {
-    if (drag && drag.moved) e.preventDefault();
+    if (drag || (mode === "move" && canvas.contains(e.target))) e.preventDefault();
   }, false);
+  canvas.addEventListener("mousedown", function (e) {
+    if (mode === "move") {
+      e.preventDefault();
+      clearSelection();
+    }
+  }, false);
+  ["dblclick", "dragstart", "contextmenu"].forEach(function (name) {
+    canvas.addEventListener(name, function (e) {
+      if (mode === "move") {
+        e.preventDefault();
+        clearSelection();
+      }
+    }, false);
+  });
+  document.addEventListener("selectionchange", function () {
+    if (mode !== "move") return;
+    var sel = window.getSelection();
+    if (!sel || !sel.rangeCount) return;
+    var n = sel.anchorNode;
+    if (n && canvas.contains(n)) clearSelection();
+  }, false);
+
+  /* ---------- Move / Type switch ---------- */
+  function showMode() {
+    document.body.className = mode === "type" ? "mode-type" : "mode-move";
+    document.getElementById("modeMove").setAttribute("aria-pressed", mode === "move" ? "true" : "false");
+    document.getElementById("modeType").setAttribute("aria-pressed", mode === "type" ? "true" : "false");
+  }
+  function cancelDrag() {
+    if (!drag) return;
+    var d = drag;
+    drag = null;
+    if (d.moved) {
+      var words = lines[d.li].words;
+      for (var i = 0; i < words.length; i++) words[i].beat = d.beats[i];
+      if (d.wasEdited === false) edited = false;
+    }
+    if (d.span) d.span.className = d.span.className.replace(/\s*drag\b/g, "");
+  }
+  function setMode(next) {
+    if (next === mode) return;
+    var active = document.activeElement;
+    if (active && active.className === "line" && canvas.contains(active)) {
+      commitText(active);
+      active.blur();
+    }
+    var rows = canvas.getElementsByClassName("line");
+    if (mode === "type") {
+      for (var i = 0; i < rows.length; i++) commitText(rows[i]);
+    }
+    cancelDrag();
+    mode = next;
+    try { window.localStorage.setItem(MODE_KEY, mode); } catch (err) {}
+    clearSelection();
+    showMode();
+    render();
+  }
+  document.getElementById("modeMove").onclick = function () { setMode("move"); };
+  document.getElementById("modeType").onclick = function () { setMode("type"); };
+  showMode();
 
   /* ---------- zoom ---------- */
   function pageX() { return window.pageXOffset || document.documentElement.scrollLeft || 0; }
@@ -995,6 +1117,8 @@ h1 { font-size: 52px; line-height: 1.15; margin: 0 0 4px; font-weight: 700; colo
   }
   scroller.addEventListener("touchstart", function (e) {
     if (e.touches.length === 2) {
+      pinching = true;
+      if (drag) { cancelDrag(); render(); }
       pinch = { dist: touchDist(e.touches), zoom: zoom };
       if (e.cancelable) e.preventDefault();
     }
@@ -1009,7 +1133,10 @@ h1 { font-size: 52px; line-height: 1.15; margin: 0 0 4px; font-weight: 700; colo
       }
     }
   }, false);
-  function endPinch(e) { if (e.touches.length < 2) pinch = null; }
+  function endPinch(e) {
+    if (e.touches.length < 2) pinch = null;
+    if (e.touches.length === 0) pinching = false;
+  }
   scroller.addEventListener("touchend", endPinch, false);
   scroller.addEventListener("touchcancel", endPinch, false);
   /* trackpad pinch (sent as ctrl+wheel) */

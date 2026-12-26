@@ -17,7 +17,6 @@ h1 { font-size: 52px; line-height: 1.15; margin: 0 0 4px; font-weight: 700; colo
 .controls button { font-family: "OpenDyslexic", sans-serif; font-size: 44px; font-weight: 700; line-height: 1; color: #0d0d0d; background: #ffe81f; border: none; border-radius: 16px; width: 84px; height: 72px; margin-right: 14px; cursor: pointer; vertical-align: middle; -webkit-tap-highlight-color: rgba(255,255,255,0.2); }
 .controls button[disabled] { opacity: 0.4; }
 /* the whole page scrolls: sideways for the grid, up and down through the verses */
-.scroller { overflow: visible; }
 .canvas { position: relative; }
 /* beat ruler stays in view while scrolling down through the verses */
 .grid { position: relative; position: -webkit-sticky; position: sticky; top: 0; z-index: 5; background: #0d0d0d; }
@@ -33,14 +32,12 @@ h1 { font-size: 52px; line-height: 1.15; margin: 0 0 4px; font-weight: 700; colo
 .line { position: relative; white-space: nowrap; outline: none; -webkit-user-select: text; user-select: text; cursor: text; caret-color: #ffe81f; }
 .line:focus { background: rgba(255, 232, 31, 0.035); }
 .num { position: absolute; color: #bdb7aa; font-weight: 700; -webkit-user-select: none; user-select: none; }
-.w { position: absolute; white-space: pre; line-height: 1.15; color: #f5f0e6; font-weight: 400; cursor: grab; -ms-touch-action: none; touch-action: none; }
-.w.drag { cursor: grabbing; }
-.w { -webkit-user-select: text; }
+.w { -webkit-touch-callout: none; position: absolute; white-space: pre; line-height: 1.15; color: #f5f0e6; font-weight: 400; cursor: grab; -ms-touch-action: none; touch-action: none; -webkit-user-select: text; }
 .w.s { color: #ffe81f; font-weight: 700; }
 .foot { margin-top: 26px; font-size: 20px; color: #bdb7aa; }
 .foot a { color: #bdb7aa; text-decoration: underline; }
 .measure { position: absolute; left: -9999px; top: 0; visibility: hidden; white-space: pre; font-family: "OpenDyslexic", sans-serif; }
- .controls .modes { display: inline-block; margin-left: 18px; vertical-align: middle; white-space: nowrap; }
+.controls .modes { display: inline-block; margin-left: 18px; vertical-align: middle; white-space: nowrap; }
 .controls .modes button { width: auto; min-width: 150px; padding: 0 26px; margin: 0; font-size: 34px; border: 4px solid #ffe81f; box-sizing: border-box; background: #0d0d0d; color: #ffe81f; border-radius: 0; }
 .controls .modes button:first-child { border-radius: 16px 0 0 16px; }
 .controls .modes button:last-child { border-radius: 0 16px 16px 0; margin-left: -4px; }
@@ -49,11 +46,21 @@ h1 { font-size: 52px; line-height: 1.15; margin: 0 0 4px; font-weight: 700; colo
 .controls .modes button:focus-visible { outline: 3px solid #f5f0e6; outline-offset: 3px; }
 body.mode-move .canvas, body.mode-move .canvas * { -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; -webkit-touch-callout: none; }
 body.mode-move .line { cursor: default; }
-body.mode-move .line .w { cursor: grab; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; -webkit-touch-callout: none; -ms-touch-action: none; touch-action: none; }
+body.mode-move .line .w { cursor: grab; }
 body.mode-move .line .w.drag { cursor: grabbing; outline: 2px solid rgba(245, 240, 230, 0.75); outline-offset: 2px; }
 /* larger touch area without changing the drawn word or the layout */
 body.mode-move .line .w::before { content: ""; position: absolute; top: -8px; bottom: -8px; left: -2px; right: -2px; left: var(--hit-left, -2px); right: var(--hit-right, -2px); }
 body.mode-type .line .w { cursor: text; }
+.controls #saveMenu { width: auto; padding: 0 28px; margin: 0 0 0 18px; font-size: 34px; }
+.save-panel { position: fixed; z-index: 30; top: 18px; left: 18px; width: 440px; max-width: calc(100vw - 36px); max-height: calc(100vh - 36px); overflow: auto; box-sizing: border-box; padding: 20px; background: #121212; border: 3px solid #ffe81f; border-radius: 18px; }
+.save-panel[hidden] { display: none; }
+.save-panel button { display: block; width: 100%; min-height: 68px; margin: 0 0 12px; padding: 12px 16px; font-family: "OpenDyslexic", sans-serif; font-size: 28px; font-weight: 700; color: #0d0d0d; background: #ffe81f; border: 3px solid #ffe81f; border-radius: 14px; cursor: pointer; }
+.save-panel button small { display: block; font-size: 17px; font-weight: 400; margin-top: 4px; }
+.save-panel #saveClose { margin-bottom: 0; background: #0d0d0d; color: #ffe81f; }
+#saveStatus { margin: 0 0 12px; font-size: 20px; overflow-wrap: anywhere; }
+#saveStatus:empty { display: none; }
+.save-link { display: block; margin: 0 0 12px; color: #f5f0e6; font-size: 22px; }
+#saveFallback img { display: block; width: 100%; height: auto; margin: 0 0 12px; }
 </style>
 </head>
 <body class="mode-move">
@@ -67,6 +74,16 @@ body.mode-type .line .w { cursor: text; }
       <button type="button" id="modeMove" aria-pressed="true">Move</button>
       <button type="button" id="modeType" aria-pressed="false">Type</button>
     </div>
+    <button type="button" id="saveMenu" aria-expanded="false" aria-controls="savePanel">Save</button>
+  </div>
+  <div class="save-panel" id="savePanel" role="dialog" aria-label="Save or open" hidden>
+    <button type="button" id="savePicture">Save picture <small>PNG of the whole map</small></button>
+    <button type="button" id="saveBeats">Save beat file <small>JSON and CSV spreadsheet</small></button>
+    <button type="button" id="openBeats">Open beat file <small>Restore a saved JSON file</small></button>
+    <input type="file" id="openFile" accept=".json,application/json" hidden>
+    <p id="saveStatus" role="status" aria-live="polite"></p>
+    <div id="saveFallback"></div>
+    <button type="button" id="saveClose">Close</button>
   </div>
   <div class="scroller" id="scroller"><div class="canvas" id="canvas"></div></div>
   <p class="foot"><a href="#" id="reset">Reset to original</a></p>
@@ -75,28 +92,9 @@ body.mode-type .line .w { cursor: text; }
 <script>
 /* Psalm 23 waltz rhythm map. ES5-safe JavaScript for iPad Safari. */
 (function () {
-  var STORE_KEY = "psalm23-rhythm-map-v2";
-  var MODE_KEY = "psalm23-rhythm-map-mode";
-  var mode = "move";
-  try { if (window.localStorage.getItem(MODE_KEY) === "type") mode = "type"; } catch (errMode) {}
-  var BASE_STEP = 120;     /* px between beats at zoom 1 (prototype) */
-  var BASE_FONT = 40;      /* verse text px at zoom 1 (prototype) */
-  var GUTTER = 78;         /* px before beat 0 at zoom 1 (prototype) */
-  var GAP = 12;            /* px gap between words at zoom 1 (prototype); default layout */
-  var THIN_GAP = 0.15 * BASE_FONT / BASE_STEP; /* 0.15 em, in beats, at every zoom */
-  var MIN_ZOOM = 0.08;
-  var MAX_ZOOM = 2.2;
-  var MIN_BARS = 6;        /* lead-in + 4 + trailing, as the prototype's default */
-
-  /* ===== TEXT DATA (kept apart from the rendering) =====
-     Each line: num (verse number shown at the left, or "") and words, a list of
-     { word: "...", beat: N }. beat is the prototype anchor beat: the point frac
-     of the way across the word sits on that beat (frac 0.5 = centred).
-     The prototype layout hints (anchor, frac) only shape the original spacing;
-     they never decide the colour. Colour follows position: a word whose start
-     sits on a beat 1 is yellow.
-     Beat positions and line splits from Designer's prototype (26 Dec 2026).
-     A later "paste your own text" box can build lines with spread(). */
+  /* ===== 1. TEXT DATA =====
+     Each line has a verse number (or "") and words with beat positions.
+     anchor and frac set the original spacing only; colour follows position. */
   function W(word, beat, anchor, frac) {
     return { word: word, beat: beat, anchor: !!anchor, frac: (frac === undefined ? 0.5 : frac) };
   }
@@ -134,6 +132,21 @@ body.mode-type .line .w { cursor: text; }
     { num: "6", words: spread("Surely goodness and mercy shall follow me all the days of my life:") },
     { num: "", words: spread("and I will dwell in the house of the LORD for ever.") }
   ];
+  /* ===== 2. LAYOUT ===== */
+  /* settings and working copy */
+  var STORE_KEY = "psalm23-rhythm-map-v2";
+  var MODE_KEY = "psalm23-rhythm-map-mode";
+  var mode = "move";
+  try { if (window.localStorage.getItem(MODE_KEY) === "type") mode = "type"; } catch (errMode) {}
+  var BASE_STEP = 120;     /* px between beats at zoom 1 */
+  var BASE_FONT = 40;      /* verse text px at zoom 1 */
+  var GUTTER = 78;         /* px before beat 0 at zoom 1 */
+  var GAP = 12;            /* px gap between words at zoom 1; default layout */
+  var THIN_GAP = 0.15 * BASE_FONT / BASE_STEP; /* 0.15 em, in beats, at every zoom */
+  var MIN_ZOOM = 0.08;
+  var MAX_ZOOM = 2.2;
+  var MIN_BARS = 6;        /* lead-in + 4 + trailing */
+
   /* working copy: internal words use .text */
   function fromData(data) {
     var out = [], i, j, ws;
@@ -176,32 +189,6 @@ body.mode-type .line .w { cursor: text; }
     return out;
   }
 
-  /* ---------- storage ---------- */
-  function save() {
-    try { window.localStorage.setItem(STORE_KEY, JSON.stringify({ edited: edited, lines: lines })); } catch (e) {}
-  }
-  function load() {
-    try {
-      var raw = window.localStorage.getItem(STORE_KEY);
-      if (!raw) return;
-      var data = JSON.parse(raw);
-      if (!data || !data.lines || !data.lines.length) return;
-      var ls = [], i, j;
-      for (i = 0; i < data.lines.length; i++) {
-        var src = data.lines[i], ws = [];
-        if (!src || !src.words) return;
-        for (j = 0; j < src.words.length; j++) {
-          var w = src.words[j];
-          if (typeof w.text !== "string" || typeof w.beat !== "number" || !isFinite(w.beat)) return;
-          ws.push({ text: w.text, beat: w.beat, strong: !!w.strong, frac: typeof w.frac === "number" ? w.frac : 0.5 });
-        }
-        ls.push({ num: typeof src.num === "string" ? src.num : "", words: ws });
-      }
-      lines = ls;
-      edited = !!data.edited;
-    } catch (e) {}
-  }
-
   /* ---------- measuring ---------- */
   function measureAll() {
     var seen = {}, i, j, span, fs = fontSize(), texts = [];
@@ -240,7 +227,7 @@ body.mode-type .line .w { cursor: text; }
     if (m && m > 0) return m;
     return text.length * fontSize() * 0.62;
   }
-  /* layout width: the prototype measured its anchor words in bold */
+  /* layout width: original anchor words are measured in bold */
   function widthOf(w) { return widthFor(w.text, w.strong); }
   function leftOf(w) { return beatX(w.beat) - w.frac * widthOf(w); }
 
@@ -269,7 +256,7 @@ body.mode-type .line .w { cursor: text; }
     return { left: left, yellow: yellow };
   }
 
-  /* Prototype settle: strong words stay on their anchors, other words are
+  /* Original layout: strong words stay on their anchors, other words are
      tucked into the gaps, never overlapping. Only used for the unedited map. */
   function settle(words) {
     var n = words.length, i, j, nxt, after, x0, prevEnd;
@@ -386,7 +373,6 @@ body.mode-type .line .w { cursor: text; }
   function fitZoom() {
     var avail = scroller.clientWidth;
     if (!avail) return;
-    var keep = zoom;
     zoom = 1;
     measureAll();
     var bars = barCount();
@@ -394,13 +380,75 @@ body.mode-type .line .w { cursor: text; }
     var unit = GUTTER + (beats - 1) * BASE_STEP + BASE_STEP * 0.9;
     var z = (avail - 6) / unit;
     zoom = Math.max(MIN_ZOOM, Math.min(1, z));
-    if (keep !== 1) { /* remeasure below */ }
   }
 
   var rendering = false;
+  var renderRoot = canvas;
+  function syncNode(oldNode, newNode) {
+    if (oldNode.nodeType === 3) {
+      if (oldNode.nodeValue !== newNode.nodeValue) oldNode.nodeValue = newNode.nodeValue;
+      return;
+    }
+    var i, attrs = newNode.attributes;
+    for (i = oldNode.attributes.length - 1; i >= 0; i--) {
+      var name = oldNode.attributes[i].name;
+      if (!newNode.hasAttribute(name)) oldNode.removeAttribute(name);
+    }
+    for (i = 0; i < attrs.length; i++) {
+      if (oldNode.getAttribute(attrs[i].name) !== attrs[i].value) oldNode.setAttribute(attrs[i].name, attrs[i].value);
+    }
+    syncChildren(oldNode, newNode);
+  }
+  function syncList(parent, oldList, newList, before) {
+    var i;
+    for (i = 0; i < newList.length; i++) {
+      var o = oldList[i], n = newList[i];
+      if (!o) {
+        parent.insertBefore(n, before || null);
+      } else if (o.nodeType === n.nodeType && o.nodeName === n.nodeName) {
+        syncNode(o, n);
+      } else {
+        parent.replaceChild(n, o);
+      }
+    }
+    for (i = newList.length; i < oldList.length; i++) parent.removeChild(oldList[i]);
+  }
+  function syncChildren(oldParent, newParent) {
+    var oldList = Array.prototype.slice.call(oldParent.childNodes);
+    var newList = Array.prototype.slice.call(newParent.childNodes);
+    if (oldParent.className === "box" && newParent.className === "box") {
+      /* guides grow before the verse lines; keep the lines and words where they are */
+      var isGuide = function (n) { return n.nodeType === 1 && n.className === "guide"; };
+      var oldG = oldList.filter(isGuide), newG = newList.filter(isGuide);
+      var oldRest = oldList.filter(function (n) { return !isGuide(n); });
+      var newRest = newList.filter(function (n) { return !isGuide(n); });
+      syncList(oldParent, oldG, newG, oldRest[0] || null);
+      syncList(oldParent, oldRest, newRest, null);
+      return;
+    }
+    syncList(oldParent, oldList, newList, null);
+  }
   function render() {
     rendering = true;
-    try { renderInner(); } finally { rendering = false; }
+    try {
+      if (drag && canvas.firstChild) {
+        var temp = document.createElement("div");
+        renderRoot = temp;
+        renderInner();
+        renderRoot = canvas;
+        canvas.style.width = temp.style.width;
+        var held = null;
+        var tempRow = temp.getElementsByClassName("line")[drag.li];
+        if (tempRow) held = tempRow.querySelector('.w[data-word="' + drag.wi + '"]');
+        if (held) held.className += " drag";
+        syncChildren(canvas, temp);
+        var row = rowAt(drag.li);
+        if (row) drag.span = row.querySelector('.w[data-word="' + drag.wi + '"]') || drag.span;
+      } else {
+        renderRoot = canvas;
+        renderInner();
+      }
+    } finally { renderRoot = canvas; rendering = false; }
   }
   function renderInner() {
     measureAll();
@@ -408,8 +456,8 @@ body.mode-type .line .w { cursor: text; }
     var bars = barCount(), beats = bars * 3, k;
     var contentWidth = beatX(beats - 1) + st * 0.9;
     contentWidth = Math.max(contentWidth, scroller.clientWidth);
-    canvas.innerHTML = "";
-    canvas.style.width = px(contentWidth);
+    renderRoot.innerHTML = "";
+    renderRoot.style.width = px(contentWidth);
 
     /* grid */
     var grid = el("div", "grid");
@@ -434,7 +482,6 @@ body.mode-type .line .w { cursor: text; }
         ball.style.lineHeight = px(bs);
         ball.style.fontSize = px(Math.max(11, 42 * z));
         ball.appendChild(document.createTextNode(String(barNumber(Math.floor(k / 3)))));
-        ball.setAttribute("data-beat", String(k));
       } else {
         var sw2 = Math.max(1.5, 5 * z);
         stem.style.left = px(x - sw2 / 2); stem.style.width = px(sw2);
@@ -444,7 +491,6 @@ body.mode-type .line .w { cursor: text; }
         ball.className = "ball beat";
         ball.style.left = px(x - bs2 / 2); ball.style.top = px(110 * z - bs2 / 2);
         ball.style.width = px(bs2); ball.style.height = px(bs2);
-        ball.setAttribute("data-beat", String(k));
       }
       grid.appendChild(stem);
       grid.appendChild(ball);
@@ -453,10 +499,9 @@ body.mode-type .line .w { cursor: text; }
       cnt.style.fontSize = px(Math.max(9, (one ? 36 : 30) * z));
       cnt.style.color = one ? "#ffe81f" : "#f5f0e6";
       cnt.appendChild(document.createTextNode(String((k % 3) + 1)));
-      cnt.setAttribute("data-beat", String(k));
       grid.appendChild(cnt);
     }
-    canvas.appendChild(grid);
+    renderRoot.appendChild(grid);
 
     /* verse box */
     var box = el("div", "box");
@@ -465,7 +510,6 @@ body.mode-type .line .w { cursor: text; }
       var gd = el("div", "guide");
       gd.style.left = px(beatX(k) - gw / 2); gd.style.width = px(gw);
       gd.style.background = g1 ? "#4e4616" : "#2c2c2a";
-      gd.setAttribute("data-beat", String(k));
       box.appendChild(gd);
     }
     var lab = el("div", "boxlabel");
@@ -499,7 +543,6 @@ body.mode-type .line .w { cursor: text; }
         sp.style.top = px(rowH * 0.18);
         sp.style.fontSize = px(fs);
         sp.setAttribute("data-word", String(wi));
-        sp.style.webkitTouchCallout = "none";
         if (mode === "move" && sp.style.setProperty) {
           var rightEdge = dl.left + widthFor(w.text, dl.yellow);
           var hitL = 6, hitR = 6;
@@ -523,13 +566,14 @@ body.mode-type .line .w { cursor: text; }
     var pad = el("div");
     pad.style.height = px(Math.max(16, 24 * z));
     box.appendChild(pad);
-    canvas.appendChild(box);
+    renderRoot.appendChild(box);
 
     document.getElementById("zoomOut").disabled = zoom <= MIN_ZOOM + 1e-9;
     document.getElementById("zoomIn").disabled = zoom >= MAX_ZOOM - 1e-9;
   }
 
-  /* ---------- reading edited text ---------- */
+  /* ===== 3. INTERACTION ===== */
+  /* reading edited text */
   function isNum(n) {
     while (n) {
       if (n.nodeType === 1 && n.className === "num") return true;
@@ -560,13 +604,13 @@ body.mode-type .line .w { cursor: text; }
         text += "\n";
         var p = node.parentNode, idx = 0;
         for (c = p.firstChild; c && c !== node; c = c.nextSibling) idx++;
-        map.push({ node: p, offset: idx, endNode: p, endOffset: idx + 1, br: true });
+        map.push({ node: p, offset: idx, endNode: p, endOffset: idx + 1 });
         return;
       }
       var block = (node !== row) && (node.tagName === "DIV" || node.tagName === "P");
       if (block && text.length && text.charAt(text.length - 1) !== "\n") {
         text += "\n";
-        map.push({ node: node, offset: 0, endNode: node, endOffset: 0, br: true });
+        map.push({ node: node, offset: 0, endNode: node, endOffset: 0 });
       }
       for (c = node.firstChild; c; c = c.nextSibling) walk(c);
     }
@@ -594,7 +638,7 @@ body.mode-type .line .w { cursor: text; }
       r.setStart(row, row.childNodes.length);
     } else if (index <= 0) {
       var m0 = f.map[0];
-      if (m0.br) r.setStart(m0.node, m0.offset); else r.setStart(m0.node, m0.offset);
+      r.setStart(m0.node, m0.offset);
     } else {
       var m = f.map[Math.min(index, f.map.length) - 1];
       r.setStart(m.endNode, m.endOffset);
@@ -624,12 +668,12 @@ body.mode-type .line .w { cursor: text; }
     var res = [], oi = 0, ti = 0;
     while (ti < m) {
       if (oi < n && oldWords[oi].text === toks[ti].text) {
-        res.push({ text: toks[ti].text, beat: oldWords[oi].beat, strong: oldWords[oi].strong, frac: oldWords[oi].frac, kept: true, start: toks[ti].start });
+        res.push({ text: toks[ti].text, beat: oldWords[oi].beat, strong: oldWords[oi].strong, frac: oldWords[oi].frac, kept: true });
         oi++; ti++;
       } else if (oi < n && dp[oi + 1][ti] >= dp[oi][ti + 1]) {
         oi++;
       } else {
-        res.push({ text: toks[ti].text, beat: null, strong: false, frac: 0.5, kept: false, start: toks[ti].start });
+        res.push({ text: toks[ti].text, beat: null, strong: false, frac: 0.5, kept: false });
         ti++;
       }
     }
@@ -678,7 +722,7 @@ body.mode-type .line .w { cursor: text; }
     if (row && caret !== null && caret !== undefined) setCaret(row, caret);
   }
 
-  /* Split like the prototype's "New line": words from the break move to a new
+  /* Split: words from the break move to a new
      line below, shifted so the first of them sits on beat 2. */
   function splitAt(row, caret) {
     var li = lineIndexOf(row);
@@ -686,15 +730,12 @@ body.mode-type .line .w { cursor: text; }
     var words = lines[li].words;
     var f = flatten(row);
     var text = f.text;
-    var idx = words.length, i;
-    for (i = 0; i < words.length; i++) {
-      /* find token starts from the DOM text */
-    }
+    var i;
     var toks = tokensOf(text);
-    idx = toks.length;
+    var idx = toks.length;
     for (i = 0; i < toks.length; i++) {
       if (caret <= toks[i].start) { idx = i; break; }
-      if (caret <= toks[i].end) { idx = (caret === toks[i].start) ? i : i + 1; break; }
+      if (caret <= toks[i].end) { idx = i + 1; break; }
     }
     if (idx <= 0 || idx >= words.length) {
       /* nothing to move to a new line, or nothing left above: just keep the line */
@@ -705,7 +746,7 @@ body.mode-type .line .w { cursor: text; }
     var moved = words.slice(idx);
     var shift = 2 - moved[0].beat;
     var shifted = [];
-    for (i = 0; i < moved.length; i++) shifted.push({ text: moved[i].text, beat: moved[i].beat + shift, strong: moved[i].strong, frac: moved[i].frac });
+    for (i = 0; i < moved.length; i++) shifted.push(atBeat(moved[i], moved[i].beat + shift));
     lines[li].words = kept;
     lines.splice(li + 1, 0, { num: "", words: shifted });
     edited = true;
@@ -724,8 +765,7 @@ body.mode-type .line .w { cursor: text; }
     for (i = 0; i < above.words.length; i++) caretText += (i ? " " : "") + above.words[i].text;
     var caret = caretText.length + (above.words.length && cur.words.length ? 1 : 0);
     measureAll();
-    var moved = [], shift = 0;
-    for (i = 0; i < cur.words.length; i++) moved.push({ text: cur.words[i].text, beat: cur.words[i].beat, strong: cur.words[i].strong, frac: cur.words[i].frac });
+    var moved = clone([cur])[0].words, shift = 0;
     if (above.words.length && moved.length) {
       var last = above.words[above.words.length - 1];
       var endBeat = (leftOf(last) + widthOf(last) + GAP * zoom - gutter()) / step();
@@ -778,9 +818,6 @@ body.mode-type .line .w { cursor: text; }
     var f = flatten(row);
     var nl = f.text.indexOf("\n");
     if (nl >= 0) { splitAt(row, nl); return; }
-    var c = caretIndex(row, f);
-    var li = lineIndexOf(row);
-    var before = JSON.stringify(lines[li].words);
     commitText(row);
     /* Do not redraw while typing: redrawing would move the caret. Positions are redrawn on blur. */
   }
@@ -816,12 +853,8 @@ body.mode-type .line .w { cursor: text; }
     if (document.queryCommandSupported && document.queryCommandSupported("insertText")) document.execCommand("insertText", false, t);
   }, false);
 
-  /* ---------- drag (ported from Designer's prototype) ----------
-     Move mode only: pointer capture, grabbed immediately, quarter-beat steps while moving.
-     Robin's change: the grabbed word and every word to its right on the same
-     line move together by the same amount; words to its left stay put.
-     On release the grabbed word snaps to the nearest quarter beat, or stops a thin space after the previous word.
-     In Type mode there is no dragging; a tap or click places the text cursor. */
+  /* ---------- dragging (Move mode) ----------
+     The grabbed word and every word to its right move together. */
   var drag = null;
   var pinching = false;
 
@@ -903,10 +936,6 @@ body.mode-type .line .w { cursor: text; }
     }
     return delta;
   }
-  function refreshLine(li) {
-    /* redraw everything (bars may grow) */
-    render();
-  }
   function clearSelection() {
     try {
       var sel = window.getSelection();
@@ -916,7 +945,6 @@ body.mode-type .line .w { cursor: text; }
   function onPointerDown(e) {
     if (mode !== "move" || pinching) return;
     if (e.pointerType === "mouse" && e.button !== 0) return;
-    if (drag) return;
     if (e.isPrimary === false) return;
     var sp = wordSpanOf(e.target);
     if (!sp) return;
@@ -932,17 +960,19 @@ body.mode-type .line .w { cursor: text; }
     }
     var beats = [], i;
     for (i = 0; i < lines[li].words.length; i++) beats.push(lines[li].words[i].beat);
-    drag = { li: li, wi: wi, startX: e.clientX, startY: e.clientY, moved: false, pointerId: e.pointerId, beats: beats, span: sp, gaps: [] };
+    drag = { li: li, wi: wi, startX: e.clientX, lastX: e.clientX, moved: false, pointerId: e.pointerId, pointerType: e.pointerType, beats: beats, span: sp, gaps: [] };
     /* grab at once: no movement threshold and no text cursor in Move mode */
     if (e.cancelable) e.preventDefault();
     clearSelection();
     sp.className += " drag";
-    try { sp.setPointerCapture(e.pointerId); } catch (err) {}
+    /* the canvas stays in place for the whole drag */
+    try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
   }
-  function onPointerMove(e) {
+  function moveDrag(x) {
     var d = drag;
-    if (!d || d.pointerId !== e.pointerId) return;
-    var dx = e.clientX - d.startX;
+    if (!d) return;
+    var dx = x - d.startX;
+    d.lastX = x;
     if (!d.moved && dx !== 0) {
       d.moved = true;
       /* use the same reference measurements while dragging and after saving */
@@ -951,31 +981,53 @@ body.mode-type .line .w { cursor: text; }
       measureAll();
       var lw = lines[d.li].words;
       for (var gi = 1; gi < lw.length; gi++) d.gaps[gi] = edges(lw[gi]).left - edges(lw[gi - 1]).right;
-      /* a drag, not a text selection */
       try { window.getSelection().removeAllRanges(); } catch (err) {}
     }
     if (!d.moved) return;
-    if (e.cancelable) e.preventDefault();
     var delta = Math.round((dx / step()) * 4) / 4;
+    if (d.lastDelta === delta) return;
+    d.lastDelta = delta;
     applyShift(d, delta);
-    refreshLine(d.li);
-    var row = rowAt(d.li);
-    if (row) {
-      var sp = row.querySelector('.w[data-word="' + d.wi + '"]');
-      if (sp) { sp.className += " drag"; try { sp.setPointerCapture(d.pointerId); } catch (err2) {} }
-    }
+    render();
   }
-  function onPointerUp(e) {
+  function onPointerMove(e) {
     var d = drag;
     if (!d || d.pointerId !== e.pointerId) return;
-    drag = null;
-    clearSelection();
-    if (!d.moved) {
-      /* released without moving: keep the word exactly where it was */
-      if (d.span && canvas.contains(d.span)) d.span.className = d.span.className.replace(/\s*drag\b/g, "");
-      else render();
+    if ((e.pointerType === "mouse" || e.pointerType === "pen") && e.buttons === 0) {
+      endDrag();
       return;
     }
+    moveDrag(e.clientX);
+    if (e.cancelable) e.preventDefault();
+  }
+  /* Drop the held word once: snap, save and clear the dragging state. */
+  function endDrag() {
+    var d = drag;
+    if (!d) return;
+    drag = null;
+    try {
+      if (canvas.hasPointerCapture && canvas.hasPointerCapture(d.pointerId)) canvas.releasePointerCapture(d.pointerId);
+    } catch (err) {}
+    clearSelection();
+    try {
+      if (!d.moved) {
+        /* released without moving: keep the word exactly where it was */
+        return;
+      }
+      finishPosition(d);
+      edited = true;
+      save();
+    } finally {
+      var held = canvas.querySelectorAll(".w.drag");
+      for (var hi = 0; hi < held.length; hi++) held[hi].className = held[hi].className.replace(/\s*drag\b/g, "");
+      if (d.moved) render();
+      if (pendingStorage) {
+        pendingStorage = false;
+        syncStorage();
+      }
+    }
+  }
+  function finishPosition(d) {
     var words = lines[d.li].words;
     var cur = words[d.wi].beat;
     var minB = dragLimit(d);
@@ -996,25 +1048,78 @@ body.mode-type .line .w { cursor: text; }
       }
     }
     applyShift(d, snap - d.beats[d.wi]);
-    edited = true;
-    save();
-    render();
   }
-  function onPointerCancel(e) {
+  function onPointerUp(e) {
     var d = drag;
     if (!d || d.pointerId !== e.pointerId) return;
-    drag = null;
-    if (d.moved) {
-      var words = lines[d.li].words, i;
-      for (i = 0; i < words.length; i++) words[i].beat = d.beats[i];
-      if (d.wasEdited === false) edited = false;
-      render();
+    if (e.type === "pointerup" && typeof e.clientX === "number" && e.clientX !== d.lastX) {
+      /* a fast flick may end further along than the last movement event */
+      moveDrag(e.clientX);
     }
+    endDrag();
+  }
+  function onPointerCancel(e) {
+    if (drag && drag.pointerId === e.pointerId) endDrag();
   }
   canvas.addEventListener("pointerdown", onPointerDown, false);
-  canvas.addEventListener("pointermove", onPointerMove, false);
-  canvas.addEventListener("pointerup", onPointerUp, false);
-  canvas.addEventListener("pointercancel", onPointerCancel, false);
+
+  /* A new press anywhere drops a drag that is somehow still held. */
+  var swallowClick = false;
+  window.addEventListener("pointerdown", function (e) {
+    swallowClick = false;
+    if (!drag) return;
+    if (drag.pointerType === "touch" && e.pointerType === "touch" && e.isPrimary === false) {
+      cancelDrag();
+      render();
+      return;
+    }
+    endDrag();
+    swallowClick = true;
+    if (e.cancelable) e.preventDefault();
+    e.stopPropagation();
+  }, true);
+  window.addEventListener("click", function (e) {
+    if (swallowClick) {
+      swallowClick = false;
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }, true);
+
+  window.addEventListener("pointermove", onPointerMove, true);
+  window.addEventListener("pointerup", onPointerUp, true);
+  window.addEventListener("pointercancel", onPointerCancel, true);
+  window.addEventListener("lostpointercapture", function (e) {
+    if (!drag || e.pointerId !== drag.pointerId) return;
+    if (e.target === canvas) endDrag();
+  }, true);
+  window.addEventListener("mouseup", function (e) {
+    if (!drag) return;
+    if (drag.pointerType === "mouse" || drag.pointerType === "pen") {
+      if (typeof e.clientX === "number" && e.clientX !== drag.lastX) moveDrag(e.clientX);
+      endDrag();
+    }
+  }, true);
+  window.addEventListener("mousemove", function (e) {
+    if (drag && (drag.pointerType === "mouse" || drag.pointerType === "pen") && e.buttons === 0) endDrag();
+  }, true);
+  function touchFinished(e) {
+    if (drag && drag.pointerType === "touch") endDrag();
+    if (!e.touches || e.touches.length < 2) pinch = null;
+    if (!e.touches || e.touches.length === 0) pinching = false;
+  }
+  window.addEventListener("touchend", touchFinished, true);
+  window.addEventListener("touchcancel", touchFinished, true);
+  window.addEventListener("blur", function (e) {
+    if (e.target === window || !e.target) {
+      endDrag();
+      pinching = false;
+    }
+  }, false);
+  document.addEventListener("visibilitychange", function () {
+    endDrag();
+    flushText();
+  }, false);
   /* while a word is held, stop the page scrolling or selecting */
   canvas.addEventListener("touchmove", function (e) {
     if (drag && e.cancelable) e.preventDefault();
@@ -1060,6 +1165,9 @@ body.mode-type .line .w { cursor: text; }
     if (!drag) return;
     var d = drag;
     drag = null;
+    try {
+      if (canvas.hasPointerCapture && canvas.hasPointerCapture(d.pointerId)) canvas.releasePointerCapture(d.pointerId);
+    } catch (err) {}
     if (d.moved) {
       var words = lines[d.li].words;
       for (var i = 0; i < words.length; i++) words[i].beat = d.beats[i];
@@ -1133,12 +1241,6 @@ body.mode-type .line .w { cursor: text; }
       }
     }
   }, false);
-  function endPinch(e) {
-    if (e.touches.length < 2) pinch = null;
-    if (e.touches.length === 0) pinching = false;
-  }
-  scroller.addEventListener("touchend", endPinch, false);
-  scroller.addEventListener("touchcancel", endPinch, false);
   /* trackpad pinch (sent as ctrl+wheel) */
   scroller.addEventListener("wheel", function (e) {
     if (!e.ctrlKey) return;
@@ -1146,9 +1248,83 @@ body.mode-type .line .w { cursor: text; }
     setZoom(zoom * Math.exp(-e.deltaY * 0.01), e.clientX);
   }, false);
 
+  var resizeTimer = null;
+  window.addEventListener("resize", function () {
+    if (resizeTimer) clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () {
+      if (!zoomTouched) { fitZoom(); measureAll(); settleAll(); }
+      render();
+    }, 120);
+  }, false);
+
+  /* ===== 4. SAVE AND LOAD ===== */
+  /* ---------- storage ---------- */
+  function save() {
+    try { window.localStorage.setItem(STORE_KEY, JSON.stringify({ edited: edited, lines: lines })); } catch (e) {}
+  }
+  function load() {
+    try {
+      var raw = window.localStorage.getItem(STORE_KEY);
+      if (!raw) return;
+      var data = JSON.parse(raw);
+      if (!data || !data.lines || !data.lines.length) return;
+      var ls = [], i, j;
+      for (i = 0; i < data.lines.length; i++) {
+        var src = data.lines[i], ws = [];
+        if (!src || !src.words) return;
+        for (j = 0; j < src.words.length; j++) {
+          var w = src.words[j];
+          if (typeof w.text !== "string" || typeof w.beat !== "number" || !isFinite(w.beat)) return;
+          ws.push({ text: w.text, beat: w.beat, strong: !!w.strong, frac: typeof w.frac === "number" ? w.frac : 0.5 });
+        }
+        ls.push({ num: typeof src.num === "string" ? src.num : "", words: ws });
+      }
+      lines = ls;
+      edited = !!data.edited;
+    } catch (e) {}
+  }
+
+  /* ---------- keep tabs and the saved copy together ---------- */
+  var pendingStorage = false;
+  function flushText() {
+    if (mode !== "type") return;
+    var rows = canvas.getElementsByClassName("line");
+    for (var i = 0; i < rows.length; i++) commitText(rows[i]);
+  }
+  function syncStorage() {
+    if (drag) { pendingStorage = true; return; }
+    try {
+      var raw = window.localStorage.getItem(STORE_KEY);
+      if (raw) {
+        load();
+      } else {
+        lines = original();
+        edited = false;
+      }
+      measureAll();
+      settleAll();
+      render();
+    } catch (err) {}
+  }
+  window.addEventListener("storage", function (e) {
+    if (e.key === STORE_KEY || e.key === null) syncStorage();
+    else if (e.key === MODE_KEY) {
+      var next = e.newValue === "type" ? "type" : "move";
+      if (next !== mode) setMode(next);
+    }
+  }, false);
+  window.addEventListener("pagehide", function () {
+    endDrag();
+    flushText();
+  }, false);
+  window.addEventListener("pageshow", function (e) {
+    if (e.persisted) syncStorage();
+  }, false);
+
   document.getElementById("reset").onclick = function (e) {
     e.preventDefault();
     if (window.confirm("Reset the verse lines to the original Psalm 23 map?")) {
+      cancelDrag();
       lines = original();
       edited = false;
       try { window.localStorage.removeItem(STORE_KEY); } catch (err) {}
@@ -1159,14 +1335,322 @@ body.mode-type .line .w { cursor: text; }
     return false;
   };
 
-  var resizeTimer = null;
-  window.addEventListener("resize", function () {
-    if (resizeTimer) clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(function () {
-      if (!zoomTouched) { fitZoom(); measureAll(); settleAll(); }
-      render();
-    }, 120);
+  /* ---------- save and open files ---------- */
+  var saveButton = document.getElementById("saveMenu");
+  var savePanel = document.getElementById("savePanel");
+  var saveStatus = document.getElementById("saveStatus");
+  var saveFallback = document.getElementById("saveFallback");
+  var openInput = document.getElementById("openFile");
+  var downloadUrls = [];
+
+  function prepareSave() {
+    endDrag();
+    flushText();
+    measureAll();
+  }
+  function clearDownloads() {
+    for (var i = 0; i < downloadUrls.length; i++) URL.revokeObjectURL(downloadUrls[i]);
+    downloadUrls = [];
+    saveFallback.innerHTML = "";
+  }
+  function showSavePanel(open) {
+    savePanel.hidden = !open;
+    saveButton.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) {
+      prepareSave();
+      saveStatus.textContent = "";
+    }
+  }
+  function fileStamp() {
+    var d = new Date();
+    function two(n) { return (n < 10 ? "0" : "") + n; }
+    return "psalm-23-rhythm-" + d.getFullYear() + "-" + two(d.getMonth() + 1) + "-" + two(d.getDate()) +
+      "-" + two(d.getHours()) + two(d.getMinutes());
+  }
+  function downloadBlob(blob, name, label) {
+    var url = URL.createObjectURL(blob);
+    downloadUrls.push(url);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    a.style.display = "none";
+    document.body.appendChild(a);
+
+    var link = el("a", "save-link");
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.appendChild(document.createTextNode(label));
+    saveFallback.appendChild(link);
+    if (blob.type === "image/png") {
+      var img = document.createElement("img");
+      img.src = url;
+      img.alt = "Psalm 23 rhythm map";
+      saveFallback.appendChild(img);
+    }
+
+    try {
+      if ("download" in a) {
+        a.click();
+      } else {
+        window.open(url, "_blank");
+      }
+    } finally {
+      document.body.removeChild(a);
+    }
+  }
+  function quarter(b) { return Math.round(b * 4) / 4; }
+
+  function beatFile() {
+    prepareSave();
+    var out = {
+      format: "psalm-23-rhythm-map",
+      version: 1,
+      title: "Psalm 23",
+      timeSignature: "3/4",
+      barCount: barCount(),
+      leadIn: { bars: 1, beats: 3 },
+      positionNote: "beat 0 is the first beat of the lead-in bar. bar counts from 1 at the lead-in bar; rulerNumber is the number shown in the yellow ball. exact keeps the unrounded position for reopening.",
+      lines: []
+    };
+    for (var li = 0; li < lines.length; li++) {
+      var line = { verse: lines[li].num, words: [] };
+      var shown = edited ? noOverlap(lines[li].words) : lines[li].words;
+      for (var wi = 0; wi < shown.length; wi++) {
+        var w = shown[wi];
+        var b = quarter(w.beat);
+        var bar = Math.floor(b / 3);
+        line.words.push({
+          word: w.text,
+          beat: b,
+          bar: bar + 1,
+          rulerNumber: barNumber(bar),
+          beatInBar: b - bar * 3 + 1,
+          yellow: drawnLeft(w).yellow,
+          exact: { beat: w.beat, anchor: !!w.strong, frac: w.frac }
+        });
+      }
+      out.lines.push(line);
+    }
+    return out;
+  }
+  function csvCell(v) {
+    var s = String(v);
+    return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+  function beatCsv(data) {
+    var rows = [["line", "verse", "word", "beat", "bar", "rulerNumber", "beatInBar", "yellow"]];
+    var verse = "";
+    for (var li = 0; li < data.lines.length; li++) {
+      var line = data.lines[li];
+      if (line.verse) verse = line.verse;
+      for (var wi = 0; wi < line.words.length; wi++) {
+        var w = line.words[wi];
+        rows.push([li + 1, verse, w.word, w.beat, w.bar, w.rulerNumber, w.beatInBar, w.yellow ? "yes" : "no"]);
+      }
+    }
+    return "\uFEFF" + rows.map(function (r) { return r.map(csvCell).join(","); }).join("\r\n") + "\r\n";
+  }
+  function parseBeatFile(data) {
+    if (!data || data.format !== "psalm-23-rhythm-map" || data.timeSignature !== "3/4" ||
+        !Array.isArray(data.lines) || !data.lines.length || data.lines.length > 500) {
+      throw new Error("Not a rhythm map file");
+    }
+    var out = [];
+    for (var li = 0; li < data.lines.length; li++) {
+      var src = data.lines[li];
+      if (!src || !Array.isArray(src.words) || src.words.length > 500) throw new Error("Invalid line");
+      var words = [];
+      for (var wi = 0; wi < src.words.length; wi++) {
+        var w = src.words[wi];
+        if (!w || typeof w.word !== "string" || !w.word.length || typeof w.beat !== "number" ||
+            !isFinite(w.beat) || Math.abs(w.beat) > 3000) throw new Error("Invalid word");
+        var ex = w.exact || {};
+        var beat = w.beat;
+        if (typeof ex.beat === "number" && isFinite(ex.beat) && quarter(ex.beat) === w.beat) beat = ex.beat;
+        words.push({
+          text: w.word,
+          beat: beat,
+          strong: !!ex.anchor,
+          frac: typeof ex.frac === "number" && isFinite(ex.frac) && ex.frac >= 0 && ex.frac <= 1 ? ex.frac : 0.5
+        });
+      }
+      out.push({ num: typeof src.verse === "string" ? src.verse : "", words: words });
+    }
+    return out;
+  }
+
+  function roundedRect(ctx, x, y, w, h, r) {
+    r = Math.max(0, Math.min(r, w / 2, h / 2));
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  /* Draw a full-size copy of the map, independent of the current zoom and scrolling. */
+  function makePicture() {
+    prepareSave();
+    var oldZoom = zoom;
+    var root = el("div", "canvas");
+    root.setAttribute("aria-hidden", "true");
+    root.style.position = "absolute";
+    root.style.left = "-100000px";
+    root.style.top = "0";
+    try {
+      zoom = 1;
+      renderRoot = root;
+      rendering = true;
+      renderInner();
+      root.firstChild.style.position = "relative"; /* the exported ruler must not stick to the scrolled page */
+      document.body.appendChild(root);
+
+      var rr = root.getBoundingClientRect();
+      var margin = 36, header = 130;
+      var width = Math.ceil(rr.width + margin * 2);
+      var height = Math.ceil(rr.height + header + margin);
+      /* stay within the canvas size that iPad Safari can draw */
+      var scale = Math.min(1, 8192 / width, 8192 / height, Math.sqrt(16000000 / (width * height)));
+      var pic = document.createElement("canvas");
+      pic.width = Math.max(1, Math.floor(width * scale));
+      pic.height = Math.max(1, Math.floor(height * scale));
+      var ctx = pic.getContext("2d");
+      if (!ctx) throw new Error("Canvas unavailable");
+      ctx.scale(scale, scale);
+      ctx.fillStyle = "#0d0d0d";
+      ctx.fillRect(0, 0, width, height);
+      ctx.textBaseline = "middle";
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#f5f0e6";
+      ctx.font = '700 52px "OpenDyslexic"';
+      ctx.fillText("Psalm 23", margin, margin + 28);
+      ctx.font = '400 26px "OpenDyslexic"';
+      ctx.fillText("King James Bible · 3/4 time", margin, margin + 82);
+      ctx.translate(margin, header);
+
+      var nodes = root.querySelectorAll(".lane, .stem, .ball, .count, .box, .guide, .boxlabel, .num, .w");
+      for (var i = 0; i < nodes.length; i++) {
+        var n = nodes[i], r = n.getBoundingClientRect(), cs = window.getComputedStyle(n);
+        var x = r.left - rr.left, y = r.top - rr.top;
+        var cls = n.className.split(" ")[0];
+        if (cls === "box") {
+          ctx.fillStyle = cs.backgroundColor;
+          ctx.fillRect(x, y, r.width, r.height);
+          ctx.strokeStyle = "#4e4c46";
+          ctx.lineWidth = 3;
+          ctx.strokeRect(x - 1.5, y - 1.5, r.width + 3, r.height + 3);
+          continue;
+        }
+        if (cls === "lane" || cls === "stem" || cls === "guide" || cls === "ball") {
+          if (r.width > 0 && r.height > 0) {
+            ctx.fillStyle = cs.backgroundColor;
+            if (cls === "ball") {
+              ctx.beginPath();
+              ctx.arc(x + r.width / 2, y + r.height / 2, r.width / 2, 0, Math.PI * 2);
+              ctx.fill();
+            } else {
+              roundedRect(ctx, x, y, r.width, r.height, parseFloat(cs.borderTopLeftRadius) || 0);
+              ctx.fill();
+            }
+          }
+        }
+        if (cls === "ball" || cls === "count" || cls === "boxlabel" || cls === "num" || cls === "w") {
+          var text = n.textContent;
+          if (!text) continue;
+          ctx.font = cs.fontWeight + " " + cs.fontSize + ' "OpenDyslexic"';
+          ctx.fillStyle = cs.color;
+          var range = document.createRange();
+          range.selectNodeContents(n);
+          var tr = range.getBoundingClientRect();
+          if (cls === "ball" || cls === "count") {
+            ctx.textAlign = "center";
+            ctx.fillText(text, x + r.width / 2, tr.top - rr.top + tr.height / 2);
+          } else {
+            ctx.textAlign = "left";
+            ctx.fillText(text, tr.left - rr.left, tr.top - rr.top + tr.height / 2);
+          }
+        }
+      }
+      return pic;
+    } finally {
+      if (root.parentNode) root.parentNode.removeChild(root);
+      renderRoot = canvas;
+      rendering = false;
+      zoom = oldZoom;
+      measureAll();
+    }
+  }
+
+  saveButton.onclick = function () { showSavePanel(savePanel.hidden); };
+  document.getElementById("saveClose").onclick = function () { showSavePanel(false); };
+  document.addEventListener("keydown", function (e) {
+    if ((e.key === "Escape" || e.keyCode === 27) && !savePanel.hidden) showSavePanel(false);
   }, false);
+
+  document.getElementById("savePicture").onclick = function () {
+    clearDownloads();
+    saveStatus.textContent = "Making the picture…";
+    var name = fileStamp() + ".png";
+    try {
+      var pic = makePicture();
+      var done = function (blob) {
+        if (!blob) { saveStatus.textContent = "The picture could not be made."; return; }
+        downloadBlob(blob, name, "Open picture");
+        saveStatus.textContent = "Picture saved as " + name;
+      };
+      if (pic.toBlob) pic.toBlob(done, "image/png");
+      else {
+        var raw = atob(pic.toDataURL("image/png").split(",")[1]);
+        var bytes = new Uint8Array(raw.length);
+        for (var i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+        done(new Blob([bytes], { type: "image/png" }));
+      }
+    } catch (err) {
+      saveStatus.textContent = "The picture could not be made.";
+    }
+  };
+  document.getElementById("saveBeats").onclick = function () {
+    clearDownloads();
+    var data = beatFile(), name = fileStamp();
+    downloadBlob(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }), name + ".json", "Open beat file (JSON)");
+    var csv = new Blob([beatCsv(data)], { type: "text/csv;charset=utf-8" });
+    setTimeout(function () {
+      downloadBlob(csv, name + ".csv", "Open spreadsheet (CSV)");
+    }, 400);
+    saveStatus.textContent = "Saving " + name + ".json and .csv";
+  };
+  document.getElementById("openBeats").onclick = function () {
+    openInput.value = "";
+    openInput.click();
+  };
+  openInput.onchange = function () {
+    var file = openInput.files && openInput.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var data = JSON.parse(String(reader.result));
+        var restored = parseBeatFile(data);
+        endDrag();
+        lines = restored;
+        edited = true; /* keep the positions exactly as saved */
+        save();
+        render();
+        showSavePanel(false);
+      } catch (err) {
+        saveStatus.textContent = "This file could not be opened. Choose a beat file (.json) saved from this page.";
+      }
+    };
+    reader.onerror = function () { saveStatus.textContent = "This file could not be read."; };
+    reader.readAsText(file);
+  };
 
   function start() {
     load();

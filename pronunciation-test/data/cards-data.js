@@ -709,7 +709,11 @@ window.PRONUNCIATION_CARDS = {
           "ref": "Acts 27:36",
           "text": "Then were they all of good cheer, and they also took some meat."
         }
-      ]
+      ],
+      "recordings": {
+        "front": "audio/13-diphthong-day-front.mp3",
+        "back": "audio/13-diphthong-day-back.mp3"
+      }
     },
     {
       "number": 14,

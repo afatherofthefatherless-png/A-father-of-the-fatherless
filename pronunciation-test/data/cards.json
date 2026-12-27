@@ -1868,7 +1868,11 @@
           "ref": "Colossians 2:3",
           "text": "In whom are hid all the treasures of wisdom and knowledge."
         }
-      ]
+      ],
+      "recordings": {
+        "front": "audio/36-consonant-judge-front.mp3",
+        "back": "audio/36-consonant-judge-back.mp3"
+      }
     },
     {
       "number": 37,

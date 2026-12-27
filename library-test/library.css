@@ -154,7 +154,6 @@ button.card-action{padding:0;border:0;background:transparent;cursor:pointer;text
 .card:has(.card-action:focus-visible){outline:3px solid #fff;outline-offset:4px}
 .preview-notice{margin:16px 0 0;padding:16px;border:1px solid var(--line);border-radius:8px;background:#000;color:var(--muted);font-size:1.125rem;line-height:1.7}
 .card .preview-notice{margin-bottom:0}
-.support .support-note{color:var(--muted);font-size:1.125rem;margin:16px 0 0}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .reading blockquote{margin:32px 0;margin-left:24px;padding-left:20px}
 mark.hl{background:transparent}

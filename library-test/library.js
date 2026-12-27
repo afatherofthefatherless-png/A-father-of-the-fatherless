@@ -81,12 +81,6 @@
     });
     paintFont();
 
-    var supportButton = document.getElementById('supportButton');
-    var supportNote = document.getElementById('supportNote');
-    supportButton.addEventListener('click', function () {
-      supportNote.textContent = 'Mockup note: the Buy Me a Coffee link will be added once Robin confirms the address.';
-    });
-
     document.querySelectorAll('button.card-action').forEach(function (button) {
       button.addEventListener('click', function () {
         var notice = document.getElementById(button.getAttribute('aria-controls'));

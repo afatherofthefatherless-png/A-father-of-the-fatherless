@@ -1755,7 +1755,11 @@ window.PRONUNCIATION_CARDS = {
           "ref": "John 7:43",
           "text": "So there was a division among the people because of him."
         }
-      ]
+      ],
+      "recordings": {
+        "front": "audio/34-consonant-measure-front.mp3",
+        "back": "audio/34-consonant-measure-back.mp3"
+      }
     },
     {
       "number": 35,

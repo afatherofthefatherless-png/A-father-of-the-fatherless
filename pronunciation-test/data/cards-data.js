@@ -521,7 +521,11 @@ window.PRONUNCIATION_CARDS = {
           "ref": "Proverbs 25:9",
           "text": "Debate thy cause with thy neighbour himself; and discover not a secret to another:"
         }
-      ]
+      ],
+      "recordings": {
+        "front": "audio/10-long-vowel-saw-front.mp3",
+        "back": "audio/10-long-vowel-saw-back.mp3"
+      }
     },
     {
       "number": 11,

@@ -1,5 +1,5 @@
 CACHE MANIFEST
-# Biblia Study v7 2026-12-27
+# Biblia Study v8 2026-12-27
 
 CACHE:
 index.html
@@ -11,6 +11,8 @@ fonts/OpenDyslexic-Bold.woff
 library.json
 sounds.json
 version.json
+audio/01-short-vowel-sit-front.mp3
+audio/01-short-vowel-sit-back.mp3
 
 NETWORK:
 *

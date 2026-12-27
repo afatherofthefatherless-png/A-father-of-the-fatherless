@@ -358,3 +358,15 @@ button[disabled] {
   font-size: 16px;
   line-height: 1.4;
 }
+
+.listen-btn {
+  font-size: 18px;
+  padding: 0 16px;
+  border-color: #F2C14E;
+  color: #FFFFFF;
+}
+.listen-btn.playing {
+  background: #F2C14E;
+  border-color: #F2C14E;
+  color: #000000;
+}

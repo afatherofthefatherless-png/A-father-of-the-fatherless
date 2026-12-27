@@ -1,4 +1,7 @@
 {
-  "note": "Robin's recordings copied from the Drive folder 'Audio recordings'. Written by tools/pull-audio.py. Keys are file names without extension.",
-  "recordings": {}
+  "note": "Robin's approved recordings, copied into this repository. Keys are the card's frontAudio and backAudio values.",
+  "recordings": {
+    "01-short-vowel-sit-front": "01-short-vowel-sit-front.mp3",
+    "01-short-vowel-sit-back": "01-short-vowel-sit-back.mp3"
+  }
 }

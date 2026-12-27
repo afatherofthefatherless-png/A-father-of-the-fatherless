@@ -265,6 +265,7 @@
     };
     var key;
     if (!panels[name]) { name = 'bible'; }
+    stopCardAudio();
     state.tab = name;
     for (key in panels) {
       if (panels.hasOwnProperty(key)) {
@@ -472,6 +473,7 @@
   }
 
   function openOverlay(id) {
+    stopCardAudio();
     $('booksOverlay').style.display = 'none';
     $('chaptersOverlay').style.display = 'none';
     $('cardOverlay').style.display = 'none';
@@ -479,6 +481,7 @@
     $(id).scrollTop = 0;
   }
   function closeOverlays() {
+    stopCardAudio();
     $('booksOverlay').style.display = 'none';
     $('chaptersOverlay').style.display = 'none';
     $('cardOverlay').style.display = 'none';
@@ -807,7 +810,12 @@
     if (!big) {
       p = document.createElement('p');
       p.className = 'audio-soon';
-      p.appendChild(textNode('Audio coming soon'));
+      if (cardRecording(card, 'front')) {
+        p.className = 'audio-note';
+        p.appendChild(textNode('Open this card to listen to Robin'));
+      } else {
+        p.appendChild(textNode('Audio coming soon'));
+      }
       parent.appendChild(p);
     }
   }
@@ -841,6 +849,99 @@
     }
   }
 
+  /* ---------- Robin's approved recordings ---------- */
+  var cardPlayer = null;
+  var cardPlayerButton = null;
+  var cardPlayerError = null;
+  var cardPlaying = false;
+
+  function cardRecording(card, side) {
+    if (!card || !card.recordings) { return null; }
+    var src = side === 'back' ? card.recordings.back : card.recordings.front;
+    return typeof src === 'string' && src ? src : null;
+  }
+
+  function setCardPlayerLabel(btn, playing) {
+    if (!btn) { return; }
+    clearNode(btn);
+    btn.appendChild(textNode(playing ? 'Stop' : 'Listen to ' + btn.getAttribute('data-side')));
+    btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+    btn.setAttribute('aria-label', playing
+      ? 'Stop Robin reading the ' + btn.getAttribute('data-side') + ' of card ' + btn.getAttribute('data-card')
+      : 'Listen to Robin reading the ' + btn.getAttribute('data-side') + ' of card ' + btn.getAttribute('data-card'));
+    if (playing) { addClass(btn, 'playing'); }
+    else { removeClass(btn, 'playing'); }
+  }
+
+  function stopCardAudio() {
+    var a = cardPlayer;
+    var btn = cardPlayerButton;
+    cardPlaying = false;
+    cardPlayerButton = null;
+    cardPlayerError = null;
+    if (a) {
+      a.onended = null;
+      a.onerror = null;
+      a.onpause = null;
+      try { a.pause(); } catch (e) {}
+      try { if (a.readyState > 0) { a.currentTime = 0; } } catch (e2) {}
+    }
+    setCardPlayerLabel(btn, false);
+  }
+
+  function toggleCardAudio(card, side, btn, errBox) {
+    var src = cardRecording(card, side);
+    var a;
+    if (!src) { return; }
+    if (cardPlaying && cardPlayerButton === btn) {
+      stopCardAudio();
+      return;
+    }
+    stopCardAudio();
+    clearNode(errBox);
+    errBox.style.display = 'none';
+
+    function fail() {
+      if (cardPlayerButton !== btn) { return; }
+      stopCardAudio();
+      clearNode(errBox);
+      errBox.appendChild(textNode('The recording could not be played. Tap Listen to try again.'));
+      errBox.style.display = 'block';
+    }
+
+    try {
+      /* Reuse one audio element and start it inside the tap for iOS 9 Safari. */
+      if (!cardPlayer) { cardPlayer = new window.Audio(); }
+      a = cardPlayer;
+      a.onended = null;
+      a.onerror = null;
+      a.onpause = null;
+      a.setAttribute('src', src);
+      a.preload = 'auto';
+      cardPlayerButton = btn;
+      cardPlayerError = errBox;
+      cardPlaying = true;
+      a.onended = function () {
+        if (cardPlayerButton === btn) { stopCardAudio(); }
+      };
+      a.onerror = fail;
+      a.onpause = function () {
+        if (cardPlayerButton === btn && a.paused) { stopCardAudio(); }
+      };
+      setCardPlayerLabel(btn, true);
+      /* Call play directly in the tap handler; older Safari returns no promise. */
+      var result = a.play();
+      if (result && typeof result.then === 'function') {
+        result.then(null, function () {
+          if (cardPlayerButton === btn && a.getAttribute('src') === src) { fail(); }
+        });
+      }
+    } catch (e) {
+      cardPlayerButton = btn;
+      fail();
+    }
+  }
+
   function openCard(index) {
     state.cardIndex = index;
     state.cardSide = 'front';
@@ -851,18 +952,38 @@
   function drawBigCard() {
     var card = state.sounds.cards[state.cardIndex];
     var box = $('cardBig');
-    var inner, btn, note;
+    var inner, btn, note, errBox, side;
+    stopCardAudio();
     clearNode(box);
     $('cardOverlayTitle').firstChild.nodeValue = 'Card ' + card.number;
     inner = document.createElement('div');
     inner.className = 'big-card';
     if (state.cardSide === 'back') { fillBack(inner, card); }
     else { fillFront(inner, card, true); }
-    btn = document.createElement('p');
-    btn.className = 'audio-soon';
-    btn.setAttribute('aria-disabled', 'true');
-    btn.appendChild(textNode('Audio coming soon'));
-    inner.appendChild(btn);
+    side = state.cardSide;
+    if (cardRecording(card, side)) {
+      btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'listen-btn';
+      btn.setAttribute('data-side', side);
+      btn.setAttribute('data-card', String(card.number));
+      setCardPlayerLabel(btn, false);
+      errBox = document.createElement('p');
+      errBox.className = 'audio-note';
+      errBox.setAttribute('role', 'status');
+      errBox.style.display = 'none';
+      (function (button, errorBox, playSide) {
+        on(button, 'click', function () { toggleCardAudio(card, playSide, button, errorBox); });
+      })(btn, errBox, side);
+      inner.appendChild(btn);
+      inner.appendChild(errBox);
+    } else {
+      btn = document.createElement('p');
+      btn.className = 'audio-soon';
+      btn.setAttribute('aria-disabled', 'true');
+      btn.appendChild(textNode('Audio coming soon'));
+      inner.appendChild(btn);
+    }
     box.appendChild(inner);
   }
 
@@ -887,6 +1008,7 @@
   }
 
   function drawSounds() {
+    stopCardAudio();
     loadSounds(function (err, data) {
       var grid = $('soundGrid');
       var cards, i, shown = 0, btn, card;
@@ -1059,6 +1181,7 @@
     });
     on($('checkUpdates'), 'click', checkUpdates);
     on(window, 'scroll', saveScrollSoon);
+    on(window, 'pagehide', stopCardAudio);
 
     showChapter(state.book, state.chapter, true);
     tab = lsGet(KEY_TAB);

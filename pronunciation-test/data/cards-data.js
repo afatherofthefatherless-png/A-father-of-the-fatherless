@@ -53,7 +53,11 @@ window.PRONUNCIATION_CARDS = {
           "ref": "Luke 14:30",
           "text": "Saying, This man began to build, and was not able to finish."
         }
-      ]
+      ],
+      "recordings": {
+        "front": "audio/01-short-vowel-sit-front.mp3",
+        "back": "audio/01-short-vowel-sit-back.mp3"
+      }
     },
     {
       "number": 2,

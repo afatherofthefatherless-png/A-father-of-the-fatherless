@@ -18,7 +18,7 @@
   var posEl = document.getElementById("practice-pos");
   var speechMsg = document.getElementById("speech-msg");
 
-  var VERSION = "15";
+  var VERSION = "16";
   function v(url) { return url + "?v=" + VERSION; }
 
   function esc(s) {
@@ -40,9 +40,9 @@
     return getJSON("data/cards.json").catch(function () { return embedded; });
   }
 
-  /* audio/manifest.json lists Robin's recordings that have been copied in from Drive,
-     keyed by name without extension, e.g. "01-short-vowel-sit-front": "01-short-vowel-sit-front.m4a".
-     If it cannot be read, every side simply falls back as if no recording exists yet. */
+  /* audio/manifest.json lists Robin's approved recordings copied into this repository,
+     keyed by name without extension, e.g. "01-short-vowel-sit-front": "01-short-vowel-sit-front.mp3".
+     The card data also lists them, so the page still works when opened straight from a file. */
   function loadManifest() {
     return getJSON("audio/manifest.json").then(function (m) {
       return m && m.recordings && typeof m.recordings === "object" ? m.recordings : {};
@@ -73,10 +73,42 @@
     return (local[0] || gb[0]);
   }
 
-  function setSpeaking(btn, on) {
+  function audioStatus(card, side) {
+    var src = listenSource(card, side);
+    if (!src) return '<p class="audio-soon">Audio coming soon</p>';
+    return '<div class="audio-controls">' +
+      '<button type="button" class="btn audio-toggle" data-listen="' + card.number + '" data-side="' + side +
+      '" data-source="' + src.kind + '" aria-pressed="false" aria-label="' + esc(listenLabel(card.number, side, false)) + '">Listen to ' + sideWord(side) + '</button>' +
+      '<p class="audio-status" role="status" aria-live="polite">Stopped</p>' +
+      '</div>';
+  }
+
+  function listenLabel(n, side, on) {
+    return on ? "Stop Robin reading the " + sideWord(side) + " of card " + n
+              : "Listen to Robin reading the " + sideWord(side) + " of card " + n;
+  }
+
+  function setSpeaking(btn, on, message) {
     if (!btn) return;
-    btn.classList.toggle("speaking", on);
-    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    var card = btn.closest(".card");
+    var n = btn.getAttribute("data-listen");
+    var side = btn.getAttribute("data-side");
+    var buttons = [btn];
+    if (card && n) {
+      buttons = Array.prototype.slice.call(card.querySelectorAll('[data-listen="' + n + '"][data-side="' + side + '"]'));
+    }
+    buttons.forEach(function (b) {
+      b.classList.toggle("speaking", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      if (b.getAttribute("data-source") === "robin") {
+        b.setAttribute("aria-label", listenLabel(n, side, on));
+        if (b.classList.contains("audio-toggle")) b.textContent = on ? "Stop" : "Listen to " + sideWord(side);
+      }
+    });
+    if (card) {
+      var status = card.querySelector(".audio-status");
+      if (status) status.textContent = message || (on ? "Playing the " + sideWord(side) + " of card " + n : "Stopped");
+    }
   }
 
   function showSpeechMsg(text) {
@@ -98,6 +130,7 @@
     currentAudio = null;
     a.onended = a.onerror = a.onpause = null;
     try { a.pause(); } catch (e) {}
+    try { a.currentTime = 0; } catch (e) {}
     try { a.removeAttribute("src"); a.load(); } catch (e) {}
   }
 
@@ -142,11 +175,11 @@
     synth.speak(u);
   }
 
-  /* What Listen plays for one side of a card:
-     - Robin's recording for that side, if the manifest lists it;
-     - otherwise, on the front only, the existing UK English clip (Ryan, en-GB-RyanNeural) for that card;
-     - otherwise (a back with no recording yet) nothing: the Listen spot is shown greyed out. */
+  /* What Listen plays for one side of a card: Robin's approved recording for that side.
+     A side with no recording yet shows the "Audio coming soon" placeholder. */
   function listenSource(card, side) {
+    var recorded = card.recordings && card.recordings[side === "back" ? "back" : "front"];
+    if (recorded) return { kind: "robin", src: v(recorded) };
     var key = side === "back" ? card.backAudio : card.frontAudio;
     var file = state.manifest[key];
     if (file) return { kind: "robin", src: v("audio/" + file) };
@@ -155,7 +188,10 @@
   }
 
   function playListen(card, side, btn) {
-    if (speakingBtn === btn) {
+    if (speakingBtn && (speakingBtn === btn ||
+        (speakingBtn.closest(".card") && speakingBtn.closest(".card") === btn.closest(".card") &&
+         speakingBtn.getAttribute("data-listen") === btn.getAttribute("data-listen") &&
+         speakingBtn.getAttribute("data-side") === btn.getAttribute("data-side")))) {
       stopSpeech();
       showSpeechMsg("");
       return;
@@ -166,11 +202,16 @@
     if (!src) return;
     if (typeof window.Audio !== "function") {
       if (src.kind === "ryan") speak(card, btn);
+      else setSpeaking(btn, false, "This browser cannot play the recording.");
       return;
     }
     var token = ++audioToken;
     var a;
-    try { a = new window.Audio(src.src); } catch (e) { if (src.kind === "ryan") speak(card, btn); return; }
+    try { a = new window.Audio(src.src); } catch (e) {
+      if (src.kind === "ryan") speak(card, btn);
+      else setSpeaking(btn, false, "The recording could not be played. Tap Listen to try again.");
+      return;
+    }
     a.preload = "auto";
     currentAudio = a;
     speakingBtn = btn;
@@ -182,14 +223,15 @@
       failed = true;
       stopAudio();
       if (src.kind === "ryan") { speak(card, btn); return; }
-      setSpeaking(btn, false);
+      setSpeaking(btn, false, "The recording could not be played. Tap Listen to try again.");
       if (speakingBtn === btn) speakingBtn = null;
       showSpeechMsg("The recording could not be played. Check the volume, or read the words on the card.");
     };
     var finish = function () {
       if (token !== audioToken) return;
-      currentAudio = null;
-      setSpeaking(btn, false);
+      var ended = a.ended;
+      stopAudio();
+      setSpeaking(btn, false, ended ? "Finished" : "Stopped");
       if (speakingBtn === btn) speakingBtn = null;
     };
     a.onended = finish;
@@ -259,7 +301,7 @@
           faceHTML(c, "back", back) +
         '</div>' +
       '</div>' +
-      '<p class="audio-soon">Audio coming soon</p>' +
+      '<div class="card-audio">' + audioStatus(c, back ? "back" : "front") + '</div>' +
       '<p class="sr-only card-side-msg" aria-live="polite"></p>' +
     '</article>';
   }
@@ -294,6 +336,7 @@
   }
 
   function render() {
+    stopSpeech();
     var list = filtered();
     var practice = state.view === "practice";
     grid.className = "card-grid " + (practice ? "practice" : "browse");
@@ -353,10 +396,14 @@
     var toBack = !state.flipped[n];
     state.flipped[n] = toBack;
     var shown = applyFlip(card, n, toBack);
+    var audioBox = card.querySelector(".card-audio");
+    if (audioBox) audioBox.innerHTML = audioStatus(byNumber(n), toBack ? "back" : "front");
     var msg = card.querySelector(".card-side-msg");
     if (msg) msg.textContent = "Card " + n + ", " + (toBack ? "back" : "front") + " showing.";
     if (scope && scope !== card) {
       shown = applyFlip(scope, n, toBack);
+      var audioBox2 = scope.querySelector(".card-audio");
+      if (audioBox2) audioBox2.innerHTML = audioStatus(byNumber(n), toBack ? "back" : "front");
       var m2 = scope.querySelector(".card-side-msg");
       if (m2) m2.textContent = "Card " + n + ", " + (toBack ? "back" : "front") + " showing.";
     }
@@ -456,6 +503,8 @@
       closeEnlarged();
     }
   }
+
+  window.addEventListener("pagehide", function () { stopSpeech(); });
 
   window.addEventListener("popstate", function () {
     if (viewer && !viewer.hidden) { viewerPushed = false; closeEnlarged(); }

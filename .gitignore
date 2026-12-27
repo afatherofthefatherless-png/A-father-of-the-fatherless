@@ -12,3 +12,7 @@
 node_modules/
 .DS_Store
 __pycache__/
+
+# Approved pronunciation recordings copied into the two test pages.
+!/pronunciation-test/audio/*.mp3
+!/mini-study-test/audio/*.mp3

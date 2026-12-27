@@ -208,3 +208,8 @@ body.viewer-open{overflow:hidden}
   font-size: 16px;
   line-height: 1.4;
 }
+
+.audio-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:8px 0 0;padding:8px 12px}
+.audio-toggle{display:inline-flex;align-items:center;justify-content:center;width:auto;min-height:46px;height:46px;padding:0 16px;font-size:18px;line-height:1.2}
+.audio-toggle.speaking{background:#FFD400;color:#000;border-color:#FFD400}
+.audio-status{margin:0;font-size:16px;line-height:1.4;color:#F2EFE9}

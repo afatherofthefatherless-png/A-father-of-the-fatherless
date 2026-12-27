@@ -2095,7 +2095,11 @@ window.PRONUNCIATION_CARDS = {
           "ref": "Job 9:23",
           "text": "If the scourge slay suddenly, he will laugh at the trial of the innocent."
         }
-      ]
+      ],
+      "recordings": {
+        "front": "audio/41-consonant-light-front.mp3",
+        "back": "audio/41-consonant-light-back.mp3"
+      }
     },
     {
       "number": 42,

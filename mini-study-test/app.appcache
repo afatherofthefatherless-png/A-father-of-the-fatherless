@@ -1,5 +1,5 @@
 CACHE MANIFEST
-# Biblia Study v11 2026-12-27
+# Biblia Study v12 2026-12-27
 
 CACHE:
 index.html
@@ -17,6 +17,8 @@ audio/02-short-vowel-bed-front.mp3
 audio/02-short-vowel-bed-back.mp3
 audio/03-short-vowel-cat-front.mp3
 audio/03-short-vowel-cat-back.mp3
+audio/05-short-vowel-hot-front.mp3
+audio/05-short-vowel-hot-back.mp3
 
 NETWORK:
 *

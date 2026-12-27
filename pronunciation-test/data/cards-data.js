@@ -246,7 +246,11 @@ window.PRONUNCIATION_CARDS = {
           "ref": "Exodus 2:4",
           "text": "And his sister stood afar off, to wit what would be done to him."
         }
-      ]
+      ],
+      "recordings": {
+        "front": "audio/05-short-vowel-hot-front.mp3",
+        "back": "audio/05-short-vowel-hot-back.mp3"
+      }
     },
     {
       "number": 6,

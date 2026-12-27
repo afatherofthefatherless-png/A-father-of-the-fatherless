@@ -858,7 +858,9 @@
   function cardRecording(card, side) {
     if (!card || !card.recordings) { return null; }
     var src = side === 'back' ? card.recordings.back : card.recordings.front;
-    return typeof src === 'string' && src ? src : null;
+    if (typeof src !== 'string' || !src) { return null; }
+    /* Match the versioned entries in app.appcache so offline and online use the same recording. */
+    return src + '?v=' + encodeURIComponent(String(state.sounds.contentVersion));
   }
 
   function setCardPlayerLabel(btn, playing) {

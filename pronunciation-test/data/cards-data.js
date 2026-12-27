@@ -299,7 +299,11 @@ window.PRONUNCIATION_CARDS = {
           "ref": "Job 14:1",
           "text": "Man that is born of a woman is of few days, and full of trouble."
         }
-      ]
+      ],
+      "recordings": {
+        "front": "audio/06-short-vowel-book-front.mp3",
+        "back": "audio/06-short-vowel-book-back.mp3"
+      }
     },
     {
       "number": 7,
@@ -457,7 +461,11 @@ window.PRONUNCIATION_CARDS = {
           "ref": "Leviticus 14:26",
           "text": "And the priest shall pour of the oil into the palm of his own left hand:"
         }
-      ]
+      ],
+      "recordings": {
+        "front": "audio/09-long-vowel-father-front.mp3",
+        "back": "audio/09-long-vowel-father-back.mp3"
+      }
     },
     {
       "number": 10,

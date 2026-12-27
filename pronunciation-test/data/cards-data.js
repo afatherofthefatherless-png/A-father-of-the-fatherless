@@ -1454,7 +1454,11 @@ window.PRONUNCIATION_CARDS = {
           "ref": "Psalms 60:11",
           "text": "Give us help from trouble: for vain is the help of man."
         }
-      ]
+      ],
+      "recordings": {
+        "front": "audio/28-consonant-van-front.mp3",
+        "back": "audio/28-consonant-van-back.mp3"
+      }
     },
     {
       "number": 29,

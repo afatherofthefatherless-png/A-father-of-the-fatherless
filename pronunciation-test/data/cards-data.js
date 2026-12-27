@@ -855,7 +855,11 @@ window.PRONUNCIATION_CARDS = {
           "ref": "Leviticus 11:17",
           "text": "And the little owl, and the cormorant, and the great owl,"
         }
-      ]
+      ],
+      "recordings": {
+        "front": "audio/16-diphthong-house-front.mp3",
+        "back": "audio/16-diphthong-house-back.mp3"
+      }
     },
     {
       "number": 17,

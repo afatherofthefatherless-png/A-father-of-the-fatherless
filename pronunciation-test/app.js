@@ -18,7 +18,7 @@
   var posEl = document.getElementById("practice-pos");
   var speechMsg = document.getElementById("speech-msg");
 
-  var VERSION = "52";
+  var VERSION = "53";
   function v(url) { return url + "?v=" + VERSION; }
 
   function esc(s) {

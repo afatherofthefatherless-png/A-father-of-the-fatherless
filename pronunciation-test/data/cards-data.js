@@ -1500,7 +1500,11 @@ window.PRONUNCIATION_CARDS = {
           "text": "Holding the mystery of the faith in a pure conscience."
         }
       ],
-      "note": "Note on \"the\": \"the\" uses the buzzing \"th\" sound — see Card 30."
+      "note": "Note on \"the\": \"the\" uses the buzzing \"th\" sound — see Card 30.",
+      "recordings": {
+        "front": "audio/29-consonant-think-front.mp3",
+        "back": "audio/29-consonant-think-back.mp3"
+      }
     },
     {
       "number": 30,

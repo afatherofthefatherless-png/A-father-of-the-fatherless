@@ -1104,7 +1104,11 @@ window.PRONUNCIATION_CARDS = {
           "ref": "Psalms 17:8",
           "text": "Keep me as the apple of the eye, hide me under the shadow of thy wings,"
         }
-      ]
+      ],
+      "recordings": {
+        "front": "audio/21-consonant-pen-front.mp3",
+        "back": "audio/21-consonant-pen-back.mp3"
+      }
     },
     {
       "number": 22,

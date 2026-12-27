@@ -109,7 +109,10 @@ window.PRONUNCIATION_CARDS = {
       "spellings": "a",
       "howToSay": "Open your mouth wide. Keep your tongue low and forward. Use your voice.",
       "everydayWords": [
-        "man"
+        "man",
+        "and",
+        "map",
+        "black"
       ],
       "kjbPhrase": "blessed is the man",
       "kjbRef": "Psalm 34:8",
@@ -1208,7 +1211,9 @@ window.PRONUNCIATION_CARDS = {
       "spellings": "th",
       "howToSay": "Put the tip of your tongue between your teeth. Push air through the gap. Keep your voice off.",
       "everydayWords": [
-        "mouth"
+        "mouth",
+        "thank",
+        "tooth"
       ],
       "kjbPhrase": "know the truth",
       "kjbRef": "John 8:32",
@@ -1241,7 +1246,9 @@ window.PRONUNCIATION_CARDS = {
       "spellings": "th",
       "howToSay": "Put the tip of your tongue between your teeth. Push air through the gap. Use your voice.",
       "everydayWords": [
-        "brother"
+        "brother",
+        "father",
+        "weather"
       ],
       "kjbPhrase": "upon this rock",
       "kjbRef": "Matthew 16:18",

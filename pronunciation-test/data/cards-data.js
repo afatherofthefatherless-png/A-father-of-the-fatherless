@@ -206,7 +206,7 @@ window.PRONUNCIATION_CARDS = {
           "text": "Man that is born of a woman is of few days, and full of trouble."
         }
       ],
-      "note": "Note: \"one\" also uses this /ʌ/ sound in UK English (it sounds like \"won\"), with a hidden \"w\" at the start — one of the strangest spellings in English."
+      "note": "Note: \"one\" also uses this /ʌ/ sound in UK English (it sounds like \"wun\"), with a hidden \"w\" at the start — one of the strangest spellings in English."
     },
     {
       "number": 5,

@@ -649,7 +649,11 @@ window.PRONUNCIATION_CARDS = {
           "ref": "Psalms 119:16",
           "text": "I will delight myself in thy statutes: I will not forget thy word."
         }
-      ]
+      ],
+      "recordings": {
+        "front": "audio/12-long-vowel-bird-front.mp3",
+        "back": "audio/12-long-vowel-bird-back.mp3"
+      }
     },
     {
       "number": 13,

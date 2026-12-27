@@ -1068,7 +1068,11 @@ window.PRONUNCIATION_CARDS = {
           "ref": "1 Corinthians 3:21",
           "text": "Therefore let no man glory in men. For all things are yours;"
         }
-      ]
+      ],
+      "recordings": {
+        "front": "audio/20-diphthong-pure-front.mp3",
+        "back": "audio/20-diphthong-pure-back.mp3"
+      }
     },
     {
       "number": 21,

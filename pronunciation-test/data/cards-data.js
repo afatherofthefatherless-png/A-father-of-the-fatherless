@@ -1901,7 +1901,11 @@ window.PRONUNCIATION_CARDS = {
           "ref": "Colossians 2:3",
           "text": "In whom are hid all the treasures of wisdom and knowledge."
         }
-      ]
+      ],
+      "recordings": {
+        "front": "audio/37-consonant-hat-front.mp3",
+        "back": "audio/37-consonant-hat-back.mp3"
+      }
     },
     {
       "number": 38,

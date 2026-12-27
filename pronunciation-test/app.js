@@ -18,7 +18,7 @@
   var posEl = document.getElementById("practice-pos");
   var speechMsg = document.getElementById("speech-msg");
 
-  var VERSION = "9";
+  var VERSION = "10";
   function v(url) { return url + "?v=" + VERSION; }
 
   function esc(s) {
@@ -150,7 +150,7 @@
     var key = side === "back" ? card.backAudio : card.frontAudio;
     var file = state.manifest[key];
     if (file) return { kind: "robin", src: v("audio/" + file) };
-    if (side === "front") return { kind: "ryan", src: v(card.ryanClip) };
+    /* AI-voice clips are not used. Until the real recordings arrive, Listen stays a placeholder. */
     return null;
   }
 
@@ -223,7 +223,7 @@
     var n = c.number;
     var label;
     if (!src) {
-      label = "Listen: no recording yet for the " + sideWord(side) + " of card " + n;
+      label = "Audio coming soon for the " + sideWord(side) + " of card " + n;
       return '<button type="button" class="spot spot-listen spot-off" data-listen="' + n + '" data-side="' + side + '" aria-disabled="true" aria-label="' + esc(label) + '"></button>';
     }
     label = src.kind === "robin"
@@ -260,6 +260,7 @@
           faceHTML(c, "back", back) +
         '</div>' +
       '</div>' +
+      '<p class="audio-soon">Audio coming soon</p>' +
       '<p class="sr-only card-side-msg" aria-live="polite"></p>' +
     '</article>';
   }

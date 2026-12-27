@@ -194,3 +194,17 @@ body.viewer-open{overflow:hidden}
   .card::before{border-radius:16px 16px 0 0}
   .card-img{border-radius:0 0 16px 16px}
 }
+
+
+/* Placeholder until the real pronunciation recordings arrive. */
+.audio-soon {
+  margin: 8px 0 0 0;
+  padding: 8px 12px;
+  border: 2px solid #3A3A3A;
+  border-radius: 10px;
+  background: #111111;
+  color: #BBBBBB;
+  text-align: center;
+  font-size: 16px;
+  line-height: 1.4;
+}

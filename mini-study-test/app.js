@@ -810,6 +810,12 @@
     addMarked(p, card.kjbPhrase, fm.kjb);
     p.appendChild(textNode('” ' + card.kjbRef));
     parent.appendChild(p);
+    if (!big) {
+      p = document.createElement('p');
+      p.className = 'audio-soon';
+      p.appendChild(textNode('Audio coming soon'));
+      parent.appendChild(p);
+    }
   }
 
   function fillBack(parent, card) {
@@ -848,41 +854,12 @@
     inner.className = 'big-card';
     if (state.cardSide === 'back') { fillBack(inner, card); }
     else { fillFront(inner, card, true); }
-    btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'listen-btn';
-    btn.appendChild(textNode('Listen'));
-    note = document.createElement('p');
-    note.className = 'audio-note';
-    note.appendChild(textNode(''));
-    on(btn, 'click', function () { playCard(card, note); });
+    btn = document.createElement('p');
+    btn.className = 'audio-soon';
+    btn.setAttribute('aria-disabled', 'true');
+    btn.appendChild(textNode('Audio coming soon'));
     inner.appendChild(btn);
-    inner.appendChild(note);
     box.appendChild(inner);
-  }
-
-  function playCard(card, note) {
-    var audio;
-    var src;
-    if (!card.audio) {
-      note.firstChild.nodeValue = 'No recording for this card yet.';
-      return;
-    }
-    if (navigator.onLine === false) {
-      note.firstChild.nodeValue = 'Offline — turn Wi-Fi on to play this recording.';
-      return;
-    }
-    src = '../pronunciation-test/' + card.audio;
-    try {
-      audio = new Audio(src);
-      audio.onerror = function () {
-        note.firstChild.nodeValue = 'The recording could not be played. Turn Wi-Fi on and try again.';
-      };
-      audio.play();
-      note.firstChild.nodeValue = 'Playing…';
-    } catch (e) {
-      note.firstChild.nodeValue = 'The recording could not be played.';
-    }
   }
 
   function drawFilters() {

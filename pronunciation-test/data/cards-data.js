@@ -2193,7 +2193,11 @@ window.PRONUNCIATION_CARDS = {
           "ref": "Mark 5:25",
           "text": "And a certain woman, which had an issue of blood twelve years,"
         }
-      ]
+      ],
+      "recordings": {
+        "front": "audio/43-consonant-way-front.mp3",
+        "back": "audio/43-consonant-way-back.mp3"
+      }
     },
     {
       "number": 44,

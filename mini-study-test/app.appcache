@@ -1,5 +1,5 @@
 CACHE MANIFEST
-# Biblia Study v14 2026-12-27
+# Biblia Study v15 2026-12-27
 
 CACHE:
 index.html
@@ -11,20 +11,22 @@ fonts/OpenDyslexic-Bold.woff
 library.json
 sounds.json
 version.json
-audio/01-short-vowel-sit-front.mp3?v=14
-audio/01-short-vowel-sit-back.mp3?v=14
-audio/02-short-vowel-bed-front.mp3?v=14
-audio/02-short-vowel-bed-back.mp3?v=14
-audio/03-short-vowel-cat-front.mp3?v=14
-audio/03-short-vowel-cat-back.mp3?v=14
-audio/04-short-vowel-cup-front.mp3?v=14
-audio/04-short-vowel-cup-back.mp3?v=14
-audio/05-short-vowel-hot-front.mp3?v=14
-audio/05-short-vowel-hot-back.mp3?v=14
-audio/06-short-vowel-book-front.mp3?v=14
-audio/06-short-vowel-book-back.mp3?v=14
-audio/09-long-vowel-father-front.mp3?v=14
-audio/09-long-vowel-father-back.mp3?v=14
+audio/01-short-vowel-sit-front.mp3?v=15
+audio/01-short-vowel-sit-back.mp3?v=15
+audio/02-short-vowel-bed-front.mp3?v=15
+audio/02-short-vowel-bed-back.mp3?v=15
+audio/03-short-vowel-cat-front.mp3?v=15
+audio/03-short-vowel-cat-back.mp3?v=15
+audio/04-short-vowel-cup-front.mp3?v=15
+audio/04-short-vowel-cup-back.mp3?v=15
+audio/05-short-vowel-hot-front.mp3?v=15
+audio/05-short-vowel-hot-back.mp3?v=15
+audio/06-short-vowel-book-front.mp3?v=15
+audio/06-short-vowel-book-back.mp3?v=15
+audio/07-short-vowel-about-front.mp3?v=15
+audio/07-short-vowel-about-back.mp3?v=15
+audio/09-long-vowel-father-front.mp3?v=15
+audio/09-long-vowel-father-back.mp3?v=15
 
 NETWORK:
 *

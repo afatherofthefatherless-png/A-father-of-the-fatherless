@@ -355,7 +355,11 @@
           "text": "Bind them upon thy fingers, write them upon the table of thine heart."
         }
       ],
-      "note": "Note on -le (people, horrible, table): English kept the Old French spelling with the \"e\" after the \"l\", even though we say the schwa sound before the \"l\" (-uhl)."
+      "note": "Note on -le (people, horrible, table): English kept the Old French spelling with the \"e\" after the \"l\", even though we say the schwa sound before the \"l\" (-uhl).",
+      "recordings": {
+        "front": "audio/07-short-vowel-about-front.mp3",
+        "back": "audio/07-short-vowel-about-back.mp3"
+      }
     },
     {
       "number": 8,

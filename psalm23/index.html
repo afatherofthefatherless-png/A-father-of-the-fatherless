@@ -71,6 +71,23 @@ body.mode-type .line .w { cursor: text; }
 #saveStatus:empty { display: none; }
 .save-link { display: block; margin: 0 0 12px; color: #f5f0e6; font-size: 22px; }
 #saveFallback img { display: block; width: 100%; height: auto; margin: 0 0 12px; }
+/* beat bar controls and the two ends of the repeating loop */
+.beat-controls { position: -webkit-sticky; position: sticky; left: 18px; width: calc(100vw - 36px); box-sizing: border-box; display: flex; align-items: center; gap: 8px; margin: 0 0 12px; }
+.beat-controls button { font-family: "OpenDyslexic", sans-serif; font-size: 16px; font-weight: 700; line-height: 1; color: #0d0d0d; background: #ffe81f; border: 2px solid #ffe81f; border-radius: 10px; height: 46px; min-width: 46px; box-sizing: border-box; padding: 0 12px; margin: 0; cursor: pointer; -webkit-tap-highlight-color: rgba(255,255,255,0.2); }
+.beat-controls .beat-step { padding: 0; width: 46px; font-size: 23px; }
+.beat-controls #fitLoop { background: #121212; color: #f5f0e6; border-color: #77736a; white-space: nowrap; }
+.beat-controls button[disabled] { opacity: 0.4; cursor: default; }
+.beat-controls button:focus-visible, .beat-controls input:focus-visible { outline: 3px solid #f5f0e6; outline-offset: 2px; }
+.beat-controls input[type=range] { -webkit-appearance: none; appearance: none; flex: 0 1 260px; width: 260px; min-width: 80px; height: 46px; margin: 0; padding: 0; background: transparent; cursor: pointer; touch-action: pan-y; }
+.beat-controls input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: #77736a; }
+.beat-controls input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 24px; height: 24px; margin-top: -9px; border-radius: 50%; background: #ffe81f; border: 2px solid #0d0d0d; box-sizing: border-box; }
+.beat-controls input[type=range]::-moz-range-track { height: 6px; border-radius: 3px; background: #77736a; }
+.beat-controls input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: #ffe81f; border: 2px solid #0d0d0d; }
+.grid { touch-action: pan-x pan-y; }
+.loop-frame { position: absolute; box-sizing: border-box; border: 1px solid rgba(190, 169, 91, 0.65); border-radius: 10px; background: rgba(255, 232, 31, 0.055); pointer-events: none; }
+.loop-note { position: absolute; text-align: center; white-space: nowrap; color: #bdb7aa; font-size: 12px; line-height: 18px; pointer-events: none; }
+.loop-note.outer { color: #cbbd83; }
+.guide { left: calc(var(--beat-gutter) + var(--beat) * var(--beat-step) - var(--guide-width) / 2); }
 </style>
 </head>
 <body class="mode-move">
@@ -106,6 +123,12 @@ body.mode-type .line .w { cursor: text; }
     </form>
   </div>
   <p id="passageMessage" role="status" aria-live="polite"></p>
+  <div class="beat-controls" role="group" aria-label="Stretch or compress the beat bar">
+    <button type="button" class="beat-step" id="beatOut" aria-label="Compress beat bar">−</button>
+    <input type="range" id="beatSlider" min="0" max="1000" step="1" value="500" aria-label="Stretch or compress beat spacing">
+    <button type="button" class="beat-step" id="beatIn" aria-label="Stretch beat bar">+</button>
+    <button type="button" id="fitLoop">Fit loop</button>
+  </div>
   <div class="scroller" id="scroller"><div class="canvas" id="canvas"></div></div>
   <div class="foot">
     <p>We check our sources and share our work. Spot a mistake? Tell us, and we will check it with you.</p>
@@ -206,9 +229,9 @@ body.mode-type .line .w { cursor: text; }
   var GUTTER = 78;         /* px before beat 0 at zoom 1 */
   var GAP = 12;            /* px gap between words at zoom 1; default layout */
   var THIN_GAP = 0.15 * BASE_FONT / BASE_STEP; /* 0.15 em, in beats, at every zoom */
-  var MIN_ZOOM = 0.08;
-  var MAX_ZOOM = 2.2;
-  var MIN_BARS = 6;        /* lead-in + 4 + trailing */
+  var MIN_ZOOM = 0.04;
+  var MAX_ZOOM = 3;
+  var MIN_BARS = 9;        /* lead-in 4, two loops of 1 2 3 4 */
 
   /* working copy: internal words use .text */
   function fromData(data) {
@@ -358,7 +381,13 @@ body.mode-type .line .w { cursor: text; }
   }
   function settleAll() {
     if (edited) return;
+    /* Settle the original text at one reference size, independent of screen width. */
+    var current = zoom;
+    zoom = 1;
+    measureAll();
     for (var i = 0; i < lines.length; i++) lines[i].words = settle(lines[i].words);
+    zoom = current;
+    measureAll();
   }
 
   /* Drawn edges in beat units, using the weight the word is actually drawn in. */
@@ -431,18 +460,35 @@ body.mode-type .line .w { cursor: text; }
       }
     }
     var contentBar = Math.max(0, Math.ceil((max + 0.001) / 3) - 1);
-    return Math.max(MIN_BARS, contentBar + 2);
+    /* The returning bar already holds the end of the loop.
+       Longer passages add only the bars needed to show their words. */
+    return Math.max(MIN_BARS, contentBar + 1);
   }
   function barNumber(barIndex) { return ((barIndex + 3) % 4) + 1; }
 
   /* ---------- drawing ---------- */
-  function el(tag, cls) { var e = document.createElement(tag); if (cls) e.className = cls; return e; }
+  var reusing = false, reuseNodes = [], reuseAt = 0;
+  function el(tag, cls) {
+    if (reusing) {
+      var old = reuseNodes[reuseAt++];
+      var next = cls || "";
+      if (old.className !== next && old.className !== next + " drag") old.className = next;
+      return old;
+    }
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    return e;
+  }
+  function put(parent, child) { if (!reusing) parent.appendChild(child); }
+  function putText(parent, text) { put(parent, document.createTextNode(text)); }
   function px(v) { return (Math.round(v * 100) / 100) + "px"; }
 
   function viewWidth() { return document.documentElement.clientWidth || window.innerWidth; }
+  var fittedWidth = 0;
   function fitZoom() {
     var avail = scroller.clientWidth;
     if (!avail) return;
+    fittedWidth = avail;
     zoom = 1;
     measureAll();
     var bars = barCount();
@@ -499,6 +545,13 @@ body.mode-type .line .w { cursor: text; }
     syncList(oldParent, oldList, newList, null);
   }
   function render() {
+    if (pendingZoom) {
+      var queued = pendingZoom;
+      pendingZoom = null;
+      if (zoomFrame) cancelAnimationFrame(zoomFrame);
+      zoomFrame = 0;
+      setZoom(queued.z, queued.anchor);
+    }
     rendering = true;
     try {
       if (drag && canvas.firstChild) {
@@ -507,6 +560,8 @@ body.mode-type .line .w { cursor: text; }
         renderInner();
         renderRoot = canvas;
         canvas.style.width = temp.style.width;
+        canvas.style.setProperty("--beat-step", temp.style.getPropertyValue("--beat-step"));
+        canvas.style.setProperty("--beat-gutter", temp.style.getPropertyValue("--beat-gutter"));
         var held = null;
         var tempRow = temp.getElementsByClassName("line")[drag.li];
         if (tempRow) held = tempRow.querySelector('.w[data-word="' + drag.wi + '"]');
@@ -519,74 +574,112 @@ body.mode-type .line .w { cursor: text; }
         renderInner();
       }
     } finally { renderRoot = canvas; rendering = false; }
+    /* A vertical scrollbar can change the available width after the first drawing. */
+    if (!zoomTouched && !drag && fittedWidth && scroller.clientWidth && scroller.clientWidth !== fittedWidth) {
+      fitZoom();
+      measureAll();
+      renderZoom();
+    }
   }
   function renderInner() {
-    measureAll();
+    if (!reusing) measureAll();
     var z = zoom, st = step(), fs = fontSize();
     var bars = barCount(), beats = bars * 3, k;
     var contentWidth = beatX(beats - 1) + st * 0.9;
     contentWidth = Math.max(contentWidth, scroller.clientWidth);
-    renderRoot.innerHTML = "";
+    if (!reusing) renderRoot.innerHTML = "";
+    renderRoot.style.setProperty("--beat-step", String(st) + "px");
+    renderRoot.style.setProperty("--beat-gutter", String(gutter()) + "px");
     renderRoot.style.width = px(contentWidth);
 
-    /* grid */
+    /* grid: keep the ruler readable when all nine bars fit on a smaller screen */
     var grid = el("div", "grid");
-    grid.style.height = px(250 * z);
+    var rz = Math.max(z, 0.4);
+    var captionTop = 188 * rz + Math.max(16, 36 * rz) + 3;
+    var rulerHeight = captionTop + 24;
+    grid.style.height = px(rulerHeight);
+    for (var endBar = 0; endBar < 2; endBar++) {
+      var framed = endBar === 0 ? 0 : MIN_BARS - 1;
+      var frame = el("div", "loop-frame");
+      frame.style.left = px(beatX(framed * 3) - st * 0.45);
+      frame.style.width = px(st * 2.9);
+      frame.style.top = "0";
+      frame.style.height = px(rulerHeight - 5);
+      put(grid, frame);
+    }
     var lane = el("div", "lane");
     lane.style.left = px(beatX(0) - st * 0.45);
     lane.style.width = px(beatX(beats - 1) - beatX(0) + st * 0.9);
-    lane.style.top = px(108 * z);
-    lane.style.height = px(Math.max(2, 6 * z));
-    grid.appendChild(lane);
+    lane.style.top = px(108 * rz);
+    lane.style.height = px(Math.max(2, 6 * rz));
+    put(grid, lane);
     for (k = 0; k < beats; k++) {
       var x = beatX(k), one = (k % 3 === 0), stem = el("div", "stem"), ball = el("div", "ball"), cnt = el("div", "count");
       if (one) {
-        var sw = Math.max(3, 12 * z);
+        var sw = Math.max(3, 12 * rz);
         stem.style.left = px(x - sw / 2); stem.style.width = px(sw);
-        stem.style.top = px(8 * z); stem.style.height = px(168 * z);
+        stem.style.top = px(8 * rz); stem.style.height = px(168 * rz);
         stem.style.background = "#ffe81f"; stem.style.borderRadius = px(sw / 2);
-        var bs = Math.max(16, 80 * z);
-        ball.className = "ball one";
-        ball.style.left = px(x - bs / 2); ball.style.top = px(110 * z - bs / 2);
+        var bs = Math.min(Math.max(24, 80 * z), Math.max(8, st * 0.92));
+        if (ball.className !== "ball one") ball.className = "ball one";
+        ball.style.left = px(x - bs / 2); ball.style.top = px(110 * rz - bs / 2);
         ball.style.width = px(bs); ball.style.height = px(bs);
         ball.style.lineHeight = px(bs);
-        ball.style.fontSize = px(Math.max(11, 42 * z));
-        ball.appendChild(document.createTextNode(String(barNumber(Math.floor(k / 3)))));
+        ball.style.fontSize = px(Math.max(8, Math.min(bs * 0.62, Math.max(15, 42 * z))));
+        putText(ball, String(barNumber(Math.floor(k / 3))));
       } else {
-        var sw2 = Math.max(1.5, 5 * z);
+        var sw2 = Math.max(1.5, 5 * rz);
         stem.style.left = px(x - sw2 / 2); stem.style.width = px(sw2);
-        stem.style.top = px(36 * z); stem.style.height = px(118 * z);
+        stem.style.top = px(36 * rz); stem.style.height = px(118 * rz);
         stem.style.background = "#f5f0e6"; stem.style.borderRadius = px(sw2 / 2);
-        var bs2 = Math.max(6, 26 * z);
-        ball.className = "ball beat";
-        ball.style.left = px(x - bs2 / 2); ball.style.top = px(110 * z - bs2 / 2);
+        var bs2 = Math.min(Math.max(7, 26 * z), Math.max(3, st * 0.4));
+        if (ball.className !== "ball beat") ball.className = "ball beat";
+        ball.style.left = px(x - bs2 / 2); ball.style.top = px(110 * rz - bs2 / 2);
         ball.style.width = px(bs2); ball.style.height = px(bs2);
       }
-      grid.appendChild(stem);
-      grid.appendChild(ball);
-      cnt.style.left = px(x - 30 * z); cnt.style.width = px(60 * z);
-      cnt.style.top = px(188 * z);
-      cnt.style.fontSize = px(Math.max(9, (one ? 36 : 30) * z));
+      put(grid, stem);
+      put(grid, ball);
+      var countWidth = Math.min(60 * rz, st);
+      cnt.style.left = px(x - countWidth / 2); cnt.style.width = px(countWidth);
+      cnt.style.top = px(188 * rz);
+      cnt.style.fontSize = px(Math.min(Math.max(one ? 15 : 13, (one ? 36 : 30) * z), Math.max(7, st * 0.65)));
       cnt.style.color = one ? "#ffe81f" : "#f5f0e6";
-      cnt.appendChild(document.createTextNode(String((k % 3) + 1)));
-      grid.appendChild(cnt);
+      putText(cnt, String((k % 3) + 1));
+      put(grid, cnt);
     }
-    renderRoot.appendChild(grid);
+    var notes = [
+      [0, 1, "« lead-in", true],
+      [1, 4, "loop 1", false],
+      [5, 3, "loop 2", false],
+      [8, 1, "back to »", true]
+    ];
+    for (var ni = 0; ni < notes.length; ni++) {
+      var note = notes[ni];
+      var noteEl = el("div", note[3] ? "loop-note outer" : "loop-note");
+      noteEl.setAttribute("aria-hidden", "true");
+      noteEl.style.left = px(beatX(note[0] * 3) - st * 0.45);
+      noteEl.style.width = px(st * (note[1] * 3 - 0.1));
+      noteEl.style.top = px(captionTop);
+      noteEl.style.fontSize = px(Math.min(12, Math.max(8, st * (note[3] ? 0.36 : 0.5))));
+      putText(noteEl, note[2]);
+      put(grid, noteEl);
+    }
+    put(renderRoot, grid);
 
     /* verse box */
     var box = el("div", "box");
     for (k = 0; k < beats; k++) {
       var g1 = (k % 3 === 0), gw = g1 ? Math.max(1.5, 4 * z) : Math.max(1, 2 * z);
       var gd = el("div", "guide");
-      gd.style.left = px(beatX(k) - gw / 2); gd.style.width = px(gw);
+      gd.style.setProperty("--beat", String(k)); gd.style.setProperty("--guide-width", px(gw)); gd.style.width = px(gw);
       gd.style.background = g1 ? "#4e4616" : "#2c2c2a";
-      box.appendChild(gd);
+      put(box, gd);
     }
     var lab = el("div", "boxlabel");
     lab.style.fontSize = px(Math.max(14, 28 * z));
     lab.style.padding = px(16 * z) + " 0 " + px(8 * z) + " " + px(16 * z);
-    lab.appendChild(document.createTextNode(passage.title));
-    box.appendChild(lab);
+    putText(lab, passage.title);
+    put(box, lab);
 
     var rowH = Math.max(fs * 2.15, 44);
     for (var li = 0; li < lines.length; li++) {
@@ -602,8 +695,8 @@ body.mode-type .line .w { cursor: text; }
       num.style.left = px(16 * z);
       num.style.top = px(rowH * 0.28);
       num.style.fontSize = px(Math.max(12, Math.max(22, fs * 0.62)));
-      num.appendChild(document.createTextNode(lines[li].num));
-      row.appendChild(num);
+      putText(num, lines[li].num);
+      put(row, num);
       var shown = edited ? noOverlap(lines[li].words) : lines[li].words;
       for (var wi = 0; wi < shown.length; wi++) {
         var w = shown[wi];
@@ -627,19 +720,87 @@ body.mode-type .line .w { cursor: text; }
           sp.style.setProperty("--hit-left", (-hitL) + "px");
           sp.style.setProperty("--hit-right", (-hitR) + "px");
         }
-        sp.appendChild(document.createTextNode(w.text));
-        if (wi > 0) row.appendChild(document.createTextNode(" "));
-        row.appendChild(sp);
+        putText(sp, w.text);
+        if (wi > 0) putText(row, " ");
+        put(row, sp);
       }
-      box.appendChild(row);
+      put(box, row);
     }
     var pad = el("div");
     pad.style.height = px(Math.max(16, 24 * z));
-    box.appendChild(pad);
-    renderRoot.appendChild(box);
+    put(box, pad);
+    put(renderRoot, box);
 
-    document.getElementById("zoomOut").disabled = zoom <= MIN_ZOOM + 1e-9;
-    document.getElementById("zoomIn").disabled = zoom >= MAX_ZOOM - 1e-9;
+    if (renderRoot === canvas) showZoom();
+  }
+
+  var beatSlider = document.getElementById("beatSlider");
+  function sliderZoom(value) {
+    return MIN_ZOOM * Math.pow(MAX_ZOOM / MIN_ZOOM, value / 1000);
+  }
+  function showZoom() {
+    var out = zoom <= MIN_ZOOM + 1e-9, into = zoom >= MAX_ZOOM - 1e-9;
+    document.getElementById("zoomOut").disabled = out;
+    document.getElementById("zoomIn").disabled = into;
+    document.getElementById("beatOut").disabled = out;
+    document.getElementById("beatIn").disabled = into;
+    var value = String(Math.round(1000 * Math.log(zoom / MIN_ZOOM) / Math.log(MAX_ZOOM / MIN_ZOOM)));
+    if (beatSlider.value !== value) beatSlider.value = value;
+    beatSlider.setAttribute("aria-valuetext", Math.round(step()) + " pixels per beat");
+  }
+
+  /* Update the existing ruler, guides and words in place. */
+  function renderZoom() {
+    if (!canvas.firstChild) { render(); return; }
+    measureAll();
+    var beats = barCount() * 3;
+    var nodes = canvas.querySelectorAll("*");
+    var expected = 2 + 2 + 1 + beats * 3 + 4 + beats + 1 + 1;
+    for (var i = 0; i < lines.length; i++) expected += 2 + lines[i].words.length;
+    var same = nodes.length === expected &&
+      canvas.getElementsByClassName("guide").length === beats &&
+      canvas.getElementsByClassName("line").length === lines.length;
+    if (same) {
+      var rows = canvas.getElementsByClassName("line");
+      for (i = 0; i < lines.length; i++) {
+        var words = rows[i].querySelectorAll(".w");
+        if (words.length !== lines[i].words.length) { same = false; break; }
+        for (var j = 0; j < words.length; j++) {
+          if (words[j].textContent !== lines[i].words[j].text) { same = false; break; }
+        }
+        if (!same) break;
+      }
+    }
+    if (!same) { render(); return; }
+
+    /* Check the order before changing anything, in case typing changed the markup. */
+    var order = ["grid", "loop-frame", "loop-frame", "lane"];
+    for (i = 0; i < beats; i++) order.push("stem", "ball", "count");
+    order.push("loop-note", "loop-note", "loop-note", "loop-note", "box");
+    for (i = 0; i < beats; i++) order.push("guide");
+    order.push("boxlabel");
+    for (i = 0; i < lines.length; i++) {
+      order.push("line", "num");
+      for (j = 0; j < lines[i].words.length; j++) order.push("w");
+    }
+    order.push("");
+    for (i = 0; i < nodes.length; i++) {
+      if (nodes[i].className.split(" ")[0] !== order[i]) { render(); return; }
+    }
+
+    reusing = true;
+    reuseNodes = nodes;
+    reuseAt = 0;
+    rendering = true;
+    renderRoot = canvas;
+    try { renderInner(); }
+    finally {
+      reusing = false;
+      reuseNodes = [];
+      reuseAt = 0;
+      rendering = false;
+      renderRoot = canvas;
+    }
   }
 
   /* ===== 3. INTERACTION ===== */
@@ -1140,7 +1301,9 @@ body.mode-type .line .w { cursor: text; }
     if (!drag) return;
     if (drag.pointerType === "touch" && e.pointerType === "touch" && e.isPrimary === false) {
       cancelDrag();
-      render();
+      /* Keep the touched elements so the browser continues the pinch. */
+      measureAll();
+      renderZoom();
       return;
     }
     endDrag();
@@ -1270,24 +1433,71 @@ body.mode-type .line .w { cursor: text; }
   /* ---------- zoom ---------- */
   function pageX() { return window.pageXOffset || document.documentElement.scrollLeft || 0; }
   function pageY() { return window.pageYOffset || document.documentElement.scrollTop || 0; }
+  var zoomFrame = 0;
+  var pendingZoom = null;
+
+  function clampZoom(z) { return Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, z)); }
+
   function setZoom(z, anchorClientX) {
-    z = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, z));
+    z = clampZoom(z);
     if (Math.abs(z - zoom) < 1e-6) return;
     var rect = canvas.getBoundingClientRect();
+    var oldX = pageX(), oldY = pageY();
     var viewX = anchorClientX === undefined ? viewWidth() / 2 : anchorClientX;
     var ax = viewX - rect.left; /* px from the canvas left edge */
     var beatAtAnchor = (ax - gutter()) / step();
+    var available = scroller.clientWidth;
     zoom = z;
     zoomTouched = true;
-    render();
-    var rect2 = canvas.getBoundingClientRect();
-    var nowX = rect2.left + beatAtAnchor * step() + gutter();
-    window.scrollTo(pageX() + nowX - viewX, pageY());
+    renderZoom();
+    var content = beatX(barCount() * 3 - 1) + step() * 0.9;
+    var targetX = content <= available ? 0 : oldX + rect.left + beatAtAnchor * step() + gutter() - viewX;
+    targetX = Math.max(0, targetX);
+    if (Math.abs(targetX - oldX) > 0.01) window.scrollTo(targetX, oldY);
   }
-  document.getElementById("zoomOut").onclick = function () { setZoom(zoom / 1.25); };
-  document.getElementById("zoomIn").onclick = function () { setZoom(zoom * 1.25); };
 
-  /* two-finger pinch on the map stretches or squeezes the beat spacing */
+  /* Coalesce slider, button, wheel and pinch changes into one update per frame. */
+  function flushZoom() {
+    if (zoomFrame) { cancelAnimationFrame(zoomFrame); zoomFrame = 0; }
+    var p = pendingZoom;
+    pendingZoom = null;
+    if (p) setZoom(p.z, p.anchor);
+  }
+  function queueZoom(z, anchorClientX) {
+    pendingZoom = { z: clampZoom(z), anchor: anchorClientX };
+    if (!zoomFrame) {
+      zoomFrame = requestAnimationFrame(function () {
+        zoomFrame = 0;
+        flushZoom();
+      });
+    }
+}
+  function targetZoom() { return pendingZoom ? pendingZoom.z : zoom; }
+
+  document.getElementById("zoomOut").onclick = document.getElementById("beatOut").onclick = function () {
+    queueZoom(targetZoom() / 1.25);
+  };
+  document.getElementById("zoomIn").onclick = document.getElementById("beatIn").onclick = function () {
+    queueZoom(targetZoom() * 1.25);
+  };
+  beatSlider.addEventListener("input", function () {
+    /* Keep the left end of the loop in view when starting from the fitted map. */
+    if (!zoomTouched || pageX() === 0) queueZoom(sliderZoom(Number(beatSlider.value)), canvas.getBoundingClientRect().left);
+    else queueZoom(sliderZoom(Number(beatSlider.value)));
+  }, false);
+  document.getElementById("fitLoop").onclick = function () {
+    if (zoomFrame) cancelAnimationFrame(zoomFrame);
+    zoomFrame = 0;
+    pendingZoom = null;
+    endDrag();
+    fitZoom();
+    zoomTouched = false;
+    measureAll();
+    renderZoom();
+    window.scrollTo(0, pageY());
+  };
+
+  /* two-finger pinch on the ruler or the map stretches or squeezes the beat spacing */
   var pinch = null;
   function touchDist(t) {
     var dx = t[0].clientX - t[1].clientX, dy = t[0].clientY - t[1].clientY;
@@ -1296,32 +1506,39 @@ body.mode-type .line .w { cursor: text; }
   scroller.addEventListener("touchstart", function (e) {
     if (e.touches.length === 2) {
       pinching = true;
-      if (drag) { cancelDrag(); render(); }
-      pinch = { dist: touchDist(e.touches), zoom: zoom };
+      if (drag) { cancelDrag(); measureAll(); renderZoom(); }
+      pinch = { dist: touchDist(e.touches), zoom: targetZoom() };
       if (e.cancelable) e.preventDefault();
     }
-  }, false);
+  }, { passive: false });
   scroller.addEventListener("touchmove", function (e) {
     if (pinch && e.touches.length === 2) {
       if (e.cancelable) e.preventDefault();
       var d = touchDist(e.touches);
       if (pinch.dist > 0) {
         var mid = (e.touches[0].clientX + e.touches[1].clientX) / 2;
-        setZoom(pinch.zoom * (d / pinch.dist), mid);
+        queueZoom(pinch.zoom * (d / pinch.dist), mid);
       }
     }
-  }, false);
+  }, { passive: false });
+  /* Safari: keep a pinch on the map from also zooming the whole page. */
+  ["gesturestart", "gesturechange", "gestureend"].forEach(function (name) {
+    scroller.addEventListener(name, function (e) {
+      if (e.cancelable) e.preventDefault();
+    }, { passive: false });
+  });
   /* trackpad pinch (sent as ctrl+wheel) */
   scroller.addEventListener("wheel", function (e) {
     if (!e.ctrlKey) return;
     e.preventDefault();
-    setZoom(zoom * Math.exp(-e.deltaY * 0.01), e.clientX);
-  }, false);
+    queueZoom(targetZoom() * Math.exp(-e.deltaY * 0.01), e.clientX);
+  }, { passive: false });
 
   var resizeTimer = null;
   window.addEventListener("resize", function () {
     if (resizeTimer) clearTimeout(resizeTimer);
     resizeTimer = setTimeout(function () {
+      flushZoom();
       if (!zoomTouched) { fitZoom(); measureAll(); settleAll(); }
       render();
     }, 120);
@@ -1618,7 +1835,7 @@ body.mode-type .line .w { cursor: text; }
       ctx.fillText(passage.title, margin, margin + 82);
       ctx.translate(margin, header);
 
-      var nodes = root.querySelectorAll(".lane, .stem, .ball, .count, .box, .guide, .boxlabel, .num, .w");
+      var nodes = root.querySelectorAll(".loop-frame, .loop-note, .lane, .stem, .ball, .count, .box, .guide, .boxlabel, .num, .w");
       for (var i = 0; i < nodes.length; i++) {
         var n = nodes[i], r = n.getBoundingClientRect(), cs = window.getComputedStyle(n);
         var x = r.left - rr.left, y = r.top - rr.top;
@@ -1629,6 +1846,22 @@ body.mode-type .line .w { cursor: text; }
           ctx.strokeStyle = "#4e4c46";
           ctx.lineWidth = 3;
           ctx.strokeRect(x - 1.5, y - 1.5, r.width + 3, r.height + 3);
+          continue;
+        }
+        if (cls === "loop-frame") {
+          ctx.fillStyle = cs.backgroundColor;
+          ctx.strokeStyle = cs.borderTopColor;
+          ctx.lineWidth = 1;
+          roundedRect(ctx, x + 0.5, y + 0.5, r.width - 1, r.height - 1, 10);
+          ctx.fill();
+          ctx.stroke();
+          continue;
+        }
+        if (cls === "loop-note") {
+          ctx.font = cs.fontWeight + " " + cs.fontSize + ' "OpenDyslexic"';
+          ctx.fillStyle = cs.color;
+          ctx.textAlign = "center";
+          ctx.fillText(n.textContent, x + r.width / 2, y + r.height / 2);
           continue;
         }
         if (cls === "lane" || cls === "stem" || cls === "guide" || cls === "ball") {

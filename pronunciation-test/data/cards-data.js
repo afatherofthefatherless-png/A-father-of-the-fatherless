@@ -759,7 +759,11 @@ window.PRONUNCIATION_CARDS = {
           "ref": "1 Corinthians 8:11",
           "text": "And through thy knowledge shall the weak brother perish, for whom Christ died?"
         }
-      ]
+      ],
+      "recordings": {
+        "front": "audio/14-diphthong-light-front.mp3",
+        "back": "audio/14-diphthong-light-back.mp3"
+      }
     },
     {
       "number": 15,

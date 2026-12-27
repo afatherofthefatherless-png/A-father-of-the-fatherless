@@ -2164,7 +2164,11 @@ window.PRONUNCIATION_CARDS = {
           "ref": "Proverbs 7:3",
           "text": "Bind them upon thy fingers, write them upon the table of thine heart."
         }
-      ]
+      ],
+      "recordings": {
+        "front": "audio/42-consonant-red-front.mp3",
+        "back": "audio/42-consonant-red-back.mp3"
+      }
     },
     {
       "number": 43,

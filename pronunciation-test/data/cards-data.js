@@ -1803,7 +1803,11 @@ window.PRONUNCIATION_CARDS = {
           "ref": "Job 11:13",
           "text": "If thou prepare thine heart, and stretch out thine hands toward him;"
         }
-      ]
+      ],
+      "recordings": {
+        "front": "audio/35-consonant-church-front.mp3",
+        "back": "audio/35-consonant-church-back.mp3"
+      }
     },
     {
       "number": 36,

@@ -289,7 +289,8 @@ window.PRONUNCIATION_CARDS = {
           "ref": "Proverbs 7:3",
           "text": "Bind them upon thy fingers, write them upon the table of thine heart."
         }
-      ]
+      ],
+      "note": "Note on -le (people, horrible, table): English kept the Old French spelling with the \"e\" after the \"l\", even though we say the schwa sound before the \"l\" (-uhl)."
     },
     {
       "number": 8,

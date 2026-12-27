@@ -1954,7 +1954,11 @@ window.PRONUNCIATION_CARDS = {
           "ref": "Job 21:32",
           "text": "Yet shall he be brought to the grave, and shall remain in the tomb."
         }
-      ]
+      ],
+      "recordings": {
+        "front": "audio/38-consonant-man-front.mp3",
+        "back": "audio/38-consonant-man-back.mp3"
+      }
     },
     {
       "number": 39,

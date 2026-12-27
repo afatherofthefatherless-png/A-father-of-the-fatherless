@@ -1160,7 +1160,11 @@ window.PRONUNCIATION_CARDS = {
           "ref": "2 Corinthians 11:8",
           "text": "I robbed other churches, taking wages of them, to do you service."
         }
-      ]
+      ],
+      "recordings": {
+        "front": "audio/22-consonant-bed-front.mp3",
+        "back": "audio/22-consonant-bed-back.mp3"
+      }
     },
     {
       "number": 23,

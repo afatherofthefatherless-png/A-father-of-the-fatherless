@@ -1403,7 +1403,8 @@ window.PRONUNCIATION_CARDS = {
           "ref": "1 Timothy 3:9",
           "text": "Holding the mystery of the faith in a pure conscience."
         }
-      ]
+      ],
+      "note": "Note on \"the\": \"the\" uses the buzzing \"th\" sound — see Card 30."
     },
     {
       "number": 30,

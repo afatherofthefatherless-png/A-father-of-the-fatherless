@@ -822,7 +822,11 @@
       v = card.backVerses[i];
       p = document.createElement('p');
       p.className = 'sound-top';
-      p.appendChild(textNode(v.ref));
+      if (v.refMarks && v.refMarks.length) {
+        addMarked(p, v.ref, v.refMarks);
+      } else {
+        p.appendChild(textNode(v.ref));
+      }
       parent.appendChild(p);
       p = document.createElement('p');
       p.className = 'sound-line';

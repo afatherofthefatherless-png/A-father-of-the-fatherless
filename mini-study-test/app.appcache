@@ -1,0 +1,16 @@
+CACHE MANIFEST
+# Biblia Study v1 2026-12-27
+
+CACHE:
+index.html
+style.css
+app.js
+apple-touch-icon-76x76.png
+fonts/OpenDyslexic-Regular.woff
+fonts/OpenDyslexic-Bold.woff
+library.json
+sounds.json
+version.json
+
+NETWORK:
+*

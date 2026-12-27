@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en-GB" manifest="app.appcache">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Biblia Study">
+<meta name="format-detection" content="telephone=no">
+<title>Biblia Study | King James Bible</title>
+<link rel="apple-touch-icon" href="apple-touch-icon-76x76.png">
+<link rel="icon" href="apple-touch-icon-76x76.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="tabs" class="tabs">
+  <button type="button" id="tabBible" class="tab current">Bible</button>
+  <button type="button" id="tabLibrary" class="tab">Library</button>
+  <button type="button" id="tabSounds" class="tab">Sounds</button>
+  <button type="button" id="tabUpdate" class="tab tab-update">Update</button>
+</div>
+
+<div id="panelBible" class="panel">
+  <div class="toolbar">
+    <button type="button" id="bookBtn" class="tool tool-book">01 Genesis</button>
+    <button type="button" id="chapterBtn" class="tool tool-chapter">Chapter 1</button>
+    <button type="button" id="smaller" class="tool tool-size" aria-label="Smaller text">A&#8722;</button>
+    <button type="button" id="bigger" class="tool tool-size" aria-label="Larger text">A+</button>
+  </div>
+  <div id="bibleReading" class="reading">
+    <div class="nav">
+      <button type="button" id="prevTop" class="nav-btn">&#8249; Previous</button>
+      <button type="button" id="nextTop" class="nav-btn nav-next">Next &#8250;</button>
+    </div>
+    <p id="bibleStatus" class="status">Loading&#8230;</p>
+    <div id="verses"></div>
+    <div class="nav">
+      <button type="button" id="prevBottom" class="nav-btn">&#8249; Previous</button>
+      <button type="button" id="nextBottom" class="nav-btn nav-next">Next &#8250;</button>
+    </div>
+    <p class="footer-note">King James Bible</p>
+  </div>
+</div>
+
+<div id="panelLibrary" class="panel" style="display:none">
+  <div id="libraryList" class="reading"></div>
+  <div id="libraryBook" class="reading" style="display:none"></div>
+</div>
+
+<div id="panelSounds" class="panel" style="display:none">
+  <div class="toolbar sounds-tools">
+    <label class="search-label" for="soundSearch">Search</label>
+    <input id="soundSearch" class="search" type="search" autocomplete="off" spellcheck="false">
+    <button type="button" id="soundClear" class="tool tool-clear">Clear</button>
+  </div>
+  <div id="soundFilters" class="filters"></div>
+  <div class="reading">
+    <p id="soundStatus" class="status"></p>
+    <div id="soundGrid"></div>
+  </div>
+</div>
+
+<div id="panelUpdate" class="panel" style="display:none">
+  <div class="reading">
+    <h1 class="chapter-title">Updates</h1>
+    <p id="versionLine" class="update-line">Content version: checking&#8230;</p>
+    <p id="cacheLine" class="update-line">Saved on this iPad: checking&#8230;</p>
+    <p><button type="button" id="checkUpdates" class="tool tool-check">Check for updates</button></p>
+    <p id="updateStatus" class="update-status" role="status">Turn Wi-Fi on, then tap Check for updates.</p>
+    <p class="footer-note">New books, cards, and edits arrive over Wi-Fi. After that you can turn Wi-Fi off and keep reading.</p>
+  </div>
+</div>
+
+<div class="site-footer">
+  <p>We check our sources and share our work. Spot a mistake? Tell us, and we will check it with you.</p>
+  <p>All glory to God the Most High, our Lord and Saviour Jesus Christ.</p>
+</div>
+
+<div id="booksOverlay" class="overlay">
+  <div class="overlay-bar">
+    <span class="overlay-title">Choose a book</span>
+    <button type="button" id="booksClose" class="tool overlay-close">Close</button>
+  </div>
+  <div id="bookList" class="book-list"></div>
+</div>
+
+<div id="chaptersOverlay" class="overlay">
+  <div class="overlay-bar">
+    <button type="button" id="chaptersBack" class="tool overlay-back">&#8249; Books</button>
+    <span id="chaptersTitle" class="overlay-title">01 Genesis</span>
+    <button type="button" id="chaptersClose" class="tool overlay-close">Close</button>
+  </div>
+  <div id="chapterGrid" class="chapter-grid"></div>
+</div>
+
+<div id="cardOverlay" class="overlay">
+  <div class="overlay-bar">
+    <button type="button" id="cardFlip" class="tool overlay-back">Flip</button>
+    <span id="cardOverlayTitle" class="overlay-title">Card</span>
+    <button type="button" id="cardClose" class="tool overlay-close">Close</button>
+  </div>
+  <div id="cardBig" class="card-big"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

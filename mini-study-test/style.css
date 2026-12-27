@@ -1,0 +1,345 @@
+/* Biblia Study for iOS 9.3.5 Safari. Plain blocks and inline-block only. */
+@font-face {
+  font-family: 'OpenDyslexic';
+  src: url('fonts/OpenDyslexic-Regular.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'OpenDyslexic';
+  src: url('fonts/OpenDyslexic-Bold.woff') format('woff');
+  font-weight: bold;
+  font-style: normal;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #000000;
+  color: #FFFFFF;
+  font-family: 'OpenDyslexic', sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+body { font-size: 20px; }
+
+button, input {
+  font-family: 'OpenDyslexic', sans-serif;
+  -webkit-appearance: none;
+  appearance: none;
+}
+button {
+  border: 2px solid #3A3A3A;
+  border-radius: 10px;
+  background: #111111;
+  color: #FFFFFF;
+  cursor: pointer;
+  margin: 0;
+  padding: 0 10px;
+  -webkit-tap-highlight-color: rgba(242, 193, 78, 0.35);
+}
+button[disabled] {
+  color: #5A5A5A;
+  border-color: #242424;
+}
+
+.tabs {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 12;
+  background: #000000;
+  border-bottom: 2px solid #2A2A2A;
+  padding: 6px 6px;
+  text-align: center;
+  white-space: nowrap;
+}
+.tab {
+  display: inline-block;
+  vertical-align: middle;
+  height: 46px;
+  line-height: 42px;
+  font-size: 18px;
+  margin: 0 3px;
+  min-width: 18%;
+  padding: 0 8px;
+}
+.tab-update { min-width: 16%; }
+.tab.current {
+  border-color: #F2C14E;
+  color: #F2C14E;
+}
+
+.panel { padding-top: 62px; }
+
+.toolbar {
+  background: #000000;
+  border-bottom: 2px solid #2A2A2A;
+  padding: 6px;
+  text-align: center;
+  white-space: nowrap;
+}
+.tool {
+  display: inline-block;
+  vertical-align: middle;
+  height: 46px;
+  line-height: 42px;
+  font-size: 18px;
+  margin: 0 3px;
+}
+.tool-book { width: 38%; }
+.tool-chapter { width: 26%; }
+.tool-size { width: 12%; font-size: 20px; font-weight: bold; }
+.tool-clear { min-width: 72px; }
+.tool-check { min-width: 180px; padding: 0 16px; }
+
+.search-label {
+  display: inline-block;
+  vertical-align: middle;
+  color: #BBBBBB;
+  font-size: 16px;
+  margin-right: 6px;
+}
+.search {
+  display: inline-block;
+  vertical-align: middle;
+  height: 42px;
+  width: 46%;
+  font-size: 18px;
+  color: #FFFFFF;
+  background: #111111;
+  border: 2px solid #3A3A3A;
+  border-radius: 10px;
+  padding: 0 10px;
+}
+
+.filters {
+  padding: 8px 6px 2px 6px;
+  text-align: center;
+}
+.filter {
+  display: inline-block;
+  height: 44px;
+  line-height: 40px;
+  margin: 3px;
+  font-size: 16px;
+  padding: 0 10px;
+}
+.filter.current {
+  border-color: #F2C14E;
+  color: #F2C14E;
+}
+
+.reading {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 12px 16px 24px 16px;
+  font-size: 24px;
+  line-height: 1.7;
+}
+.chapter-title {
+  font-size: 1.2em;
+  font-weight: bold;
+  text-align: center;
+  margin: 12px 0 16px 0;
+  color: #FFFFFF;
+}
+.status { text-align: center; color: #BBBBBB; }
+.verse {
+  margin: 0 0 0.7em 0;
+  padding-left: 2.3em;
+  position: relative;
+}
+.verse-number {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2em;
+  text-align: right;
+  color: #FACC15;
+  font-weight: bold;
+  font-size: 0.8em;
+  line-height: 2.2;
+}
+.red { color: #FF3333; }
+.psalm-title {
+  margin: 0.4em 0 0.9em 0;
+  padding-left: 2.3em;
+  font-style: italic;
+  color: #BBBBBB;
+}
+
+.nav { margin: 12px 0; overflow: hidden; }
+.nav-btn {
+  display: inline-block;
+  height: 46px;
+  line-height: 42px;
+  min-width: 42%;
+  font-size: 18px;
+  padding: 0 12px;
+  float: left;
+}
+.nav-next { float: right; }
+
+.footer-note, .site-footer {
+  clear: both;
+  text-align: center;
+  color: #BBBBBB;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.site-footer {
+  padding: 8px 14px 28px 14px;
+}
+.site-footer p { margin: 6px 0; }
+
+.library-card, .sound-card {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: #111111;
+  border: 2px solid #3A3A3A;
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin: 0 0 12px 0;
+  color: #FFFFFF;
+}
+.library-card { min-height: 48px; }
+.shelf-title {
+  color: #F2C14E;
+  font-size: 22px;
+  margin: 8px 0 12px 0;
+}
+.blurb { color: #BBBBBB; font-size: 18px; margin: 6px 0 0 0; }
+.back-list {
+  display: inline-block;
+  height: 46px;
+  line-height: 42px;
+  margin: 0 0 12px 0;
+}
+.lib-h2 { color: #F2C14E; font-size: 1.05em; margin: 1.1em 0 0.4em 0; }
+.lib-h3 { color: #FFFFFF; font-size: 1em; margin: 0.9em 0 0.3em 0; }
+.lib-p { margin: 0 0 0.7em 0; }
+.lib-li { margin: 0 0 0.55em 1.2em; }
+
+.sound-card { font-size: 20px; line-height: 1.45; }
+.sound-top { color: #BBBBBB; font-size: 16px; margin: 0 0 6px 0; }
+.sound-cue { font-size: 26px; margin: 0 0 6px 0; }
+.sound-line { margin: 4px 0; }
+.hl {
+  color: #F2C14E;
+  font-weight: bold;
+  text-decoration: underline;
+  text-decoration-color: #F2C14E;
+  border-bottom: 3px solid #F2C14E;
+}
+.side-label { color: #F2C14E; font-size: 16px; }
+
+.card-big {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 16px;
+}
+.big-card {
+  background: #111111;
+  border: 2px solid #3A3A3A;
+  border-radius: 12px;
+  padding: 16px;
+  font-size: 28px;
+  line-height: 1.55;
+}
+.listen-btn {
+  display: inline-block;
+  height: 46px;
+  line-height: 42px;
+  margin-top: 12px;
+  min-width: 120px;
+}
+.audio-note { color: #BBBBBB; font-size: 18px; }
+
+.update-line { font-size: 20px; }
+.update-status {
+  background: #111111;
+  border: 2px solid #3A3A3A;
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 20px;
+}
+
+.overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  background: #000000;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+.overlay-bar {
+  position: relative;
+  background: #000000;
+  border-bottom: 2px solid #2A2A2A;
+  padding: 8px;
+  text-align: center;
+  min-height: 46px;
+}
+.overlay-title {
+  display: inline-block;
+  line-height: 46px;
+  font-size: 20px;
+  font-weight: bold;
+}
+.overlay-close { position: absolute; right: 8px; top: 8px; min-width: 78px; }
+.overlay-back { position: absolute; left: 8px; top: 8px; min-width: 78px; }
+
+.book-list { padding: 8px 8px 40px 8px; text-align: center; }
+.group-title {
+  font-size: 22px;
+  color: #FACC15;
+  margin: 18px 0 8px 0;
+}
+.book-cols { text-align: left; max-width: 740px; margin: 0 auto; }
+.book-col {
+  display: inline-block;
+  vertical-align: top;
+  width: 48%;
+  margin: 0 1%;
+}
+.book-choice {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin: 0 0 8px 0;
+  padding: 8px 14px;
+  font-size: 20px;
+  text-align: left;
+}
+.book-num {
+  display: inline-block;
+  min-width: 34px;
+  margin-right: 10px;
+  color: #FACC15;
+  font-weight: bold;
+}
+.chapter-grid { padding: 12px 8px 40px 8px; text-align: center; }
+.chapter-choice {
+  display: inline-block;
+  width: 58px;
+  height: 58px;
+  line-height: 54px;
+  margin: 5px;
+  font-size: 20px;
+  padding: 0;
+  vertical-align: middle;
+}
+.current-choice { border-color: #FACC15; color: #FACC15; }
+
+@media (max-width: 600px) {
+  .tab { min-width: 0; font-size: 16px; padding: 0 6px; }
+  .tool-book { width: 34%; }
+  .book-col { display: block; width: 100%; margin: 0; }
+}

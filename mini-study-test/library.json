@@ -1,0 +1,150 @@
+{
+ "contentVersion": "1",
+ "updated": "2026-12-27",
+ "books": [
+  {
+   "id": "bede",
+   "title": "Bede's Ecclesiastical History of the English People",
+   "blurb": "Bede, a monk at Jarrow, tells in five books how the English came to Christ.",
+   "shelf": "Recommended Reading",
+   "blocks": [
+    {
+     "type": "h1",
+     "text": "Bede's Ecclesiastical History of the English People"
+    },
+    {
+     "type": "p",
+     "text": "Bede was a monk at Jarrow in Northumbria. He finished the Ecclesiastical History of the English People in Latin in 731. It tells how the English came to Christ, in five books."
+    },
+    {
+     "type": "h2",
+     "text": "Short synopsis"
+    },
+    {
+     "type": "h3",
+     "text": "Book 1"
+    },
+    {
+     "type": "p",
+     "text": "Roman Britain and its first martyr, Alban. The Romans leave, and the pagan Angles and Saxons come. In 597 Pope Gregory sends Augustine to Kent. King Æthelberht is baptised, and Canterbury becomes the first see."
+    },
+    {
+     "type": "h3",
+     "text": "Book 2"
+    },
+    {
+     "type": "p",
+     "text": "The faith goes north. Paulinus brings King Edwin of Northumbria to Christ in 627. An adviser compares a man's life to a sparrow that flies through a lit hall in winter: from dark to dark. If the new teaching tells us more, he says, let us follow it."
+    },
+    {
+     "type": "h3",
+     "text": "Book 3"
+    },
+    {
+     "type": "p",
+     "text": "King Oswald calls monks from Iona. Aidan founds Lindisfarne and walks the land preaching. In 664 the Synod of Whitby settles the date of Easter and chooses the Roman way over the Irish."
+    },
+    {
+     "type": "h3",
+     "text": "Book 4"
+    },
+    {
+     "type": "p",
+     "text": "Theodore of Tarsus becomes Archbishop of Canterbury and orders the English church. Abbess Hilda rules at Whitby. Cuthbert lives as a holy man. Caedmon is a shy cowherd who cannot sing. In a dream he receives songs of creation, and he becomes the first English poet we know by name."
+    },
+    {
+     "type": "h3",
+     "text": "Book 5"
+    },
+    {
+     "type": "p",
+     "text": "English missionaries take the gospel to Frisia and Germany. Iona takes the Roman Easter. Bede ends with Britain in 731 and a short note on his own life."
+    },
+    {
+     "type": "h2",
+     "text": "Why it matters to us"
+    },
+    {
+     "type": "p",
+     "text": "Bede made \"AD\" dating common. Tradition holds that he turned John's Gospel into English on his deathbed, about 700 years before Wycliffe and Tyndale. That story comes from a letter by his pupil Cuthbert, not from the History itself."
+    },
+    {
+     "type": "h2",
+     "text": "Fuller introduction"
+    },
+    {
+     "type": "p",
+     "text": "You are about to read a church history, not a book of the Bible. Bede wrote it in Latin at his monastery in Jarrow, in Northumbria, and he finished it in 731. We read it today in English translation."
+    },
+    {
+     "type": "p",
+     "text": "Expect a big cast across five books. The story runs from Roman Britain to Bede's own day. Kings, bishops, monks, and missionaries cross the page. You will read letters from Rome, accounts of long journeys, and stories of pagan kingdoms turning to Christ."
+    },
+    {
+     "type": "p",
+     "text": "Expect a writer who loves the church and writes to build faith. Bede sets down holy lives and miracle stories, because that is how Christian writers of his day taught. He includes speeches too. Historians of that age wrote speeches to show what a person stood for, not as a word-for-word record."
+    },
+    {
+     "type": "p",
+     "text": "Expect two streams of mission to meet. Roman missionaries come up from Kent in the south. Irish and Scottish monks come down from Iona and Lindisfarne in the north. They share the gospel, and they clash over church customs such as the date of Easter. The Synod of Whitby in 664 brings that clash to a head."
+    },
+    {
+     "type": "p",
+     "text": "Expect clear dates. Bede helped make the count of years from the birth of Christ, the AD count, standard in England. He names his sources, quotes letters in full, and ends the book with a short sketch of his own life and writings."
+    },
+    {
+     "type": "h2",
+     "text": "Things to look out for"
+    },
+    {
+     "type": "li",
+     "text": "How kings hear the gospel. Watch how Æthelberht in Kent and Edwin in Northumbria weigh the faith before they decide. Notice what wins them over and what holds them back."
+    },
+    {
+     "type": "li",
+     "text": "How Bede checks his facts. Watch for the places where Bede names an eyewitness, cites a monastery record, or copies a letter word for word."
+    },
+    {
+     "type": "li",
+     "text": "The two streams of mission. Compare Augustine's Roman mission in the south with Aidan's Irish mission in the north. Notice how they live, travel, and preach."
+    },
+    {
+     "type": "li",
+     "text": "The English tongue. Watch for the moment Caedmon sings in Old English instead of Latin, and notice how Bede talks about the five languages spoken in Britain."
+    },
+    {
+     "type": "h2",
+     "text": "Questions to keep in mind as you read"
+    },
+    {
+     "type": "ol",
+     "text": "When Edwin's adviser compares human life to a sparrow flying through a warm hall in winter, what hunger in the human heart is he naming?"
+    },
+    {
+     "type": "ol",
+     "text": "At the Synod of Whitby, why did the date of Easter matter so much to people who already shared the same gospel?"
+    },
+    {
+     "type": "ol",
+     "text": "How does Bede's way of naming his sources compare with how we check sources today?"
+    },
+    {
+     "type": "ol",
+     "text": "Why does Caedmon's song in plain English stand out in a world where the church wrote in Latin?"
+    },
+    {
+     "type": "p",
+     "text": "Keep one picture in mind as you open Book 1. Bede sits at the edge of Europe in a small northern monastery, with a strong library and a steady pen, and writes the first joined-up story of the English people. Now go and read the book."
+    },
+    {
+     "type": "h2",
+     "text": "Read the book"
+    },
+    {
+     "type": "p",
+     "text": "Read a free public-domain English translation on Project Gutenberg (A. M. Sellar, 1907). Plain link only — we are not affiliated with Project Gutenberg and we do not sell books."
+    }
+   ]
+  }
+ ]
+}

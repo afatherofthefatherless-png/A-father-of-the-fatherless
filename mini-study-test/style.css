@@ -226,6 +226,7 @@ button[disabled] {
 .sound-top { color: #BBBBBB; font-size: 16px; margin: 0 0 6px 0; }
 .sound-cue { font-size: 26px; margin: 0 0 6px 0; }
 .sound-line { margin: 4px 0; }
+.sound-note { color: #BBBBBB; font-size: 18px; line-height: 1.45; margin: 16px 0 0 0; }
 .hl {
   color: #F2C14E;
   font-weight: bold;

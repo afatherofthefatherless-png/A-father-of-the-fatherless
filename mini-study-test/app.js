@@ -835,6 +835,12 @@
       addMarked(p, v.text, card.backMarks ? card.backMarks[i] : null);
       parent.appendChild(p);
     }
+    if (card.note) {
+      p = document.createElement('p');
+      p.className = 'sound-note';
+      p.appendChild(textNode(card.note));
+      parent.appendChild(p);
+    }
   }
 
   function openCard(index) {

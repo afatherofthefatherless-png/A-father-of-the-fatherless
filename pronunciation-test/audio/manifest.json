@@ -2,6 +2,8 @@
   "note": "Robin's approved recordings, copied into this repository. Keys are the card's frontAudio and backAudio values.",
   "recordings": {
     "01-short-vowel-sit-front": "01-short-vowel-sit-front.mp3",
-    "01-short-vowel-sit-back": "01-short-vowel-sit-back.mp3"
+    "01-short-vowel-sit-back": "01-short-vowel-sit-back.mp3",
+    "02-short-vowel-bed-front": "02-short-vowel-bed-front.mp3",
+    "02-short-vowel-bed-back": "02-short-vowel-bed-back.mp3"
   }
 }

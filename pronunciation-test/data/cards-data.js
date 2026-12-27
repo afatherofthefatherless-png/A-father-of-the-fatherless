@@ -106,7 +106,11 @@ window.PRONUNCIATION_CARDS = {
           "ref": "Job 34:15",
           "text": "All flesh shall perish together, and man shall turn again unto dust."
         }
-      ]
+      ],
+      "recordings": {
+        "front": "audio/02-short-vowel-bed-front.mp3",
+        "back": "audio/02-short-vowel-bed-back.mp3"
+      }
     },
     {
       "number": 3,

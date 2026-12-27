@@ -1,5 +1,5 @@
 CACHE MANIFEST
-# Biblia Study v8 2026-12-27
+# Biblia Study v9 2026-12-27
 
 CACHE:
 index.html
@@ -13,6 +13,8 @@ sounds.json
 version.json
 audio/01-short-vowel-sit-front.mp3
 audio/01-short-vowel-sit-back.mp3
+audio/02-short-vowel-bed-front.mp3
+audio/02-short-vowel-bed-back.mp3
 
 NETWORK:
 *

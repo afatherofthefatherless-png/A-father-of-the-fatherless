@@ -1648,7 +1648,11 @@ window.PRONUNCIATION_CARDS = {
           "ref": "Daniel 4:28",
           "text": "All this came upon the king Nebuchadnezzar."
         }
-      ]
+      ],
+      "recordings": {
+        "front": "audio/32-consonant-zoo-front.mp3",
+        "back": "audio/32-consonant-zoo-back.mp3"
+      }
     },
     {
       "number": 33,

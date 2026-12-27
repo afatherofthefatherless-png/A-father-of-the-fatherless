@@ -1201,7 +1201,11 @@ window.PRONUNCIATION_CARDS = {
           "ref": "Job 4:15",
           "text": "Then a spirit passed before my face; the hair of my flesh stood up:"
         }
-      ]
+      ],
+      "recordings": {
+        "front": "audio/23-consonant-top-front.mp3",
+        "back": "audio/23-consonant-top-back.mp3"
+      }
     },
     {
       "number": 24,

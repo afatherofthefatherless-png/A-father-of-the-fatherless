@@ -416,7 +416,11 @@ window.PRONUNCIATION_CARDS = {
           "ref": "Revelation 20:1",
           "text": "And I saw an angel come down from heaven, having the key of the bottomless pit and a great chain in his hand."
         }
-      ]
+      ],
+      "recordings": {
+        "front": "audio/08-long-vowel-see-front.mp3",
+        "back": "audio/08-long-vowel-see-back.mp3"
+      }
     },
     {
       "number": 9,

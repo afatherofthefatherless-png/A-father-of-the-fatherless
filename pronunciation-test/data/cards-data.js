@@ -1352,7 +1352,11 @@ window.PRONUNCIATION_CARDS = {
           "ref": "Luke 11:12",
           "text": "Or if he shall ask an egg, will he offer him a scorpion?"
         }
-      ]
+      ],
+      "recordings": {
+        "front": "audio/26-consonant-go-front.mp3",
+        "back": "audio/26-consonant-go-back.mp3"
+      }
     },
     {
       "number": 27,

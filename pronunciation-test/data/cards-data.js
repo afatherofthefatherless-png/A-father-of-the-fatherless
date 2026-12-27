@@ -807,7 +807,11 @@ window.PRONUNCIATION_CARDS = {
           "ref": "Isaiah 12:3",
           "text": "Therefore with joy shall ye draw water out of the wells of salvation."
         }
-      ]
+      ],
+      "recordings": {
+        "front": "audio/15-diphthong-boy-front.mp3",
+        "back": "audio/15-diphthong-boy-back.mp3"
+      }
     },
     {
       "number": 16,

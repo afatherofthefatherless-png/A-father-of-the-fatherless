@@ -25,7 +25,13 @@ window.PRONUNCIATION_CARDS = {
         "king",
         "city",
         "biscuit",
-        "women"
+        "women",
+        "ship",
+        "hill",
+        "swim",
+        "dish",
+        "river",
+        "winter"
       ],
       "kjbPhrase": "Sit thou",
       "kjbRef": "Psalm 110:1",
@@ -68,7 +74,13 @@ window.PRONUNCIATION_CARDS = {
       "everydayWords": [
         "ten",
         "heaven",
-        "again"
+        "again",
+        "bell",
+        "nest",
+        "desk",
+        "egg",
+        "feather",
+        "weather"
       ],
       "kjbPhrase": "take up thy bed",
       "kjbRef": "Mark 2:11",
@@ -112,7 +124,13 @@ window.PRONUNCIATION_CARDS = {
         "man",
         "and",
         "map",
-        "black"
+        "black",
+        "bat",
+        "pan",
+        "van",
+        "jam",
+        "clap",
+        "saddle"
       ],
       "kjbPhrase": "blessed is the man",
       "kjbRef": "Psalm 34:8",
@@ -147,7 +165,13 @@ window.PRONUNCIATION_CARDS = {
       "everydayWords": [
         "much",
         "mother",
-        "young"
+        "young",
+        "mud",
+        "nut",
+        "hug",
+        "jump",
+        "honey",
+        "colour"
       ],
       "kjbPhrase": "my cup runneth over",
       "kjbRef": "Psalm 23:5",
@@ -190,7 +214,13 @@ window.PRONUNCIATION_CARDS = {
       "howToSay": "Open your mouth wide. Round your lips a little. Use your voice.",
       "everydayWords": [
         "rock",
-        "wash"
+        "wash",
+        "pot",
+        "fox",
+        "frog",
+        "sock",
+        "pond",
+        "wallet"
       ],
       "kjbPhrase": "I am God",
       "kjbRef": "Psalm 46:10",
@@ -225,7 +255,13 @@ window.PRONUNCIATION_CARDS = {
       "everydayWords": [
         "foot",
         "full",
-        "should"
+        "should",
+        "wood",
+        "cook",
+        "wool",
+        "hook",
+        "bush",
+        "sugar"
       ],
       "kjbPhrase": "the LORD is good",
       "kjbRef": "Psalm 34:8",
@@ -267,7 +303,13 @@ window.PRONUNCIATION_CARDS = {
         "garden",
         "evil",
         "kingdom",
-        "autumn"
+        "autumn",
+        "around",
+        "alone",
+        "doctor",
+        "sister",
+        "silver",
+        "butter"
       ],
       "kjbPhrase": "his beloved sleep",
       "kjbRef": "Psalm 127:2",
@@ -314,7 +356,13 @@ window.PRONUNCIATION_CARDS = {
         "eat",
         "evening",
         "thief",
-        "keys"
+        "keys",
+        "bee",
+        "leaf",
+        "sheep",
+        "wheel",
+        "cheese",
+        "queen"
       ],
       "kjbPhrase": "they shall see God",
       "kjbRef": "Matthew 5:8",
@@ -361,7 +409,13 @@ window.PRONUNCIATION_CARDS = {
       "everydayWords": [
         "garden",
         "grass",
-        "half"
+        "half",
+        "jar",
+        "arm",
+        "barn",
+        "harp",
+        "market",
+        "heart"
       ],
       "kjbPhrase": "Our Father",
       "kjbRef": "Matthew 6:9",
@@ -407,7 +461,13 @@ window.PRONUNCIATION_CARDS = {
         "law",
         "autumn",
         "talk",
-        "shore"
+        "shore",
+        "fork",
+        "corn",
+        "storm",
+        "hawk",
+        "wall",
+        "warm"
       ],
       "kjbPhrase": "The LORD",
       "kjbRef": "Psalm 23:1",
@@ -453,7 +513,13 @@ window.PRONUNCIATION_CARDS = {
         "ruler",
         "true",
         "few",
-        "group"
+        "group",
+        "spoon",
+        "boot",
+        "tooth",
+        "goose",
+        "broom",
+        "chew"
       ],
       "kjbPhrase": "good for food",
       "kjbRef": "Genesis 2:9",
@@ -507,7 +573,13 @@ window.PRONUNCIATION_CARDS = {
         "shirt",
         "church",
         "earth",
-        "work"
+        "work",
+        "fern",
+        "burn",
+        "curl",
+        "pearl",
+        "world",
+        "worm"
       ],
       "kjbPhrase": "Thy word",
       "kjbRef": "Psalm 119:105",
@@ -561,7 +633,13 @@ window.PRONUNCIATION_CARDS = {
         "wait",
         "play",
         "veil",
-        "obey"
+        "obey",
+        "gate",
+        "lake",
+        "sail",
+        "snail",
+        "tray",
+        "stay"
       ],
       "kjbPhrase": "all the days",
       "kjbRef": "Psalm 23:6",
@@ -609,7 +687,13 @@ window.PRONUNCIATION_CARDS = {
         "five",
         "fly",
         "high",
-        "tie"
+        "tie",
+        "kite",
+        "bike",
+        "smile",
+        "bright",
+        "cry",
+        "dried"
       ],
       "kjbPhrase": "Let there be light",
       "kjbRef": "Genesis 1:3",
@@ -647,7 +731,13 @@ window.PRONUNCIATION_CARDS = {
       "howToSay": "Start with the or in saw. Glide to the i in sit. Use your voice.",
       "everydayWords": [
         "oil",
-        "joy"
+        "joy",
+        "boil",
+        "soil",
+        "foil",
+        "spoil",
+        "royal",
+        "oyster"
       ],
       "kjbPhrase": "joy cometh",
       "kjbRef": "Psalm 30:5",
@@ -685,7 +775,13 @@ window.PRONUNCIATION_CARDS = {
       "howToSay": "Start with your mouth open wide and your tongue low. Glide to the oo in book. Round your lips at the end. Use your voice.",
       "everydayWords": [
         "mouth",
-        "town"
+        "town",
+        "mouse",
+        "round",
+        "sound",
+        "owl",
+        "crown",
+        "shout"
       ],
       "kjbPhrase": "thine house",
       "kjbRef": "Mark 2:11",
@@ -725,7 +821,13 @@ window.PRONUNCIATION_CARDS = {
         "home",
         "coat",
         "window",
-        "woe"
+        "woe",
+        "bone",
+        "stone",
+        "soap",
+        "oak",
+        "bowl",
+        "crow"
       ],
       "kjbPhrase": "go thy way",
       "kjbRef": "Mark 2:11",
@@ -768,7 +870,13 @@ window.PRONUNCIATION_CARDS = {
       "everydayWords": [
         "hear",
         "beer",
-        "sincere"
+        "sincere",
+        "fear",
+        "pier",
+        "beard",
+        "spear",
+        "steer",
+        "gear"
       ],
       "kjbPhrase": "fear no evil",
       "kjbRef": "Psalm 23:4",
@@ -812,7 +920,13 @@ window.PRONUNCIATION_CARDS = {
         "chair",
         "share",
         "wear",
-        "where"
+        "where",
+        "pair",
+        "stair",
+        "square",
+        "spare",
+        "glare",
+        "flare"
       ],
       "kjbPhrase": "the care",
       "kjbRef": "Matthew 13:22",
@@ -858,7 +972,13 @@ window.PRONUNCIATION_CARDS = {
       "howToSay": "Start with the oo in book. Glide to the a in about. Use your voice.",
       "everydayWords": [
         "endure",
-        "tours"
+        "tours",
+        "during",
+        "jury",
+        "plural",
+        "rural",
+        "lure",
+        "bureau"
       ],
       "kjbPhrase": "the pure in heart",
       "kjbRef": "Matthew 5:8",
@@ -896,7 +1016,13 @@ window.PRONUNCIATION_CARDS = {
       "howToSay": "Close your lips. Build up air. Let the air pop out. Keep your voice off.",
       "everydayWords": [
         "people",
-        "apple"
+        "apple",
+        "pan",
+        "pot",
+        "plum",
+        "lamp",
+        "stamp",
+        "supper"
       ],
       "kjbPhrase": "Follow peace",
       "kjbRef": "Hebrews 12:14",
@@ -930,7 +1056,13 @@ window.PRONUNCIATION_CARDS = {
       "howToSay": "Close your lips. Build up air. Let the air pop out. Use your voice.",
       "everydayWords": [
         "book",
-        "ribbon"
+        "ribbon",
+        "bat",
+        "bus",
+        "boat",
+        "bird",
+        "brush",
+        "pebble"
       ],
       "kjbPhrase": "take up thy bed",
       "kjbRef": "Mark 2:11",
@@ -969,7 +1101,13 @@ window.PRONUNCIATION_CARDS = {
       "everydayWords": [
         "tea",
         "butter",
-        "looked"
+        "looked",
+        "tap",
+        "tin",
+        "tree",
+        "boat",
+        "kettle",
+        "tent"
       ],
       "kjbPhrase": "the truth",
       "kjbRef": "John 14:6",
@@ -1012,7 +1150,13 @@ window.PRONUNCIATION_CARDS = {
       "everydayWords": [
         "door",
         "middle",
-        "played"
+        "played",
+        "duck",
+        "drum",
+        "desk",
+        "dish",
+        "mud",
+        "dad"
       ],
       "kjbPhrase": "I am the door",
       "kjbRef": "John 10:9",
@@ -1052,7 +1196,13 @@ window.PRONUNCIATION_CARDS = {
         "coat",
         "king",
         "sick",
-        "chemist"
+        "chemist",
+        "car",
+        "cow",
+        "kite",
+        "cake",
+        "rock",
+        "echo"
       ],
       "kjbPhrase": "knock",
       "kjbRef": "Matthew 7:7",
@@ -1094,7 +1244,13 @@ window.PRONUNCIATION_CARDS = {
       "howToSay": "Raise the back of your tongue to the roof of your mouth. Stop the air, then let it go. Use your voice.",
       "everydayWords": [
         "garden",
-        "eggs"
+        "eggs",
+        "goat",
+        "gold",
+        "grass",
+        "green",
+        "frog",
+        "luggage"
       ],
       "kjbPhrase": "God is love",
       "kjbRef": "1 John 4:8",
@@ -1134,7 +1290,13 @@ window.PRONUNCIATION_CARDS = {
         "fire",
         "offer",
         "elephant",
-        "laugh"
+        "laugh",
+        "fox",
+        "fork",
+        "frog",
+        "muffin",
+        "dolphin",
+        "cough"
       ],
       "kjbPhrase": "Our Father",
       "kjbRef": "Matthew 6:9",
@@ -1180,7 +1342,13 @@ window.PRONUNCIATION_CARDS = {
       "howToSay": "Rest your top teeth on your bottom lip. Push air through the gap. Use your voice.",
       "everydayWords": [
         "seven",
-        "thereof"
+        "thereof",
+        "vase",
+        "vest",
+        "cave",
+        "wave",
+        "glove",
+        "olive"
       ],
       "kjbPhrase": "a still small voice",
       "kjbRef": "1 Kings 19:12",
@@ -1215,7 +1383,13 @@ window.PRONUNCIATION_CARDS = {
       "everydayWords": [
         "mouth",
         "thank",
-        "tooth"
+        "tooth",
+        "thorn",
+        "thread",
+        "thief",
+        "earth",
+        "cloth",
+        "north"
       ],
       "kjbPhrase": "know the truth",
       "kjbRef": "John 8:32",
@@ -1250,7 +1424,13 @@ window.PRONUNCIATION_CARDS = {
       "everydayWords": [
         "brother",
         "father",
-        "weather"
+        "weather",
+        "feather",
+        "leather",
+        "gather",
+        "together",
+        "smooth",
+        "bathe"
       ],
       "kjbPhrase": "upon this rock",
       "kjbRef": "Matthew 16:18",
@@ -1286,7 +1466,13 @@ window.PRONUNCIATION_CARDS = {
         "sing",
         "grass",
         "pencil",
-        "face"
+        "face",
+        "sea",
+        "sand",
+        "soap",
+        "glass",
+        "dress",
+        "ice"
       ],
       "kjbPhrase": "sing unto the LORD",
       "kjbRef": "Exodus 15:1",
@@ -1325,7 +1511,13 @@ window.PRONUNCIATION_CARDS = {
       "everydayWords": [
         "zebra",
         "eyes",
-        "puzzle"
+        "puzzle",
+        "zone",
+        "zoom",
+        "maze",
+        "prize",
+        "music",
+        "daisy"
       ],
       "kjbPhrase": "Sing unto the LORD",
       "kjbRef": "Psalm 30:4",
@@ -1369,7 +1561,13 @@ window.PRONUNCIATION_CARDS = {
         "fish",
         "station",
         "ancient",
-        "tissue"
+        "tissue",
+        "shell",
+        "sheep",
+        "shoe",
+        "brush",
+        "dish",
+        "motion"
       ],
       "kjbPhrase": "my shepherd",
       "kjbRef": "Psalm 23:1",
@@ -1416,7 +1614,13 @@ window.PRONUNCIATION_CARDS = {
       "everydayWords": [
         "pleasure",
         "decision",
-        "garage"
+        "garage",
+        "illusion",
+        "casual",
+        "version",
+        "division",
+        "explosion",
+        "massage"
       ],
       "kjbPhrase": "a peculiar treasure",
       "kjbRef": "Exodus 19:5",
@@ -1454,7 +1658,13 @@ window.PRONUNCIATION_CARDS = {
       "howToSay": "Start with the t in top. Let the air out as the sh in ship. Keep your voice off.",
       "everydayWords": [
         "cheese",
-        "catch"
+        "catch",
+        "chin",
+        "chip",
+        "chest",
+        "bench",
+        "peach",
+        "stitch"
       ],
       "kjbPhrase": "build my church",
       "kjbRef": "Matthew 16:18",
@@ -1494,7 +1704,13 @@ window.PRONUNCIATION_CARDS = {
         "joy",
         "giant",
         "budget",
-        "edge"
+        "edge",
+        "jar",
+        "jeep",
+        "jacket",
+        "giraffe",
+        "orange",
+        "badge"
       ],
       "kjbPhrase": "Judge not",
       "kjbRef": "Matthew 7:1",
@@ -1536,7 +1752,13 @@ window.PRONUNCIATION_CARDS = {
       "howToSay": "Open your mouth. Breathe air out from your throat. Keep your voice off.",
       "everydayWords": [
         "hand",
-        "whole"
+        "whole",
+        "hill",
+        "horse",
+        "heart",
+        "hammer",
+        "honey",
+        "ahead"
       ],
       "kjbPhrase": "a clean heart",
       "kjbRef": "Psalm 51:10",
@@ -1575,7 +1797,13 @@ window.PRONUNCIATION_CARDS = {
       "everydayWords": [
         "milk",
         "hammer",
-        "thumb"
+        "thumb",
+        "map",
+        "mug",
+        "mouse",
+        "drum",
+        "lemon",
+        "camel"
       ],
       "kjbPhrase": "blessed is the man",
       "kjbRef": "Psalm 34:8",
@@ -1618,7 +1846,13 @@ window.PRONUNCIATION_CARDS = {
       "everydayWords": [
         "nine",
         "funny",
-        "knee"
+        "knee",
+        "nest",
+        "nut",
+        "nail",
+        "moon",
+        "spoon",
+        "knit"
       ],
       "kjbPhrase": "Hallowed be thy name",
       "kjbRef": "Matthew 6:9",
@@ -1656,7 +1890,13 @@ window.PRONUNCIATION_CARDS = {
       "howToSay": "Raise the back of your tongue to the roof of your mouth. Send the sound out through your nose. Use your voice.",
       "everydayWords": [
         "king",
-        "finger"
+        "finger",
+        "wing",
+        "string",
+        "spring",
+        "strong",
+        "bring",
+        "young"
       ],
       "kjbPhrase": "I will sing praise",
       "kjbRef": "Judges 5:3",
@@ -1694,7 +1934,13 @@ window.PRONUNCIATION_CARDS = {
       "howToSay": "Touch the ridge behind your top teeth with the tip of your tongue. Let air flow past the sides of your tongue. Use your voice.",
       "everydayWords": [
         "love",
-        "hill"
+        "hill",
+        "leaf",
+        "lake",
+        "lion",
+        "milk",
+        "shell",
+        "silver"
       ],
       "kjbPhrase": "God is love",
       "kjbRef": "1 John 4:8",
@@ -1729,7 +1975,13 @@ window.PRONUNCIATION_CARDS = {
       "everydayWords": [
         "rain",
         "carry",
-        "wrong"
+        "wrong",
+        "ring",
+        "rock",
+        "roof",
+        "river",
+        "berry",
+        "wrist"
       ],
       "kjbPhrase": "upon this rock",
       "kjbRef": "Matthew 16:18",
@@ -1772,7 +2024,13 @@ window.PRONUNCIATION_CARDS = {
       "everydayWords": [
         "water",
         "white",
-        "queen"
+        "queen",
+        "wall",
+        "week",
+        "wood",
+        "wing",
+        "wheel",
+        "twig"
       ],
       "kjbPhrase": "I am the way",
       "kjbRef": "John 14:6",
@@ -1811,7 +2069,13 @@ window.PRONUNCIATION_CARDS = {
       "everydayWords": [
         "young",
         "music",
-        "opinion"
+        "opinion",
+        "yawn",
+        "yell",
+        "year",
+        "yolk",
+        "unit",
+        "million"
       ],
       "kjbPhrase": "Yea, though I walk",
       "kjbRef": "Psalm 23:4",

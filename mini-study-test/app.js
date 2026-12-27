@@ -804,12 +804,6 @@
       addMarked(p, card.everydayWords[i], fm.everyday ? fm.everyday[i] : null);
     }
     parent.appendChild(p);
-    p = document.createElement('p');
-    p.className = 'sound-line';
-    p.appendChild(textNode('King James Bible: “'));
-    addMarked(p, card.kjbPhrase, fm.kjb);
-    p.appendChild(textNode('” ' + card.kjbRef));
-    parent.appendChild(p);
     if (!big) {
       p = document.createElement('p');
       p.className = 'audio-soon';

@@ -18,7 +18,7 @@
   var posEl = document.getElementById("practice-pos");
   var speechMsg = document.getElementById("speech-msg");
 
-  var VERSION = "13";
+  var VERSION = "14";
   function v(url) { return url + "?v=" + VERSION; }
 
   function esc(s) {
@@ -210,8 +210,7 @@
   function frontText(c) {
     return "Card " + c.number + " of 44, " + c.subgroup + ", front. Sound symbol " + c.ipa + ", " + c.plainCue +
       ". Anchor words: " + c.anchorWords.join(", ") + ". Common spellings: " + c.spellings +
-      ". How to say it: " + c.howToSay + " Everyday words: " + c.everydayWords.join(", ") +
-      ". King James Bible: \u201C" + c.kjbPhrase + "\u201D " + c.kjbRef + ".";
+      ". How to say it: " + c.howToSay + " Everyday words: " + c.everydayWords.join(", ") + ".";
   }
   function backText(c) {
     return "Card " + c.number + " of 44, " + c.subgroup + ", back. " + c.ipa + " " + c.plainCue + ". " +

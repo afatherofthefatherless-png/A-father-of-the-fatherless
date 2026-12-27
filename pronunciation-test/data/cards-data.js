@@ -2262,7 +2262,11 @@ window.PRONUNCIATION_CARDS = {
           "ref": "Job 35:4",
           "text": "I will answer thee, and thy companions with thee."
         }
-      ]
+      ],
+      "recordings": {
+        "front": "audio/44-consonant-yes-front.mp3",
+        "back": "audio/44-consonant-yes-back.mp3"
+      }
     }
   ]
 };

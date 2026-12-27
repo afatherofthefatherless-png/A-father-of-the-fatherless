@@ -595,7 +595,7 @@ body.mode-type .line .w { cursor: text; }
     /* grid: keep the ruler readable when all nine bars fit on a smaller screen */
     var grid = el("div", "grid");
     var rz = Math.max(z, 0.4);
-    var captionTop = 188 * rz + Math.max(16, 36 * rz) + 3;
+    var captionTop = 188 * rz + Math.max(15, 36 * rz) * 1.5 + 14;
     var rulerHeight = captionTop + 24;
     grid.style.height = px(rulerHeight);
     for (var endBar = 0; endBar < 2; endBar++) {

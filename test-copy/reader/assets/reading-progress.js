@@ -401,7 +401,7 @@ var COUNTS = [["Genesis",[31,25,24,26,32,22,24,22,29,32,32,20,18,24,21,16,27,33,
     return btn;
   }
 
-  /* ---- reader hook: Tracker tab + Sign in. Mark as read? is deferred. ---- */
+  /* ---- reader hook: account button. Tools menu is added by tools.js. ---- */
   var hookScheduled = false;
   function scheduleHook() {
     if (hookScheduled) return;
@@ -421,21 +421,6 @@ var COUNTS = [["Genesis",[31,25,24,26,32,22,24,22,29,32,32,20,18,24,21,16,27,33,
       header.appendChild(tools);
     }
     ensureAccountButton(tools);
-    var tab = tools.querySelector('.reader-tracker-tab') || header.querySelector('.reader-tracker-tab');
-    if (tab && tab.parentNode !== tools) tools.appendChild(tab);
-    if (!tab) {
-      tab = document.createElement('a');
-      tab.className = 'reader-tracker-tab';
-      tab.href = TRACKER_URL;
-      tab.textContent = 'Tracker';
-      tab.addEventListener('click', function (e) {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        window.location.assign(TRACKER_URL);
-      }, true);
-      tools.appendChild(tab);
-    }
-
     var leftover = document.getElementById('reader-mark-read');
     if (leftover) leftover.remove();
     ensureChapterButtons();
@@ -590,4 +575,8 @@ var COUNTS = [["Genesis",[31,25,24,26,32,22,24,22,29,32,32,20,18,24,21,16,27,33,
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', scheduleHook);
     else scheduleHook();
   }
+  var toolsScript = document.createElement('script');
+  toolsScript.src = READER_BASE + 'tools.js?v=1';
+  document.head.appendChild(toolsScript);
+
 })();

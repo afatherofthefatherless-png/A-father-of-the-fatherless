@@ -24,7 +24,7 @@
     function setTools(open, restoreFocus) {
       toolsMenu.hidden = !open;
       toolsButton.setAttribute('aria-expanded', String(open));
-      if (!open && restoreFocus) toolsButton.focus();
+      if (!open && restoreFocus) toolsButton.focus({preventScroll:true});
     }
     function paintFont() {
       var current = root.getAttribute('data-font');
@@ -34,6 +34,9 @@
     }
     toolsButton.addEventListener('click', function () {
       setTools(toolsMenu.hidden, false);
+    });
+    document.getElementById('toolsClose').addEventListener('click', function () {
+      setTools(false, true);
     });
     fontButtons.forEach(function (button) {
       button.addEventListener('click', function () {

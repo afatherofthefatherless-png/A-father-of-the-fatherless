@@ -30,20 +30,8 @@ h1 { font-size: 32px; line-height: 1.15; margin: 0; font-weight: 700; color: #f5
 /* the whole page scrolls: sideways for the grid, up and down through the verses */
 .canvas { position: relative; }
 /* beat ruler stays in view while scrolling down through the verses */
-.grid { position: relative; position: -webkit-sticky; position: sticky; top: var(--stretch-h, 0px); z-index: 5; background: #0d0d0d; }
-/* bar-width strip: stays in view above the beat ruler */
-.stretch-bar { position: -webkit-sticky; position: sticky; top: 0; left: 18px; width: calc(100vw - 36px); box-sizing: border-box; z-index: 6; display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; padding: 4px 0 6px; background: #0d0d0d; }
-.stretch-bar button { font-family: "OpenDyslexic", sans-serif; font-size: 17px; font-weight: 700; line-height: 1; height: 46px; box-sizing: border-box; margin: 0; padding: 0 14px; border-radius: 10px; cursor: pointer; background: #121212; color: #f5f0e6; border: 2px solid #77736a; -webkit-tap-highlight-color: rgba(255,255,255,0.2); }
-.stretch-bar #stretchOut, .stretch-bar #stretchIn { width: 46px; padding: 0; font-size: 24px; }
-.stretch-bar #fitLoop { color: #d8c27a; border-color: #8f7a3e; white-space: nowrap; }
-.stretch-bar button[disabled] { opacity: 0.4; }
-.stretch-bar button:focus-visible, .stretch-bar input:focus-visible { outline: 3px solid #f5f0e6; outline-offset: 2px; }
-.stretch-bar .stretch-label { font-size: 16px; color: #bdb7aa; white-space: nowrap; margin-right: 2px; }
-.stretch-bar input[type="range"] { -webkit-appearance: none; appearance: none; width: 220px; max-width: 32vw; height: 46px; margin: 0; padding: 0; background: transparent; cursor: pointer; }
-.stretch-bar input[type="range"]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: #4e4c46; }
-.stretch-bar input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 26px; height: 26px; margin-top: -10px; border-radius: 50%; background: #ffe81f; border: 2px solid #ffe81f; }
-.stretch-bar input[type="range"]::-moz-range-track { height: 6px; border-radius: 3px; background: #4e4c46; }
-.stretch-bar input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: #ffe81f; border: 2px solid #ffe81f; }
+.grid { position: relative; position: -webkit-sticky; position: sticky; top: 0; z-index: 5; background: #0d0d0d; touch-action: pan-x pan-y; }
+.canvas { touch-action: pan-x pan-y; }
 /* subtle muted-gold loop-end framing on the lead-in 4 and the returning 4 */
 .loopframe { position: absolute; box-sizing: border-box; border: 2px solid rgba(184, 148, 74, 0.55); border-radius: 14px; background: rgba(184, 148, 74, 0.05); pointer-events: none; }
 .loopcue { position: absolute; text-align: center; color: #b8944a; font-weight: 700; pointer-events: none; white-space: nowrap; }
@@ -122,13 +110,6 @@ body.mode-type .line .w { cursor: text; }
     </form>
   </div>
   <p id="passageMessage" role="status" aria-live="polite"></p>
-  <div class="stretch-bar" id="stretchBar" role="group" aria-label="Stretch or compress the beat bar">
-    <span class="stretch-label">Stretch / Compress:</span>
-    <button type="button" id="stretchOut" aria-label="Compress the beat bar">−</button>
-    <input type="range" id="stretchSlider" aria-label="Beat bar width" min="0" max="1000" step="1">
-    <button type="button" id="stretchIn" aria-label="Stretch the beat bar">+</button>
-    <button type="button" id="fitLoop" aria-label="Fit the whole loop across the screen">Fit loop</button>
-  </div>
   <div class="scroller" id="scroller"><div class="canvas" id="canvas"></div></div>
   <div class="foot">
     <p>We check our sources and share our work. Spot a mistake? Tell us, and we will check it with you.</p>
@@ -482,8 +463,11 @@ body.mode-type .line .w { cursor: text; }
     rs.setProperty("--rm-step", step() + "px");
     rs.setProperty("--rm-gutter", beatX(0) + "px");
   }
+  function viewContentWidth() {
+    return Math.max(0, (window.innerWidth || viewWidth()) - 36);
+  }
   function contentWidthFor() {
-    return Math.max(beatX(lastBeat) + step() * 0.9, scroller.clientWidth);
+    return Math.max(beatX(lastBeat) + step() * 0.9, viewContentWidth());
   }
   /* make sure every placed word (including negative beats) has bars drawn around it */
   function coverContent() {
@@ -508,12 +492,6 @@ body.mode-type .line .w { cursor: text; }
     window.scrollTo(Math.round(canvasDocLeft + homeLeftPx() - 18), pageY());
   }
   function syncStretchControls() {
-    var slider = document.getElementById("stretchSlider");
-    if (!slider) return;
-    var t = Math.log(zoom / MIN_ZOOM) / Math.log(MAX_ZOOM / MIN_ZOOM);
-    slider.value = String(Math.round(Math.max(0, Math.min(1, t)) * 1000));
-    document.getElementById("stretchOut").disabled = zoom <= MIN_ZOOM + 1e-9;
-    document.getElementById("stretchIn").disabled = zoom >= MAX_ZOOM - 1e-9;
     document.getElementById("zoomOut").disabled = zoom <= MIN_ZOOM + 1e-9;
     document.getElementById("zoomIn").disabled = zoom >= MAX_ZOOM - 1e-9;
   }
@@ -615,7 +593,7 @@ body.mode-type .line .w { cursor: text; }
     var drawLast = exportingPicture ? Math.max(HOME_LAST, barCount() * 3 - 1) : lastBeat;
     var beats = drawLast + 1;
     var contentWidth = beatX(drawLast) + st * 0.9;
-    contentWidth = Math.max(contentWidth, scroller.clientWidth);
+    contentWidth = Math.max(contentWidth, viewContentWidth());
     renderRoot.innerHTML = "";
     renderRoot.style.width = px(contentWidth);
     applyScaleVars();
@@ -1388,6 +1366,46 @@ body.mode-type .line .w { cursor: text; }
 
   /* ---------- zoom ---------- */
   function pageX() { return window.pageXOffset || document.documentElement.scrollLeft || 0; }
+  /* Browsers round scroll positions to whole pixels. Keep the exact scroll we asked
+     for, so repeated zoom steps do not feed that rounding back in. */
+  var logicalScrollX = null;
+  function exactScrollX() {
+    var a = pageX();
+    if (logicalScrollX === null || Math.abs(a - logicalScrollX) > 1.01) logicalScrollX = a;
+    return logicalScrollX;
+  }
+  var scrollNudge = 0;
+  function applyScrollNudge() {
+    var logical = exactScrollX();
+    var nudge = pageX() - logical;
+    if (Math.abs(nudge) < 0.001) nudge = 0;
+    if (Math.abs(nudge - scrollNudge) < 0.001) return;
+    scrollNudge = nudge;
+    var t = nudge ? ("translateX(" + nudge + "px)") : "";
+    canvas.style.transform = t;
+  }
+  function scrollToExact(x, y) {
+    logicalScrollX = x;
+    programmaticScroll = true;
+    window.scrollTo(x, y);
+    lastActualX = pageX();
+    programmaticScroll = false;
+    applyScrollNudge();
+  }
+  var lastActualX = null;
+  var programmaticScroll = false;
+  window.addEventListener("scroll", function () {
+    var a = pageX();
+    if (programmaticScroll && logicalScrollX !== null && Math.abs(a - logicalScrollX) <= 1.01) {
+      programmaticScroll = false;
+    } else if (logicalScrollX !== null && lastActualX !== null) {
+      logicalScrollX += a - lastActualX;
+    } else {
+      logicalScrollX = a;
+    }
+    lastActualX = a;
+    applyScrollNudge();
+  }, false);
   function pageY() { return window.pageYOffset || document.documentElement.scrollTop || 0; }
   var STRETCH_KEY = "psalm23-rhythm-map-stretch";
   function rememberStretch(fit) {
@@ -1409,8 +1427,8 @@ body.mode-type .line .w { cursor: text; }
     z = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, z));
     if (Math.abs(z - zoom) < 1e-9) return;
     var rect = canvas.getBoundingClientRect();
-    var viewX = anchorClientX === undefined ? viewWidth() / 2 : anchorClientX;
-    var ax = viewX - rect.left; /* px from the canvas left edge */
+    var viewX = anchorClientX === undefined ? (window.innerWidth || viewWidth()) / 2 : anchorClientX;
+    var ax = viewX - (rect.left - scrollNudge + pageX() - exactScrollX()); /* px from the canvas left edge */
     var beatAtAnchor = beatOfX(ax);
     var before = barCount();
     if (zoom > 0) {
@@ -1428,7 +1446,44 @@ body.mode-type .line .w { cursor: text; }
     }
     var rect2 = canvas.getBoundingClientRect();
     var nowX = rect2.left + beatX(beatAtAnchor);
-    window.scrollTo(pageX() + nowX - viewX, pageY());
+    scrollToExact(pageX() + nowX - scrollNudge - viewX, pageY());
+  }
+  /* Pinch: remember the beat under the fingers when the pinch begins, and on every
+     move place that same beat under the current midpoint at the new spacing.
+     Everything is worked out from the gesture start, so nothing accumulates. */
+  var pinchGesture = null;
+  function beginPinchGesture(dist, mid) {
+    var rect = canvas.getBoundingClientRect();
+    var logicalLeft = rect.left - scrollNudge + pageX() - exactScrollX();
+    pinchGesture = { dist: dist, zoom: zoom, beat: beatOfX(mid - logicalLeft) };
+    pinching = true;
+  }
+  function movePinchGesture(dist, mid) {
+    if (!pinchGesture || !(pinchGesture.dist > 0)) return;
+    setZoomLive(pinchGesture.zoom * (dist / pinchGesture.dist), mid, pinchGesture.beat);
+  }
+  function endPinchGesture() {
+    pinchGesture = null;
+  }
+  function applyZoomToBeat(z, anchorClientX, anchorBeat) {
+    z = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, z));
+    var before = barCount();
+    if (zoom > 0 && Math.abs(z - zoom) >= 1e-12) {
+      var ratio = z / zoom, key;
+      for (key in widths) { if (widths.hasOwnProperty(key)) widths[key] *= ratio; }
+    }
+    zoom = z;
+    zoomTouched = true;
+    if (!canvas.firstChild || barCount() !== before) {
+      render();
+    } else {
+      applyScaleVars();
+      canvas.style.width = px(contentWidthFor());
+      syncStretchControls();
+    }
+    var rect2 = canvas.getBoundingClientRect();
+    var nowX = rect2.left + beatX(anchorBeat);
+    scrollToExact(pageX() + nowX - scrollNudge - anchorClientX, pageY());
   }
   function setZoom(z, anchorClientX) {
     applyZoom(z, anchorClientX);
@@ -1436,16 +1491,19 @@ body.mode-type .line .w { cursor: text; }
   }
   /* live gestures (slider, pinch) are batched to one update per animation frame */
   var liveZoom = null, liveAnchor, liveFrame = 0;
+  var liveBeat;
   function liveApply() {
     liveFrame = 0;
     if (liveZoom === null) return;
-    var z = liveZoom, a = liveAnchor;
+    var z = liveZoom, a = liveAnchor, b = liveBeat;
     liveZoom = null;
-    applyZoom(z, a);
+    if (b === undefined) applyZoom(z, a);
+    else applyZoomToBeat(z, a, b);
   }
-  function setZoomLive(z, anchorClientX) {
+  function setZoomLive(z, anchorClientX, anchorBeat) {
     liveZoom = z;
     liveAnchor = anchorClientX;
+    liveBeat = anchorBeat;
     if (!liveFrame) liveFrame = window.requestAnimationFrame(liveApply);
   }
   function endLive() {
@@ -1474,8 +1532,13 @@ body.mode-type .line .w { cursor: text; }
   scroller.addEventListener("touchstart", function (e) {
     if (e.touches.length === 2) {
       pinching = true;
-      if (drag) { cancelDrag(); render(); }
+      if (drag) {
+        var moved = drag.moved;
+        cancelDrag();
+        if (moved) render();
+      }
       pinch = { dist: touchDist(e.touches), zoom: zoom };
+      beginPinchGesture(touchDist(e.touches), (e.touches[0].clientX + e.touches[1].clientX) / 2);
       if (e.cancelable) e.preventDefault();
     }
   }, false);
@@ -1485,13 +1548,13 @@ body.mode-type .line .w { cursor: text; }
       var d = touchDist(e.touches);
       if (pinch.dist > 0) {
         var mid = (e.touches[0].clientX + e.touches[1].clientX) / 2;
-        setZoomLive(pinch.zoom * (d / pinch.dist), mid);
+        movePinchGesture(d, mid);
       }
     }
   }, false);
   /* trackpad pinch (sent as ctrl+wheel) */
   function pinchEnded(e) {
-    if (pinch && (!e.touches || e.touches.length < 2)) { pinch = null; endLive(); }
+    if (pinch && (!e.touches || e.touches.length < 2)) { pinch = null; endPinchGesture(); endLive(); }
   }
   /* two-finger pinch that begins on a word: the first finger grabs the word, so
      the touch pinch above never sees two fingers. Follow the two touch pointers instead. */
@@ -1512,9 +1575,14 @@ body.mode-type .line .w { cursor: text; }
     if (ptIds.indexOf(e.pointerId) < 0) ptIds.push(e.pointerId);
     ptPos[e.pointerId] = { x: e.clientX, y: e.clientY };
     if (ptIds.length === 2 && !pinch && !ptPinch && overMap(e)) {
-      if (drag) { cancelDrag(); render(); }
+      if (drag) {
+        var moved = drag.moved;
+        cancelDrag();
+        if (moved) render();
+      }
       pinching = true;
       ptPinch = { dist: ptDist(), zoom: zoom };
+      beginPinchGesture(ptDist(), (ptPos[ptIds[0]].x + ptPos[ptIds[1]].x) / 2);
     }
   }, true);
   window.addEventListener("pointermove", function (e) {
@@ -1524,14 +1592,14 @@ body.mode-type .line .w { cursor: text; }
     var d = ptDist();
     if (ptPinch.dist > 0) {
       var mid = (ptPos[ptIds[0]].x + ptPos[ptIds[1]].x) / 2;
-      setZoomLive(ptPinch.zoom * (d / ptPinch.dist), mid);
+      movePinchGesture(d, mid);
     }
   }, true);
   function ptEnd(e) {
     var i = ptIds.indexOf(e.pointerId);
     if (i >= 0) ptIds.splice(i, 1);
     delete ptPos[e.pointerId];
-    if (ptPinch && ptIds.length < 2) { ptPinch = null; pinching = false; endLive(); }
+    if (ptPinch && ptIds.length < 2) { ptPinch = null; pinching = false; endPinchGesture(); endLive(); }
   }
   window.addEventListener("pointerup", ptEnd, true);
   window.addEventListener("pointercancel", ptEnd, true);
@@ -1555,36 +1623,33 @@ body.mode-type .line .w { cursor: text; }
     }, 120);
   }, false);
 
-  /* ---------- bar-width strip ---------- */
-  (function () {
-    var slider = document.getElementById("stretchSlider");
-    function sliderZoom(v) {
-      return MIN_ZOOM * Math.pow(MAX_ZOOM / MIN_ZOOM, Math.max(0, Math.min(1000, v)) / 1000);
-    }
-    slider.addEventListener("input", function () { setZoomLive(sliderZoom(parseFloat(slider.value))); }, false);
-    slider.addEventListener("change", function () { endLive(); }, false);
-    document.getElementById("stretchOut").onclick = function () { setZoom(zoom / 1.15); };
-    document.getElementById("stretchIn").onclick = function () { setZoom(zoom * 1.15); };
-    document.getElementById("fitLoop").onclick = function () { fitLoop(); };
-    function placeGrid() {
-      var bar = document.getElementById("stretchBar");
-      document.documentElement.style.setProperty("--stretch-h", bar.offsetHeight + "px");
-    }
-    placeGrid();
-    window.addEventListener("resize", placeGrid, false);
-  })();
+
+  /* stop iPad Safari's own page pinch-zoom on the map; our pinch handles it */
+  ["gesturestart", "gesturechange", "gestureend"].forEach(function (name) {
+    document.addEventListener(name, function (e) {
+      if (canvas.contains(e.target) || scroller.contains(e.target) || e.target === document.body) {
+        if (e.cancelable) e.preventDefault();
+      }
+    }, false);
+  });
+  scroller.addEventListener("touchmove", function (e) {
+    if (e.touches && e.touches.length === 2 && e.cancelable) e.preventDefault();
+  }, { passive: false });
 
   /* ---------- endless loop: extend bars as the page scrolls sideways ---------- */
   var extendPending = false;
   function extendLoop() {
     extendPending = false;
-    if (rendering || drag) return;
+    if (rendering || drag || pinching || pinch || ptPinch || pinchGesture) { extendPending = false; return; }
     var st = step(), sx = pageX(), add = 12, changed = false;
     var guard = 0;
     while (sx < st * 6 && guard++ < 20) {
+      var refBefore = canvas.getBoundingClientRect().left - scrollNudge + beatX(0);
+      var logicalBefore = exactScrollX();
       firstBeat -= add;
       render();
-      window.scrollTo(sx + add * st, pageY());
+      var refAfter = canvas.getBoundingClientRect().left - scrollNudge + beatX(0);
+      scrollToExact(logicalBefore + (refAfter - refBefore), pageY());
       sx = pageX();
       changed = true;
     }

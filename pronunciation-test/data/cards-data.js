@@ -905,7 +905,11 @@ window.PRONUNCIATION_CARDS = {
           "ref": "Isaiah 5:21",
           "text": "Woe unto them that are wise in their own eyes, and prudent in their own sight!"
         }
-      ]
+      ],
+      "recordings": {
+        "front": "audio/17-diphthong-go-front.mp3",
+        "back": "audio/17-diphthong-go-back.mp3"
+      }
     },
     {
       "number": 18,

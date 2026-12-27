@@ -1303,7 +1303,11 @@
           "ref": "Psalms 94:3",
           "text": "LORD, how long shall the wicked, how long shall the wicked triumph?"
         }
-      ]
+      ],
+      "recordings": {
+        "front": "audio/25-consonant-key-front.mp3",
+        "back": "audio/25-consonant-key-back.mp3"
+      }
     },
     {
       "number": 26,

@@ -958,7 +958,11 @@ window.PRONUNCIATION_CARDS = {
           "ref": "Psalms 132:14",
           "text": "This is my rest for ever: here will I dwell; for I have desired it."
         }
-      ]
+      ],
+      "recordings": {
+        "front": "audio/18-diphthong-near-front.mp3",
+        "back": "audio/18-diphthong-near-back.mp3"
+      }
     },
     {
       "number": 19,

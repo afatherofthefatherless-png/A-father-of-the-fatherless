@@ -18,7 +18,7 @@
   var posEl = document.getElementById("practice-pos");
   var speechMsg = document.getElementById("speech-msg");
 
-  var VERSION = "59";
+  var VERSION = "60";
   function v(url) { return url + "?v=" + VERSION; }
 
   function esc(s) {
@@ -75,11 +75,9 @@
 
   function audioStatus(card, side) {
     var src = listenSource(card, side);
-    if (!src) return '<p class="audio-soon">Audio coming soon</p>';
     return '<div class="audio-controls">' +
-      '<button type="button" class="btn audio-toggle" data-listen="' + card.number + '" data-side="' + side +
-      '" data-source="' + src.kind + '" aria-pressed="false" aria-label="' + esc(listenLabel(card.number, side, false)) + '">Listen to ' + sideWord(side) + '</button>' +
-      '<p class="audio-status" role="status" aria-live="polite">Stopped</p>' +
+      (src ? '' : '<p class="audio-soon">Audio coming soon</p>') +
+      listenButton(card, side) + flipButton(card, side) +
       '</div>';
   }
 
@@ -102,13 +100,8 @@
       b.setAttribute("aria-pressed", on ? "true" : "false");
       if (b.getAttribute("data-source") === "robin") {
         b.setAttribute("aria-label", listenLabel(n, side, on));
-        if (b.classList.contains("audio-toggle")) b.textContent = on ? "Stop" : "Listen to " + sideWord(side);
       }
     });
-    if (card) {
-      var status = card.querySelector(".audio-status");
-      if (status) status.textContent = message || (on ? "Playing the " + sideWord(side) + " of card " + n : "Stopped");
-    }
   }
 
   function showSpeechMsg(text) {
@@ -259,34 +252,31 @@
       c.backVerses.map(function (v) { return v.ref + ": " + v.text; }).join(" ");
   }
 
+  var LISTEN_CONTENT = '<svg class="card-control-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M2 12h6l8-7v22l-8-7H2z" fill="currentColor"/><path d="M21 11a7 7 0 0 1 0 10M25 6a14 14 0 0 1 0 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Listen</span>';
+  var FLIP_CONTENT = '<svg class="card-control-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M5 13a11 11 0 0 1 19-5l3 3M27 4v7h-7M27 19a11 11 0 0 1-19 5l-3-3M5 28v-7h7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Flip</span>';
+
   function listenButton(c, side) {
     var src = listenSource(c, side);
     var n = c.number;
-    var label;
     if (!src) {
-      label = "Audio coming soon for the " + sideWord(side) + " of card " + n;
-      return '<button type="button" class="spot spot-listen spot-off" data-listen="' + n + '" data-side="' + side + '" aria-disabled="true" aria-label="' + esc(label) + '"></button>';
+      var label = "Audio coming soon for the " + sideWord(side) + " of card " + n;
+      return '<button type="button" class="spot spot-listen spot-off" data-listen="' + n + '" data-side="' + side + '" aria-disabled="true" aria-label="' + esc(label) + '">' + LISTEN_CONTENT + '</button>';
     }
-    label = src.kind === "robin"
-      ? "Listen to Robin reading the " + sideWord(side) + " of card " + n
-      : "Listen to the UK English voice reading card " + n + ": " + c.anchorWords.join(", ");
-    return '<button type="button" class="spot spot-listen" data-listen="' + n + '" data-side="' + side + '" data-source="' + src.kind + '" aria-pressed="false" aria-label="' + esc(label) + '"></button>';
+    return '<button type="button" class="spot spot-listen" data-listen="' + n + '" data-side="' + side + '" data-source="' + src.kind + '" aria-pressed="false" aria-label="' + esc(listenLabel(n, side, false)) + '">' + LISTEN_CONTENT + '</button>';
   }
 
   function flipButton(c, side) {
     var to = side === "back" ? "front" : "back";
-    return '<button type="button" class="spot spot-flip" data-flip="' + c.number + '" aria-label="Flip card ' + c.number + ' to the ' + to + '"></button>';
+    return '<button type="button" class="spot spot-flip" data-flip="' + c.number + '" aria-label="Flip card ' + c.number + ' to the ' + to + '">' + FLIP_CONTENT + '</button>';
   }
 
   function faceHTML(c, side, showing) {
     var hidden = showing ? "" : ' aria-hidden="true"';
     var tab = showing ? "" : ' tabindex="-1"';
-    var listen = listenButton(c, side).replace("<button ", "<button " + tab);
-    var flip = flipButton(c, side).replace("<button ", "<button " + tab);
     var zoom = '<button type="button" class="zoom-open" data-enlarge="' + c.number + '"' + tab + ' aria-haspopup="dialog" aria-label="Enlarge card ' + c.number + ', ' + sideWord(side) + '"></button>';
     return '<div class="face face-' + side + '"' + hidden + '>' +
       '<img class="card-img" src="' + esc(v(side === "back" ? c.back : c.front)) + '" width="1680" height="1020" alt="' + esc(side === "back" ? backText(c) : frontText(c)) + '" decoding="async"' + (side === "back" ? ' loading="lazy"' : '') + '>' +
-      zoom + listen + flip +
+      zoom +
     '</div>';
   }
 
@@ -371,7 +361,7 @@
 
   function byNumber(n) { return state.cards.filter(function (c) { return c.number === Number(n); })[0]; }
 
-  /* Flip: turn the card over in place, keeping keyboard focus on the Flip spot of the side now showing. */
+  /* Flip: turn the card over in place. */
   function applyFlip(card, n, toBack) {
     card.classList.toggle("is-flipped", toBack);
     var front = card.querySelector(".face-front");
@@ -388,7 +378,7 @@
     return shown;
   }
 
-  /* Flip: turn the card over in place, keeping keyboard focus on the Flip spot of the side now showing. */
+  /* Flip: turn the card over in place, keeping keyboard focus on the bottom Flip button. */
   function flipCard(n, fromKeyboard, scope) {
     var card = grid.querySelector('.card[data-number="' + n + '"]');
     if (!card) return;
@@ -407,7 +397,7 @@
       var m2 = scope.querySelector(".card-side-msg");
       if (m2) m2.textContent = "Card " + n + ", " + (toBack ? "back" : "front") + " showing.";
     }
-    var target = shown.querySelector(".spot-flip");
+    var target = (scope || card).querySelector(".card-audio .spot-flip");
     if (target && (fromKeyboard || document.activeElement !== target)) {
       try { target.focus({ preventScroll: true }); } catch (e) { target.focus(); }
     }
@@ -537,7 +527,9 @@
     if (listen) {
       if (listen.getAttribute("aria-disabled") === "true") return;
       var card = byNumber(listen.getAttribute("data-listen"));
-      if (card) playListen(card, listen.getAttribute("data-side"), listen);
+      var container = listen.closest(".card");
+      var side = container && container.classList.contains("is-flipped") ? "back" : "front";
+      if (card) playListen(card, side, listen);
     }
   }
   grid.addEventListener("click", onCardClick);

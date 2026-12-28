@@ -72,7 +72,7 @@ h3{font-size:26px;margin:22px 0 6px}
 .nav-btn:disabled{opacity:.45;cursor:default}
 .practice-pos{margin:0;font-size:22px;font-weight:700;min-width:9em;text-align:center}
 
-/* Cards: each card is the v5 card picture, front or back, with real buttons over the printed Listen and Flip spots */
+/* Cards: each card is the card picture, front or back, with Listen and Flip buttons below it */
 .card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin:26px 0 10px}
 .card-grid.practice{grid-template-columns:minmax(0,900px);justify-content:center}
 .card{--acc:var(--short);position:relative;background:var(--bg);border:2px solid var(--line);border-radius:18px;overflow:hidden}
@@ -92,28 +92,16 @@ h3{font-size:26px;margin:22px 0 6px}
 .card-img{display:block;width:100%;height:auto}
 .face-back .card-img{height:100%;object-fit:fill}
 
-/* Tap targets laid over the printed spots. Positions are percentages of the 1680 x 1020 card picture.
-   Front spots: Listen and Flip x 72-414, y 915-948. Back spots: Listen and Flip x 64-406, y 885-918.
-   The targets reach well past the printed words so they stay finger-sized on a phone. */
-.spot{position:absolute;z-index:2;margin:0;padding:0;border:3px solid transparent;border-radius:14px;background:transparent;cursor:pointer;-webkit-tap-highlight-color:rgba(242,239,233,.18);touch-action:manipulation}
+/* Compact Listen and Flip controls below each card picture. */
+.audio-controls{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin:0;padding:2px 12px}
+.spot{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:auto;min-width:44px;height:44px;min-height:44px;margin:0;padding:0 4px;border:0;border-radius:6px;background:transparent;color:var(--lab);font-family:"OpenDyslexic",system-ui,sans-serif;font-size:17px;font-weight:400;line-height:1.2;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.card-control-icon{display:block;width:20px;height:20px;flex:none}
 .spot:focus{outline:none}
-.spot:focus-visible{outline:3px solid #FFD400;outline-offset:1px;border-color:#FFD400}
-.spot-listen:hover,.spot-flip:hover{background:rgba(242,239,233,.08)}
-.spot.speaking{background:rgba(255,212,0,.22);border-color:#FFD400}
-.spot-off{cursor:default}
-.spot-off::after{content:"";position:absolute;inset:0;border-radius:11px;background:rgba(24,26,31,.55)}
-.spot-off:hover{background:transparent}
-
-/* Lowest ink above the spots on the left half: fronts y=544 (anchor words), backs y=657 (verses).
-   So the targets start at y=640 on fronts and y=662 on backs and run to the bottom edge of the picture. */
-.face-front .spot{top:91.324%;height:44px;width:44px;transform:translate(-50%,-50%)}
-.face-front .spot-listen{left:9.196%;width:44px}
-.face-front .spot-flip{left:21.161%;width:44px}
-/* Backs: the back face is laid over the front face, which can be a pixel taller from rounding,
-   so the back targets run a little past the picture's bottom edge (the card clips them there). */
-.face-back .spot{top:88.382%;height:44px;width:44px;transform:translate(-50%,-50%)}
-.face-back .spot-listen{left:8.720%;width:44px}
-.face-back .spot-flip{left:20.685%;width:44px}
+.spot:focus-visible{outline:2px solid var(--txt);outline-offset:1px}
+.spot-listen:hover,.spot-flip:hover{color:var(--txt)}
+.spot.speaking .card-control-icon{color:#FFD400}
+.spot-off{cursor:default;opacity:.6}
+.spot-off:hover{color:var(--lab)}
 
 @media (prefers-reduced-motion: reduce){.flip-inner{transition:none}}
 
@@ -185,14 +173,11 @@ body.viewer-open{overflow:hidden}
   }
 }
 
-/* Phone grid: Listen and Flip tap areas are 44x44 CSS px, centred on the printed spots.
-   The cards are widened slightly so the two centres are at least 44px apart, and the
-   tap areas may extend a little past the bottom edge, into the gap before the next card. */
+/* Phone grid: the cards are widened slightly. */
 @media (max-width: 600px){
   .card-grid{margin-left:-9px;margin-right:-9px}
   .card{overflow:visible}
   .card::before{border-radius:16px 16px 0 0}
-  .card-img{border-radius:0 0 16px 16px}
 }
 
 
@@ -208,8 +193,3 @@ body.viewer-open{overflow:hidden}
   font-size: 16px;
   line-height: 1.4;
 }
-
-.audio-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:8px 0 0;padding:8px 12px}
-.audio-toggle{display:inline-flex;align-items:center;justify-content:center;width:auto;min-height:46px;height:46px;padding:0 16px;font-size:18px;line-height:1.2}
-.audio-toggle.speaking{background:#FFD400;color:#000;border-color:#FFD400}
-.audio-status{margin:0;font-size:16px;line-height:1.4;color:#F2EFE9}

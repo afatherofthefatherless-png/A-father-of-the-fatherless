@@ -1,10 +1,10 @@
 CACHE MANIFEST
-# version 65
+# version 66
 
 CACHE:
 index.html
-style.css?v=65
-app.js?v=65
+style.css?v=66
+app.js?v=66
 apple-touch-icon-76x76.png
 fonts/OpenDyslexic-Regular.woff
 fonts/OpenDyslexic-Bold.woff

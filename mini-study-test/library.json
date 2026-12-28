@@ -1,6 +1,6 @@
 {
  "contentVersion": "1",
- "updated": "2026-12-27",
+ "updated": "2026-12-28",
  "books": [
   {
    "id": "bede",
@@ -13,12 +13,36 @@
      "text": "Bede's Ecclesiastical History of the English People"
     },
     {
+     "type": "h2",
+     "text": "Introduction"
+    },
+    {
      "type": "p",
-     "text": "Bede was a monk at Jarrow in Northumbria. He finished the Ecclesiastical History of the English People in Latin in 731. It tells how the English came to Christ, in five books."
+     "text": "You are about to read a church history, not a book of the Bible. Bede was a monk at Jarrow in Northumbria. He finished the Ecclesiastical History of the English People in Latin in 731, and we read it today in English translation. It tells how the English came to Christ, in five books."
+    },
+    {
+     "type": "p",
+     "text": "Expect a big cast across five books. The story runs from Roman Britain to Bede's own day. Kings, bishops, monks, and missionaries cross the page. You will read letters from Rome, accounts of long journeys, and stories of pagan kingdoms turning to Christ."
+    },
+    {
+     "type": "p",
+     "text": "Expect a writer who loves the church and writes to build faith. Bede sets down holy lives and miracle stories, because that is how Christian writers of his day taught. He includes speeches too. Historians of that age wrote speeches to show what a person stood for, not as a word-for-word record."
+    },
+    {
+     "type": "p",
+     "text": "Expect two streams of mission to meet. Roman missionaries come up from Kent in the south. Irish and Scottish monks come down from Iona and Lindisfarne in the north. They share the gospel, and they clash over church customs such as the date of Easter. The Synod of Whitby in 664 brings that clash to a head."
+    },
+    {
+     "type": "p",
+     "text": "Expect clear dates. Bede helped make the count of years from the birth of Christ, the AD count, standard in England. He names his sources, quotes letters in full, and ends the book with a short sketch of his own life and writings."
     },
     {
      "type": "h2",
-     "text": "Short synopsis"
+     "text": "Why it matters to us"
+    },
+    {
+     "type": "p",
+     "text": "Bede made \"AD\" dating common. Tradition holds that he turned John's Gospel into English on his deathbed, about 700 years before Wycliffe and Tyndale. That story comes from a letter by his pupil Cuthbert, not from the History itself."
     },
     {
      "type": "h3",
@@ -59,38 +83,6 @@
     {
      "type": "p",
      "text": "English missionaries take the gospel to Frisia and Germany. Iona takes the Roman Easter. Bede ends with Britain in 731 and a short note on his own life."
-    },
-    {
-     "type": "h2",
-     "text": "Why it matters to us"
-    },
-    {
-     "type": "p",
-     "text": "Bede made \"AD\" dating common. Tradition holds that he turned John's Gospel into English on his deathbed, about 700 years before Wycliffe and Tyndale. That story comes from a letter by his pupil Cuthbert, not from the History itself."
-    },
-    {
-     "type": "h2",
-     "text": "Fuller introduction"
-    },
-    {
-     "type": "p",
-     "text": "You are about to read a church history, not a book of the Bible. Bede wrote it in Latin at his monastery in Jarrow, in Northumbria, and he finished it in 731. We read it today in English translation."
-    },
-    {
-     "type": "p",
-     "text": "Expect a big cast across five books. The story runs from Roman Britain to Bede's own day. Kings, bishops, monks, and missionaries cross the page. You will read letters from Rome, accounts of long journeys, and stories of pagan kingdoms turning to Christ."
-    },
-    {
-     "type": "p",
-     "text": "Expect a writer who loves the church and writes to build faith. Bede sets down holy lives and miracle stories, because that is how Christian writers of his day taught. He includes speeches too. Historians of that age wrote speeches to show what a person stood for, not as a word-for-word record."
-    },
-    {
-     "type": "p",
-     "text": "Expect two streams of mission to meet. Roman missionaries come up from Kent in the south. Irish and Scottish monks come down from Iona and Lindisfarne in the north. They share the gospel, and they clash over church customs such as the date of Easter. The Synod of Whitby in 664 brings that clash to a head."
-    },
-    {
-     "type": "p",
-     "text": "Expect clear dates. Bede helped make the count of years from the birth of Christ, the AD count, standard in England. He names his sources, quotes letters in full, and ends the book with a short sketch of his own life and writings."
     },
     {
      "type": "h2",

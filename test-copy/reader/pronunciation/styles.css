@@ -36,10 +36,11 @@ h3{font-size:26px;margin:22px 0 6px}
 .step{background:var(--panel);border:2px solid var(--line);border-radius:16px;margin:0 0 16px}
 .step summary{cursor:pointer;list-style:none;min-height:64px;display:flex;align-items:center;gap:14px;padding:12px 20px;font-size:26px;font-weight:700}
 .step summary::-webkit-details-marker{display:none}
-.step summary::after{content:"";flex:none;margin-left:auto;width:18px;height:18px;border-right:4px solid var(--lab);border-bottom:4px solid var(--lab);border-radius:2px;transform:rotate(45deg) translate(-3px,-3px);transition:transform .25s ease}
-.step[open] summary::after{transform:rotate(225deg) translate(-3px,-3px)}
-@media (prefers-reduced-motion: reduce){.step summary::after{transition:none}}
-.step-num{color:#FFFFFF;font-size:20px;font-weight:700;white-space:nowrap}
+.step-num{color:#FFFFFF;font-size:20px;font-weight:700;white-space:nowrap;display:inline-flex;align-items:center;justify-content:space-between;flex:none;width:6.6em}
+.step-num::after{content:"";flex:none;width:18px;height:18px;border-right:4px solid var(--lab);border-bottom:4px solid var(--lab);border-radius:2px;transform:rotate(45deg) translate(-3px,-3px);transition:transform .25s ease}
+.step[open] .step-num::after{transform:rotate(225deg) translate(-3px,-3px)}
+@media (prefers-reduced-motion: reduce){.step-num::after{transition:none}}
+@media (min-width: 601px){.step-num{width:7.1em;margin-right:6px}}
 .step-body{padding:0 22px 18px;max-width:52em}
 .step-body p{margin:0 0 12px}
 .card-parts{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:8px 20px;margin:8px 0 12px}

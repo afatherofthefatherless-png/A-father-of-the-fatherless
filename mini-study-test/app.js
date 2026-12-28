@@ -332,16 +332,41 @@
     lsSet(KEY_SIZE, n);
   }
 
+  /* Lossless smaller copies of books/*.json for the iPad's offline cache. */
+  var BOOK_ALPHABET = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  var BOOK_WORDS = ["the ","and ","of ","to ","And ","that ","in ","shall ","he ","unto ","his ","for ","they ","be ","is ","with ","not ","all ","thou ","it ","thy ","was ","which ","my ","LORD ","their ","have ","will ","from ","ye ","them ","him","as ","him ","them","are ","upon ","were ","LORD","when ","by ","out ","but ","thee","said ","this ","God ","hath ","into ","came ","had ","man ","on ","up ","God","there ","The ","me ","your ","before ","king ","said","one ","For ","an ","against ","son ","shalt ","we ","children ","But ","thee ","come ","her ","at ","Israel","you","also ","Then ","made ","went ","house ","no ","saying","even ","people ","every ","saith ","you ","do ","land ","our ","if ","Israel ","men ","go ","after ","let ","or ","day ","hast ","may ","because ","make ","over ","so ","these ","people","she ","did ","any ","among ","thine ","put ","hand ","sons ","great ","brought ","down ","am ","us ","things ","two ","give ","Jesus ","neither ","should ","according ","He ","man","then ","nor ","took ","forth ","king","whom ","Lord ","not","house","take ","David ","who ","day","therefore ","bring ","know ","set ","earth","sent ","name ","like ","what ","Now ","say ","away ","behold","hand","thereof","land","heard ","Thou ","own ","Jerusalem","called ","mine ","word ","yet ","days ","now ","more ","spake ","saw ","Behold","David","hundred ","good ","eat ","Moses ","given ","than ","cast ","heart ","see ","gave ","Egypt","many ","city ","Thus ","Judah","those ","about ","time ","evil ","father","might ","three ","would ","seven ","art ","Let ","through ","Lord","other ","pass","father ","city","done ","thousand ","They ","place ","Therefore ","pass ","way ","answered ","under ","holy ","commanded ","without ","heaven","Judah ","thing ","words ","things","name","chief ","how ","offering ","off ","Moses","heart","again ","burnt ","brethren","found ","offering","speak ","first ","ever","When ","midst ","until ","toward ","both ","himself ","That ","keep ","years ","earth ","fathers","This ","What ","come","voice ","high ","thereof ","been ","cities ","five ","where ","Christ","hear ","none ","dwell ","right ","round ","place","stood ","priest ","servant ","four ","same ","soul ","work ","taken ","hands ","whose ","blood ","young ","pray ","cause ","being ","told ","twenty ","eyes ","face ","fire ","servants ","fear ","left ","again","deliver ","side ","delivered ","thus ","Saul ","glory ","laid ","themselves ","turned ","very ","death","gathered ","kings ","priests ","year ","kingdom ","sword","Christ ","much ","together","daughter ","mighty ","turn ","another ","Jerusalem ","such ","woman ","together ","destroy ","Wherefore ","drink ","tabernacle ","between ","wicked ","priest","love ","seen ","smote ","children","concerning ","fell ","tribe ","These ","full ","whole ","begat ","offer ","there","cometh ","water","flesh ","seek ","mouth ","little ","fathers ","mount ","spirit ","hosts","meat ","spoken ","dwelt ","There ","brother","peace ","another","heaven ","Solomon ","servants","stand ","Aaron ","covenant ","sight ","Because ","altar ","mother","inhabitants ","bread ","mercy ","brethren ","written ","himself","strong ","surely ","servant","Jacob ","serve ","certain ","brother ","wilderness","Babylon","waters ","congregation","known ","princes ","silver","nations ","return ","cannot ","congregation ","though ","above ","angel ","therein","power ","having ","water ","began ","praise ","sword ","reigned ","within ","multitude ","could ","third ","righteousness","sacrifice ","throughout ","enemies","receive ","Joshua ","departed ","lifted ","passed ","whether ","manner ","judgment ","righteous ","thirty ","nations","blessed ","iniquity","wherein ","Pharaoh","received ","Levites ","priests","inheritance ","carried ","gather ","themselves","disciples ","returned ","daughters ","second ","righteousness ","filled ","judgment","nothing ","offerings","Philistines ","commandment ","number ","prophet ","Moreover ","elders ","whatsoever ","Joseph ","become ","silver ","thyself ","border ","broken ","morning","strength ","Father ","whosoever ","offerings ","iniquity ","offered ","prophets","unclean ","Pharaoh ","captain ","Abraham ","therefore","wilderness ","Blessed ","Philistines","vessels ","yourselves ","prophets ","daughters","destroyed ","seventh ","enemies ","thousand","numbered ","appointed ","wherewith ","followed ","Jeremiah ","disciples","sanctuary","Hezekiah ","captains ","inheritance","neighbour","tabernacle","commandments","knowledge ","threescore ","wherefore ","understanding","generations","mountains ","commandments ","everlasting ","understanding ","Nevertheless ","Nebuchadnezzar "];
+  var bookDictionary = null;
+
+  function decodeBook(text) {
+    if (!bookDictionary) {
+      bookDictionary = {};
+      for (var i = 0; i < BOOK_WORDS.length; i++) {
+        var code;
+        if (i < 62) {
+          code = '^' + BOOK_ALPHABET.charAt(i);
+        } else {
+          var n = i - 62;
+          code = '~' + BOOK_ALPHABET.charAt(Math.floor(n / 62)) + BOOK_ALPHABET.charAt(n % 62);
+        }
+        bookDictionary[code] = BOOK_WORDS[i];
+      }
+    }
+    return text.replace(/\^[A-Za-z0-9]|~[A-Za-z0-9]{2}/g, function (token) {
+      return bookDictionary.hasOwnProperty(token) ? bookDictionary[token] : token;
+    });
+  }
+
   function loadBook(index, done) {
     var code = BOOKS[index][0];
     if (bookCache.index === index && bookCache.data) {
       done(null, bookCache.data);
       return;
     }
-    xhrGet('books/' + code + '.json', function (err, text) {
+    xhrGet('offline-books/' + code + '.txt', function (err, text) {
       var data = null;
       var saved;
       if (!err && text) {
+        text = decodeBook(text);
         data = parseJSON(text);
         if (data && data.chapters) {
           bookCache.index = index;
@@ -1080,8 +1105,10 @@
       v = { contentVersion: APP_VERSION, updated: '2026-12-28' };
       state.version = v;
     }
-    setText($('versionLine'), 'Content version ' + v.contentVersion + (v.updated ? ' · ' + v.updated : ''));
+    /* Show the version of the code actually running, not a newer version file. */
+    setText($('versionLine'), 'Content version ' + APP_VERSION + ' · 2026-12-28');
     setText($('cacheLine'), offlineDetail);
+    renderDiagnostic();
   }
 
   function setUpdateStatus(text) {
@@ -1131,8 +1158,8 @@
           state.version = remote;
           refreshAppCache();
           drawUpdate();
-          if (changed) {
-            setUpdateStatus('Updated to v' + remote.contentVersion);
+          if (String(remote.contentVersion) !== APP_VERSION) {
+            setUpdateStatus('Version ' + remote.contentVersion + ' is available. Close and reopen Biblia Study on Wi-Fi to use it.');
           } else {
             setUpdateStatus('Up to date');
           }
@@ -1813,7 +1840,7 @@
   }
 
   /* ---------- Automatic offline saving (iOS 9 AppCache) ---------- */
-  var APP_VERSION = '56';
+  var APP_VERSION = '57';
   var ac = window.applicationCache || null;
   var offlineDetail = 'Offline cache: checking...';
   var hadOfflineCopy = false;
@@ -1828,6 +1855,7 @@
     offlineDetail = detail;
     setText($('offlineNote'), bottom);
     setText($('cacheLine'), detail);
+    renderDiagnostic();
   }
 
   function offlineSaved(updated) {
@@ -1929,10 +1957,11 @@
           try {
             var body = xhr.responseText;
             var ok = !!body;
-            if (ok && /\.json$/.test(url)) {
-              var data = parseJSON(body);
+            if (ok && (/\.json$/.test(url) || url.indexOf('offline-books/') === 0)) {
+              var isBook = url.indexOf('offline-books/') === 0;
+              var data = parseJSON(isBook ? decodeBook(body) : body);
               ok = !!data;
-              if (ok && url.indexOf('books/') === 0 && !data.chapters) { ok = false; }
+              if (ok && isBook && !data.chapters) { ok = false; }
             }
             finish(ok, url === 'app.appcache' ? body : null);
           } catch (e) { finish(false, null); }
@@ -2091,11 +2120,94 @@
       finishManualDownload();
       offlineFailure();
       setUpdateStatus(OFFLINE_HINT);
+      diagExtra = 'download error: ' + String(e && e.name ? e.name : e);
+      renderDiagnostic();
     }
+  }
+
+  var diagEvent = 'none yet';
+  var diagProgress = '';
+  var diagExtra = '';
+
+  function renderDiagnostic() {
+    var text;
+    if (!ac) {
+      text = 'Offline status: Not supported in this browser';
+    } else {
+      var st = ac.status;
+      if (st === 2) {
+        text = cacheIsSaved() ? 'Offline status: Saved (75 files) — checking for updates' : 'Offline status: Not saved yet — checking';
+      } else if (st === 3) {
+        text = 'Offline status: Saving' + (diagProgress ? ' (' + diagProgress + ')' : '') + '...';
+      } else if (st === 1 || st === 4) {
+        text = 'Offline status: Saved (75 files)';
+        if (diagEvent === 'error') { text += ' — last event: error'; }
+      } else {
+        text = 'Offline status: Not saved yet — last event: ' + diagEvent;
+        if (diagEvent === 'error' && diagProgress) { text += ' at ' + diagProgress; }
+      }
+      text += ' (status ' + st + ')';
+      if (diagExtra) { text += ' — ' + diagExtra; }
+    }
+    if (window.navigator && window.navigator.standalone === true) {
+      text += ' — Home Screen';
+    }
+    setText($('offlineDiagnostic'), 'v' + APP_VERSION + ' · ' + text);
+  }
+
+  function initDiagnostic() {
+    if (ac) {
+      var events = ['checking', 'downloading', 'progress', 'cached', 'noupdate', 'updateready', 'error', 'obsolete'];
+      var i;
+      for (i = 0; i < events.length; i++) {
+        (function (name) {
+          on(ac, name, function (e) {
+            diagEvent = name;
+            if (name === 'downloading') { diagProgress = ''; diagExtra = ''; }
+            if (name === 'progress' && e && e.total > 0) {
+              diagProgress = e.loaded + ' of ' + e.total;
+            }
+            if (name === 'error' && e) {
+              if (!diagProgress) { diagProgress = '0 of 75'; }
+              var parts = [];
+              if (e.reason) { parts.push(String(e.reason)); }
+              if (typeof e.status === 'number' && e.status > 0) { parts.push('HTTP ' + e.status); }
+              if (e.url) {
+                var u = String(e.url);
+                var marker = '/mini-study-test/';
+                var at = u.indexOf(marker);
+                parts.push(at !== -1 ? u.substring(at + marker.length) : u);
+              }
+              diagExtra = parts.join(', ');
+            }
+            if (name === 'cached' || name === 'noupdate' || name === 'updateready') { diagExtra = ''; }
+            renderDiagnostic();
+          });
+        })(events[i]);
+      }
+      on(window, 'load', function () {
+        window.setTimeout(function () {
+          if (ac.status === 0 && diagEvent === 'none yet') {
+            diagEvent = 'no offline event received';
+            renderOffline(OFFLINE_HINT, 'Offline cache: ' + OFFLINE_HINT);
+            renderDiagnostic();
+          }
+        }, 8000);
+      });
+    }
+    on(window, 'pageshow', renderDiagnostic);
+    on(window, 'error', function (e) {
+      if (e && e.message) {
+        diagExtra = 'page error: ' + String(e.message);
+        renderDiagnostic();
+      }
+    });
+    renderDiagnostic();
   }
 
   function initOffline() {
     retriedOffline = takeOfflineRetry();
+    initDiagnostic();
     on($('downloadAll'), 'click', downloadAllOffline);
     if (!ac) {
       renderOffline('Offline saving is not supported in this browser',

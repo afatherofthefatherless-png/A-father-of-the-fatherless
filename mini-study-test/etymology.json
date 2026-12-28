@@ -1,0 +1,723 @@
+{
+  "deck_id": "etymology-cards",
+  "title": "Etymology Cards",
+  "app": "Biblia Study",
+  "format": "plain text, front and back, offline",
+  "card_count": 36,
+  "groups": [
+    {
+      "name": "King James Bible Old Friends",
+      "card_count": 24
+    },
+    {
+      "name": "Core English Root Patterns",
+      "card_count": 12
+    }
+  ],
+  "sources": [
+    "06 Research/Library - Old Friends Batch 1 (Web Copy).md",
+    "06 Research/Skeat Word Cards/",
+    "06 Research/Old Friends 150 Word List (Ward on Words).md",
+    "Webster’s 1913 dictionary (public domain)"
+  ],
+  "verse_source": "The King James Bible text in the openbible JSON file on the box",
+  "disclaimer": "We do our best to check our sources and we share our work. Spot a mistake? Email us [here](mailto:afatherofthefatherless@gmail.com), and we will look together. All glory to God the Most High, our Lord and Saviour Jesus Christ.",
+  "cards": [
+    {
+      "id": "etym-01",
+      "group": "King James Bible Old Friends",
+      "front": {
+        "title": "Suffer",
+        "prompt": "Does suffer mean to allow?"
+      },
+      "back": {
+        "explanation": "Today suffer means to feel pain. In the King James Bible, suffer means to allow or permit. The word came through Old French from Latin sufferre, to bear. That Latin word joins sub, under, and ferre, to bear.",
+        "examples": [
+          "Suffer little children means let the little children come.",
+          "To suffer pain is to bear pain."
+        ],
+        "kjb_quote": "“But Jesus said, Suffer little children, and forbid them not, to come unto me: for of such is the kingdom of heaven.”",
+        "kjb_ref": "Matthew 19:14",
+        "verse_note": "Suffer means allow in this verse."
+      },
+      "source": "Webster 1913; Old Friends 150 Word List"
+    },
+    {
+      "id": "etym-02",
+      "group": "King James Bible Old Friends",
+      "front": {
+        "title": "Quick",
+        "prompt": "Does quick mean alive?"
+      },
+      "back": {
+        "explanation": "Today quick means fast. In the King James Bible, quick means alive. The word comes from Anglo-Saxon cwic, living.",
+        "examples": [
+          "The quick and the dead means the living and the dead.",
+          "Quicken means to make alive."
+        ],
+        "kjb_quote": "“For the word of God is quick, and powerful, and sharper than any twoedged sword, piercing even to the dividing asunder of soul and spirit, and of the joints and marrow, and is a discerner of the thoughts and intents of the heart.”",
+        "kjb_ref": "Hebrews 4:12",
+        "verse_note": "Quick means alive in this verse. The word of God is living and powerful."
+      },
+      "source": "Webster 1913; Old Friends 150 Word List"
+    },
+    {
+      "id": "etym-03",
+      "group": "King James Bible Old Friends",
+      "front": {
+        "title": "Conversation",
+        "prompt": "Does conversation mean talk?"
+      },
+      "back": {
+        "explanation": "Today conversation means talk. In the King James Bible, conversation means a manner of life, or conduct. The word came through French from Latin conversatio, which meant living among others, and later a manner of life.",
+        "examples": [
+          "Holy in all manner of conversation means holy in all your conduct.",
+          "A talk between friends is the modern sense."
+        ],
+        "kjb_quote": "“But as he which hath called you is holy, so be ye holy in all manner of conversation;”",
+        "kjb_ref": "1 Peter 1:15",
+        "verse_note": "Conversation means manner of life in this verse."
+      },
+      "source": "Webster 1913; Old Friends 150 Word List"
+    },
+    {
+      "id": "etym-04",
+      "group": "King James Bible Old Friends",
+      "front": {
+        "title": "Let",
+        "prompt": "Can let mean hinder?"
+      },
+      "back": {
+        "explanation": "Today let means allow. In places in the King James Bible, let means hinder. English had two old verbs. One came from Anglo-Saxon lætan, to let go. The other came from Anglo-Saxon lettan, to hinder.",
+        "examples": [
+          "He who now letteth will let means he who now hinders will hinder.",
+          "Let me go means allow me to go."
+        ],
+        "kjb_quote": "“For the mystery of iniquity doth already work: only he who now letteth will let , until he be taken out of the way.”",
+        "kjb_ref": "2 Thessalonians 2:7",
+        "verse_note": "Let means hinder in this verse."
+      },
+      "source": "Webster 1913; Old Friends 150 Word List"
+    },
+    {
+      "id": "etym-05",
+      "group": "King James Bible Old Friends",
+      "front": {
+        "title": "Charity",
+        "prompt": "Does charity mean love?"
+      },
+      "back": {
+        "explanation": "Today charity leans towards help given to people in need. In the King James Bible, charity means love. Skeat traces the word through Old French charitet to Latin caritas, love, from carus, dear.",
+        "examples": [
+          "Charity suffereth long means love suffers long.",
+          "Charity envieth not means love does not envy."
+        ],
+        "kjb_quote": "“Charity suffereth long, and is kind; charity envieth not; charity vaunteth not itself, is not puffed up,”",
+        "kjb_ref": "1 Corinthians 13:4",
+        "verse_note": "Charity means love in this verse."
+      },
+      "source": "Skeat Word Cards/Charity.md"
+    },
+    {
+      "id": "etym-06",
+      "group": "King James Bible Old Friends",
+      "front": {
+        "title": "Bread",
+        "prompt": "What does bread carry in the King James Bible?"
+      },
+      "back": {
+        "explanation": "Today bread means the baked loaf, and it can mean food. In the King James Bible, bread is the loaf, and it is food. Jesus calls himself the bread of life. Skeat records an older sense, a bit or a piece.",
+        "examples": [
+          "Bread on the table is the loaf.",
+          "The bread of life is Jesus himself."
+        ],
+        "kjb_quote": "“And Jesus said unto them, I am the bread of life: he that cometh to me shall never hunger; and he that believeth on me shall never thirst.”",
+        "kjb_ref": "John 6:35",
+        "verse_note": "Bread of life is a name Jesus gives himself."
+      },
+      "source": "Skeat Word Cards/Bread.md"
+    },
+    {
+      "id": "etym-07",
+      "group": "King James Bible Old Friends",
+      "front": {
+        "title": "Cattle",
+        "prompt": "Does cattle mean cows alone?"
+      },
+      "back": {
+        "explanation": "Today cattle means cows and bulls kept on farms. In the King James Bible, cattle means livestock in general. Skeat traces the word through Old North French catel to Late Latin capitale, property. Middle English catel meant property, and the sense moved on to livestock.",
+        "examples": [
+          "Cattle after their kind means livestock of every kind.",
+          "A herd of cows is the modern sense."
+        ],
+        "kjb_quote": "“And God made the beast of the earth after his kind, and cattle after their kind, and every thing that creepeth upon the earth after his kind: and God saw that it was good.”",
+        "kjb_ref": "Genesis 1:25",
+        "verse_note": "Cattle means livestock in general in this verse."
+      },
+      "source": "Skeat Word Cards/Cattle.md"
+    },
+    {
+      "id": "etym-08",
+      "group": "King James Bible Old Friends",
+      "front": {
+        "title": "Chamber",
+        "prompt": "What is a chamber?"
+      },
+      "back": {
+        "explanation": "Today a chamber is a room, an official room, or a closed space. In the King James Bible, a chamber is a room, and in places a private room. Skeat traces the word through French chambre to Latin camera, a vaulted room, from Greek kamara, a vaulted place.",
+        "examples": [
+          "Joseph entered into his chamber to weep.",
+          "A judge sits in chambers."
+        ],
+        "kjb_quote": "“And Joseph made haste; for his bowels did yearn upon his brother: and he sought where to weep; and he entered into his chamber, and wept there.”",
+        "kjb_ref": "Genesis 43:30",
+        "verse_note": "Chamber is the private room where Joseph wept."
+      },
+      "source": "Skeat Word Cards/Chamber.md"
+    },
+    {
+      "id": "etym-09",
+      "group": "King James Bible Old Friends",
+      "front": {
+        "title": "Comfort",
+        "prompt": "Did comfort begin as strength?"
+      },
+      "back": {
+        "explanation": "Today comfort means ease, and making someone feel better when sad. In the King James Bible, comfort carries the old sense, to strengthen. Skeat traces the word through Old French conforter to Late Latin confortare, to strengthen, from con, together, and fortis, strong.",
+        "examples": [
+          "Comfort ye my people means strengthen my people.",
+          "A warm blanket gives comfort."
+        ],
+        "kjb_quote": "“Comfort ye, comfort ye my people, saith your God.”",
+        "kjb_ref": "Isaiah 40:1",
+        "verse_note": "Comfort means strengthen in this verse."
+      },
+      "source": "Skeat Word Cards/Comfort.md"
+    },
+    {
+      "id": "etym-10",
+      "group": "King James Bible Old Friends",
+      "front": {
+        "title": "Prevent",
+        "prompt": "Does prevent mean go before?"
+      },
+      "back": {
+        "explanation": "Today prevent means stop or hinder. In the King James Bible, prevent means come or go before. The word comes from Latin praevenire, from prae, before, and venire, to come.",
+        "examples": [
+          "We shall not prevent them which are asleep means we shall not go before them.",
+          "I prevented the dawning means I rose before dawn."
+        ],
+        "kjb_quote": "“For this we say unto you by the word of the Lord, that we which are alive and remain unto the coming of the Lord shall not prevent them which are asleep.”",
+        "kjb_ref": "1 Thessalonians 4:15",
+        "verse_note": "Prevent means go before in this verse."
+      },
+      "source": "Webster 1913; Old Friends 150 Word List"
+    },
+    {
+      "id": "etym-11",
+      "group": "King James Bible Old Friends",
+      "front": {
+        "title": "Peculiar",
+        "prompt": "Does peculiar mean strange?"
+      },
+      "back": {
+        "explanation": "Today peculiar means strange. In the King James Bible, peculiar means one’s own, a treasured possession. The word comes from Latin peculiaris, from peculium, private property.",
+        "examples": [
+          "A peculiar people means a people who belong to God.",
+          "A peculiar treasure means a treasured possession."
+        ],
+        "kjb_quote": "“But ye are a chosen generation, a royal priesthood, an holy nation, a peculiar people; that ye should shew forth the praises of him who hath called you out of darkness into his marvellous light:”",
+        "kjb_ref": "1 Peter 2:9",
+        "verse_note": "Peculiar means God’s own in this verse."
+      },
+      "source": "Webster 1913; Old Friends 150 Word List"
+    },
+    {
+      "id": "etym-12",
+      "group": "King James Bible Old Friends",
+      "front": {
+        "title": "Communicate",
+        "prompt": "Does communicate mean share?"
+      },
+      "back": {
+        "explanation": "Today communicate means to pass on news or thoughts. In the King James Bible, communicate means to share. The word comes from Latin communicare, from communis, common.",
+        "examples": [
+          "To communicate forget not means do not forget to share.",
+          "To communicate with a friend is the modern sense."
+        ],
+        "kjb_quote": "“But to do good and to communicate forget not: for with such sacrifices God is well pleased.”",
+        "kjb_ref": "Hebrews 13:16",
+        "verse_note": "Communicate means share in this verse."
+      },
+      "source": "Webster 1913; Old Friends 150 Word List"
+    },
+    {
+      "id": "etym-13",
+      "group": "King James Bible Old Friends",
+      "front": {
+        "title": "Ghost",
+        "prompt": "What does ghost mean in Holy Ghost?"
+      },
+      "back": {
+        "explanation": "Today ghost means the spirit of a dead person. In the King James Bible, ghost means spirit. The Holy Ghost is the Holy Spirit. To give up the ghost means to die. The word comes from Anglo-Saxon gast, breath, spirit, soul.",
+        "examples": [
+          "The Holy Ghost is the Holy Spirit.",
+          "He gave up the ghost means he died."
+        ],
+        "kjb_quote": "“Go ye therefore, and teach all nations, baptizing them in the name of the Father, and of the Son, and of the Holy Ghost:”",
+        "kjb_ref": "Matthew 28:19",
+        "verse_note": "Holy Ghost means Holy Spirit in this verse."
+      },
+      "source": "Webster 1913"
+    },
+    {
+      "id": "etym-14",
+      "group": "King James Bible Old Friends",
+      "front": {
+        "title": "Meat",
+        "prompt": "Does meat mean food?"
+      },
+      "back": {
+        "explanation": "Today meat means the flesh of animals as food. In the King James Bible, meat means food of any kind. The word comes from Anglo-Saxon mete, food.",
+        "examples": [
+          "Have ye any meat? means have ye any food?",
+          "Every herb was given for meat, that is, for food."
+        ],
+        "kjb_quote": "“Then Jesus saith unto them, Children, have ye any meat? They answered him, No.”",
+        "kjb_ref": "John 21:5",
+        "verse_note": "Meat means food in this verse."
+      },
+      "source": "Webster 1913; Old Friends 150 Word List"
+    },
+    {
+      "id": "etym-15",
+      "group": "King James Bible Old Friends",
+      "front": {
+        "title": "Replenish",
+        "prompt": "Does replenish mean fill?"
+      },
+      "back": {
+        "explanation": "Today replenish means fill up again. In the King James Bible, replenish means fill, or make full. The word came through Old French replenir from Latin re- and plenus, full.",
+        "examples": [
+          "Replenish the earth means fill the earth.",
+          "To replenish a jar after use is the modern sense."
+        ],
+        "kjb_quote": "“And God blessed them, and God said unto them, Be fruitful, and multiply, and replenish the earth, and subdue it: and have dominion over the fish of the sea, and over the fowl of the air, and over every living thing that moveth upon the earth.”",
+        "kjb_ref": "Genesis 1:28",
+        "verse_note": "Replenish means fill in this verse."
+      },
+      "source": "Webster 1913; Old Friends 150 Word List"
+    },
+    {
+      "id": "etym-16",
+      "group": "King James Bible Old Friends",
+      "front": {
+        "title": "Study",
+        "prompt": "Does study mean be diligent?"
+      },
+      "back": {
+        "explanation": "Today study means to learn from books. In the King James Bible, study means to aim, to endeavour, to be diligent. The word comes from Latin studium, from studere, to study.",
+        "examples": [
+          "Study to shew thyself approved means be diligent to shew thyself approved.",
+          "Study to be quiet means make it your aim to be quiet."
+        ],
+        "kjb_quote": "“Study to shew thyself approved unto God, a workman that needeth not to be ashamed, rightly dividing the word of truth.”",
+        "kjb_ref": "2 Timothy 2:15",
+        "verse_note": "Study means be diligent in this verse."
+      },
+      "source": "Webster 1913; Old Friends 150 Word List"
+    },
+    {
+      "id": "etym-17",
+      "group": "King James Bible Old Friends",
+      "front": {
+        "title": "Worship",
+        "prompt": "Can worship mean honour?"
+      },
+      "back": {
+        "explanation": "Today worship means to praise and honour God. In the King James Bible, worship keeps its root sense of honour, and it can mean honour given to a person. The word comes from Anglo-Saxon weorthscipe, from weorth, worth, and -scipe, -ship.",
+        "examples": [
+          "Thou shalt have worship means thou shalt have honour.",
+          "The wise men came to worship the King."
+        ],
+        "kjb_quote": "“But when thou art bidden, go and sit down in the lowest room; that when he that bade thee cometh, he may say unto thee, Friend, go up higher: then shalt thou have worship in the presence of them that sit at meat with thee.”",
+        "kjb_ref": "Luke 14:10",
+        "verse_note": "Worship means honour in this verse."
+      },
+      "source": "Webster 1913"
+    },
+    {
+      "id": "etym-18",
+      "group": "King James Bible Old Friends",
+      "front": {
+        "title": "Virtue",
+        "prompt": "Can virtue mean power?"
+      },
+      "back": {
+        "explanation": "Today virtue means moral goodness. In places in the King James Bible, virtue means power. The word came through French vertu from Latin virtus, strength, courage, excellence, from vir, a man.",
+        "examples": [
+          "Virtue had gone out of him means power had gone out of him.",
+          "Add to your faith virtue uses the sense of goodness."
+        ],
+        "kjb_quote": "“And Jesus, immediately knowing in himself that virtue had gone out of him, turned him about in the press, and said, Who touched my clothes?”",
+        "kjb_ref": "Mark 5:30",
+        "verse_note": "Virtue means power in this verse."
+      },
+      "source": "Webster 1913; Old Friends 150 Word List"
+    },
+    {
+      "id": "etym-19",
+      "group": "King James Bible Old Friends",
+      "front": {
+        "title": "Carriage",
+        "prompt": "Does carriage mean baggage?"
+      },
+      "back": {
+        "explanation": "Today a carriage is a vehicle. In the King James Bible, carriage means baggage, the things people carried. Skeat says the word meant that which is carried about, as in the Bible, and that the modern sense of a vehicle came from confusion with caroche.",
+        "examples": [
+          "We took up our carriages means we took up our baggage.",
+          "David left his carriage with the keeper of the carriage."
+        ],
+        "kjb_quote": "“And after those days we took up our carriages, and went up to Jerusalem.”",
+        "kjb_ref": "Acts 21:15",
+        "verse_note": "Carriages means baggage in this verse."
+      },
+      "source": "Skeat OCR clip, Skeat (Carpet) - carriage"
+    },
+    {
+      "id": "etym-20",
+      "group": "King James Bible Old Friends",
+      "front": {
+        "title": "Compass",
+        "prompt": "Can compass mean go around?"
+      },
+      "back": {
+        "explanation": "Today a compass is a tool that shows direction, or a tool for drawing circles. In the King James Bible, compass means go around, or surround. The word came through French compas from Late Latin compassus, a circle, from com, together, and passus, a step.",
+        "examples": [
+          "Ye compass sea and land means ye go around sea and land.",
+          "They compassed the city means they went around the city."
+        ],
+        "kjb_quote": "“Woe unto you, scribes and Pharisees, hypocrites! for ye compass sea and land to make one proselyte, and when he is made, ye make him twofold more the child of hell than yourselves.”",
+        "kjb_ref": "Matthew 23:15",
+        "verse_note": "Compass means go around in this verse."
+      },
+      "source": "Webster 1913"
+    },
+    {
+      "id": "etym-21",
+      "group": "King James Bible Old Friends",
+      "front": {
+        "title": "Want",
+        "prompt": "Does want mean lack?"
+      },
+      "back": {
+        "explanation": "Today want means desire. In the King James Bible, want means lack. The word comes from Icelandic vant, the neuter of vanr, lacking.",
+        "examples": [
+          "I shall not want means I shall not lack.",
+          "They wanted wine means they lacked wine."
+        ],
+        "kjb_quote": "“The LORD is my shepherd; I shall not want.”",
+        "kjb_ref": "Psalm 23:1",
+        "verse_note": "Want means lack in this verse."
+      },
+      "source": "Webster 1913; Old Friends 150 Word List"
+    },
+    {
+      "id": "etym-22",
+      "group": "King James Bible Old Friends",
+      "front": {
+        "title": "Table",
+        "prompt": "Can table mean a tablet of stone?"
+      },
+      "back": {
+        "explanation": "Today a table is a piece of furniture. In the King James Bible, table can mean a tablet, a flat slab for writing. The word comes from Latin tabula, a board, a table.",
+        "examples": [
+          "Tables of stone means slabs of stone.",
+          "Fleshy tables of the heart means the heart as a place where God writes."
+        ],
+        "kjb_quote": "“And he gave unto Moses, when he had made an end of communing with him upon mount Sinai, two tables of testimony, tables of stone, written with the finger of God.”",
+        "kjb_ref": "Exodus 31:18",
+        "verse_note": "Tables of stone means slabs of stone in this verse."
+      },
+      "source": "Webster 1913 (Tabular: L. tabula a board, table); Old Friends 150 Word List"
+    },
+    {
+      "id": "etym-23",
+      "group": "King James Bible Old Friends",
+      "front": {
+        "title": "Flesh",
+        "prompt": "What does flesh mean beyond the body?"
+      },
+      "back": {
+        "explanation": "Today flesh means the soft part of the body. In the King James Bible, flesh means the body, and it means mankind, and human nature apart from the Spirit. The word comes from Anglo-Saxon flæsc.",
+        "examples": [
+          "The flesh is weak means human nature is weak.",
+          "All flesh means all mankind."
+        ],
+        "kjb_quote": "“Watch and pray, that ye enter not into temptation: the spirit indeed is willing, but the flesh is weak.”",
+        "kjb_ref": "Matthew 26:41",
+        "verse_note": "Flesh means human nature in this verse."
+      },
+      "source": "Webster 1913"
+    },
+    {
+      "id": "etym-24",
+      "group": "King James Bible Old Friends",
+      "front": {
+        "title": "Grace",
+        "prompt": "What is grace?"
+      },
+      "back": {
+        "explanation": "Today grace can mean elegance, or a prayer before a meal. In the King James Bible, grace is God’s favour, given as a gift. The word came through French grâce from Latin gratia, from gratus, beloved, pleasing.",
+        "examples": [
+          "By grace are ye saved means God saves by his favour.",
+          "Grace and truth came by Jesus Christ."
+        ],
+        "kjb_quote": "“For by grace are ye saved through faith; and that not of yourselves: it is the gift of God:”",
+        "kjb_ref": "Ephesians 2:8",
+        "verse_note": "Grace is God’s gift in this verse."
+      },
+      "source": "Webster 1913"
+    },
+    {
+      "id": "etym-25",
+      "group": "Core English Root Patterns",
+      "front": {
+        "title": "con- / com-",
+        "prompt": "What does con- add to a word?"
+      },
+      "back": {
+        "explanation": "Con- and com- come from Latin cum, with or together. Com- stands before b, m and p. Con- stands before most other consonants.",
+        "examples": [
+          "Comfort joins con- and fortis, strong.",
+          "Compassion means suffering with another.",
+          "Confirm means make firm."
+        ],
+        "kjb_quote": "“Comfort ye, comfort ye my people, saith your God.”",
+        "kjb_ref": "Isaiah 40:1",
+        "verse_note": "Comfort carries con-, together."
+      },
+      "source": "Webster 1913 (Com-.)"
+    },
+    {
+      "id": "etym-26",
+      "group": "Core English Root Patterns",
+      "front": {
+        "title": "re-",
+        "prompt": "What does re- add to a word?"
+      },
+      "back": {
+        "explanation": "Re- comes from Latin. It means back, or again.",
+        "examples": [
+          "Return means turn back.",
+          "Renew means make new again.",
+          "Rebuild means build again."
+        ],
+        "kjb_quote": "“Create in me a clean heart, O God; and renew a right spirit within me.”",
+        "kjb_ref": "Psalm 51:10",
+        "verse_note": "Renew means make new again."
+      },
+      "source": "Webster 1913 (Re-.)"
+    },
+    {
+      "id": "etym-27",
+      "group": "Core English Root Patterns",
+      "front": {
+        "title": "un-",
+        "prompt": "What does un- do to a word?"
+      },
+      "back": {
+        "explanation": "Un- sits at the front of a word and means not. It is an English prefix.",
+        "examples": [
+          "Unbelief means no belief.",
+          "Unkind means not kind.",
+          "Unclean means not clean."
+        ],
+        "kjb_quote": "“So we see that they could not enter in because of unbelief.”",
+        "kjb_ref": "Hebrews 3:19",
+        "verse_note": "Unbelief is un- plus belief."
+      },
+      "source": "Grammar Batch 1, Card 05"
+    },
+    {
+      "id": "etym-28",
+      "group": "Core English Root Patterns",
+      "front": {
+        "title": "pre-",
+        "prompt": "What does pre- mean?"
+      },
+      "back": {
+        "explanation": "Pre- comes from Latin prae, before.",
+        "examples": [
+          "Prepare means make ready before.",
+          "Prevent began as come before.",
+          "Preview means a view before."
+        ],
+        "kjb_quote": "“In my Father’s house are many mansions: if it were not so , I would have told you. I go to prepare a place for you.”",
+        "kjb_ref": "John 14:2",
+        "verse_note": "Prepare means make ready before."
+      },
+      "source": "Webster 1913 (Pre-.)"
+    },
+    {
+      "id": "etym-29",
+      "group": "Core English Root Patterns",
+      "front": {
+        "title": "sub-",
+        "prompt": "What does sub- mean?"
+      },
+      "back": {
+        "explanation": "Sub- comes from Latin sub, under or below.",
+        "examples": [
+          "Submit means place under.",
+          "Subdue means bring under.",
+          "Submarine means under the sea."
+        ],
+        "kjb_quote": "“And the angel of the LORD said unto her, Return to thy mistress, and submit thyself under her hands.”",
+        "kjb_ref": "Genesis 16:9",
+        "verse_note": "Submit means place under in this verse."
+      },
+      "source": "Webster 1913 (Sub-.)"
+    },
+    {
+      "id": "etym-30",
+      "group": "Core English Root Patterns",
+      "front": {
+        "title": "trans-",
+        "prompt": "What does trans- mean?"
+      },
+      "back": {
+        "explanation": "Trans- comes from Latin trans, across or over.",
+        "examples": [
+          "Translate means carry across.",
+          "Transform means change across into a new form.",
+          "Transport means carry across."
+        ],
+        "kjb_quote": "“Who hath delivered us from the power of darkness, and hath translated us into the kingdom of his dear Son:”",
+        "kjb_ref": "Colossians 1:13",
+        "verse_note": "Translated means carried across, from the power of darkness into the kingdom of his dear Son."
+      },
+      "source": "Webster 1913 (Trans-.)"
+    },
+    {
+      "id": "etym-31",
+      "group": "Core English Root Patterns",
+      "front": {
+        "title": "-ful",
+        "prompt": "What does -ful add to a word?"
+      },
+      "back": {
+        "explanation": "The suffix -ful means full of. It comes from the English word full.",
+        "examples": [
+          "Joyful means full of joy.",
+          "Faithful means full of faith.",
+          "Merciful means full of mercy."
+        ],
+        "kjb_quote": "“The LORD is merciful and gracious, slow to anger, and plenteous in mercy.”",
+        "kjb_ref": "Psalm 103:8",
+        "verse_note": "Merciful means full of mercy."
+      },
+      "source": "Webster 1913 (-ful.); Grammar Batch 1, Card 06"
+    },
+    {
+      "id": "etym-32",
+      "group": "Core English Root Patterns",
+      "front": {
+        "title": "-less",
+        "prompt": "What does -less add to a word?"
+      },
+      "back": {
+        "explanation": "The suffix -less means without. It comes from Anglo-Saxon leas, loose, free from.",
+        "examples": [
+          "Fatherless means without a father.",
+          "Hopeless means without hope.",
+          "Endless means without end."
+        ],
+        "kjb_quote": "“Ye shall not afflict any widow, or fatherless child.”",
+        "kjb_ref": "Exodus 22:22",
+        "verse_note": "Fatherless is father plus -less."
+      },
+      "source": "Webster 1913 (-less.); Grammar Batch 1, Card 06"
+    },
+    {
+      "id": "etym-33",
+      "group": "Core English Root Patterns",
+      "front": {
+        "title": "-ness",
+        "prompt": "What does -ness add to a word?"
+      },
+      "back": {
+        "explanation": "The suffix -ness turns a describing word into a noun. It names a state or a quality. It comes from Anglo-Saxon -ness.",
+        "examples": [
+          "Kindness is the state of being kind.",
+          "Goodness is the state of being good.",
+          "Darkness is the state of being dark."
+        ],
+        "kjb_quote": "“He loveth righteousness and judgment: the earth is full of the goodness of the LORD .”",
+        "kjb_ref": "Psalm 33:5",
+        "verse_note": "Goodness is good plus -ness."
+      },
+      "source": "Webster 1913 (-ness.)"
+    },
+    {
+      "id": "etym-34",
+      "group": "Core English Root Patterns",
+      "front": {
+        "title": "scrib / script",
+        "prompt": "Which root means write?"
+      },
+      "back": {
+        "explanation": "Scrib and script come from Latin scribere, to write, and scriptum, written. A scribe is a writer.",
+        "examples": [
+          "Scripture means writing.",
+          "Describe means write down in words.",
+          "Inscribe means write on."
+        ],
+        "kjb_quote": "“All scripture is given by inspiration of God, and is profitable for doctrine, for reproof, for correction, for instruction in righteousness:”",
+        "kjb_ref": "2 Timothy 3:16",
+        "verse_note": "Scripture means writing. All scripture is given by inspiration of God."
+      },
+      "source": "Webster 1913 (Scribe, Script)"
+    },
+    {
+      "id": "etym-35",
+      "group": "Core English Root Patterns",
+      "front": {
+        "title": "aud",
+        "prompt": "Which root means hear?"
+      },
+      "back": {
+        "explanation": "Aud comes from Latin audire, to hear.",
+        "examples": [
+          "Audience means a hearing, or the people who hear.",
+          "Audible means able to be heard.",
+          "Audio means sound."
+        ],
+        "kjb_quote": "“And he took the book of the covenant, and read in the audience of the people: and they said, All that the LORD hath said will we do, and be obedient.”",
+        "kjb_ref": "Exodus 24:7",
+        "verse_note": "In the audience of the people means within their hearing."
+      },
+      "source": "Webster 1913 (Audible, Audience)"
+    },
+    {
+      "id": "etym-36",
+      "group": "Core English Root Patterns",
+      "front": {
+        "title": "vid / vis",
+        "prompt": "Which root means see?"
+      },
+      "back": {
+        "explanation": "Vid and vis come from Latin videre, visum, to see.",
+        "examples": [
+          "Vision means something seen.",
+          "Visible means able to be seen.",
+          "Invisible means not able to be seen."
+        ],
+        "kjb_quote": "“Who is the image of the invisible God, the firstborn of every creature:”",
+        "kjb_ref": "Colossians 1:15",
+        "verse_note": "Invisible means not able to be seen. It carries the root vis."
+      },
+      "source": "Webster 1913 (Vision, Visible)"
+    }
+  ]
+}

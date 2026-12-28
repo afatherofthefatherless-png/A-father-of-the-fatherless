@@ -96,6 +96,10 @@
     restoreScroll: null,
     library: null,
     sounds: null,
+    grammar: null,
+    etymology: null,
+    libSection: 'home',
+    cardDeck: 'sounds',
     version: { contentVersion: '1', updated: '2026-12-27' },
     libOpen: null,
     soundGroup: 'All',
@@ -260,7 +264,6 @@
     var panels = {
       bible: 'panelBible',
       library: 'panelLibrary',
-      sounds: 'panelSounds',
       notes: 'panelNotes',
       calendar: 'panelCalendar',
       clock: 'panelClock',
@@ -269,13 +272,17 @@
     var tabs = {
       bible: 'tabBible',
       library: 'tabLibrary',
-      sounds: 'tabSounds',
       notes: 'tabNotes',
       calendar: 'tabCalendar',
       clock: 'tabClock',
       update: 'tabUpdate'
     };
     var key;
+    if (name === 'sounds') {
+      /* The old Sounds tab now lives inside Library as Pronunciation Cards. */
+      name = 'library';
+      state.libSection = 'pronunciation';
+    }
     if (!panels[name]) { name = 'bible'; }
     if (state.tab === 'notes' && name !== 'notes') { flushNoteSave(); }
     state.tab = name;
@@ -288,8 +295,10 @@
     }
     lsSet(KEY_TAB, name);
     if (name === 'update') { drawUpdate(); }
-    if (name === 'library') { drawLibrary(); }
-    if (name === 'sounds') { drawSounds(); }
+    if (name === 'library') {
+      if (state.libSection && state.libSection !== 'home') { openLibrarySection(state.libSection); }
+      else { loadLibraryHome(); }
+    }
     if (name === 'notes') { showNotesList(); }
     if (name === 'calendar') { drawCalendar(); }
     if (name === 'clock') { drawClock(); drawClockToday(); clockTodayKey = dateKey(new Date()); drawTimer(); }
@@ -637,10 +646,11 @@
     var i, btn, title, blurb, shelf, lastShelf = '';
     $('libraryList').style.display = 'block';
     $('libraryBook').style.display = 'none';
+    $('readingBackRow').style.display = 'block';
     clearNode(box);
     shelf = document.createElement('h1');
     shelf.className = 'chapter-title';
-    shelf.appendChild(textNode('Library'));
+    shelf.appendChild(textNode('Recommended Reading'));
     box.appendChild(shelf);
     for (i = 0; i < books.length; i++) {
       (function (book) {
@@ -679,16 +689,18 @@
     var blocks = book.blocks || [];
     var i, el, back, y;
     $('libraryList').style.display = 'none';
+    $('readingBackRow').style.display = 'none';
     box.style.display = 'block';
     clearNode(box);
     back = document.createElement('button');
     back.type = 'button';
     back.className = 'back-list';
-    back.appendChild(textNode('\u2039 Library'));
+    back.appendChild(textNode('\u2039 Recommended Reading'));
     on(back, 'click', function () {
       state.libOpen = null;
       lsSet(KEY_LIB_BOOK, '');
       lsSet(KEY_LIB_SCROLL, 0);
+      $('readingBackRow').style.display = 'block';
       drawLibraryList();
       setScroll(0);
     });
@@ -733,9 +745,11 @@
   function drawLibrary() {
     loadLibrary(function (err, data) {
       var id, book;
+      showLibrarySection('reading');
       if (err) {
         $('libraryList').style.display = 'block';
         $('libraryBook').style.display = 'none';
+        $('readingBackRow').style.display = 'block';
         clearNode($('libraryList'));
         $('libraryList').appendChild(textNode(err));
         return;
@@ -750,6 +764,397 @@
         drawLibraryList();
       }
     });
+  }
+
+
+  /* ---------- Library home (four boxes) ---------- */
+
+  var KEY_GRAM_JSON = PREFIX + 'grammar.json';
+  var KEY_ETY_JSON = PREFIX + 'etymology.json';
+  var KEY_LIB_SECTION = PREFIX + 'library.section';
+
+  var LIB_SECTIONS = {
+    home: 'libraryHome',
+    reading: 'libraryReading',
+    pronunciation: 'libraryPronunciation',
+    grammar: 'libraryGrammar',
+    etymology: 'libraryEtymology'
+  };
+
+  function isArray(value) {
+    return Object.prototype.toString.call(value) === '[object Array]';
+  }
+
+  function deckCards(data) {
+    if (!data) { return []; }
+    if (isArray(data)) { return data; }
+    if (data.cards && isArray(data.cards)) { return data.cards; }
+    return [];
+  }
+
+  function countLabel(n, one, many) {
+    return n + ' ' + (n === 1 ? one : many);
+  }
+
+  function showLibrarySection(section) {
+    var key;
+    if (!LIB_SECTIONS[section]) { section = 'home'; }
+    state.libSection = section;
+    for (key in LIB_SECTIONS) {
+      if (LIB_SECTIONS.hasOwnProperty(key)) {
+        $(LIB_SECTIONS[key]).style.display = key === section ? 'block' : 'none';
+      }
+    }
+    lsSet(KEY_LIB_SECTION, section);
+  }
+
+  function openLibrarySection(section) {
+    showLibrarySection(section);
+    if (section === 'reading') { drawLibrary(); }
+    if (section === 'pronunciation') { drawSounds(); }
+    if (section === 'grammar') { drawDeck('grammar'); }
+    if (section === 'etymology') { drawDeck('etymology'); }
+    if (section === 'home') { drawLibraryHome(); }
+    setScroll(0);
+  }
+
+  function backToLibraryHome() {
+    state.libOpen = null;
+    openLibrarySection('home');
+  }
+
+  function loadDeck(name, done) {
+    var file = name + '.json';
+    var key = name === 'grammar' ? KEY_GRAM_JSON : KEY_ETY_JSON;
+    if (state[name]) { done(state[name]); return; }
+    xhrGet(file, function (err, text) {
+      var data = null;
+      var saved;
+      if (!err && text) {
+        data = parseJSON(text);
+        if (data && (isArray(data) || isArray(data.cards))) {
+          state[name] = data;
+          lsSet(key, text);
+          done(data);
+          return;
+        }
+      }
+      saved = lsGet(key);
+      data = saved ? parseJSON(saved) : null;
+      if (data && (isArray(data) || isArray(data.cards))) {
+        state[name] = data;
+        done(data);
+        return;
+      }
+      done([]);
+    });
+  }
+
+  function tileButton(section, cls, title, meta, desc) {
+    var btn = document.createElement('button');
+    var t, m, d;
+    btn.type = 'button';
+    btn.className = 'lib-tile ' + cls;
+    btn.id = 'libTile-' + section;
+    t = document.createElement('span');
+    t.className = 'lib-tile-title';
+    t.appendChild(textNode(title));
+    btn.appendChild(t);
+    m = document.createElement('span');
+    m.className = 'lib-tile-meta';
+    m.appendChild(textNode(meta));
+    btn.appendChild(m);
+    if (desc) {
+      d = document.createElement('span');
+      d.className = 'lib-tile-desc';
+      d.appendChild(textNode(desc));
+      btn.appendChild(d);
+    }
+    on(btn, 'click', function () { openLibrarySection(section); });
+    return btn;
+  }
+
+  function drawLibraryHome() {
+    var grid = $('libraryGrid');
+    var readingCount = state.library && state.library.books ? state.library.books.length : null;
+    var soundCount = state.sounds && state.sounds.cards ? state.sounds.cards.length : null;
+    var grammarCount = state.grammar ? deckCards(state.grammar).length : null;
+    var etymCount = state.etymology ? deckCards(state.etymology).length : null;
+    function deckMeta(n) {
+      if (n === null) { return '\u00a0'; }
+      return n > 0 ? countLabel(n, 'card', 'cards') : 'Coming soon';
+    }
+    clearNode(grid);
+    grid.appendChild(tileButton('reading', 'lib-reading', 'Recommended Reading',
+      readingCount === null ? '\u00a0' : countLabel(readingCount, 'item', 'items'),
+      'Books and guides to read'));
+    grid.appendChild(tileButton('pronunciation', 'lib-pronunciation', 'Pronunciation Cards',
+      soundCount === null ? '\u00a0' : countLabel(soundCount, 'card', 'cards'),
+      'English sounds, front and back'));
+    grid.appendChild(tileButton('grammar', 'lib-grammar', 'Grammar Cards',
+      deckMeta(grammarCount),
+      'How sentences are built'));
+    grid.appendChild(tileButton('etymology', 'lib-etymology', 'Etymology Cards',
+      deckMeta(etymCount),
+      'Where words come from'));
+  }
+
+  function refreshLibraryHomeCounts() {
+    if (state.libSection !== 'home') { return; }
+    drawLibraryHome();
+  }
+
+  function loadLibraryHome() {
+    showLibrarySection('home');
+    drawLibraryHome();
+    loadLibrary(function () { refreshLibraryHomeCounts(); });
+    loadSounds(function () { refreshLibraryHomeCounts(); });
+    loadDeck('grammar', function (data) { state.grammar = data; refreshLibraryHomeCounts(); });
+    loadDeck('etymology', function (data) { state.etymology = data; refreshLibraryHomeCounts(); });
+  }
+
+  function linesOf(value) {
+    var out = [];
+    var i;
+    if (value === null || value === undefined) { return out; }
+    if (isArray(value)) {
+      for (i = 0; i < value.length; i++) {
+        if (value[i] === null || value[i] === undefined) { continue; }
+        if (typeof value[i] === 'object') {
+          if (value[i].text) { out.push(String(value[i].text)); }
+          else if (value[i].ref) { out.push(String(value[i].ref)); }
+        } else {
+          out.push(String(value[i]));
+        }
+      }
+      return out;
+    }
+    if (typeof value === 'object') {
+      if (value.text) { out.push(String(value.text)); }
+      return out;
+    }
+    if (String(value) !== '') { out.push(String(value)); }
+    return out;
+  }
+
+  function studyTitle(card) {
+    if (!card || typeof card !== 'object') { return ''; }
+    if (card.front && typeof card.front === 'object' && card.front.title) { return String(card.front.title); }
+    return card.title || card.heading || card.frontTitle || card.word || '';
+  }
+
+  function studyPrompt(card) {
+    if (!card || typeof card !== 'object') { return ''; }
+    if (card.front && typeof card.front === 'object' && card.front.prompt) { return String(card.front.prompt); }
+    return '';
+  }
+
+  function addStudyLines(parent, lines, cls) {
+    var i, p;
+    for (i = 0; i < lines.length; i++) {
+      p = document.createElement('p');
+      p.className = cls;
+      p.appendChild(textNode(lines[i]));
+      parent.appendChild(p);
+    }
+  }
+
+  function addStudyPara(parent, cls, text) {
+    var p = document.createElement('p');
+    p.className = cls;
+    p.appendChild(textNode(text));
+    parent.appendChild(p);
+    return p;
+  }
+
+  function deckGroupClass(name, card) {
+    var g = card && card.group ? String(card.group) : '';
+    if (name === 'grammar') {
+      if (g === 'Parts of Speech') { return 'deck-g1'; }
+      if (g === 'Sentence Building') { return 'deck-g2'; }
+      if (g === 'Punctuation') { return 'deck-g3'; }
+      if (g === 'Tenses and Time') { return 'deck-g4'; }
+      return 'deck-grammar';
+    }
+    if (g === 'King James Bible Old Friends') { return 'deck-e1'; }
+    if (g === 'Core English Root Patterns') { return 'deck-e2'; }
+    return 'deck-etymology';
+  }
+
+  function fillStudySide(parent, card, side, deckName, index, total) {
+    var p, title, prompt, lines, examples, i, v, label, back, group, verses;
+    label = deckName === 'etymology' ? 'Etymology' : 'Grammar';
+    group = card && typeof card === 'object' && card.group ? String(card.group) : label;
+    p = document.createElement('p');
+    p.className = 'sound-top';
+    p.appendChild(textNode('Card ' + (index + 1) + ' of ' + total + ' \u00b7 ' + group + ' \u00b7 ' + (side === 'back' ? 'Back' : 'Front')));
+    parent.appendChild(p);
+    if (typeof card !== 'object' || card === null) {
+      addStudyPara(parent, 'study-text', String(card));
+      return;
+    }
+    title = studyTitle(card);
+    if (title) { addStudyPara(parent, 'study-title', title); }
+
+    if (side !== 'back') {
+      prompt = studyPrompt(card);
+      if (prompt) {
+        addStudyPara(parent, 'study-prompt', prompt);
+        return;
+      }
+      lines = typeof card.front === 'string' ? linesOf(card.front) : [];
+      if (!lines.length) { lines = linesOf(card.rule); }
+      if (!lines.length) { lines = linesOf(card.question); }
+      addStudyLines(parent, lines, 'study-text');
+      return;
+    }
+
+    back = card.back;
+    if (back && typeof back === 'object' && !isArray(back)) {
+      if (back.explanation) { addStudyPara(parent, 'study-text', String(back.explanation)); }
+      examples = linesOf(back.examples);
+      if (examples.length) {
+        addStudyPara(parent, 'study-label', 'Examples');
+        for (i = 0; i < examples.length; i++) {
+          addStudyPara(parent, 'study-example', '- ' + examples[i]);
+        }
+      }
+      if (back.kjb_quote || back.kjb_ref) {
+        addStudyPara(parent, 'study-label', 'King James Bible');
+        if (back.kjb_ref) { addStudyPara(parent, 'study-ref', String(back.kjb_ref)); }
+        if (back.kjb_quote) { addStudyPara(parent, 'study-quote', String(back.kjb_quote)); }
+      }
+      if (back.verse_note) { addStudyPara(parent, 'study-note', String(back.verse_note)); }
+      return;
+    }
+
+    lines = linesOf(back);
+    if (!lines.length) { lines = linesOf(card.answer); }
+    if (!lines.length) { lines = linesOf(card.meaning); }
+    addStudyLines(parent, lines, 'study-text');
+    examples = linesOf(card.examples);
+    for (i = 0; i < examples.length; i++) {
+      addStudyPara(parent, 'study-example', '- ' + examples[i]);
+    }
+    verses = card.backVerses && isArray(card.backVerses) ? card.backVerses : [];
+    for (i = 0; i < verses.length; i++) {
+      v = verses[i];
+      if (!v) { continue; }
+      if (v.ref) { addStudyPara(parent, 'study-ref', v.ref); }
+      if (v.text) { addStudyPara(parent, 'study-quote', v.text); }
+    }
+    if (card.kjbRef) { addStudyPara(parent, 'study-ref', card.kjbRef); }
+    if (card.kjbPhrase) { addStudyPara(parent, 'study-quote', card.kjbPhrase); }
+  }
+
+  function deckGroups(data, cards) {
+    var groups = ['All'];
+    var i, g;
+    if (data && !isArray(data) && data.groups && isArray(data.groups)) {
+      for (i = 0; i < data.groups.length; i++) {
+        g = data.groups[i] && data.groups[i].name ? String(data.groups[i].name) : '';
+        if (g && groups.indexOf(g) === -1) { groups.push(g); }
+      }
+    }
+    for (i = 0; i < cards.length; i++) {
+      g = cards[i] && cards[i].group ? String(cards[i].group) : '';
+      if (g && groups.indexOf(g) === -1) { groups.push(g); }
+    }
+    return groups;
+  }
+
+  function drawDeckFilters(name, data, cards) {
+    var box = $(name === 'grammar' ? 'grammarFilters' : 'etymologyFilters');
+    var groups = deckGroups(data, cards);
+    var current = state[name + 'Group'] || 'All';
+    var i;
+    clearNode(box);
+    if (groups.length < 2 || !cards.length) {
+      box.style.display = 'none';
+      return;
+    }
+    box.style.display = 'block';
+    if (groups.indexOf(current) === -1) { current = 'All'; state[name + 'Group'] = 'All'; }
+    for (i = 0; i < groups.length; i++) {
+      (function (g) {
+        var b = document.createElement('button');
+        var sample = null;
+        var j;
+        b.type = 'button';
+        for (j = 0; j < cards.length; j++) {
+          if (cards[j] && cards[j].group === g) { sample = cards[j]; break; }
+        }
+        b.className = 'filter' + (current === g ? ' current' : '') + (sample ? ' ' + deckGroupClass(name, sample) : '');
+        b.appendChild(textNode(g));
+        on(b, 'click', function () {
+          state[name + 'Group'] = g;
+          drawDeck(name);
+        });
+        box.appendChild(b);
+      })(groups[i]);
+    }
+  }
+
+  function drawDeck(name) {
+    var gridId = name === 'grammar' ? 'grammarGrid' : 'etymologyGrid';
+    var emptyId = name === 'grammar' ? 'grammarEmpty' : 'etymologyEmpty';
+    var statusId = name === 'grammar' ? 'grammarStatus' : 'etymologyStatus';
+    loadDeck(name, function (data) {
+      var cards = deckCards(data);
+      var grid = $(gridId);
+      var i, btn, shown = 0, group;
+      state[name] = data;
+      group = state[name + 'Group'] || 'All';
+      drawDeckFilters(name, data, cards);
+      clearNode(grid);
+      if (!cards.length) {
+        $(emptyId).style.display = 'block';
+        $(statusId).style.display = 'none';
+        return;
+      }
+      $(emptyId).style.display = 'none';
+      $(statusId).style.display = 'block';
+      for (i = 0; i < cards.length; i++) {
+        if (group !== 'All' && (!cards[i] || cards[i].group !== group)) { continue; }
+        shown += 1;
+        (function (index) {
+          btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'sound-card study-card ' + deckGroupClass(name, cards[index]);
+          fillStudySide(btn, cards[index], 'front', name, index, cards.length);
+          on(btn, 'click', function () { openStudyCard(name, index); });
+          grid.appendChild(btn);
+        })(i);
+      }
+      if (group === 'All') {
+        $(statusId).textContent = countLabel(cards.length, 'card', 'cards') + ', ' + (cards.length * 2) + ' card sides';
+      } else {
+        $(statusId).textContent = shown + ' of ' + cards.length + ' cards \u00b7 ' + group;
+      }
+    });
+  }
+
+  function openStudyCard(name, index) {
+    state.cardDeck = name;
+    state.cardIndex = index;
+    state.cardSide = 'front';
+    drawBigCard();
+    openOverlay('cardOverlay');
+  }
+
+  function drawStudyBigCard() {
+    var name = state.cardDeck;
+    var cards = deckCards(state[name]);
+    var card = cards[state.cardIndex];
+    var box = $('cardBig');
+    var inner;
+    if (card === undefined) { return; }
+    clearNode(box);
+    $('cardOverlayTitle').firstChild.nodeValue = 'Card ' + (state.cardIndex + 1);
+    inner = document.createElement('div');
+    inner.className = 'big-card study-big ' + deckGroupClass(name, card);
+    fillStudySide(inner, card, state.cardSide === 'back' ? 'back' : 'front', name, state.cardIndex, cards.length);
+    box.appendChild(inner);
   }
 
   /* ---------- Sounds ---------- */
@@ -889,6 +1294,7 @@
   }
 
   function openCard(index) {
+    state.cardDeck = 'sounds';
     state.cardIndex = index;
     state.cardSide = 'front';
     drawBigCard();
@@ -896,7 +1302,12 @@
   }
 
   function drawBigCard() {
-    var card = state.sounds.cards[state.cardIndex];
+    var card;
+    if (state.cardDeck === 'grammar' || state.cardDeck === 'etymology') {
+      drawStudyBigCard();
+      return;
+    }
+    card = state.sounds.cards[state.cardIndex];
     var box = $('cardBig');
     var inner;
     clearNode(box);
@@ -1010,7 +1421,10 @@
       current = state.version && state.version.contentVersion ? String(state.version.contentVersion) : '1';
       xhrGet(cacheBust('library.json'), function (errLib, libText) {
         xhrGet(cacheBust('sounds.json'), function (errSnd, sndText) {
+         xhrGet(cacheBust('grammar.json'), function (errGram, gramText) {
+          xhrGet(cacheBust('etymology.json'), function (errEty, etyText) {
           var changed = String(remote.contentVersion) !== current;
+          var gramData, etyData;
           if (!errLib && libText && parseJSON(libText)) {
             lsSet(KEY_LIB_JSON, libText);
             state.library = parseJSON(libText);
@@ -1018,6 +1432,16 @@
           if (!errSnd && sndText && parseJSON(sndText)) {
             lsSet(KEY_SND_JSON, sndText);
             state.sounds = parseJSON(sndText);
+          }
+          gramData = !errGram && gramText ? parseJSON(gramText) : null;
+          if (gramData && (isArray(gramData) || isArray(gramData.cards))) {
+            lsSet(KEY_GRAM_JSON, gramText);
+            state.grammar = gramData;
+          }
+          etyData = !errEty && etyText ? parseJSON(etyText) : null;
+          if (etyData && (isArray(etyData) || isArray(etyData.cards))) {
+            lsSet(KEY_ETY_JSON, etyText);
+            state.etymology = etyData;
           }
           lsSet(KEY_VERSION, JSON.stringify(remote));
           state.version = remote;
@@ -1028,6 +1452,8 @@
           } else {
             setUpdateStatus('Up to date');
           }
+          });
+         });
         });
       });
     });
@@ -2135,7 +2561,7 @@
   }
 
   /* ---------- Automatic offline saving (iOS 9 AppCache) ---------- */
-  var APP_VERSION = '60';
+  var APP_VERSION = '61';
   var ac = window.applicationCache || null;
   var offlineDetail = 'Offline cache: checking...';
   var hadOfflineCopy = false;
@@ -2615,8 +3041,14 @@
     loadVersionLocal();
 
     on($('tabBible'), 'click', function () { showTab('bible'); });
-    on($('tabLibrary'), 'click', function () { showTab('library'); });
-    on($('tabSounds'), 'click', function () { showTab('sounds'); });
+    on($('tabLibrary'), 'click', function () {
+      state.libSection = 'home';
+      showTab('library');
+    });
+    on($('readingBack'), 'click', backToLibraryHome);
+    on($('pronunciationBack'), 'click', backToLibraryHome);
+    on($('grammarBack'), 'click', backToLibraryHome);
+    on($('etymologyBack'), 'click', backToLibraryHome);
     on($('tabUpdate'), 'click', function () { showTab('update'); });
     bindPlanner();
 
@@ -2655,7 +3087,11 @@
 
     showChapter(state.book, state.chapter, true);
     tab = lsGet(KEY_TAB);
-    if (tab && tab !== 'bible') { showTab(tab); }
+    if (tab === 'sounds') {
+      state.libSection = 'pronunciation';
+      lsSet(KEY_TAB, 'library');
+      showTab('library');
+    } else if (tab && tab !== 'bible') { showTab(tab); }
     else { showTab('bible', true); }
   }
 

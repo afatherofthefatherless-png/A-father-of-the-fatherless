@@ -11,7 +11,7 @@
 <title>Biblia Study | King James Bible</title>
 <link rel="apple-touch-icon" href="apple-touch-icon-76x76.png">
 <link rel="icon" href="apple-touch-icon-76x76.png">
-<link rel="stylesheet" href="style.css?v=60">
+<link rel="stylesheet" href="style.css?v=61">
 <style>
 /* Disclaimer email button */
 .credits-email-group{white-space:nowrap}
@@ -27,7 +27,6 @@ p.disclaimer-line{line-height:1.8;margin-bottom:12px}
 <div id="tabs" class="tabs">
   <button type="button" id="tabBible" class="tab current">Bible</button>
   <button type="button" id="tabLibrary" class="tab">Library</button>
-  <button type="button" id="tabSounds" class="tab">Sounds</button>
   <button type="button" id="tabNotes" class="tab">Notes</button>
   <button type="button" id="tabCalendar" class="tab">Calendar</button>
   <button type="button" id="tabClock" class="tab">Clock</button>
@@ -58,20 +57,60 @@ p.disclaimer-line{line-height:1.8;margin-bottom:12px}
 </div>
 
 <div id="panelLibrary" class="panel" style="display:none">
-  <div id="libraryList" class="reading"></div>
-  <div id="libraryBook" class="reading" style="display:none"></div>
-</div>
-
-<div id="panelSounds" class="panel" style="display:none">
-  <div class="toolbar sounds-tools">
-    <label class="search-label" for="soundSearch">Search</label>
-    <input id="soundSearch" class="search" type="search" autocomplete="off" spellcheck="false">
-    <button type="button" id="soundClear" class="tool tool-clear">Clear</button>
+  <div id="libraryHome" class="reading">
+    <h1 class="chapter-title">Library</h1>
+    <div id="libraryGrid" class="lib-grid"></div>
   </div>
-  <div id="soundFilters" class="filters"></div>
-  <div class="reading">
-    <p id="soundStatus" class="status"></p>
-    <div id="soundGrid"></div>
+
+  <div id="libraryReading" style="display:none">
+    <div id="readingBackRow" class="reading lib-back-row">
+      <button type="button" id="readingBack" class="back-list lib-back">&#8592; Library</button>
+    </div>
+    <div id="libraryList" class="reading"></div>
+    <div id="libraryBook" class="reading" style="display:none"></div>
+  </div>
+
+  <div id="libraryPronunciation" style="display:none">
+    <div class="reading lib-back-row">
+      <button type="button" id="pronunciationBack" class="back-list lib-back">&#8592; Library</button>
+      <h1 class="chapter-title lib-section-title">Pronunciation Cards</h1>
+    </div>
+    <div class="toolbar sounds-tools">
+      <label class="search-label" for="soundSearch">Search</label>
+      <input id="soundSearch" class="search" type="search" autocomplete="off" spellcheck="false">
+      <button type="button" id="soundClear" class="tool tool-clear">Clear</button>
+    </div>
+    <div id="soundFilters" class="filters"></div>
+    <div class="reading">
+      <p id="soundStatus" class="status"></p>
+      <div id="soundGrid"></div>
+    </div>
+  </div>
+
+  <div id="libraryGrammar" style="display:none">
+    <div class="reading lib-back-row">
+      <button type="button" id="grammarBack" class="back-list lib-back">&#8592; Library</button>
+      <h1 class="chapter-title lib-section-title">Grammar Cards</h1>
+    </div>
+    <div class="reading">
+      <div id="grammarFilters" class="filters deck-filters"></div>
+      <p id="grammarStatus" class="status"></p>
+      <div id="grammarEmpty" class="deck-empty deck-grammar" style="display:none">Grammar Cards &#8212; coming soon from The Librarian</div>
+      <div id="grammarGrid"></div>
+    </div>
+  </div>
+
+  <div id="libraryEtymology" style="display:none">
+    <div class="reading lib-back-row">
+      <button type="button" id="etymologyBack" class="back-list lib-back">&#8592; Library</button>
+      <h1 class="chapter-title lib-section-title">Etymology Cards</h1>
+    </div>
+    <div class="reading">
+      <div id="etymologyFilters" class="filters deck-filters"></div>
+      <p id="etymologyStatus" class="status"></p>
+      <div id="etymologyEmpty" class="deck-empty deck-etymology" style="display:none">Etymology Cards &#8212; coming soon from The Librarian</div>
+      <div id="etymologyGrid"></div>
+    </div>
   </div>
 </div>
 
@@ -81,7 +120,7 @@ p.disclaimer-line{line-height:1.8;margin-bottom:12px}
     <p id="versionLine" class="update-line">Content version 60 · 2026-12-28</p>
     <p id="offlineDiagnostic" class="update-line" role="status">Offline status: checking&#8230;</p>
     <p id="cacheLine" class="update-line" role="status">Offline cache: checking&#8230;</p>
-    <p id="offlineNoteAll" class="update-line">Once saved, the entire Biblia Study app (Bible, Sounds cards, Library, Notes, Calendar, and Clock) works 100% offline.</p>
+    <p id="offlineNoteAll" class="update-line">Once saved, the entire Biblia Study app (Bible, Library and its cards, Notes, Calendar, and Clock) works 100% offline.</p>
     <p class="update-actions"><button type="button" id="downloadAll" class="tool tool-check">Download all for offline</button> <button type="button" id="checkUpdates" class="tool tool-check">Check for updates</button></p>
     <p id="updateStatus" class="update-status" role="status">The app, Library, and all 66 Bible books save automatically when you open Biblia Study on Wi-Fi.</p>
     <p class="footer-note">Keep this page open until it says saved for offline reading. Then you can turn Wi-Fi off and keep reading.</p>
@@ -263,6 +302,6 @@ p.disclaimer-line{line-height:1.8;margin-bottom:12px}
   <button type="button" id="alarmStop" class="alarm-stop">Stop alarm</button>
 </div>
 
-<script src="app.js?v=60"></script>
+<script src="app.js?v=61"></script>
 </body>
 </html>

@@ -12,6 +12,16 @@
 <link rel="apple-touch-icon" href="apple-touch-icon-76x76.png">
 <link rel="icon" href="apple-touch-icon-76x76.png">
 <link rel="stylesheet" href="style.css">
+<style>
+/* Disclaimer email button */
+.credits-email-group{white-space:nowrap}
+a.credits-email{position:relative;display:inline-block;box-sizing:border-box;-webkit-box-sizing:border-box;margin:0 .2em;padding:.14em .7em;border:1.5px solid #fff;border-radius:6px;background:#111;color:#fff;font:inherit;line-height:1.5;text-decoration:none;vertical-align:middle;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:rgba(255,255,255,.15)}
+a.credits-email:visited,a.credits-email:active{color:#fff}
+a.credits-email::after{content:"";position:absolute;top:50%;height:46px;margin-top:-23px;left:-3px;right:-3px}
+a.credits-email:hover{background:#222;border-color:#fff;color:#fff}
+a.credits-email:focus{outline:3px solid #facc15;outline-offset:3px}
+p.disclaimer-line{line-height:1.8;margin-bottom:12px}
+</style>
 </head>
 <body>
 <div id="tabs" class="tabs">
@@ -73,7 +83,7 @@
 </div>
 
 <div class="site-footer">
-  <p>We check our sources and share our work. Spot a mistake? Tell us, and we will check it with you.</p>
+  <p class="disclaimer-line">We do our best to check our sources and we share our work. Spot a mistake? Email us <span class="credits-email-group"><a class="credits-email" href="mailto:afatherofthefatherless@gmail.com">here</a>,</span> and we will look together.</p>
   <p>All glory to God the Most High, our Lord and Saviour Jesus Christ.</p>
 </div>
 

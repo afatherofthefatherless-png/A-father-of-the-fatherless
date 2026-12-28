@@ -2,7 +2,8 @@
    block (reworded, name and link kept), Freepik line removed, licence noted.
    The live reader script rebuilds the footer, so this reapplies after render.
    24 Dec 2026: Robin's two closing lines added after the King James line (homepage Credits only), and the
-   check now compares contents so the app's redraw cannot leave only the King James line. */
+   check now compares contents so the app's redraw cannot leave only the King James line.
+   28 Dec 2026: Robin's approved Credits wording, boxed email button and Psalm 68:5 (homepage only). */
 (function () {
   'use strict';
 
@@ -11,16 +12,16 @@
   var ARMORER_HREF = 'https://armorer.io';
 
   function kjvLine() {
-    return 'King James Version text from the Biblia Dyslexia verified repository. Public domain.';
+    return 'King James Bible text is from the Biblia Dyslexia verified repository. Public Domain.';
   }
 
   function creditsHTML() {
     return '<h2>Credits</h2>' +
-      '<p>All credit and glory goes to our Lord and Saviour Jesus Christ.</p>' +
-      '<p>This is based on <a href="' + ARMORER_HREF + '">Armorer</a> by Jon Winsley. Used under the <a href="' + LICENSE_HREF + '">Common Grace License 1.0</a>.</p>' +
+      '<p>All credit and glory to our Lord and Saviour Jesus Christ.</p>' +
+      '<p>Based on <a href="' + ARMORER_HREF + '">Armorer</a> by Jon Winsley, under <a href="' + LICENSE_HREF + '">CGL 1.0</a>.</p>' +
       '<p>' + kjvLine() + '</p>' +
-      '<p>We check our sources and share our work. Spot a mistake? Tell us, and we will check it with you.</p>' +
-      '<p>All glory to God the Most High, our Lord and Saviour Jesus Christ.</p>';
+      '<p>We do our best to check our sources and we share our work. Spot a mistake? Email us <span class="credits-email-group"><a class="credits-email" href="mailto:afatherofthefatherless@gmail.com">here</a>,</span> and we will look together.</p>' +
+      '<blockquote class="credits-verse"><p>"A father of the fatherless, and a judge of the widows, is God in his holy habitation." <cite>Psalm 68:5</cite></p></blockquote>';
   }
 
   function apply() {

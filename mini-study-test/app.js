@@ -825,6 +825,35 @@
     return groups[card.subgroup] || '';
   }
 
+  function createListenIcon() {
+    var ns = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(ns, 'svg');
+    var title = document.createElementNS(ns, 'title');
+    var speaker = document.createElementNS(ns, 'path');
+    var waves = document.createElementNS(ns, 'path');
+    svg.setAttribute('class', 'listen-icon');
+    svg.setAttribute('width', '18');
+    svg.setAttribute('height', '18');
+    svg.setAttribute('viewBox', '2 2 20 20');
+    svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', 'Listen');
+    svg.setAttribute('focusable', 'false');
+    title.appendChild(document.createTextNode('Listen'));
+    svg.appendChild(title);
+    speaker.setAttribute('d', 'M3 9h4l5-4v14l-5-4H3z');
+    speaker.setAttribute('fill', '#FFFFFF');
+    speaker.setAttribute('class', 'listen-icon-speaker');
+    waves.setAttribute('d', 'M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13');
+    waves.setAttribute('fill', 'none');
+    waves.setAttribute('stroke', '#FFFFFF');
+    waves.setAttribute('stroke-width', '2');
+    waves.setAttribute('stroke-linecap', 'round');
+    waves.setAttribute('class', 'listen-icon-waves');
+    svg.appendChild(speaker);
+    svg.appendChild(waves);
+    return svg;
+  }
+
   function fillFront(parent, card, big) {
     var p, i, fm = card.frontMarks || {};
     p = document.createElement('p');
@@ -864,8 +893,8 @@
       p = document.createElement('p');
       p.className = 'audio-soon';
       if (cardRecording(card, 'front')) {
-        p.className = 'audio-note';
-        p.appendChild(textNode('Open this card to listen to Robin'));
+        p.className = 'sound-listen-icon';
+        p.appendChild(createListenIcon());
       } else {
         p.appendChild(textNode('Audio coming soon'));
       }
@@ -919,6 +948,7 @@
   function setCardPlayerLabel(btn, playing) {
     if (!btn) { return; }
     clearNode(btn);
+    btn.appendChild(createListenIcon());
     btn.appendChild(textNode(playing ? 'Stop' : 'Listen to ' + btn.getAttribute('data-side')));
     btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
     btn.setAttribute('aria-label', playing
@@ -1840,7 +1870,7 @@
   }
 
   /* ---------- Automatic offline saving (iOS 9 AppCache) ---------- */
-  var APP_VERSION = '57';
+  var APP_VERSION = '58';
   var ac = window.applicationCache || null;
   var offlineDetail = 'Offline cache: checking...';
   var hadOfflineCopy = false;

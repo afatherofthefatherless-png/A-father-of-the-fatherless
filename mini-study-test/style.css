@@ -655,3 +655,22 @@ body { padding-bottom: 64px; }
 }
 .update-actions { text-align: center; }
 .update-actions .tool { margin: 4px 3px; }
+
+/* Small listen icon on sound cards. */
+.sound-listen-icon {
+  display: block;
+  margin: 14px 0 0 0;
+  padding: 0;
+  line-height: 18px;
+  text-align: left;
+}
+.listen-icon {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+  pointer-events: none;
+}
+.listen-btn .listen-icon { margin: -2px 8px 0 0; }
+.listen-btn.playing .listen-icon-speaker { fill: #000000; }
+.listen-btn.playing .listen-icon-waves { stroke: #000000; }

@@ -370,3 +370,16 @@ button[disabled] {
   border-color: #F2C14E;
   color: #000000;
 }
+
+/* Approved pronunciation group colours. */
+.sound-card.sound-short, .big-card.sound-short { border-color: #FACC15; border-top: 10px solid #FACC15; }
+#soundFilters .filter.sound-short { border-color: #FACC15; border-bottom: 5px solid #FACC15; color: #FFFFFF; }
+.sound-card.sound-long, .big-card.sound-long { border-color: #E06452; border-top: 10px solid #E06452; }
+#soundFilters .filter.sound-long { border-color: #E06452; border-bottom: 5px solid #E06452; color: #FFFFFF; }
+.sound-card.sound-diph, .big-card.sound-diph { border-color: #B58BE0; border-top: 10px solid #B58BE0; }
+#soundFilters .filter.sound-diph { border-color: #B58BE0; border-bottom: 5px solid #B58BE0; color: #FFFFFF; }
+.sound-card.sound-pairs, .big-card.sound-pairs { border-color: #6CC47E; border-top: 10px solid #6CC47E; }
+#soundFilters .filter.sound-pairs { border-color: #6CC47E; border-bottom: 5px solid #6CC47E; color: #FFFFFF; }
+.sound-card.sound-single, .big-card.sound-single { border-color: #5BA4E5; border-top: 10px solid #5BA4E5; }
+#soundFilters .filter.sound-single { border-color: #5BA4E5; border-bottom: 5px solid #5BA4E5; color: #FFFFFF; }
+.sound-card .sound-top, .big-card .sound-top, .big-card .sound-note, .big-card { color: #FFFFFF; }

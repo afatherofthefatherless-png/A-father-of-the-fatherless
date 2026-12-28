@@ -772,6 +772,17 @@
     return hay.toLowerCase().indexOf(query.toLowerCase()) !== -1;
   }
 
+  function soundGroupClass(card) {
+    var groups = {
+      'Short vowels': 'sound-short',
+      'Long vowels': 'sound-long',
+      'Diphthongs': 'sound-diph',
+      'Consonants — pairs': 'sound-pairs',
+      'Consonants — single sounds': 'sound-single'
+    };
+    return groups[card.subgroup] || '';
+  }
+
   function fillFront(parent, card, big) {
     var p, i, fm = card.frontMarks || {};
     p = document.createElement('p');
@@ -959,7 +970,7 @@
     clearNode(box);
     $('cardOverlayTitle').firstChild.nodeValue = 'Card ' + card.number;
     inner = document.createElement('div');
-    inner.className = 'big-card';
+    inner.className = 'big-card ' + soundGroupClass(card);
     if (state.cardSide === 'back') { fillBack(inner, card); }
     else { fillFront(inner, card, true); }
     side = state.cardSide;
@@ -998,7 +1009,8 @@
       (function (name) {
         var b = document.createElement('button');
         b.type = 'button';
-        b.className = 'filter' + (state.soundGroup === name ? ' current' : '');
+        var filterGroups = {'Short vowel': 'sound-short', 'Long vowel': 'sound-long', 'Diphthong': 'sound-diph'};
+        b.className = 'filter' + (state.soundGroup === name ? ' current' : '') + (filterGroups[name] ? ' ' + filterGroups[name] : '');
         b.appendChild(textNode(name));
         on(b, 'click', function () {
           state.soundGroup = name;
@@ -1029,7 +1041,7 @@
         (function (index) {
           btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'sound-card';
+          btn.className = 'sound-card ' + soundGroupClass(cards[i]);
           fillFront(btn, cards[index], false);
           on(btn, 'click', function () { openCard(index); });
           grid.appendChild(btn);

@@ -383,3 +383,254 @@ button[disabled] {
 .sound-card.sound-single, .big-card.sound-single { border-color: #5BA4E5; border-top: 10px solid #5BA4E5; }
 #soundFilters .filter.sound-single { border-color: #5BA4E5; border-bottom: 5px solid #5BA4E5; color: #FFFFFF; }
 .sound-card .sound-top, .big-card .sound-top, .big-card .sound-note, .big-card { color: #FFFFFF; }
+
+
+/* ---------- Notes, Calendar, Clock (self-built, offline) ---------- */
+.tabs { white-space: normal; padding: 6px 4px; }
+.tabs .tab {
+  min-width: 0;
+  font-size: 16px;
+  margin: 2px 2px;
+  padding: 0 9px;
+}
+.tabs .tab-update { min-width: 0; }
+.tab-time {
+  display: inline-block;
+  vertical-align: middle;
+  color: #FACC15;
+  font-size: 16px;
+  margin: 2px 4px;
+}
+.panel { padding-top: 62px; }
+body.tabs-two-rows .panel { padding-top: 112px; }
+
+.notes-bar { text-align: center; margin: 0 0 12px 0; }
+.btn-primary { border-color: #FACC15; color: #FACC15; }
+.btn-danger { border-color: #E06452; }
+
+.note-search { width: 70%; }
+
+.note-card {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: #111111;
+  border: 2px solid #3A3A3A;
+  border-left: 8px solid #FACC15;
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin: 0 0 12px 0;
+  color: #FFFFFF;
+  min-height: 48px;
+}
+.note-card-title { font-size: 22px; font-weight: bold; margin: 0 0 4px 0; }
+.note-card-tag { color: #FACC15; font-size: 17px; margin: 0 0 4px 0; }
+.note-card-preview { color: #DDDDDD; font-size: 18px; line-height: 1.45; margin: 0 0 4px 0; }
+.note-card-when { color: #999999; font-size: 15px; margin: 0; }
+
+.card-panel {
+  background: #111111;
+  border: 2px solid #3A3A3A;
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin: 0 0 16px 0;
+}
+.hint { color: #BBBBBB; font-size: 17px; line-height: 1.5; margin: 0 0 10px 0; }
+.backup-text {
+  display: block;
+  width: 100%;
+  height: 220px;
+  box-sizing: border-box;
+  -webkit-box-sizing: border-box;
+  background: #000000;
+  color: #FFFFFF;
+  border: 2px solid #3A3A3A;
+  border-radius: 10px;
+  font-family: 'OpenDyslexic', sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+  padding: 10px;
+  margin: 0 0 10px 0;
+}
+
+.editor-bar { overflow: hidden; margin: 0 0 14px 0; }
+.editor-bar .tool { float: left; }
+.save-status {
+  float: right;
+  line-height: 46px;
+  color: #6CC47E;
+  font-size: 17px;
+}
+.save-status.save-problem { color: #E06452; }
+
+.field-label {
+  display: block;
+  color: #BBBBBB;
+  font-size: 17px;
+  margin: 10px 0 4px 0;
+}
+.field {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  -webkit-box-sizing: border-box;
+  background: #111111;
+  color: #FFFFFF;
+  border: 2px solid #3A3A3A;
+  border-radius: 10px;
+  font-family: 'OpenDyslexic', sans-serif;
+  font-size: 22px;
+  padding: 8px 12px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.field:focus { outline: none; border-color: #FACC15; }
+.note-body {
+  min-height: 320px;
+  line-height: 1.6;
+  font-size: 22px;
+}
+.field-help { margin: 10px 0 6px 0; }
+.delete-row { margin: 22px 0 8px 0; clear: both; }
+.confirm-inline { font-size: 18px; }
+.confirm-inline .tool { margin: 4px 3px; }
+
+.cal-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 4px;
+  margin: 4px 0 14px 0;
+  table-layout: fixed;
+}
+.cal-table th {
+  color: #BBBBBB;
+  font-size: 16px;
+  font-weight: normal;
+  padding: 4px 0;
+  text-align: center;
+}
+.cal-table td { padding: 0; text-align: center; }
+.cal-day {
+  display: block;
+  width: 100%;
+  height: 62px;
+  padding: 0;
+  font-size: 22px;
+  line-height: 1.1;
+  border-radius: 10px;
+  position: relative;
+}
+.cal-day .cal-num { display: block; padding-top: 10px; }
+.cal-dot {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  background: #5BA4E5;
+  margin: 5px auto 0 auto;
+}
+.cal-day.cal-today {
+  background: #FACC15;
+  border-color: #FACC15;
+  color: #000000;
+}
+.cal-day.cal-today .cal-dot { background: #000000; }
+.cal-day.cal-selected { border-color: #FFFFFF; border-width: 3px; }
+.cal-day.cal-today.cal-selected { border-color: #FFFFFF; }
+.cal-empty { height: 62px; }
+
+.day-title {
+  font-size: 22px;
+  color: #FACC15;
+  margin: 14px 0 10px 0;
+  text-align: center;
+}
+.day-add { text-align: center; margin: 0 0 12px 0; }
+.day-input {
+  display: inline-block;
+  vertical-align: middle;
+  width: 70%;
+  font-size: 20px;
+}
+.day-add .tool { vertical-align: middle; min-width: 80px; }
+
+.day-item {
+  background: #111111;
+  border: 2px solid #3A3A3A;
+  border-radius: 12px;
+  padding: 6px 8px;
+  margin: 0 0 8px 0;
+  overflow: hidden;
+}
+.day-tick {
+  float: left;
+  width: 48px;
+  height: 46px;
+  font-size: 22px;
+  padding: 0;
+  color: #6CC47E;
+}
+.day-text {
+  display: block;
+  margin: 0 70px 0 58px;
+  padding: 8px 0;
+  font-size: 20px;
+  line-height: 1.45;
+  min-height: 30px;
+}
+.day-item.done .day-text { text-decoration: line-through; color: #999999; }
+.day-del {
+  float: right;
+  height: 46px;
+  min-width: 56px;
+  font-size: 16px;
+  padding: 0 8px;
+}
+.day-confirm { clear: both; text-align: right; padding-top: 6px; font-size: 17px; }
+.day-confirm .tool { margin: 2px 3px; height: 44px; line-height: 40px; }
+
+.clock-page { text-align: center; }
+.clock-time {
+  font-size: 110px;
+  line-height: 1.1;
+  font-weight: bold;
+  margin: 18px 0 4px 0;
+  color: #FFFFFF;
+  letter-spacing: 1px;
+}
+.clock-ampm { font-size: 40px; color: #FACC15; margin-left: 8px; }
+.clock-secs { font-size: 44px; color: #BBBBBB; margin-left: 6px; }
+.clock-date { font-size: 28px; color: #FACC15; margin: 0 0 14px 0; }
+.clock-page .card-panel { text-align: left; }
+.clock-page .card-panel .day-title { margin-top: 2px; }
+.clock-empty { color: #BBBBBB; font-size: 18px; text-align: center; margin: 4px 0; }
+.timer-display {
+  font-size: 64px;
+  font-weight: bold;
+  text-align: center;
+  margin: 4px 0 10px 0;
+}
+.timer-done {
+  background: #FACC15;
+  color: #000000;
+  border-radius: 10px;
+  text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+  padding: 12px;
+  margin: 12px 0 0 0;
+}
+
+@media (max-width: 600px) {
+  .tabs .tab { font-size: 15px; padding: 0 6px; }
+  .clock-time { font-size: 72px; }
+  .day-input { width: 62%; }
+}
+
+.clock-page .field-help { text-align: center; }
+
+/* Portrait iPad mini: keep all seven tabs on one calm row. */
+@media (max-width: 820px) {
+  .tabs .tab { font-size: 15px; padding: 0 6px; margin: 2px 1px; }
+  .tab-time { display: none; }
+}

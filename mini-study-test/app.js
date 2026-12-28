@@ -110,6 +110,12 @@
 
   function $(id) { return document.getElementById(id); }
 
+  function setText(el, text) {
+    if (!el) { return; }
+    if (el.firstChild) { el.firstChild.nodeValue = text; }
+    else { el.appendChild(document.createTextNode(text)); }
+  }
+
   function lsGet(key) {
     try { return window.localStorage.getItem(key); } catch (e) { return null; }
   }
@@ -255,17 +261,24 @@
       bible: 'panelBible',
       library: 'panelLibrary',
       sounds: 'panelSounds',
+      notes: 'panelNotes',
+      calendar: 'panelCalendar',
+      clock: 'panelClock',
       update: 'panelUpdate'
     };
     var tabs = {
       bible: 'tabBible',
       library: 'tabLibrary',
       sounds: 'tabSounds',
+      notes: 'tabNotes',
+      calendar: 'tabCalendar',
+      clock: 'tabClock',
       update: 'tabUpdate'
     };
     var key;
     if (!panels[name]) { name = 'bible'; }
     stopCardAudio();
+    if (state.tab === 'notes' && name !== 'notes') { flushNoteSave(); }
     state.tab = name;
     for (key in panels) {
       if (panels.hasOwnProperty(key)) {
@@ -278,6 +291,10 @@
     if (name === 'update') { drawUpdate(); }
     if (name === 'library') { drawLibrary(); }
     if (name === 'sounds') { drawSounds(); }
+    if (name === 'notes') { showNotesList(); }
+    if (name === 'calendar') { drawCalendar(); }
+    if (name === 'clock') { drawClock(); drawClockToday(); clockTodayKey = dateKey(new Date()); drawTimer(); }
+    fitTabs();
     if (!keepScroll) { setScroll(0); }
   }
 
@@ -1140,6 +1157,654 @@
     });
   }
 
+
+  /* ---------- Notes, Calendar, Clock ---------- */
+
+  var KEY_NOTES = 'bd_mini_notes_v1';
+  var KEY_DAYS = 'bd_mini_reminders_v1';
+  var KEY_CLOCK = 'bd_mini_clock_v1';
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  var SHORT_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+  var notes = [];
+  var openNoteId = null;
+  var noteSaveTimer = null;
+  var dayItems = [];
+  var calYear = 0;
+  var calMonth = 0;
+  var calSelected = '';
+  var clockPrefs = { hour24: true, seconds: true };
+  var timer = { minutes: 10, remaining: 600, running: false, endsAt: 0, done: false, tick: null };
+
+  function pad2(n) { return n < 10 ? '0' + n : String(n); }
+  function dateKey(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function keyToDate(key) {
+    var p = String(key || '').split('-');
+    return new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+  }
+  function longDate(d) {
+    return WEEKDAYS[d.getDay()] + ' ' + d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear();
+  }
+  function shortWhen(ms) {
+    var d = new Date(ms);
+    if (isNaN(d.getTime())) { return ''; }
+    return d.getDate() + ' ' + SHORT_MONTHS[d.getMonth()] + ' ' + d.getFullYear() + ', ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+  function newId() {
+    return String(new Date().getTime()) + '-' + String(Math.floor(Math.random() * 100000));
+  }
+  function trimText(s) { return String(s == null ? '' : s).replace(/^\s+|\s+$/g, ''); }
+
+  function loadList(key) {
+    var raw = lsGet(key);
+    var list = raw ? parseJSON(raw) : null;
+    if (!list || typeof list.length !== 'number') { return []; }
+    return list;
+  }
+
+  /* ----- Notes ----- */
+
+  function loadNotes() { notes = loadList(KEY_NOTES); }
+  function saveNotes() { return lsSet(KEY_NOTES, JSON.stringify(notes)); }
+
+  function findNote(id) {
+    var i;
+    for (i = 0; i < notes.length; i++) {
+      if (notes[i].id === id) { return notes[i]; }
+    }
+    return null;
+  }
+
+  function noteIsEmpty(n) {
+    return !trimText(n.title) && !trimText(n.tag) && !trimText(n.body);
+  }
+
+  function sortedNotes() {
+    var list = notes.slice(0);
+    list.sort(function (a, b) { return (b.updated || 0) - (a.updated || 0); });
+    return list;
+  }
+
+  function noteTitleText(n) {
+    var t = trimText(n.title);
+    var body;
+    if (t) { return t; }
+    body = trimText(n.body).split('\n')[0];
+    if (body) { return body.length > 40 ? body.substring(0, 40) + '\u2026' : body; }
+    return 'Untitled note';
+  }
+
+  function noteMatches(n, q) {
+    var hay;
+    if (!q) { return true; }
+    hay = (n.title || '') + ' ' + (n.tag || '') + ' ' + (n.body || '');
+    return hay.toLowerCase().indexOf(q) !== -1;
+  }
+
+  function drawNotesList() {
+    var box = $('notesList');
+    var q = trimText($('noteSearch').value).toLowerCase();
+    var list = sortedNotes();
+    var shown = 0;
+    var i;
+    clearNode(box);
+    for (i = 0; i < list.length; i++) {
+      if (!noteMatches(list[i], q)) { continue; }
+      shown += 1;
+      (function (n) {
+        var btn = document.createElement('button');
+        var t = document.createElement('div');
+        var preview = trimText(n.body).replace(/\s+/g, ' ');
+        var p, tag, when;
+        btn.type = 'button';
+        btn.className = 'note-card';
+        t.className = 'note-card-title';
+        t.appendChild(textNode(noteTitleText(n)));
+        btn.appendChild(t);
+        if (trimText(n.tag)) {
+          tag = document.createElement('p');
+          tag.className = 'note-card-tag';
+          tag.appendChild(textNode(n.tag));
+          btn.appendChild(tag);
+        }
+        if (preview && trimText(n.title)) {
+          p = document.createElement('p');
+          p.className = 'note-card-preview';
+          p.appendChild(textNode(preview.length > 110 ? preview.substring(0, 110) + '\u2026' : preview));
+          btn.appendChild(p);
+        }
+        when = document.createElement('p');
+        when.className = 'note-card-when';
+        when.appendChild(textNode(shortWhen(n.updated)));
+        btn.appendChild(when);
+        on(btn, 'click', function () { openNote(n.id); });
+        box.appendChild(btn);
+      })(list[i]);
+    }
+    if (!notes.length) {
+      setText($('notesCount'), 'No notes yet. Tap + New note to begin.');
+    } else if (q && !shown) {
+      setText($('notesCount'), 'No notes match your search.');
+    } else if (q) {
+      setText($('notesCount'), shown + (shown === 1 ? ' note matches' : ' notes match'));
+    } else {
+      setText($('notesCount'), notes.length + (notes.length === 1 ? ' note' : ' notes') + ' saved on this iPad');
+    }
+  }
+
+  function showNotesList() {
+    flushNoteSave();
+    dropEmptyOpenNote();
+    openNoteId = null;
+    $('noteEditor').style.display = 'none';
+    $('notesListView').style.display = 'block';
+    hideDeleteConfirm();
+    drawNotesList();
+    setScroll(0);
+  }
+
+  function dropEmptyOpenNote() {
+    var n = openNoteId ? findNote(openNoteId) : null;
+    var i;
+    if (!n || !noteIsEmpty(n)) { return; }
+    for (i = 0; i < notes.length; i++) {
+      if (notes[i].id === n.id) { notes.splice(i, 1); break; }
+    }
+    saveNotes();
+  }
+
+  function openNote(id) {
+    var n = findNote(id);
+    if (!n) { return; }
+    openNoteId = id;
+    $('noteTitle').value = n.title || '';
+    $('noteTag').value = n.tag || '';
+    $('noteBody').value = n.body || '';
+    setSaveStatus('Saved on iPad', false);
+    hideDeleteConfirm();
+    $('notesListView').style.display = 'none';
+    $('noteEditor').style.display = 'block';
+    setScroll(0);
+  }
+
+  function createNote() {
+    var now = new Date().getTime();
+    var n = { id: newId(), title: '', tag: '', body: '', created: now, updated: now };
+    notes.push(n);
+    saveNotes();
+    $('noteBackupBox').style.display = 'none';
+    openNote(n.id);
+    try { $('noteTitle').focus(); } catch (e) {}
+  }
+
+  function setSaveStatus(text, problem) {
+    var el = $('noteSaveStatus');
+    el.firstChild.nodeValue = text;
+    if (problem) { addClass(el, 'save-problem'); } else { removeClass(el, 'save-problem'); }
+  }
+
+  function saveOpenNote() {
+    var n = openNoteId ? findNote(openNoteId) : null;
+    var ok;
+    if (noteSaveTimer) { clearTimeout(noteSaveTimer); noteSaveTimer = null; }
+    if (!n) { return; }
+    if (n.title === $('noteTitle').value && n.tag === $('noteTag').value && n.body === $('noteBody').value) { return; }
+    n.title = $('noteTitle').value;
+    n.tag = $('noteTag').value;
+    n.body = $('noteBody').value;
+    n.updated = new Date().getTime();
+    ok = saveNotes();
+    setSaveStatus(ok ? 'Saved on iPad' : 'Could not save \u2014 storage is full', !ok);
+  }
+
+  function flushNoteSave() {
+    if (noteSaveTimer) { saveOpenNote(); }
+  }
+
+  function noteTyped() {
+    setSaveStatus('Saving\u2026', false);
+    if (noteSaveTimer) { clearTimeout(noteSaveTimer); }
+    noteSaveTimer = setTimeout(saveOpenNote, 400);
+  }
+
+  function hideDeleteConfirm() {
+    $('noteDeleteConfirm').style.display = 'none';
+    $('noteDelete').style.display = 'inline-block';
+  }
+
+  function deleteOpenNote() {
+    var i;
+    if (noteSaveTimer) { clearTimeout(noteSaveTimer); noteSaveTimer = null; }
+    for (i = 0; i < notes.length; i++) {
+      if (notes[i].id === openNoteId) { notes.splice(i, 1); break; }
+    }
+    saveNotes();
+    openNoteId = null;
+    showNotesList();
+  }
+
+  function backupText() {
+    var list = sortedNotes();
+    var lines = ['Biblia Study notes', 'Saved on this iPad: ' + list.length + (list.length === 1 ? ' note' : ' notes'), ''];
+    var i, n;
+    for (i = 0; i < list.length; i++) {
+      n = list[i];
+      if (noteIsEmpty(n)) { continue; }
+      lines.push('--------------------');
+      lines.push('Title: ' + noteTitleText(n));
+      if (trimText(n.tag)) { lines.push('Bible link / tag: ' + n.tag); }
+      lines.push('Last edited: ' + shortWhen(n.updated));
+      lines.push('');
+      lines.push(n.body || '');
+      lines.push('');
+    }
+    return lines.join('\n');
+  }
+
+  function selectBackup() {
+    var ta = $('noteBackupText');
+    try {
+      ta.focus();
+      ta.select();
+      if (ta.setSelectionRange) { ta.setSelectionRange(0, ta.value.length); }
+    } catch (e) {}
+  }
+
+  /* ----- Calendar ----- */
+
+  function loadDays() { dayItems = loadList(KEY_DAYS); }
+  function saveDays() { return lsSet(KEY_DAYS, JSON.stringify(dayItems)); }
+
+  function itemsForDay(key) {
+    var out = [];
+    var i;
+    for (i = 0; i < dayItems.length; i++) {
+      if (dayItems[i].date === key) { out.push(dayItems[i]); }
+    }
+    return out;
+  }
+
+  function drawCalendar() {
+    var body = $('calBody');
+    var first = new Date(calYear, calMonth, 1);
+    var lead = (first.getDay() + 6) % 7;
+    var daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+    var todayKey = dateKey(new Date());
+    var cell = 0;
+    var total = Math.ceil((lead + daysInMonth) / 7) * 7;
+    var tr, td, day;
+    setText($('calTitle'), MONTHS[calMonth] + ' ' + calYear);
+    clearNode(body);
+    tr = document.createElement('tr');
+    for (cell = 0; cell < total; cell++) {
+      td = document.createElement('td');
+      day = cell - lead + 1;
+      if (day < 1 || day > daysInMonth) {
+        td.className = 'cal-empty';
+      } else {
+        td.appendChild(makeDayButton(day, todayKey));
+      }
+      tr.appendChild(td);
+      if (cell % 7 === 6) {
+        body.appendChild(tr);
+        tr = document.createElement('tr');
+      }
+    }
+    drawDayItems();
+  }
+
+  function makeDayButton(day, todayKey) {
+    var key = calYear + '-' + pad2(calMonth + 1) + '-' + pad2(day);
+    var btn = document.createElement('button');
+    var num = document.createElement('span');
+    var dot;
+    var count = itemsForDay(key).length;
+    btn.type = 'button';
+    btn.className = 'cal-day';
+    btn.setAttribute('data-date', key);
+    num.className = 'cal-num';
+    num.appendChild(textNode(String(day)));
+    btn.appendChild(num);
+    if (count) {
+      dot = document.createElement('span');
+      dot.className = 'cal-dot';
+      btn.appendChild(dot);
+    }
+    if (key === todayKey) { addClass(btn, 'cal-today'); }
+    if (key === calSelected) { addClass(btn, 'cal-selected'); }
+    on(btn, 'click', function () {
+      calSelected = key;
+      drawCalendar();
+    });
+    return btn;
+  }
+
+  function goMonth(step) {
+    var d = new Date(calYear, calMonth + step, 1);
+    calYear = d.getFullYear();
+    calMonth = d.getMonth();
+    drawCalendar();
+  }
+
+  function goToday() {
+    var now = new Date();
+    calYear = now.getFullYear();
+    calMonth = now.getMonth();
+    calSelected = dateKey(now);
+    drawCalendar();
+  }
+
+  function drawDayItems() {
+    var box = $('dayItems');
+    var list = itemsForDay(calSelected);
+    var i;
+    var d = keyToDate(calSelected);
+    var todayKey = dateKey(new Date());
+    setText($('calDayTitle'), (calSelected === todayKey ? 'Today \u00b7 ' : '') + longDate(d));
+    clearNode(box);
+    if (!list.length) {
+      var p = document.createElement('p');
+      p.className = 'clock-empty';
+      p.appendChild(textNode('Nothing added for this day.'));
+      box.appendChild(p);
+      return;
+    }
+    for (i = 0; i < list.length; i++) {
+      box.appendChild(makeDayItemRow(list[i], drawCalendar));
+    }
+  }
+
+  function makeDayItemRow(item, redraw) {
+    var row = document.createElement('div');
+    var tick = document.createElement('button');
+    var text = document.createElement('div');
+    var del = document.createElement('button');
+    var confirm = document.createElement('div');
+    var yes = document.createElement('button');
+    var no = document.createElement('button');
+    row.className = 'day-item' + (item.done ? ' done' : '');
+    tick.type = 'button';
+    tick.className = 'day-tick';
+    tick.setAttribute('aria-label', item.done ? 'Mark not done' : 'Mark done');
+    tick.appendChild(textNode(item.done ? '\u2713' : '\u25CB'));
+    on(tick, 'click', function () {
+      item.done = !item.done;
+      saveDays();
+      redraw();
+    });
+    text.className = 'day-text';
+    text.appendChild(textNode(item.text));
+    del.type = 'button';
+    del.className = 'day-del';
+    del.appendChild(textNode('\u2715'));
+    del.setAttribute('aria-label', 'Delete');
+    confirm.className = 'day-confirm';
+    confirm.style.display = 'none';
+    confirm.appendChild(textNode('Delete? '));
+    yes.type = 'button';
+    yes.className = 'tool';
+    yes.appendChild(textNode('Yes'));
+    no.type = 'button';
+    no.className = 'tool';
+    no.appendChild(textNode('Cancel'));
+    confirm.appendChild(yes);
+    confirm.appendChild(document.createTextNode(' '));
+    confirm.appendChild(no);
+    on(del, 'click', function () { confirm.style.display = 'block'; });
+    on(no, 'click', function () { confirm.style.display = 'none'; });
+    on(yes, 'click', function () {
+      var i;
+      for (i = 0; i < dayItems.length; i++) {
+        if (dayItems[i].id === item.id) { dayItems.splice(i, 1); break; }
+      }
+      saveDays();
+      redraw();
+    });
+    row.appendChild(tick);
+    row.appendChild(del);
+    row.appendChild(text);
+    row.appendChild(confirm);
+    return row;
+  }
+
+  function addDayItem() {
+    var text = trimText($('dayItemText').value);
+    if (!text) { return; }
+    dayItems.push({ id: newId(), date: calSelected, text: text, done: false });
+    saveDays();
+    $('dayItemText').value = '';
+    drawCalendar();
+  }
+
+  /* ----- Clock ----- */
+
+  function loadClockPrefs() {
+    var raw = lsGet(KEY_CLOCK);
+    var p = raw ? parseJSON(raw) : null;
+    if (p && typeof p === 'object') {
+      clockPrefs.hour24 = p.hour24 !== false;
+      clockPrefs.seconds = p.seconds !== false;
+    }
+  }
+  function saveClockPrefs() { lsSet(KEY_CLOCK, JSON.stringify(clockPrefs)); }
+
+  function drawClock() {
+    var now = new Date();
+    var h = now.getHours();
+    var ampm = '';
+    var box = $('clockTime');
+    var span;
+    if (!clockPrefs.hour24) {
+      ampm = h >= 12 ? 'pm' : 'am';
+      h = h % 12;
+      if (h === 0) { h = 12; }
+    }
+    clearNode(box);
+    box.appendChild(textNode((clockPrefs.hour24 ? pad2(h) : String(h)) + ':' + pad2(now.getMinutes())));
+    if (clockPrefs.seconds) {
+      span = document.createElement('span');
+      span.className = 'clock-secs';
+      span.appendChild(textNode(pad2(now.getSeconds())));
+      box.appendChild(span);
+    }
+    if (ampm) {
+      span = document.createElement('span');
+      span.className = 'clock-ampm';
+      span.appendChild(textNode(ampm));
+      box.appendChild(span);
+    }
+    setText($('clockDate'), longDate(now));
+    setText($('clockHour'), clockPrefs.hour24 ? '12-hour' : '24-hour');
+    setText($('clockSeconds'), clockPrefs.seconds ? 'Hide seconds' : 'Show seconds');
+    if ($('tabTime')) { setText($('tabTime'), pad2(now.getHours()) + ':' + pad2(now.getMinutes())); }
+  }
+
+  function drawClockToday() {
+    var box = $('clockTodayItems');
+    var key = dateKey(new Date());
+    var list = itemsForDay(key);
+    var open = 0;
+    var i;
+    clearNode(box);
+    for (i = 0; i < list.length; i++) { if (!list[i].done) { open += 1; } }
+    setText($('clockTodayTitle'), 'Today' + (list.length ? ' \u00b7 ' + open + ' to do' : ''));
+    if (!list.length) {
+      var p = document.createElement('p');
+      p.className = 'clock-empty';
+      p.appendChild(textNode('Nothing added for today.'));
+      box.appendChild(p);
+      return;
+    }
+    for (i = 0; i < list.length; i++) {
+      box.appendChild(makeDayItemRow(list[i], function () { drawClockToday(); }));
+    }
+  }
+
+  function timerSecondsLeft() {
+    if (!timer.running) { return timer.remaining; }
+    return Math.max(0, Math.ceil((timer.endsAt - new Date().getTime()) / 1000));
+  }
+
+  function drawTimer() {
+    var left = timerSecondsLeft();
+    var m = Math.floor(left / 60);
+    var s = left % 60;
+    var ids = ['timer10', 'timer20', 'timer30'];
+    var mins = [10, 20, 30];
+    var i;
+    if (timer.running && left <= 0) {
+      timer.running = false;
+      timer.remaining = 0;
+      timer.done = true;
+    }
+    setText($('timerDisplay'), pad2(m) + ':' + pad2(s));
+    setText($('timerStart'), timer.running ? 'Pause' : (timer.done ? 'Start again' : (timer.remaining < timer.minutes * 60 ? 'Resume' : 'Start')));
+    $('timerDone').style.display = timer.done ? 'block' : 'none';
+    for (i = 0; i < ids.length; i++) {
+      if (mins[i] === timer.minutes) { addClass($(ids[i]), 'current-choice'); }
+      else { removeClass($(ids[i]), 'current-choice'); }
+    }
+  }
+
+  function setTimerMinutes(min) {
+    timer.minutes = min;
+    timer.remaining = min * 60;
+    timer.running = false;
+    timer.done = false;
+    drawTimer();
+  }
+
+  function toggleTimer() {
+    if (timer.running) {
+      timer.remaining = timerSecondsLeft();
+      timer.running = false;
+    } else {
+      if (timer.done || timer.remaining <= 0) { timer.remaining = timer.minutes * 60; }
+      timer.done = false;
+      timer.endsAt = new Date().getTime() + timer.remaining * 1000;
+      timer.running = true;
+    }
+    drawTimer();
+  }
+
+  function resetTimer() {
+    timer.remaining = timer.minutes * 60;
+    timer.running = false;
+    timer.done = false;
+    drawTimer();
+  }
+
+  function tickClock() {
+    drawClock();
+    if (timer.running || timer.done) { drawTimer(); }
+    if (state.tab === 'clock') { drawClockTodayIfDateChanged(); }
+  }
+
+  var clockTodayKey = '';
+  function drawClockTodayIfDateChanged() {
+    var key = dateKey(new Date());
+    if (key !== clockTodayKey) {
+      clockTodayKey = key;
+      drawClockToday();
+    }
+  }
+
+  function fitTabs() {
+    var tabs = $('tabs');
+    var kids = tabs.childNodes;
+    var firstTop = -1;
+    var two = false;
+    var i, k;
+    for (i = 0; i < kids.length; i++) {
+      k = kids[i];
+      if (k.nodeType !== 1 || !k.offsetHeight) { continue; }
+      if (firstTop < 0) { firstTop = k.offsetTop; }
+      else if (k.offsetTop > firstTop + 20) { two = true; }
+    }
+    if (two) { addClass(document.body, 'tabs-two-rows'); }
+    else { removeClass(document.body, 'tabs-two-rows'); }
+  }
+
+  function bindPlanner() {
+    var ids = ['noteTitle', 'noteTag', 'noteBody'];
+    var i;
+    loadNotes();
+    loadDays();
+    loadClockPrefs();
+
+    on($('tabNotes'), 'click', function () { showTab('notes'); });
+    on($('tabCalendar'), 'click', function () { showTab('calendar'); });
+    on($('tabClock'), 'click', function () { showTab('clock'); });
+
+    on($('noteNew'), 'click', createNote);
+    on($('noteSearch'), 'input', drawNotesList);
+    on($('noteSearch'), 'keyup', drawNotesList);
+    on($('noteBack'), 'click', showNotesList);
+    for (i = 0; i < ids.length; i++) {
+      on($(ids[i]), 'input', noteTyped);
+      on($(ids[i]), 'keyup', noteTyped);
+      on($(ids[i]), 'change', saveOpenNote);
+      on($(ids[i]), 'blur', saveOpenNote);
+    }
+    on($('noteUseChapter'), 'click', function () {
+      $('noteTag').value = BOOKS[state.book][1] + ' ' + state.chapter;
+      saveOpenNote();
+      setSaveStatus('Saved on iPad', false);
+    });
+    on($('noteDelete'), 'click', function () {
+      $('noteDelete').style.display = 'none';
+      $('noteDeleteConfirm').style.display = 'inline';
+    });
+    on($('noteDeleteNo'), 'click', hideDeleteConfirm);
+    on($('noteDeleteYes'), 'click', deleteOpenNote);
+    on($('noteBackupOpen'), 'click', function () {
+      $('noteBackupText').value = backupText();
+      $('noteBackupBox').style.display = 'block';
+    });
+    on($('noteBackupSelect'), 'click', selectBackup);
+    on($('noteBackupClose'), 'click', function () { $('noteBackupBox').style.display = 'none'; });
+
+    on($('calPrev'), 'click', function () { goMonth(-1); });
+    on($('calNext'), 'click', function () { goMonth(1); });
+    on($('calToday'), 'click', goToday);
+    on($('dayItemAdd'), 'click', addDayItem);
+    on($('dayItemText'), 'keydown', function (e) {
+      e = e || window.event;
+      if (e && (e.keyCode === 13 || e.which === 13)) { addDayItem(); }
+    });
+
+    on($('clockHour'), 'click', function () {
+      clockPrefs.hour24 = !clockPrefs.hour24;
+      saveClockPrefs();
+      drawClock();
+    });
+    on($('clockSeconds'), 'click', function () {
+      clockPrefs.seconds = !clockPrefs.seconds;
+      saveClockPrefs();
+      drawClock();
+    });
+    on($('clockOpenCal'), 'click', function () {
+      goToday();
+      showTab('calendar');
+    });
+    on($('timer10'), 'click', function () { setTimerMinutes(10); });
+    on($('timer20'), 'click', function () { setTimerMinutes(20); });
+    on($('timer30'), 'click', function () { setTimerMinutes(30); });
+    on($('timerStart'), 'click', toggleTimer);
+    on($('timerReset'), 'click', resetTimer);
+
+    on(window, 'pagehide', flushNoteSave);
+    on(window, 'resize', fitTabs);
+    on(window, 'orientationchange', function () { setTimeout(fitTabs, 300); });
+
+    goToday();
+    drawClock();
+    drawTimer();
+    setInterval(tickClock, 1000);
+    fitTabs();
+  }
+
   /* ---------- scroll memory ---------- */
 
   function saveScrollSoon() {
@@ -1162,6 +1827,7 @@
     on($('tabLibrary'), 'click', function () { showTab('library'); });
     on($('tabSounds'), 'click', function () { showTab('sounds'); });
     on($('tabUpdate'), 'click', function () { showTab('update'); });
+    bindPlanner();
 
     on($('bookBtn'), 'click', openBookPicker);
     on($('chapterBtn'), 'click', function () { state.pickBook = state.book; openChapterPicker(); });

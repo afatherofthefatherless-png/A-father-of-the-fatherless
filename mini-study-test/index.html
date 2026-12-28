@@ -28,7 +28,11 @@ p.disclaimer-line{line-height:1.8;margin-bottom:12px}
   <button type="button" id="tabBible" class="tab current">Bible</button>
   <button type="button" id="tabLibrary" class="tab">Library</button>
   <button type="button" id="tabSounds" class="tab">Sounds</button>
+  <button type="button" id="tabNotes" class="tab">Notes</button>
+  <button type="button" id="tabCalendar" class="tab">Calendar</button>
+  <button type="button" id="tabClock" class="tab">Clock</button>
   <button type="button" id="tabUpdate" class="tab tab-update">Update</button>
+  <span id="tabTime" class="tab-time" aria-hidden="true"></span>
 </div>
 
 <div id="panelBible" class="panel">
@@ -79,6 +83,106 @@ p.disclaimer-line{line-height:1.8;margin-bottom:12px}
     <p><button type="button" id="checkUpdates" class="tool tool-check">Check for updates</button></p>
     <p id="updateStatus" class="update-status" role="status">Turn Wi-Fi on, then tap Check for updates.</p>
     <p class="footer-note">New books, cards, and edits arrive over Wi-Fi. After that you can turn Wi-Fi off and keep reading.</p>
+  </div>
+</div>
+
+
+<div id="panelNotes" class="panel" style="display:none">
+  <div id="notesListView" class="reading notes-page">
+    <h1 class="chapter-title">Notes</h1>
+    <div class="notes-bar">
+      <button type="button" id="noteNew" class="tool btn-primary">+ New note</button>
+      <button type="button" id="noteBackupOpen" class="tool">Backup / Copy all notes</button>
+    </div>
+    <div class="notes-bar">
+      <label class="search-label" for="noteSearch">Search</label>
+      <input id="noteSearch" class="search note-search" type="search" autocomplete="off" spellcheck="false" placeholder="Title, tag, or words">
+    </div>
+    <div id="noteBackupBox" class="card-panel" style="display:none">
+      <p class="hint">This is a plain-text copy of every note saved on this iPad. Tap Select all, then Copy, and paste it somewhere safe.</p>
+      <textarea id="noteBackupText" class="backup-text" readonly="readonly" spellcheck="false"></textarea>
+      <div class="notes-bar">
+        <button type="button" id="noteBackupSelect" class="tool">Select all</button>
+        <button type="button" id="noteBackupClose" class="tool">Close</button>
+      </div>
+    </div>
+    <p id="notesCount" class="status"></p>
+    <div id="notesList"></div>
+  </div>
+
+  <div id="noteEditor" class="reading notes-page" style="display:none">
+    <div class="editor-bar">
+      <button type="button" id="noteBack" class="tool">&#8249; All notes</button>
+      <span id="noteSaveStatus" class="save-status" role="status">Saved on iPad</span>
+    </div>
+    <label class="field-label" for="noteTitle">Title</label>
+    <input id="noteTitle" class="field" type="text" autocomplete="off" placeholder="Title">
+    <label class="field-label" for="noteTag">Bible link / tag</label>
+    <input id="noteTag" class="field" type="text" autocomplete="off" placeholder="e.g. Psalm 23:1 or John 17">
+    <p class="field-help"><button type="button" id="noteUseChapter" class="tool">Use current Bible chapter</button></p>
+    <label class="field-label" for="noteBody">Note</label>
+    <textarea id="noteBody" class="field note-body" placeholder="Write your note here"></textarea>
+    <p class="hint">Saved automatically on this iPad as you type. No Wi-Fi needed.</p>
+    <div class="delete-row">
+      <button type="button" id="noteDelete" class="tool btn-danger">Delete note</button>
+      <span id="noteDeleteConfirm" class="confirm-inline" style="display:none">Delete this note?
+        <button type="button" id="noteDeleteYes" class="tool btn-danger">Yes, delete</button>
+        <button type="button" id="noteDeleteNo" class="tool">Cancel</button>
+      </span>
+    </div>
+  </div>
+</div>
+
+<div id="panelCalendar" class="panel" style="display:none">
+  <div class="reading cal-page">
+    <h1 id="calTitle" class="chapter-title">Calendar</h1>
+    <div class="notes-bar">
+      <button type="button" id="calPrev" class="tool">&#8249; Prev</button>
+      <button type="button" id="calToday" class="tool">Today</button>
+      <button type="button" id="calNext" class="tool">Next &#8250;</button>
+    </div>
+    <table id="calTable" class="cal-table">
+      <thead><tr><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th><th>Sun</th></tr></thead>
+      <tbody id="calBody"></tbody>
+    </table>
+    <h2 id="calDayTitle" class="day-title"></h2>
+    <div class="day-add">
+      <input id="dayItemText" class="field day-input" type="text" autocomplete="off" placeholder="Add an item for this day">
+      <button type="button" id="dayItemAdd" class="tool btn-primary">Add</button>
+    </div>
+    <div id="dayItems"></div>
+  </div>
+</div>
+
+<div id="panelClock" class="panel" style="display:none">
+  <div class="reading clock-page">
+    <p id="clockTime" class="clock-time">--:--</p>
+    <p id="clockDate" class="clock-date"></p>
+    <div class="notes-bar">
+      <button type="button" id="clockHour" class="tool">12-hour</button>
+      <button type="button" id="clockSeconds" class="tool">Hide seconds</button>
+    </div>
+
+    <div class="card-panel">
+      <h2 class="day-title" id="clockTodayTitle">Today</h2>
+      <div id="clockTodayItems"></div>
+      <p class="field-help"><button type="button" id="clockOpenCal" class="tool">Open Calendar</button></p>
+    </div>
+
+    <div class="card-panel">
+      <h2 class="day-title">Study timer</h2>
+      <p id="timerDisplay" class="timer-display">10:00</p>
+      <div class="notes-bar">
+        <button type="button" id="timer10" class="tool timer-preset current-choice" data-min="10">10 min</button>
+        <button type="button" id="timer20" class="tool timer-preset" data-min="20">20 min</button>
+        <button type="button" id="timer30" class="tool timer-preset" data-min="30">30 min</button>
+      </div>
+      <div class="notes-bar">
+        <button type="button" id="timerStart" class="tool btn-primary">Start</button>
+        <button type="button" id="timerReset" class="tool">Reset</button>
+      </div>
+      <p id="timerDone" class="timer-done" role="status" style="display:none">Time is up. Well done.</p>
+    </div>
   </div>
 </div>
 

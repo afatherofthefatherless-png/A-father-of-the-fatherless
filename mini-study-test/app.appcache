@@ -1,10 +1,10 @@
 CACHE MANIFEST
-# Biblia Study v58 2026-12-28
+# version 59
 
 CACHE:
 index.html
-style.css?v=58
-app.js?v=58
+style.css?v=59
+app.js?v=59
 apple-touch-icon-76x76.png
 fonts/OpenDyslexic-Regular.woff
 fonts/OpenDyslexic-Bold.woff

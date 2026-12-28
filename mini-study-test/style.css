@@ -249,14 +249,6 @@ button[disabled] {
   font-size: 28px;
   line-height: 1.55;
 }
-.listen-btn {
-  display: inline-block;
-  height: 46px;
-  line-height: 42px;
-  margin-top: 12px;
-  min-width: 120px;
-}
-.audio-note { color: #BBBBBB; font-size: 18px; }
 
 .update-line { font-size: 20px; }
 .update-status {
@@ -345,32 +337,6 @@ button[disabled] {
   .book-col { display: block; width: 100%; margin: 0; }
 }
 
-.audio-soon {
-  display: block;
-  margin: 10px 0 0 0;
-  padding: 8px 12px;
-  min-height: 28px;
-  border: 2px solid #3A3A3A;
-  border-radius: 10px;
-  background: #111111;
-  color: #BBBBBB;
-  text-align: center;
-  font-size: 16px;
-  line-height: 1.4;
-}
-
-.listen-btn {
-  font-size: 18px;
-  padding: 0 16px;
-  border-color: #F2C14E;
-  color: #FFFFFF;
-}
-.listen-btn.playing {
-  background: #F2C14E;
-  border-color: #F2C14E;
-  color: #000000;
-}
-
 /* Approved pronunciation group colours. */
 .sound-card.sound-short, .big-card.sound-short { border-color: #FACC15; border-top: 10px solid #FACC15; }
 #soundFilters .filter.sound-short { border-color: #FACC15; border-bottom: 5px solid #FACC15; color: #FFFFFF; }
@@ -383,7 +349,6 @@ button[disabled] {
 .sound-card.sound-single, .big-card.sound-single { border-color: #5BA4E5; border-top: 10px solid #5BA4E5; }
 #soundFilters .filter.sound-single { border-color: #5BA4E5; border-bottom: 5px solid #5BA4E5; color: #FFFFFF; }
 .sound-card .sound-top, .big-card .sound-top, .big-card .sound-note, .big-card { color: #FFFFFF; }
-
 
 /* ---------- Notes, Calendar, Clock (self-built, offline) ---------- */
 .tabs { white-space: normal; padding: 6px 4px; }
@@ -655,22 +620,3 @@ body { padding-bottom: 64px; }
 }
 .update-actions { text-align: center; }
 .update-actions .tool { margin: 4px 3px; }
-
-/* Small listen icon on sound cards. */
-.sound-listen-icon {
-  display: block;
-  margin: 14px 0 0 0;
-  padding: 0;
-  line-height: 18px;
-  text-align: left;
-}
-.listen-icon {
-  display: inline-block;
-  width: 18px;
-  height: 18px;
-  vertical-align: middle;
-  pointer-events: none;
-}
-.listen-btn .listen-icon { margin: -2px 8px 0 0; }
-.listen-btn.playing .listen-icon-speaker { fill: #000000; }
-.listen-btn.playing .listen-icon-waves { stroke: #000000; }

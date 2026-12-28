@@ -277,7 +277,6 @@
     };
     var key;
     if (!panels[name]) { name = 'bible'; }
-    stopCardAudio();
     if (state.tab === 'notes' && name !== 'notes') { flushNoteSave(); }
     state.tab = name;
     for (key in panels) {
@@ -515,7 +514,6 @@
   }
 
   function openOverlay(id) {
-    stopCardAudio();
     $('booksOverlay').style.display = 'none';
     $('chaptersOverlay').style.display = 'none';
     $('cardOverlay').style.display = 'none';
@@ -523,7 +521,6 @@
     $(id).scrollTop = 0;
   }
   function closeOverlays() {
-    stopCardAudio();
     $('booksOverlay').style.display = 'none';
     $('chaptersOverlay').style.display = 'none';
     $('cardOverlay').style.display = 'none';
@@ -825,36 +822,7 @@
     return groups[card.subgroup] || '';
   }
 
-  function createListenIcon() {
-    var ns = 'http://www.w3.org/2000/svg';
-    var svg = document.createElementNS(ns, 'svg');
-    var title = document.createElementNS(ns, 'title');
-    var speaker = document.createElementNS(ns, 'path');
-    var waves = document.createElementNS(ns, 'path');
-    svg.setAttribute('class', 'listen-icon');
-    svg.setAttribute('width', '18');
-    svg.setAttribute('height', '18');
-    svg.setAttribute('viewBox', '2 2 20 20');
-    svg.setAttribute('role', 'img');
-    svg.setAttribute('aria-label', 'Listen');
-    svg.setAttribute('focusable', 'false');
-    title.appendChild(document.createTextNode('Listen'));
-    svg.appendChild(title);
-    speaker.setAttribute('d', 'M3 9h4l5-4v14l-5-4H3z');
-    speaker.setAttribute('fill', '#FFFFFF');
-    speaker.setAttribute('class', 'listen-icon-speaker');
-    waves.setAttribute('d', 'M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13');
-    waves.setAttribute('fill', 'none');
-    waves.setAttribute('stroke', '#FFFFFF');
-    waves.setAttribute('stroke-width', '2');
-    waves.setAttribute('stroke-linecap', 'round');
-    waves.setAttribute('class', 'listen-icon-waves');
-    svg.appendChild(speaker);
-    svg.appendChild(waves);
-    return svg;
-  }
-
-  function fillFront(parent, card, big) {
+  function fillFront(parent, card) {
     var p, i, fm = card.frontMarks || {};
     p = document.createElement('p');
     p.className = 'sound-top';
@@ -889,17 +857,6 @@
       addMarked(p, card.everydayWords[i], fm.everyday ? fm.everyday[i] : null);
     }
     parent.appendChild(p);
-    if (!big) {
-      p = document.createElement('p');
-      p.className = 'audio-soon';
-      if (cardRecording(card, 'front')) {
-        p.className = 'sound-listen-icon';
-        p.appendChild(createListenIcon());
-      } else {
-        p.appendChild(textNode('Audio coming soon'));
-      }
-      parent.appendChild(p);
-    }
   }
 
   function fillBack(parent, card) {
@@ -931,102 +888,6 @@
     }
   }
 
-  /* ---------- Robin's approved recordings ---------- */
-  var cardPlayer = null;
-  var cardPlayerButton = null;
-  var cardPlayerError = null;
-  var cardPlaying = false;
-
-  function cardRecording(card, side) {
-    if (!card || !card.recordings) { return null; }
-    var src = side === 'back' ? card.recordings.back : card.recordings.front;
-    if (typeof src !== 'string' || !src) { return null; }
-    /* Audio streams over Wi-Fi; the version identifies the compressed recordings. */
-    return src + '?v=55';
-  }
-
-  function setCardPlayerLabel(btn, playing) {
-    if (!btn) { return; }
-    clearNode(btn);
-    btn.appendChild(createListenIcon());
-    btn.appendChild(textNode(playing ? 'Stop' : 'Listen to ' + btn.getAttribute('data-side')));
-    btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
-    btn.setAttribute('aria-label', playing
-      ? 'Stop Robin reading the ' + btn.getAttribute('data-side') + ' of card ' + btn.getAttribute('data-card')
-      : 'Listen to Robin reading the ' + btn.getAttribute('data-side') + ' of card ' + btn.getAttribute('data-card'));
-    if (playing) { addClass(btn, 'playing'); }
-    else { removeClass(btn, 'playing'); }
-  }
-
-  function stopCardAudio() {
-    var a = cardPlayer;
-    var btn = cardPlayerButton;
-    cardPlaying = false;
-    cardPlayerButton = null;
-    cardPlayerError = null;
-    if (a) {
-      a.onended = null;
-      a.onerror = null;
-      a.onpause = null;
-      try { a.pause(); } catch (e) {}
-      try { if (a.readyState > 0) { a.currentTime = 0; } } catch (e2) {}
-    }
-    setCardPlayerLabel(btn, false);
-  }
-
-  function toggleCardAudio(card, side, btn, errBox) {
-    var src = cardRecording(card, side);
-    var a;
-    if (!src) { return; }
-    if (cardPlaying && cardPlayerButton === btn) {
-      stopCardAudio();
-      return;
-    }
-    stopCardAudio();
-    clearNode(errBox);
-    errBox.style.display = 'none';
-
-    function fail() {
-      if (cardPlayerButton !== btn) { return; }
-      stopCardAudio();
-      clearNode(errBox);
-      errBox.appendChild(textNode(navigator.onLine === false ? 'Sounds audio plays when Wi-Fi is on.' : 'The recording could not be played. Check Wi-Fi and tap Listen to try again.'));
-      errBox.style.display = 'block';
-    }
-
-    try {
-      /* Reuse one audio element and start it inside the tap for iOS 9 Safari. */
-      if (!cardPlayer) { cardPlayer = new window.Audio(); }
-      a = cardPlayer;
-      a.onended = null;
-      a.onerror = null;
-      a.onpause = null;
-      a.setAttribute('src', src);
-      a.preload = 'auto';
-      cardPlayerButton = btn;
-      cardPlayerError = errBox;
-      cardPlaying = true;
-      a.onended = function () {
-        if (cardPlayerButton === btn) { stopCardAudio(); }
-      };
-      a.onerror = fail;
-      a.onpause = function () {
-        if (cardPlayerButton === btn && a.paused) { stopCardAudio(); }
-      };
-      setCardPlayerLabel(btn, true);
-      /* Call play directly in the tap handler; older Safari returns no promise. */
-      var result = a.play();
-      if (result && typeof result.then === 'function') {
-        result.then(null, function () {
-          if (cardPlayerButton === btn && a.getAttribute('src') === src) { fail(); }
-        });
-      }
-    } catch (e) {
-      cardPlayerButton = btn;
-      fail();
-    }
-  }
-
   function openCard(index) {
     state.cardIndex = index;
     state.cardSide = 'front';
@@ -1037,38 +898,13 @@
   function drawBigCard() {
     var card = state.sounds.cards[state.cardIndex];
     var box = $('cardBig');
-    var inner, btn, note, errBox, side;
-    stopCardAudio();
+    var inner;
     clearNode(box);
     $('cardOverlayTitle').firstChild.nodeValue = 'Card ' + card.number;
     inner = document.createElement('div');
     inner.className = 'big-card ' + soundGroupClass(card);
     if (state.cardSide === 'back') { fillBack(inner, card); }
-    else { fillFront(inner, card, true); }
-    side = state.cardSide;
-    if (cardRecording(card, side)) {
-      btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'listen-btn';
-      btn.setAttribute('data-side', side);
-      btn.setAttribute('data-card', String(card.number));
-      setCardPlayerLabel(btn, false);
-      errBox = document.createElement('p');
-      errBox.className = 'audio-note';
-      errBox.setAttribute('role', 'status');
-      errBox.style.display = 'none';
-      (function (button, errorBox, playSide) {
-        on(button, 'click', function () { toggleCardAudio(card, playSide, button, errorBox); });
-      })(btn, errBox, side);
-      inner.appendChild(btn);
-      inner.appendChild(errBox);
-    } else {
-      btn = document.createElement('p');
-      btn.className = 'audio-soon';
-      btn.setAttribute('aria-disabled', 'true');
-      btn.appendChild(textNode('Audio coming soon'));
-      inner.appendChild(btn);
-    }
+    else { fillFront(inner, card); }
     box.appendChild(inner);
   }
 
@@ -1094,7 +930,6 @@
   }
 
   function drawSounds() {
-    stopCardAudio();
     loadSounds(function (err, data) {
       var grid = $('soundGrid');
       var cards, i, shown = 0, btn, card;
@@ -1114,7 +949,7 @@
           btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'sound-card ' + soundGroupClass(cards[i]);
-          fillFront(btn, cards[index], false);
+          fillFront(btn, cards[index]);
           on(btn, 'click', function () { openCard(index); });
           grid.appendChild(btn);
         })(i);
@@ -1870,7 +1705,7 @@
   }
 
   /* ---------- Automatic offline saving (iOS 9 AppCache) ---------- */
-  var APP_VERSION = '58';
+  var APP_VERSION = '59';
   var ac = window.applicationCache || null;
   var offlineDetail = 'Offline cache: checking...';
   var hadOfflineCopy = false;
@@ -2027,7 +1862,7 @@
           setUpdateStatus('Download check incomplete. Turn Wi-Fi on and try again.');
         } else if (ac && cacheIsSaved()) {
           offlineSaved(updatePending);
-          setUpdateStatus('All ' + manualList.length + ' files checked. Ready for offline reading. Sounds audio plays when Wi-Fi is on.');
+          setUpdateStatus('All ' + manualList.length + ' files checked. Ready for offline reading. The entire Biblia Study app works 100% offline.');
         } else if (!ac) {
           renderOffline('Offline saving is not supported in this browser',
             'Offline cache: Not supported in this browser. Use Safari on the iPad mini.');
@@ -2263,14 +2098,14 @@
       on(ac, 'cached', function () {
         retriedOffline = false;
         offlineFailed = false;
-        setUpdateStatus('Saved for offline reading. Sounds audio plays when Wi-Fi is on.');
+        setUpdateStatus('Saved for offline reading. The entire Biblia Study app works 100% offline.');
         offlineSaved(false);
         beginOfflineVerification();
       });
       on(ac, 'noupdate', function () {
         if (retriedOffline) {
           retriedOffline = false;
-          setUpdateStatus('Saved for offline reading. Sounds audio plays when Wi-Fi is on.');
+          setUpdateStatus('Saved for offline reading. The entire Biblia Study app works 100% offline.');
         }
         offlineSaved(updatePending);
         beginOfflineVerification();
@@ -2278,7 +2113,7 @@
       on(ac, 'updateready', function () {
         if (retriedOffline) {
           retriedOffline = false;
-          setUpdateStatus('Updated for offline reading. Sounds audio plays when Wi-Fi is on.');
+          setUpdateStatus('Updated for offline reading. The entire Biblia Study app works 100% offline.');
         }
         swapOfflineCache();
         updatePending = true;
@@ -2319,7 +2154,7 @@
         renderOffline('Checking offline copy...', 'Offline cache: checking...');
       }
       if (retriedOffline) {
-        setUpdateStatus(cacheIsSaved() ? 'Saved for offline reading. Sounds audio plays when Wi-Fi is on.' : 'Saving for offline reading...');
+        setUpdateStatus(cacheIsSaved() ? 'Saved for offline reading. The entire Biblia Study app works 100% offline.' : 'Saving for offline reading...');
         window.setTimeout(function () {
           if (ac.status === 0) {
             offlineFailed = true;
@@ -2387,7 +2222,6 @@
     });
     on($('checkUpdates'), 'click', checkUpdates);
     on(window, 'scroll', saveScrollSoon);
-    on(window, 'pagehide', stopCardAudio);
 
     showChapter(state.book, state.chapter, true);
     tab = lsGet(KEY_TAB);

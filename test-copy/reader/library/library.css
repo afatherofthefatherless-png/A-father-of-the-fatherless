@@ -449,3 +449,44 @@ mark.hl{background:transparent}
 
 /* Grammar: first-meeting grammar words marked ==term== in Robin's copy (28 Dec 2026). White text, 3 px yellow underline below descenders. */
 .term-intro{color:#fff;font-weight:400;text-decoration-line:underline;text-decoration-thickness:3px;text-decoration-color:var(--chalk-yellow);text-underline-offset:.3em;text-decoration-skip-ink:none}
+
+/* Robin sticky notes, 28 Dec 2026: handwriting Comma, Colon, Semicolon, Apostrophe, Hyphen and Quotation marks sized to match the 6rem OpenDyslexic mark beside them. Full stop, Question mark, Exclamation mark and Brackets unchanged. */
+#mark-comma .letter-specimen-hw-svg.punc-hw-zoom img{height:187px}
+#mark-colon .letter-specimen-hw-svg.punc-hw-zoom img{height:176px}
+#mark-semicolon .letter-specimen-hw-svg.punc-hw-zoom img{height:203px}
+#mark-apostrophe .letter-specimen-hw-svg.punc-hw-zoom img{height:192px}
+#mark-hyphen .letter-specimen-hw-svg.punc-hw-zoom img{height:156px}
+#mark-quotation-marks .letter-specimen-hw-svg.punc-hw-zoom img{height:188px}
+@media (max-width:639px){
+  #mark-comma .letter-specimen-hw-svg.punc-hw-zoom img{height:187px}
+  #mark-colon .letter-specimen-hw-svg.punc-hw-zoom img{height:176px}
+  #mark-semicolon .letter-specimen-hw-svg.punc-hw-zoom img{height:203px}
+  #mark-apostrophe .letter-specimen-hw-svg.punc-hw-zoom img{height:192px}
+  #mark-hyphen .letter-specimen-hw-svg.punc-hw-zoom img{height:156px}
+  #mark-quotation-marks .letter-specimen-hw-svg.punc-hw-zoom img{height:188px}
+}
+@media (max-width:359px){
+  #mark-comma .letter-specimen-hw-svg.punc-hw-zoom img{height:156px}
+  #mark-colon .letter-specimen-hw-svg.punc-hw-zoom img{height:147px}
+  #mark-semicolon .letter-specimen-hw-svg.punc-hw-zoom img{height:169px}
+  #mark-apostrophe .letter-specimen-hw-svg.punc-hw-zoom img{height:160px}
+  #mark-hyphen .letter-specimen-hw-svg.punc-hw-zoom img{height:130px}
+  #mark-quotation-marks .letter-specimen-hw-svg.punc-hw-zoom img{height:157px}
+}
+
+/* Vertical alignment: move each handwriting mark so its centre sits with the OpenDyslexic mark beside it. */
+#mark-comma .letter-specimen-hw-svg.punc-hw-zoom img{transform:translateY(-43px)}
+#mark-colon .letter-specimen-hw-svg.punc-hw-zoom img{transform:translateY(-56px)}
+#mark-semicolon .letter-specimen-hw-svg.punc-hw-zoom img{transform:translateY(-41px)}
+#mark-apostrophe .letter-specimen-hw-svg.punc-hw-zoom img{transform:translateY(15px)}
+#mark-quotation-marks .letter-specimen-hw-svg.punc-hw-zoom img{transform:translateY(18px)}
+#mark-hyphen .letter-specimen-hw-svg.punc-hw-zoom img{transform:translateY(-13px)}
+@media (max-width:359px){
+  /* OpenDyslexic punctuation drops to 5rem here, so the vertical match is set again. */
+  #mark-comma .letter-specimen-hw-svg.punc-hw-zoom img{transform:translateY(-62px)}
+  #mark-colon .letter-specimen-hw-svg.punc-hw-zoom img{transform:translateY(-74px)}
+  #mark-semicolon .letter-specimen-hw-svg.punc-hw-zoom img{transform:translateY(-61px)}
+  #mark-apostrophe .letter-specimen-hw-svg.punc-hw-zoom img{transform:translateY(12px)}
+  #mark-quotation-marks .letter-specimen-hw-svg.punc-hw-zoom img{transform:translateY(16px)}
+  #mark-hyphen .letter-specimen-hw-svg.punc-hw-zoom img{transform:translateY(-24px)}
+}

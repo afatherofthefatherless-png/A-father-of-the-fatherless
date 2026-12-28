@@ -634,3 +634,24 @@ body.tabs-two-rows .panel { padding-top: 112px; }
   .tabs .tab { font-size: 15px; padding: 0 6px; margin: 2px 1px; }
   .tab-time { display: none; }
 }
+
+/* Offline status, visible on every tab. */
+body { padding-bottom: 64px; }
+.offline-note {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 11;
+  margin: 0;
+  padding: 6px 12px;
+  background: #111111;
+  border-top: 1px solid #3A3A3A;
+  color: #FFFFFF;
+  font-family: 'OpenDyslexic', sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  text-align: center;
+}
+.update-actions { text-align: center; }
+.update-actions .tool { margin: 4px 3px; }

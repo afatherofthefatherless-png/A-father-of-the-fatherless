@@ -16,71 +16,7 @@
   root.setAttribute('data-font', savedFont());
 
   function init() {
-    var toolsButton = document.getElementById('toolsBtn');
-    var toolsMenu = document.getElementById('toolsMenu');
-    var fontButtons = Array.from(toolsMenu.querySelectorAll('[data-set]'));
-    var storageNote = document.getElementById('storageNote');
-
-    function setTools(open, restoreFocus) {
-      toolsMenu.hidden = !open;
-      toolsButton.setAttribute('aria-expanded', String(open));
-      if (!open && restoreFocus) toolsButton.focus({preventScroll:true});
-    }
-    function paintFont() {
-      var current = root.getAttribute('data-font');
-      fontButtons.forEach(function (button) {
-        button.setAttribute('aria-pressed', String(button.getAttribute('data-set') === current));
-      });
-    }
-    toolsButton.addEventListener('click', function () {
-      setTools(toolsMenu.hidden, false);
-    });
-    document.getElementById('toolsClose').addEventListener('click', function () {
-      setTools(false, true);
-    });
-    fontButtons.forEach(function (button) {
-      button.addEventListener('click', function () {
-        var font = button.getAttribute('data-set');
-        if (!valid(font)) return;
-        root.setAttribute('data-font', font);
-        try {
-          localStorage.setItem(KEY, font);
-          storageNote.hidden = true;
-          storageNote.textContent = '';
-        } catch (error) {
-          storageNote.textContent = 'This browser could not save your font choice. It will apply until you leave this page.';
-          storageNote.hidden = false;
-        }
-        paintFont();
-      });
-    });
-    document.addEventListener('click', function (event) {
-      if (!toolsMenu.hidden && !toolsMenu.contains(event.target) && !toolsButton.contains(event.target)) {
-        setTools(false, false);
-      }
-    });
-    document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape' && !toolsMenu.hidden) {
-        event.preventDefault();
-        setTools(false, true);
-      } else if (event.key === 'ArrowDown' && event.target === toolsButton) {
-        event.preventDefault();
-        setTools(true, false);
-        toolsMenu.querySelector('a').focus();
-      }
-    });
-    function syncFont() {
-      root.setAttribute('data-font', savedFont());
-      paintFont();
-    }
-    window.addEventListener('storage', function (event) {
-      if (event.key === KEY || event.key === null) syncFont();
-    });
-    window.addEventListener('pageshow', function (event) {
-      if (event.persisted) syncFont();
-    });
-    paintFont();
-
+    /* Tools and Font are run by the shared site-wide ../tools.js. */
     document.querySelectorAll('button.card-action').forEach(function (button) {
       button.addEventListener('click', function () {
         var notice = document.getElementById(button.getAttribute('aria-controls'));

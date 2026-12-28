@@ -10,6 +10,7 @@
 <link rel="preload" href="fonts/OpenDyslexic-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="library.css">
 <script src="library.js"></script>
+<script src="../tools.js?v=3"></script>
 <style>
 /* Disclaimer email button */
 .credits-email-group{white-space:nowrap}
@@ -24,20 +25,8 @@ p.disclaimer-line{line-height:1.8;margin-bottom:12px}
 <body class="book">
 <header class="site-header"><div class="wrap header-in">
 <a class="brand" href="../"><img class="logo" src="sword-diagonal.svg" alt=""><span>Biblia Dyslexia</span></a>
-<nav class="header-actions" aria-label="Site"><a class="btn" href="../">Home</a>
-<button class="btn tools" id="toolsBtn" type="button" aria-expanded="false" aria-controls="toolsMenu">Tools <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button></nav>
-</div>
-<div class="wrap tools-wrap" id="toolsMenu" hidden>
-<nav class="tools-panel" aria-label="Tools"><div class="tools-panel-head"><span>Tools</span><button type="button" class="tools-close" id="toolsClose" aria-label="Close Tools">Close</button></div><ul>
-<li class="tools-links"><a href="../">Bible reader</a><a href="../tracker/">Tracker</a><a href="../../../concordance-of-even/">Concordance</a><a href="./">Library</a><a href="../pronunciation/">Pronunciation Cards</a></li>
-<li class="font-section"><div class="font-head" id="fontHead">Font <small>choose the reading font</small></div>
-<div class="font-list" role="group" aria-labelledby="fontHead">
-<button type="button" data-set="opendyslexic" aria-pressed="true"><span>OpenDyslexic</span><span class="font-tick" aria-hidden="true">✓</span></button>
-<button type="button" data-set="atkinson" aria-pressed="false"><span>Atkinson Hyperlegible</span><span class="font-tick" aria-hidden="true">✓</span></button>
-<button type="button" data-set="comic-neue" aria-pressed="false"><span>Comic Neue</span><span class="font-tick" aria-hidden="true">✓</span></button>
-<button type="button" data-set="lexend" aria-pressed="false"><span>Lexend</span><span class="font-tick" aria-hidden="true">✓</span></button>
-</div><p class="storage-note" id="storageNote" role="status" hidden></p></li>
-</ul></nav></div></header>
+<nav class="header-actions" aria-label="Site"><a class="btn" href="../">Home</a></nav>
+</div></header>
 <main class="reading-main wrap"><article class="reading study-page study-page-friends">
 <a class="back" href="index.html"><span aria-hidden="true">←</span> Back to Library</a>
 <p class="study-kicker">Study Guides &amp; Word Studies</p>

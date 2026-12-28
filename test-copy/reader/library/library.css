@@ -456,14 +456,14 @@ mark.hl{background:transparent}
 #mark-semicolon .letter-specimen-hw-svg.punc-hw-zoom img{height:203px}
 #mark-apostrophe .letter-specimen-hw-svg.punc-hw-zoom img{height:192px}
 #mark-hyphen .letter-specimen-hw-svg.punc-hw-zoom img{height:156px}
-#mark-quotation-marks .letter-specimen-hw-svg.punc-hw-zoom img{height:188px}
+#mark-quotation-marks .letter-specimen-hw-svg.punc-hw-zoom img{height:28px}
 @media (max-width:639px){
   #mark-comma .letter-specimen-hw-svg.punc-hw-zoom img{height:187px}
   #mark-colon .letter-specimen-hw-svg.punc-hw-zoom img{height:176px}
   #mark-semicolon .letter-specimen-hw-svg.punc-hw-zoom img{height:203px}
   #mark-apostrophe .letter-specimen-hw-svg.punc-hw-zoom img{height:192px}
   #mark-hyphen .letter-specimen-hw-svg.punc-hw-zoom img{height:156px}
-  #mark-quotation-marks .letter-specimen-hw-svg.punc-hw-zoom img{height:188px}
+  #mark-quotation-marks .letter-specimen-hw-svg.punc-hw-zoom img{height:28px}
 }
 @media (max-width:359px){
   #mark-comma .letter-specimen-hw-svg.punc-hw-zoom img{height:156px}
@@ -471,7 +471,7 @@ mark.hl{background:transparent}
   #mark-semicolon .letter-specimen-hw-svg.punc-hw-zoom img{height:169px}
   #mark-apostrophe .letter-specimen-hw-svg.punc-hw-zoom img{height:160px}
   #mark-hyphen .letter-specimen-hw-svg.punc-hw-zoom img{height:130px}
-  #mark-quotation-marks .letter-specimen-hw-svg.punc-hw-zoom img{height:157px}
+  #mark-quotation-marks .letter-specimen-hw-svg.punc-hw-zoom img{height:23px}
 }
 
 /* Vertical alignment: move each handwriting mark so its centre sits with the OpenDyslexic mark beside it. */
@@ -479,7 +479,7 @@ mark.hl{background:transparent}
 #mark-colon .letter-specimen-hw-svg.punc-hw-zoom img{transform:translateY(-56px)}
 #mark-semicolon .letter-specimen-hw-svg.punc-hw-zoom img{transform:translateY(-41px)}
 #mark-apostrophe .letter-specimen-hw-svg.punc-hw-zoom img{transform:translateY(15px)}
-#mark-quotation-marks .letter-specimen-hw-svg.punc-hw-zoom img{transform:translateY(18px)}
+#mark-quotation-marks .letter-specimen-hw-svg.punc-hw-zoom img{transform:translateY(25.5px)}
 #mark-hyphen .letter-specimen-hw-svg.punc-hw-zoom img{transform:translateY(-13px)}
 @media (max-width:359px){
   /* OpenDyslexic punctuation drops to 5rem here, so the vertical match is set again. */
@@ -487,6 +487,6 @@ mark.hl{background:transparent}
   #mark-colon .letter-specimen-hw-svg.punc-hw-zoom img{transform:translateY(-74px)}
   #mark-semicolon .letter-specimen-hw-svg.punc-hw-zoom img{transform:translateY(-61px)}
   #mark-apostrophe .letter-specimen-hw-svg.punc-hw-zoom img{transform:translateY(12px)}
-  #mark-quotation-marks .letter-specimen-hw-svg.punc-hw-zoom img{transform:translateY(16px)}
+  #mark-quotation-marks .letter-specimen-hw-svg.punc-hw-zoom img{transform:translateY(22px)}
   #mark-hyphen .letter-specimen-hw-svg.punc-hw-zoom img{transform:translateY(-24px)}
 }

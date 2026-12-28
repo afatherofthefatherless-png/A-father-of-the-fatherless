@@ -558,14 +558,6 @@
   prevBtn.addEventListener("click", function () { stopSpeech(); resetFlips(); state.practiceIndex--; render(); });
   nextBtn.addEventListener("click", function () { stopSpeech(); resetFlips(); state.practiceIndex++; render(); });
 
-  /* Jump links to steps open that step */
-  document.addEventListener("click", function (e) {
-    var a = e.target.closest('.step-links a[href^="#step-"]');
-    if (!a) return;
-    var d = document.querySelector(a.getAttribute("href"));
-    if (d && d.tagName === "DETAILS") d.open = true;
-  });
-
   Promise.all([loadData(), loadManifest()]).then(function (res) {
     var data = res[0];
     state.manifest = res[1] || {};

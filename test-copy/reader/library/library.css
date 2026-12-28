@@ -352,18 +352,18 @@ mark.hl{background:transparent}
   .reading .skeat-key-list{padding-left:1.6em}
 }
 
-/* The 26 Letters of English and Punctuation Marks (Designer spec, 28 Dec 2026). Chalk Sage Green #6CC47E. */
-@font-face{font-family:"Playwrite GB S";src:url("fonts/playwrite-gb-s-400.woff2") format("woff2"),url("fonts/PlaywriteGBS[wght].ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+/* The 26 Letters of English and Punctuation Marks (Designer spec, updated 28 Dec 2026). Chalk Sage Green #6CC47E. Handwriting: Robin's Handwriting 1 (Set 1) SVGs. */
 
 /* Shelf card */
 .shelf-card-letters{border-top-color:var(--chalk-sage)}
 .shelf-card-letters .tag-letters{border-color:var(--chalk-sage)}
 .shelf-card-letters .tag-grammar{border-color:var(--chalk-sky)}
 
-/* Page title rule */
+/* Page title rule and Punctuation heading rule */
 .study-page-letters .study-rule{background:var(--chalk-sage)}
+.punc-rule{display:block;width:168px;height:6px;border:0;margin:-8px 0 24px;border-radius:3px;background:var(--chalk-sage)}
 
-/* Jump to a letter, and Jump to a mark */
+/* Jump to a letter, Jump to a mark */
 .letter-jump{margin:8px 0 36px}
 .letter-jump-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:10px;list-style:none;padding:0;margin:10px 0 0}
 .reading .letter-jump-list{padding-left:0}
@@ -371,8 +371,10 @@ mark.hl{background:transparent}
 .letter-jump a{display:flex;align-items:center;justify-content:center;min-width:48px;min-height:56px;padding:6px;white-space:nowrap;border:2px solid #555;border-radius:12px;background:#111;color:#fff;text-decoration:none;font-size:1.375rem;line-height:1.2;font-weight:700}
 .letter-jump a:hover{border-color:var(--chalk-sage)}
 .letter-jump a:focus-visible{outline:3px solid var(--chalk-yellow);outline-offset:3px}
+.mark-jump-list{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}
+.mark-jump-list a{min-width:64px;font-size:1.5rem}
 
-/* Letter card, reused by the punctuation cards */
+/* Letter cards and punctuation cards */
 .letter-card{border:2px solid var(--line);border-left:6px solid var(--chalk-sage)}
 .letter-card-head{margin-bottom:22px}
 .letter-card-title{margin:0;color:#fff;font-size:1.75rem}
@@ -383,7 +385,20 @@ mark.hl{background:transparent}
 .letter-specimen-label{margin:0 0 6px;color:#fff;font-weight:700;font-size:1.125rem;line-height:1.45}
 .letter-specimen-pair{margin:0;padding:6px 0 4px 6px;color:#fff;font-weight:400;font-family:"OpenDyslexic",sans-serif;font-size:4.25rem;line-height:1.35;letter-spacing:.06em;word-spacing:normal;white-space:nowrap}
 .letter-specimen-pair span + span{margin-left:.45em}
-.letter-hand{font-family:"Playwrite GB S","OpenDyslexic",sans-serif;font-size:4.5rem;letter-spacing:.04em;font-weight:400}
+
+.letter-specimen-hw-svg{margin:0;padding:6px 0 4px 6px;line-height:0}
+.letter-specimen-hw-svg img{display:block;height:124px;width:auto;max-width:100%}
+
+/* Punctuation specimens */
+.punc-specimen-pair{font-size:6rem;line-height:1.2}
+.punc-hw-zoom{height:170px;display:flex;align-items:flex-start;overflow:hidden}
+.punc-hw-zoom img{height:170px;width:auto;flex:none;max-width:none}
+.punc-hw-zoom.zoom-bottom{align-items:flex-end}
+.punc-hw-zoom.zoom-bottom img{height:440px}
+.punc-hw-zoom.zoom-top img{height:250px}
+.punc-hw-zoom.zoom-bottom.zoom-narrow img,.punc-hw-zoom.zoom-top.zoom-narrow img{height:440px}
+.punc-hw-zoom.zoom-middle{align-items:center}
+.punc-hw-zoom.zoom-middle img{height:300px}
 
 .letter-audio{margin:0 0 24px}
 .letter-audio-btn{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:8px 20px;border-radius:12px;background:#0D0D0D;color:#fff;font-size:1.1875rem;line-height:1.4;font-weight:700}
@@ -408,11 +423,21 @@ mark.hl{background:transparent}
 @media (max-width:639px){
   .letter-pair-grid{grid-template-columns:1fr;gap:14px}
   .letter-specimen-pair{font-size:3.75rem}
-  .letter-hand{font-size:4rem}
+  .punc-specimen-pair{font-size:6rem}
+  .letter-specimen-hw-svg img{height:110px}
+  .letter-specimen-hw-svg.punc-hw-zoom img{height:170px}
   .letter-audio-btn{width:100%;justify-content:center}
+  .punc-rule{width:120px}
 }
 @media (max-width:359px){
   .letter-specimen-pair{font-size:3.25rem}
-  .letter-hand{font-size:3.5rem}
+  .punc-specimen-pair{font-size:5rem}
+  .letter-specimen-hw-svg img{height:96px}
+  .letter-specimen-hw-svg.punc-hw-zoom img{height:170px}
   .letter-jump-list{grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:8px}
+  .mark-jump-list{grid-template-columns:repeat(auto-fill,minmax(56px,1fr))}
+  #mark-quotation-marks .punc-hw-zoom img{max-width:100%;height:auto}
 }
+
+/* Grammar: first-meeting grammar words marked ==term== in Robin's copy (28 Dec 2026). White text, 3 px yellow underline below descenders. */
+.term-intro{color:#fff;font-weight:400;text-decoration-line:underline;text-decoration-thickness:3px;text-decoration-color:var(--chalk-yellow);text-underline-offset:.3em;text-decoration-skip-ink:none}

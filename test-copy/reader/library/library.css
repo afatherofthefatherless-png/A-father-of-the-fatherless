@@ -426,6 +426,10 @@ mark.hl{background:transparent}
   .punc-specimen-pair{font-size:6rem}
   .letter-specimen-hw-svg img{height:110px}
   .letter-specimen-hw-svg.punc-hw-zoom img{height:170px}
+  .letter-specimen-hw-svg.punc-hw-zoom.zoom-bottom img{height:440px}
+  .letter-specimen-hw-svg.punc-hw-zoom.zoom-top img{height:250px}
+  .letter-specimen-hw-svg.punc-hw-zoom.zoom-top.zoom-narrow img,.letter-specimen-hw-svg.punc-hw-zoom.zoom-bottom.zoom-narrow img{height:440px}
+  .letter-specimen-hw-svg.punc-hw-zoom.zoom-middle img{height:300px}
   .letter-audio-btn{width:100%;justify-content:center}
   .punc-rule{width:120px}
 }
@@ -434,6 +438,10 @@ mark.hl{background:transparent}
   .punc-specimen-pair{font-size:5rem}
   .letter-specimen-hw-svg img{height:96px}
   .letter-specimen-hw-svg.punc-hw-zoom img{height:170px}
+  .letter-specimen-hw-svg.punc-hw-zoom.zoom-bottom img{height:440px}
+  .letter-specimen-hw-svg.punc-hw-zoom.zoom-top img{height:250px}
+  .letter-specimen-hw-svg.punc-hw-zoom.zoom-top.zoom-narrow img,.letter-specimen-hw-svg.punc-hw-zoom.zoom-bottom.zoom-narrow img{height:440px}
+  .letter-specimen-hw-svg.punc-hw-zoom.zoom-middle img{height:300px}
   .letter-jump-list{grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:8px}
   .mark-jump-list{grid-template-columns:repeat(auto-fill,minmax(56px,1fr))}
   #mark-quotation-marks .punc-hw-zoom img{max-width:100%;height:auto}

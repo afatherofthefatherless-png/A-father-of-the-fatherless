@@ -887,7 +887,7 @@
     if (!card || !card.recordings) { return null; }
     var src = side === 'back' ? card.recordings.back : card.recordings.front;
     if (typeof src !== 'string' || !src) { return null; }
-    /* Match the versioned entries in app.appcache so offline and online use the same recording. */
+    /* Audio streams over Wi-Fi; the version identifies the compressed recordings. */
     return src + '?v=55';
   }
 
@@ -935,7 +935,7 @@
       if (cardPlayerButton !== btn) { return; }
       stopCardAudio();
       clearNode(errBox);
-      errBox.appendChild(textNode('The recording could not be played. Tap Listen to try again.'));
+      errBox.appendChild(textNode(navigator.onLine === false ? 'Sounds audio plays when Wi-Fi is on.' : 'The recording could not be played. Check Wi-Fi and tap Listen to try again.'));
       errBox.style.display = 'block';
     }
 
@@ -1095,7 +1095,10 @@
   function refreshAppCache() {
     var ac = window.applicationCache;
     if (!ac || !ac.update) { return; }
-    try { ac.update(); } catch (e) {}
+    try {
+      if (ac.status === 4) { ac.swapCache(); }
+      if (ac.status === 1) { ac.update(); }
+    } catch (e) {}
   }
 
   function checkUpdates() {
@@ -1810,7 +1813,7 @@
   }
 
   /* ---------- Automatic offline saving (iOS 9 AppCache) ---------- */
-  var APP_VERSION = '55';
+  var APP_VERSION = '56';
   var ac = window.applicationCache || null;
   var offlineDetail = 'Offline cache: checking...';
   var hadOfflineCopy = false;
@@ -1834,7 +1837,7 @@
       return;
     }
     renderOffline(updated ? 'Updated for offline reading' : 'Saved for offline reading',
-      'Offline cache: Saved (all 66 Bible books, Library, and 88 audio clips)');
+      'Offline cache: Saved — app, Library, and all 66 Bible books');
   }
 
   function cacheIsSaved() {
@@ -1846,9 +1849,41 @@
     if (cacheIsSaved()) {
       renderOffline('Offline — using saved copy', 'Offline cache: Offline — using saved copy');
     } else {
-      renderOffline('Offline save failed — turn Wi-Fi on and try again',
-        'Offline cache: Not saved. Turn Wi-Fi on and tap Download all for offline.');
+      renderOffline(OFFLINE_HINT, 'Offline cache: ' + OFFLINE_HINT);
+      setUpdateStatus(OFFLINE_HINT);
     }
+  }
+
+  var OFFLINE_HINT = 'Could not save offline — check Wi-Fi is on and Safari is not in Private mode.';
+  var RETRY_KEY = 'miniStudy.offlineRetry';
+  var retriedOffline = false;
+  var offlineFailed = false;
+
+  function setOfflineRetry(value) {
+    var saved = false;
+    try {
+      if (value) { window.sessionStorage.setItem(RETRY_KEY, '1'); }
+      else { window.sessionStorage.removeItem(RETRY_KEY); }
+      saved = true;
+    } catch (e) {}
+    if (!saved || window.name === RETRY_KEY) {
+      try {
+        if (value && (!window.name || window.name === RETRY_KEY)) { window.name = RETRY_KEY; }
+        else if (!value && window.name === RETRY_KEY) { window.name = ''; }
+      } catch (e2) {}
+    }
+  }
+
+  function takeOfflineRetry() {
+    var value = false;
+    try {
+      value = window.sessionStorage.getItem(RETRY_KEY) === '1';
+    } catch (e) {}
+    try {
+      if (window.name === RETRY_KEY) { value = true; }
+    } catch (e2) {}
+    setOfflineRetry(false);
+    return value;
   }
 
   function swapOfflineCache() {
@@ -1933,14 +1968,14 @@
           setUpdateStatus('Download check incomplete. Turn Wi-Fi on and try again.');
         } else if (ac && cacheIsSaved()) {
           offlineSaved(updatePending);
-          setUpdateStatus('All ' + manualList.length + ' files checked. Ready for offline reading.');
+          setUpdateStatus('All ' + manualList.length + ' files checked. Ready for offline reading. Sounds audio plays when Wi-Fi is on.');
         } else if (!ac) {
           renderOffline('Offline saving is not supported in this browser',
             'Offline cache: Not supported in this browser. Use Safari on the iPad mini.');
           setUpdateStatus('All ' + manualList.length + ' files checked, but this browser cannot save them for offline reading.');
         } else {
           offlineFailure();
-          setUpdateStatus('Files were checked, but the offline copy was not saved. Try again on Wi-Fi.');
+          setUpdateStatus(OFFLINE_HINT);
         }
         return;
       }
@@ -2009,25 +2044,58 @@
       }
       return;
     }
+    if (!ac || typeof ac.update !== 'function') {
+      manualDownload = true;
+      manualWaiting = true;
+      $('downloadAll').disabled = true;
+      setUpdateStatus('Starting offline download...');
+      beginOfflineVerification();
+      return;
+    }
+    if (ac.status === 0) {
+      setUpdateStatus('Reloading to save for offline reading...');
+      renderOffline('Reloading to save for offline reading...', 'Offline cache: Reloading to save for offline reading...');
+      $('downloadAll').disabled = true;
+      setOfflineRetry(true);
+      window.setTimeout(function () {
+        try {
+          window.location.reload();
+        } catch (e) {
+          $('downloadAll').disabled = false;
+          offlineFailure();
+        }
+      }, 300);
+      return;
+    }
+    if (ac.status !== 1 && ac.status !== 2 && ac.status !== 3 && ac.status !== 4) {
+      offlineFailure();
+      setUpdateStatus(OFFLINE_HINT);
+      return;
+    }
     manualDownload = true;
     manualWaiting = true;
     $('downloadAll').disabled = true;
     setUpdateStatus('Starting offline download...');
-    if (ac && typeof ac.update === 'function') {
-      try {
-        if (ac.status === 4) { swapOfflineCache(); }
-        if (ac.status !== 2 && ac.status !== 3) { ac.update(); }
-      } catch (e) {
-        finishManualDownload();
-        offlineFailure();
-        setUpdateStatus('Could not start the download. Turn Wi-Fi on and try again.');
+    try {
+      if (ac.status === 4) {
+        swapOfflineCache();
+        if (ac.status !== 1) {
+          finishManualDownload();
+          setUpdateStatus('The update is saved. Close and reopen Biblia Study to use it.');
+          return;
+        }
       }
-    } else {
-      beginOfflineVerification();
+      if (ac.status === 1) { ac.update(); }
+      /* If already checking or downloading, wait for that download to finish. */
+    } catch (e) {
+      finishManualDownload();
+      offlineFailure();
+      setUpdateStatus(OFFLINE_HINT);
     }
   }
 
   function initOffline() {
+    retriedOffline = takeOfflineRetry();
     on($('downloadAll'), 'click', downloadAllOffline);
     if (!ac) {
       renderOffline('Offline saving is not supported in this browser',
@@ -2051,28 +2119,40 @@
         }
       });
       on(ac, 'cached', function () {
+        retriedOffline = false;
+        offlineFailed = false;
+        setUpdateStatus('Saved for offline reading. Sounds audio plays when Wi-Fi is on.');
         offlineSaved(false);
         beginOfflineVerification();
       });
       on(ac, 'noupdate', function () {
+        if (retriedOffline) {
+          retriedOffline = false;
+          setUpdateStatus('Saved for offline reading. Sounds audio plays when Wi-Fi is on.');
+        }
         offlineSaved(updatePending);
         beginOfflineVerification();
       });
       on(ac, 'updateready', function () {
+        if (retriedOffline) {
+          retriedOffline = false;
+          setUpdateStatus('Updated for offline reading. Sounds audio plays when Wi-Fi is on.');
+        }
         swapOfflineCache();
         updatePending = true;
         offlineSaved(true);
         beginOfflineVerification();
       });
       on(ac, 'error', function () {
+        offlineFailed = true;
         offlineFailure();
         if (manualDownload && manualWaiting) {
           finishManualDownload();
-          if (navigator.onLine === false) {
-            setUpdateStatus('Offline — turn Wi-Fi on to download');
-          } else {
-            setUpdateStatus('Could not finish the offline download. Check Wi-Fi and try again.');
-          }
+        }
+        if (!cacheIsSaved()) {
+          setUpdateStatus(OFFLINE_HINT);
+        } else if (navigator.onLine !== false) {
+          setUpdateStatus('Could not check for a new version. The saved copy is still available.');
         }
       });
       on(ac, 'obsolete', function () {
@@ -2095,6 +2175,15 @@
         renderOffline('Saving for offline reading...', 'Offline cache: Downloading...');
       } else {
         renderOffline('Checking offline copy...', 'Offline cache: checking...');
+      }
+      if (retriedOffline) {
+        setUpdateStatus(cacheIsSaved() ? 'Saved for offline reading. Sounds audio plays when Wi-Fi is on.' : 'Saving for offline reading...');
+        window.setTimeout(function () {
+          if (ac.status === 0) {
+            offlineFailed = true;
+            offlineFailure();
+          }
+        }, 3000);
       }
     }
     on(window, 'offline', function () {

@@ -82,7 +82,8 @@
       ['Bible reader', readerBase],
       ['Tracker', new URL('tracker/', readerBase)],
       ['Concordance', new URL('concordance-of-even/', siteBase)],
-      ['Library', new URL('library-test/', siteBase)]
+      ['Library', new URL('library-test/', siteBase)],
+      ['Pronunciation Cards', new URL('pronunciation/', readerBase)]
     ];
     entries.forEach(function (entry) {
       var li = document.createElement('li');

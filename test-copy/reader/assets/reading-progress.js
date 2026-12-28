@@ -494,7 +494,7 @@ var COUNTS = [["Genesis",[31,25,24,26,32,22,24,22,29,32,32,20,18,24,21,16,27,33,
         'font-family:OpenDyslexic,system-ui,sans-serif;font-size:.85em;font-weight:400;line-height:1.2;' +
         'background:#000;color:#fff;border:2px solid #8a8a8a;cursor:pointer;touch-action:manipulation;' +
         'white-space:nowrap;-webkit-tap-highlight-color:transparent}' +
-      '.rp-mark-read.is-read{background:#1f7a3a;border-color:#2fae57;color:#fff}' +
+      '.rp-mark-read.is-read{background:#000;border-color:#6CC47E;color:#fff}' +
       '.rp-mark-read:focus-visible{outline:3px solid #fff;outline-offset:2px}' +
       'button.reader-account-btn.rp-signed-out{background:#FF3333 !important;border-color:#FF3333 !important;color:#000 !important}' +
       'button.reader-account-btn.rp-signed-in{background:#1f7a3a !important;border-color:#2fae57 !important;color:#fff !important}';
@@ -576,7 +576,7 @@ var COUNTS = [["Genesis",[31,25,24,26,32,22,24,22,29,32,32,20,18,24,21,16,27,33,
     else scheduleHook();
   }
   var toolsScript = document.createElement('script');
-  toolsScript.src = READER_BASE + 'tools.js?v=1';
+  toolsScript.src = READER_BASE + 'tools.js?v=2';
   document.head.appendChild(toolsScript);
 
 })();

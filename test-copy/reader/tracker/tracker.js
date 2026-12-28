@@ -45,7 +45,7 @@
   function bodyHTML(bi) {
     var n = B.COUNTS[bi][1].length, ch, html;
     html = '<div class="d-body">' +
-      '<p class="d-body-note">Tap a chapter to mark or unmark it. Green with a number is read.</p>' +
+      '<p class="d-body-note">Tap a chapter to mark or unmark it. Green border with a number is read.</p>' +
       '<div class="ch-grid">';
     for (ch = 1; ch <= n; ch++) html += chapterButton(bi, ch);
     html += '</div></div>';

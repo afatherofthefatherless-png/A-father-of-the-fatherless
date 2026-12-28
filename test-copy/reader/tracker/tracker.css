@@ -19,7 +19,7 @@
   --muted:#bbb;
   --line:#555;
   --panel:#111;
-  --done:#22c55e;
+  --done:#6CC47E;
   --stroke:2px;
   --tap:44px;
   --header-tap:52px;
@@ -101,10 +101,11 @@ button.ch:active{background:#222}
   color:var(--text);
 }
 .ch.is-numbered.is-read{
-  background:var(--done);
+  background:#000;
   border-color:var(--done);
-  color:#000;
+  color:#fff;
 }
+.ch.is-numbered.is-read .ch-num{color:#fff}
 .ch.is-numbered .ch-num{font-weight:700;font-size:14px;line-height:1;pointer-events:none}
 .legend{gap:20px}
 .legend .ch.is-numbered{margin:0}
@@ -167,11 +168,12 @@ main.wrap h2{margin-top:8px}
   flex:0 0 auto;
   width:22px;height:22px;
   border-radius:50%;
-  background:var(--done);
-  color:#000;
+  background:#000;
+  border:2px solid var(--done);
+  color:#fff;
   font-weight:700;
   font-size:14px;
-  line-height:22px;
+  line-height:18px;
   text-align:center;
 }
 .d-box.is-complete{border-color:var(--done)}

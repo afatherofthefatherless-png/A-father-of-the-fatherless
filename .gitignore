@@ -16,3 +16,4 @@ __pycache__/
 # Approved pronunciation recordings copied into the two test pages.
 !/pronunciation-test/audio/*.mp3
 !/mini-study-test/audio/*.mp3
+!/test-copy/reader/pronunciation/audio/*.mp3

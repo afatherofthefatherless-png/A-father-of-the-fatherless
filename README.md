@@ -6,10 +6,25 @@ https://afatherofthefatherless-png.github.io/A-father-of-the-fatherless/test-cop
 
 ## Folders
 
-- `test-copy/` — the Test Copy: a mirror of the live site bibliadyslexia.com (the reader homepage, the book and chapter pages, and the Reading Tracker), and the sandbox where changes are tried and tested first.
-- `cross-refs/` — the Cross-References page.
+- `test-copy/` — the Test Copy: a mirror of the live site bibliadyslexia.com, and the sandbox where changes are tried and tested first.
+  - `test-copy/reader/` — the Bible reader (homepage, book and chapter pages).
+  - `test-copy/reader/tracker/` — the Reading Tracker, joined into the Test Copy.
+  - `test-copy/reader/pronunciation/` — the Pronunciation Cards, joined into the Test Copy.
+  - `test-copy/reader/library/` — the Library, joined into the Test Copy.
+- `mini-study-test/` — the iPad mini study tablet test.
+- `mini-reader/` — the iPad mini reader mirror.
+- `psalm23/` — the Psalm 23 Rhythm Map.
 - `concordance-of-even/` — the Concordance of Even page.
+- `cross-refs/` — the Cross-References page.
 - `js/red-letter.js`, `data/red-letter.json`, `assets/logo/` — root files that the Cross-References and Concordance pages load.
+
+## Redirect stubs
+
+These old addresses now hold only a small redirect page, so older links still work:
+
+- `library-test/` — redirects to `test-copy/reader/library/`.
+- `library-test/bede.html` — redirects to `test-copy/reader/library/bede.html`.
+- `pronunciation-test/` — redirects to `test-copy/reader/pronunciation/`.
 
 The live site itself is in the separate `biblia-dyslexia` repository.
 

@@ -1,68 +1,15 @@
 <!doctype html>
-<html lang="en-GB" data-font="opendyslexic">
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#000000">
+<meta http-equiv="refresh" content="0; url=../test-copy/reader/library/">
 <title>Library | Biblia Dyslexia</title>
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="preload" href="fonts/OpenDyslexic-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="library.css">
-<script src="library.js"></script>
-<style>
-/* Disclaimer email button */
-.credits-email-group{white-space:nowrap}
-a.credits-email{position:relative;display:inline-block;box-sizing:border-box;-webkit-box-sizing:border-box;margin:0 .2em;padding:.14em .7em;border:1.5px solid #fff;border-radius:6px;background:#111;color:#fff;font:inherit;line-height:1.5;text-decoration:none;vertical-align:middle;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:rgba(255,255,255,.15)}
-a.credits-email:visited,a.credits-email:active{color:#fff}
-a.credits-email::after{content:"";position:absolute;top:50%;height:46px;margin-top:-23px;left:-3px;right:-3px}
-a.credits-email:hover{background:#222;border-color:#fff;color:#fff}
-a.credits-email:focus{outline:3px solid #facc15;outline-offset:3px}
-p.disclaimer-line{line-height:1.8;margin-bottom:12px}
-</style>
+<script>location.replace("../test-copy/reader/library/" + location.search + location.hash);</script>
+<style>html{background:#000}body{margin:0;padding:32px 20px;background:#000;color:#fff;font:400 1.25rem/1.7 OpenDyslexic,system-ui,sans-serif}a{color:#fff}</style>
 </head>
-<body class="">
-<header class="site-header"><div class="wrap header-in">
-<a class="brand" href="../test-copy/reader/"><img class="logo" src="sword-diagonal.svg" alt=""><span>Biblia Dyslexia</span></a>
-<nav class="header-actions" aria-label="Site"><a class="btn" href="../test-copy/reader/">Home</a>
-<button class="btn tools" id="toolsBtn" type="button" aria-expanded="false" aria-controls="toolsMenu">Tools <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button></nav>
-</div>
-<div class="wrap tools-wrap" id="toolsMenu" hidden>
-<nav class="tools-panel" aria-label="Tools"><div class="tools-panel-head"><span>Tools</span><button type="button" class="tools-close" id="toolsClose" aria-label="Close Tools">Close</button></div><ul>
-<li class="tools-links"><a href="../test-copy/reader/tracker/">Tracker</a><a href="../concordance-of-even/">Concordance</a><a href="./" aria-current="page">Library</a></li>
-<li class="font-section"><div class="font-head" id="fontHead">Font <small>choose the reading font</small></div>
-<div class="font-list" role="group" aria-labelledby="fontHead">
-<button type="button" data-set="opendyslexic" aria-pressed="true"><span>OpenDyslexic</span><span class="font-tick" aria-hidden="true">✓</span></button>
-<button type="button" data-set="atkinson" aria-pressed="false"><span>Atkinson Hyperlegible</span><span class="font-tick" aria-hidden="true">✓</span></button>
-<button type="button" data-set="comic-neue" aria-pressed="false"><span>Comic Neue</span><span class="font-tick" aria-hidden="true">✓</span></button>
-<button type="button" data-set="lexend" aria-pressed="false"><span>Lexend</span><span class="font-tick" aria-hidden="true">✓</span></button>
-</div><p class="storage-note" id="storageNote" role="status" hidden></p></li>
-</ul></nav></div></header>
-<main class="wrap">
-<h1>Library</h1>
-<p class="welcome">Welcome to our Library. Here we share our studies and the books that help us read and learn. Make yourself at home and take what you need. If our work helps you, you can buy us a coffee or send a <span class="nowrap">suggestion —</span> what books have you read that helped you?</p>
-<nav class="jump" aria-label="Library shelves"><a href="#study-guides">Study Guides &amp; Word Studies</a><a href="#recommended-reading">Recommended Reading</a></nav>
-<form class="search-panel" role="search" id="searchForm">
-<label for="library-search">Search the Library</label>
-<div class="search-row"><input id="library-search" type="search" autocomplete="off"><button class="btn" type="button" id="clearSearch">Clear search</button></div>
-<div class="filters"><div class="filter-label" id="filter-label">Filter by topic</div><div class="filter-list" role="group" aria-labelledby="filter-label"><button class="filter" type="button" data-filter="All" aria-pressed="true"><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6"/></svg>All</button><button class="filter" type="button" data-filter="History" aria-pressed="false">History</button><button class="filter" type="button" data-filter="Word Study" aria-pressed="false">Word Study</button><button class="filter" type="button" data-filter="Bible" aria-pressed="false">Bible</button><button class="filter" type="button" data-filter="Grammar" aria-pressed="false">Grammar</button></div></div>
-<p class="sr-only" id="searchStatus" role="status" aria-live="polite" aria-atomic="true"></p>
-</form>
-<section class="shelf" id="study-guides" aria-labelledby="study-title"><h2 id="study-title">Study Guides &amp; Word Studies</h2><div class="grid">
-<article class="card" data-tags="Bible|History"><h3>Chapter and Verse Numbers - Study Guide</h3><ul class="tags" aria-label="Topics"><li>Bible</li><li>History</li></ul><p class="blurb">No single person gave the Bible its chapter and verse numbers. Many hands did the work across many centuries.</p><button class="card-action hl" type="button" aria-expanded="false" aria-controls="chapter-and-verse-notice" aria-label="Read the study: Chapter and Verse Numbers - Study Guide">Read the study</button><p class="preview-notice" id="chapter-and-verse-notice" role="status" hidden></p></article>
-<article class="card" data-tags="Word Study|Bible"><h3>Skeat Word Cards</h3><ul class="tags" aria-label="Topics"><li>Word Study</li><li>Bible</li></ul><p class="blurb">Discover where our words come from, with dictionary meanings, each word&#x27;s story, and a verse from the King James Bible.</p><button class="card-action hl" type="button" aria-expanded="false" aria-controls="skeat-notice" aria-label="Read the study: Skeat Word Cards">Read the study</button><p class="preview-notice" id="skeat-notice" role="status" hidden></p></article>
-</div></section>
-<section class="shelf" id="recommended-reading" aria-labelledby="recommended-title"><h2 id="recommended-title">Recommended Reading</h2><div class="grid">
-<article class="card" data-tags="History|Bible"><h3>Bede&#x27;s Ecclesiastical History of the English People</h3><ul class="tags" aria-label="Topics"><li>History</li><li>Bible</li></ul><p class="blurb">Bede, a monk at Jarrow, tells in five books how the English came to Christ.</p><a class="card-action hl" href="bede.html" aria-label="Read about the book: Bede&#x27;s Ecclesiastical History of the English People">Read about the book</a></article>
-</div></section>
-<div class="empty" id="emptyState" hidden><p>We found nothing for that search. Try another word or clear your search.</p></div>
-</main>
-<aside class="wrap support" aria-labelledby="support-title"><div class="support-in">
-<h2 id="support-title">Our cup is out.</h2>
-<p>We do not sell anything here. Take what you need, and if our work helps you, you can help us out by buying us a coffee or sending a book suggestion. What books have you read that helped you? Tell us, and we will have a look. If you cannot give, you are still welcome here.</p>
-<a class="btn" href="https://buymeacoffee.com/bibliadyslexia" target="_blank" rel="noopener noreferrer">Buy us a coffee</a>
-<div class="suggestions"><p>To suggest a book, email us at:</p><a class="hl" href="mailto:afatherofthefatherless@gmail.com" aria-label="Email book suggestions to afatherofthefatherless@gmail.com"><span><span class="email-part">afatherofthefatherless</span><wbr><span class="email-part">@gmail.com</span></span></a></div>
-</div></aside>
-<footer><div class="wrap"><p class="disclaimer-line">We do our best to check our sources and we share our work. Spot a mistake? Email us <span class="credits-email-group"><a class="credits-email" href="mailto:afatherofthefatherless@gmail.com">here</a>,</span> and we will look together.</p><p>All glory to God the Most High, our Lord and Saviour Jesus Christ.</p></div></footer>
+<body>
+<p>This page has moved. <a href="../test-copy/reader/library/">Open the Library</a>.</p>
 </body>
 </html>

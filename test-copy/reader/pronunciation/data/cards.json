@@ -38,7 +38,6 @@
       "back": "cards/backs/01-short-vowel-sit-back.png",
       "frontAudio": "01-short-vowel-sit-front",
       "backAudio": "01-short-vowel-sit-back",
-      "ryanClip": "audio/card-01.mp3",
       "backVerses": [
         {
           "ref": "1 Timothy 3:9",
@@ -91,7 +90,6 @@
       "back": "cards/backs/02-short-vowel-bed-back.png",
       "frontAudio": "02-short-vowel-bed-front",
       "backAudio": "02-short-vowel-bed-back",
-      "ryanClip": "audio/card-02.mp3",
       "backVerses": [
         {
           "ref": "Psalms 132:14",
@@ -145,7 +143,6 @@
       "back": "cards/backs/03-short-vowel-cat-back.png",
       "frontAudio": "03-short-vowel-cat-front",
       "backAudio": "03-short-vowel-cat-back",
-      "ryanClip": "audio/card-03.mp3",
       "backVerses": [
         {
           "ref": "Psalms 17:8",
@@ -190,7 +187,6 @@
       "back": "cards/backs/04-short-vowel-cup-back.png",
       "frontAudio": "04-short-vowel-cup-front",
       "backAudio": "04-short-vowel-cup-back",
-      "ryanClip": "audio/card-04.mp3",
       "backVerses": [
         {
           "ref": "Job 34:15",
@@ -243,7 +239,6 @@
       "back": "cards/backs/05-short-vowel-hot-back.png",
       "frontAudio": "05-short-vowel-hot-front",
       "backAudio": "05-short-vowel-hot-back",
-      "ryanClip": "audio/card-05.mp3",
       "backVerses": [
         {
           "ref": "Exodus 2:4",
@@ -288,7 +283,6 @@
       "back": "cards/backs/06-short-vowel-book-back.png",
       "frontAudio": "06-short-vowel-book-front",
       "backAudio": "06-short-vowel-book-back",
-      "ryanClip": "audio/card-06.mp3",
       "backVerses": [
         {
           "ref": "Exodus 2:4",
@@ -340,7 +334,6 @@
       "back": "cards/backs/07-short-vowel-about-back.png",
       "frontAudio": "07-short-vowel-about-front",
       "backAudio": "07-short-vowel-about-back",
-      "ryanClip": "audio/card-07.mp3",
       "backVerses": [
         {
           "ref": "John 7:43",
@@ -397,7 +390,6 @@
       "back": "cards/backs/08-long-vowel-see-back.png",
       "frontAudio": "08-long-vowel-see-front",
       "backAudio": "08-long-vowel-see-back",
-      "ryanClip": "audio/card-08.mp3",
       "backVerses": [
         {
           "ref": "Psalms 17:8",
@@ -454,7 +446,6 @@
       "back": "cards/backs/09-long-vowel-father-back.png",
       "frontAudio": "09-long-vowel-father-front",
       "backAudio": "09-long-vowel-father-back",
-      "ryanClip": "audio/card-09.mp3",
       "backVerses": [
         {
           "ref": "Job 11:13",
@@ -510,7 +501,6 @@
       "back": "cards/backs/10-long-vowel-saw-back.png",
       "frontAudio": "10-long-vowel-saw-front",
       "backAudio": "10-long-vowel-saw-back",
-      "ryanClip": "audio/card-10.mp3",
       "backVerses": [
         {
           "ref": "Psalms 105:21",
@@ -566,7 +556,6 @@
       "back": "cards/backs/11-long-vowel-food-back.png",
       "frontAudio": "11-long-vowel-food-front",
       "backAudio": "11-long-vowel-food-back",
-      "ryanClip": "audio/card-11.mp3",
       "backVerses": [
         {
           "ref": "Genesis 43:20",
@@ -630,7 +619,6 @@
       "back": "cards/backs/12-long-vowel-bird-back.png",
       "frontAudio": "12-long-vowel-bird-front",
       "backAudio": "12-long-vowel-bird-back",
-      "ryanClip": "audio/card-12.mp3",
       "backVerses": [
         {
           "ref": "Mark 5:25",
@@ -694,7 +682,6 @@
       "back": "cards/backs/13-diphthong-day-back.png",
       "frontAudio": "13-diphthong-day-front",
       "backAudio": "13-diphthong-day-back",
-      "ryanClip": "audio/card-13.mp3",
       "backVerses": [
         {
           "ref": "Revelation 20:1",
@@ -752,7 +739,6 @@
       "back": "cards/backs/14-diphthong-light-back.png",
       "frontAudio": "14-diphthong-light-front",
       "backAudio": "14-diphthong-light-back",
-      "ryanClip": "audio/card-14.mp3",
       "backVerses": [
         {
           "ref": "Psalms 119:16",
@@ -800,7 +786,6 @@
       "back": "cards/backs/15-diphthong-boy-back.png",
       "frontAudio": "15-diphthong-boy-front",
       "backAudio": "15-diphthong-boy-back",
-      "ryanClip": "audio/card-15.mp3",
       "backVerses": [
         {
           "ref": "Leviticus 14:26",
@@ -848,7 +833,6 @@
       "back": "cards/backs/16-diphthong-house-back.png",
       "frontAudio": "16-diphthong-house-front",
       "backAudio": "16-diphthong-house-back",
-      "ryanClip": "audio/card-16.mp3",
       "backVerses": [
         {
           "ref": "Job 11:13",
@@ -898,7 +882,6 @@
       "back": "cards/backs/17-diphthong-go-back.png",
       "frontAudio": "17-diphthong-go-front",
       "backAudio": "17-diphthong-go-back",
-      "ryanClip": "audio/card-17.mp3",
       "backVerses": [
         {
           "ref": "John 7:43",
@@ -951,7 +934,6 @@
       "back": "cards/backs/18-diphthong-near-back.png",
       "frontAudio": "18-diphthong-near-front",
       "backAudio": "18-diphthong-near-back",
-      "ryanClip": "audio/card-18.mp3",
       "backVerses": [
         {
           "ref": "Mark 5:25",
@@ -1005,7 +987,6 @@
       "back": "cards/backs/19-diphthong-care-back.png",
       "frontAudio": "19-diphthong-care-front",
       "backAudio": "19-diphthong-care-back",
-      "ryanClip": "audio/card-19.mp3",
       "backVerses": [
         {
           "ref": "Job 4:15",
@@ -1061,7 +1042,6 @@
       "back": "cards/backs/20-diphthong-pure-back.png",
       "frontAudio": "20-diphthong-pure-front",
       "backAudio": "20-diphthong-pure-back",
-      "ryanClip": "audio/card-20.mp3",
       "backVerses": [
         {
           "ref": "1 Timothy 3:9",
@@ -1109,7 +1089,6 @@
       "back": "cards/backs/21-consonant-pen-back.png",
       "frontAudio": "21-consonant-pen-front",
       "backAudio": "21-consonant-pen-back",
-      "ryanClip": "audio/card-21.mp3",
       "backVerses": [
         {
           "ref": "Psalms 17:8",
@@ -1153,7 +1132,6 @@
       "back": "cards/backs/22-consonant-bed-back.png",
       "frontAudio": "22-consonant-bed-front",
       "backAudio": "22-consonant-bed-back",
-      "ryanClip": "audio/card-22.mp3",
       "backVerses": [
         {
           "ref": "Luke 14:30",
@@ -1202,7 +1180,6 @@
       "back": "cards/backs/23-consonant-top-back.png",
       "frontAudio": "23-consonant-top-front",
       "backAudio": "23-consonant-top-back",
-      "ryanClip": "audio/card-23.mp3",
       "backVerses": [
         {
           "ref": "Exodus 2:4",
@@ -1255,7 +1232,6 @@
       "back": "cards/backs/24-consonant-dog-back.png",
       "frontAudio": "24-consonant-dog-front",
       "backAudio": "24-consonant-dog-back",
-      "ryanClip": "audio/card-24.mp3",
       "backVerses": [
         {
           "ref": "1 Corinthians 8:11",
@@ -1305,7 +1281,6 @@
       "back": "cards/backs/25-consonant-key-back.png",
       "frontAudio": "25-consonant-key-front",
       "backAudio": "25-consonant-key-back",
-      "ryanClip": "audio/card-25.mp3",
       "backVerses": [
         {
           "ref": "Revelation 20:1",
@@ -1357,7 +1332,6 @@
       "back": "cards/backs/26-consonant-go-back.png",
       "frontAudio": "26-consonant-go-front",
       "backAudio": "26-consonant-go-back",
-      "ryanClip": "audio/card-26.mp3",
       "backVerses": [
         {
           "ref": "Leviticus 11:17",
@@ -1407,7 +1381,6 @@
       "back": "cards/backs/27-consonant-fish-back.png",
       "frontAudio": "27-consonant-fish-front",
       "backAudio": "27-consonant-fish-back",
-      "ryanClip": "audio/card-27.mp3",
       "backVerses": [
         {
           "ref": "Job 4:15",
@@ -1463,7 +1436,6 @@
       "back": "cards/backs/28-consonant-van-back.png",
       "frontAudio": "28-consonant-van-front",
       "backAudio": "28-consonant-van-back",
-      "ryanClip": "audio/card-28.mp3",
       "backVerses": [
         {
           "ref": "Psalms 60:11",
@@ -1508,7 +1480,6 @@
       "back": "cards/backs/29-consonant-think-back.png",
       "frontAudio": "29-consonant-think-front",
       "backAudio": "29-consonant-think-back",
-      "ryanClip": "audio/card-29.mp3",
       "backVerses": [
         {
           "ref": "1 Timothy 3:9",
@@ -1554,7 +1525,6 @@
       "back": "cards/backs/30-consonant-this-back.png",
       "frontAudio": "30-consonant-this-front",
       "backAudio": "30-consonant-this-back",
-      "ryanClip": "audio/card-30.mp3",
       "backVerses": [
         {
           "ref": "Proverbs 7:3",
@@ -1600,7 +1570,6 @@
       "back": "cards/backs/31-consonant-sun-back.png",
       "frontAudio": "31-consonant-sun-front",
       "backAudio": "31-consonant-sun-back",
-      "ryanClip": "audio/card-31.mp3",
       "backVerses": [
         {
           "ref": "Job 4:15",
@@ -1649,7 +1618,6 @@
       "back": "cards/backs/32-consonant-zoo-back.png",
       "frontAudio": "32-consonant-zoo-front",
       "backAudio": "32-consonant-zoo-back",
-      "ryanClip": "audio/card-32.mp3",
       "backVerses": [
         {
           "ref": "Romans 10:2",
@@ -1703,7 +1671,6 @@
       "back": "cards/backs/33-consonant-ship-back.png",
       "frontAudio": "33-consonant-ship-front",
       "backAudio": "33-consonant-ship-back",
-      "ryanClip": "audio/card-33.mp3",
       "backVerses": [
         {
           "ref": "Job 34:15",
@@ -1760,7 +1727,6 @@
       "back": "cards/backs/34-consonant-measure-back.png",
       "frontAudio": "34-consonant-measure-front",
       "backAudio": "34-consonant-measure-back",
-      "ryanClip": "audio/card-34.mp3",
       "backVerses": [
         {
           "ref": "Colossians 2:3",
@@ -1808,7 +1774,6 @@
       "back": "cards/backs/35-consonant-church-back.png",
       "frontAudio": "35-consonant-church-front",
       "backAudio": "35-consonant-church-back",
-      "ryanClip": "audio/card-35.mp3",
       "backVerses": [
         {
           "ref": "2 Corinthians 11:8",
@@ -1858,7 +1823,6 @@
       "back": "cards/backs/36-consonant-judge-back.png",
       "frontAudio": "36-consonant-judge-front",
       "backAudio": "36-consonant-judge-back",
-      "ryanClip": "audio/card-36.mp3",
       "backVerses": [
         {
           "ref": "Isaiah 12:3",
@@ -1910,7 +1874,6 @@
       "back": "cards/backs/37-consonant-hat-back.png",
       "frontAudio": "37-consonant-hat-front",
       "backAudio": "37-consonant-hat-back",
-      "ryanClip": "audio/card-37.mp3",
       "backVerses": [
         {
           "ref": "Psalms 105:21",
@@ -1959,7 +1922,6 @@
       "back": "cards/backs/38-consonant-man-back.png",
       "frontAudio": "38-consonant-man-front",
       "backAudio": "38-consonant-man-back",
-      "ryanClip": "audio/card-38.mp3",
       "backVerses": [
         {
           "ref": "Revelation 20:1",
@@ -2012,7 +1974,6 @@
       "back": "cards/backs/39-consonant-no-back.png",
       "frontAudio": "39-consonant-no-front",
       "backAudio": "39-consonant-no-back",
-      "ryanClip": "audio/card-39.mp3",
       "backVerses": [
         {
           "ref": "Proverbs 23:2",
@@ -2060,7 +2021,6 @@
       "back": "cards/backs/40-consonant-sing-back.png",
       "frontAudio": "40-consonant-sing-front",
       "backAudio": "40-consonant-sing-back",
-      "ryanClip": "audio/card-40.mp3",
       "backVerses": [
         {
           "ref": "Psalms 94:3",
@@ -2108,7 +2068,6 @@
       "back": "cards/backs/41-consonant-light-back.png",
       "frontAudio": "41-consonant-light-front",
       "backAudio": "41-consonant-light-back",
-      "ryanClip": "audio/card-41.mp3",
       "backVerses": [
         {
           "ref": "Job 9:23",
@@ -2153,7 +2112,6 @@
       "back": "cards/backs/42-consonant-red-back.png",
       "frontAudio": "42-consonant-red-front",
       "backAudio": "42-consonant-red-back",
-      "ryanClip": "audio/card-42.mp3",
       "backVerses": [
         {
           "ref": "1 Corinthians 8:11",
@@ -2206,7 +2164,6 @@
       "back": "cards/backs/43-consonant-way-back.png",
       "frontAudio": "43-consonant-way-front",
       "backAudio": "43-consonant-way-back",
-      "ryanClip": "audio/card-43.mp3",
       "backVerses": [
         {
           "ref": "Genesis 11:1",
@@ -2255,7 +2212,6 @@
       "back": "cards/backs/44-consonant-yes-back.png",
       "frontAudio": "44-consonant-yes-front",
       "backAudio": "44-consonant-yes-back",
-      "ryanClip": "audio/card-44.mp3",
       "backVerses": [
         {
           "ref": "1 Corinthians 3:21",

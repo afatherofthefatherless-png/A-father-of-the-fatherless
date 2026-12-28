@@ -803,3 +803,76 @@ body { padding-bottom: 64px; }
 .deck-filters .filter.deck-e1 { border-color: #B58BE0; border-bottom: 5px solid #B58BE0; color: #FFFFFF; }
 .deck-filters .filter.deck-e2 { border-color: #5BA4E5; border-bottom: 5px solid #5BA4E5; color: #FFFFFF; }
 .deck-filters .filter.current { border-color: #F2C14E; color: #F2C14E; }
+
+/* Top-right Flip controls on every card, on both sides. */
+div.sound-card {
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  font-family: 'OpenDyslexic', sans-serif;
+  cursor: pointer;
+}
+div.sound-card:focus, button.card-top-flip:focus {
+  outline: 3px solid #FACC15;
+  outline-offset: 2px;
+}
+.card-header {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-direction: row;
+  flex-direction: row;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  -webkit-align-items: flex-start;
+  align-items: flex-start;
+  margin: 0 0 8px 0;
+}
+.sound-card .card-header .sound-top, .big-card .card-header .sound-top {
+  -webkit-flex: 1 1 0%;
+  flex: 1 1 0%;
+  min-width: 0;
+  margin: 0 12px 0 0;
+  padding-top: 10px;
+  line-height: 1.5;
+  text-align: left;
+  word-wrap: break-word;
+}
+button.card-top-flip {
+  display: block;
+  -webkit-flex: 0 0 78px;
+  flex: 0 0 78px;
+  width: 78px;
+  height: 46px;
+  min-height: 44px;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0 6px;
+  border: 2px solid #6CC47E;
+  border-radius: 10px;
+  background: #111111;
+  color: #FFFFFF;
+  font-family: 'OpenDyslexic', sans-serif;
+  font-size: 18px;
+  font-weight: bold;
+  line-height: 42px;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.sound-card.sound-short button.card-top-flip, .big-card.sound-short button.card-top-flip { border-color: #FACC15; }
+.sound-card.sound-long button.card-top-flip, .big-card.sound-long button.card-top-flip { border-color: #E06452; }
+.sound-card.sound-diph button.card-top-flip, .big-card.sound-diph button.card-top-flip { border-color: #B58BE0; }
+.sound-card.sound-pairs button.card-top-flip, .big-card.sound-pairs button.card-top-flip { border-color: #6CC47E; }
+.sound-card.sound-single button.card-top-flip, .big-card.sound-single button.card-top-flip { border-color: #5BA4E5; }
+.sound-card.deck-g1 button.card-top-flip, .big-card.deck-g1 button.card-top-flip { border-color: #FACC15; }
+.sound-card.deck-g2 button.card-top-flip, .big-card.deck-g2 button.card-top-flip { border-color: #6CC47E; }
+.sound-card.deck-g3 button.card-top-flip, .big-card.deck-g3 button.card-top-flip { border-color: #5BA4E5; }
+.sound-card.deck-g4 button.card-top-flip, .big-card.deck-g4 button.card-top-flip { border-color: #B58BE0; }
+.sound-card.deck-e1 button.card-top-flip, .big-card.deck-e1 button.card-top-flip { border-color: #B58BE0; }
+.sound-card.deck-e2 button.card-top-flip, .big-card.deck-e2 button.card-top-flip { border-color: #5BA4E5; }
+.sound-card.deck-grammar button.card-top-flip, .big-card.deck-grammar button.card-top-flip { border-color: #6CC47E; }
+.sound-card.deck-etymology button.card-top-flip, .big-card.deck-etymology button.card-top-flip { border-color: #B58BE0; }
+#soundGrid, #grammarGrid, #etymologyGrid, #cardBig {
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+}

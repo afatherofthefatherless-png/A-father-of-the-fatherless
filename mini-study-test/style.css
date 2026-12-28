@@ -876,3 +876,250 @@ button.card-top-flip {
   -webkit-box-sizing: border-box;
   box-sizing: border-box;
 }
+
+/* v64: Recommended Reading, two books per row. */
+#libraryList .reading-heading {
+  color: #FACC15;
+  font-size: 36px;
+  line-height: 1.35;
+  text-align: center;
+  margin: 8px 0 24px 0;
+}
+.reading-books {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  -webkit-align-items: stretch;
+  align-items: stretch;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+}
+button.library-card.reading-book {
+  display: block;
+  float: left;
+  -webkit-flex: 0 0 48%;
+  flex: 0 0 48%;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  width: 48%;
+  min-width: 0;
+  min-height: 48px;
+  margin: 0 4% 18px 0;
+  padding: 16px;
+  background: #101820;
+  border: 2px solid #5BA4E5;
+  border-top: 8px solid #5BA4E5;
+  border-radius: 12px;
+  color: #FFFFFF;
+  font-family: 'OpenDyslexic', sans-serif;
+  text-align: left;
+  white-space: normal;
+  word-wrap: break-word;
+}
+button.library-card.reading-book:nth-child(2n) {
+  float: right;
+  margin-right: 0;
+}
+button.library-card.reading-book:focus {
+  outline: 3px solid #FACC15;
+  outline-offset: 2px;
+}
+.reading-book-layout {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-direction: row;
+  flex-direction: row;
+  -webkit-align-items: flex-start;
+  align-items: flex-start;
+  overflow: hidden;
+}
+.reading-cover {
+  display: block;
+  float: left;
+  -webkit-flex: 0 0 112px;
+  flex: 0 0 112px;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  width: 112px;
+  height: 156px;
+  margin: 0 18px 0 0;
+  overflow: hidden;
+  border: 2px solid #3A3A3A;
+  border-radius: 8px;
+  background: #080C10;
+  text-align: center;
+}
+.reading-cover-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  -webkit-object-fit: contain;
+  object-fit: contain;
+}
+.reading-cover-placeholder {
+  border: 2px dashed #5BA4E5;
+  background: #0B1118;
+}
+.reading-cover-mark {
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  width: 42px;
+  height: 54px;
+  margin: 48px auto 0 auto;
+  border: 2px solid #8AA6BD;
+  border-left: 6px solid #8AA6BD;
+  border-radius: 3px 5px 5px 3px;
+  padding: 12px 5px 0 5px;
+}
+.reading-cover-line {
+  height: 2px;
+  background: #8AA6BD;
+}
+.reading-book-details {
+  display: block;
+  -webkit-flex: 1 1 0%;
+  flex: 1 1 0%;
+  min-width: 0;
+  overflow: hidden;
+  word-wrap: break-word;
+}
+.reading-book-title {
+  color: #FFFFFF;
+  font-size: 23px;
+  font-weight: bold;
+  line-height: 1.35;
+}
+.reading-book .blurb {
+  color: #DDDDDD;
+  font-size: 18px;
+  line-height: 1.5;
+  margin: 10px 0 0 0;
+}
+.reading-book-open {
+  color: #FACC15;
+  font-size: 18px;
+  font-weight: bold;
+  line-height: 1.4;
+  margin-top: 12px;
+  text-decoration: underline;
+}
+#libraryBook button.back-list, #readingBack {
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  height: 46px;
+  min-height: 44px;
+  line-height: 42px;
+  padding: 0 14px;
+  font-size: 18px;
+  color: #FFFFFF;
+  border: 2px solid #5BA4E5;
+  white-space: nowrap;
+}
+@media (min-width: 821px) {
+  #libraryList, #readingBackRow { max-width: 960px; }
+}
+@media (max-width: 820px) {
+  .reading-cover {
+    -webkit-flex-basis: 76px;
+    flex-basis: 76px;
+    width: 76px;
+    height: 112px;
+    margin-right: 12px;
+  }
+  .reading-cover-mark {
+    width: 32px;
+    height: 42px;
+    margin-top: 32px;
+  }
+  button.library-card.reading-book { padding: 12px; }
+  .reading-book-title { font-size: 21px; }
+  .reading-book .blurb { font-size: 17px; }
+}
+
+/* v64: compact fronts and naturally expanding, roomy backs.
+   The outer header padding is identical on both sides, keeping Flip fixed. */
+div.sound-card.study-card {
+  padding: 10px 14px;
+  height: auto;
+  overflow: visible;
+}
+.big-card.study-big {
+  padding: 16px;
+  height: auto;
+  overflow: visible;
+}
+.study-front-body {
+  padding: 0;
+  margin: 0;
+}
+.study-front-body .study-title {
+  margin: 0 0 4px 0;
+  line-height: 1.3;
+}
+.study-front-body .study-prompt {
+  margin: 0;
+  line-height: 1.4;
+}
+.study-back-body {
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  min-height: 360px;
+  height: auto;
+  max-height: none;
+  overflow: visible;
+  margin: 12px 0 0 0;
+  padding: 18px 20px 22px 20px;
+  background: #0B0D10;
+  border-top: 2px solid #3A3A3A;
+  border-radius: 8px;
+  font-size: 21px;
+  line-height: 1.7;
+  color: #FFFFFF;
+  word-wrap: break-word;
+}
+.big-card.study-big .study-back-body {
+  font-size: 24px;
+  padding: 20px 22px 24px 22px;
+}
+.study-back-body .study-title {
+  margin: 0 0 16px 0;
+  line-height: 1.35;
+}
+.study-back-body .study-text {
+  margin: 0 0 20px 0;
+  line-height: 1.7;
+}
+.study-back-body .study-label {
+  color: #FACC15;
+  font-size: 18px;
+  font-weight: bold;
+  margin: 22px 0 10px 0;
+}
+.study-back-body .study-example {
+  margin: 0 0 10px 0.6em;
+  line-height: 1.6;
+}
+.study-back-body .study-ref {
+  margin: 0 0 8px 0;
+}
+.study-back-body .study-quote {
+  margin: 0;
+  padding: 12px 16px;
+  border-left: 4px solid #5BA4E5;
+  background: #111111;
+  line-height: 1.7;
+}
+.study-back-body .study-note {
+  color: #FFFFFF;
+  font-size: 20px;
+  line-height: 1.65;
+  margin: 18px 0 0 0;
+}
+
+/* Give the title and description room; keep the cover aligned with the title. */
+.reading-book-layout { -webkit-align-items: center; align-items: center; }
+.reading-book .reading-book-blurb { margin-top: 14px; }
+.study-back-body .study-title { line-height: 1.6; }
+.study-back-body .study-example { line-height: 1.75; }

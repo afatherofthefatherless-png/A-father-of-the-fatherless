@@ -643,43 +643,80 @@
   function drawLibraryList() {
     var box = $('libraryList');
     var books = state.library.books || [];
-    var i, btn, title, blurb, shelf, lastShelf = '';
+    var i, btn, title, blurb, shelf, grid = null, lastShelf = null;
     $('libraryList').style.display = 'block';
     $('libraryBook').style.display = 'none';
     $('readingBackRow').style.display = 'block';
     clearNode(box);
     shelf = document.createElement('h1');
-    shelf.className = 'chapter-title';
+    shelf.className = 'chapter-title reading-heading';
     shelf.appendChild(textNode('Recommended Reading'));
     box.appendChild(shelf);
     for (i = 0; i < books.length; i++) {
       (function (book) {
-        if (book.shelf && book.shelf !== lastShelf) {
-          var h = document.createElement('h2');
-          h.className = 'shelf-title';
-          h.appendChild(textNode(book.shelf));
-          box.appendChild(h);
-          lastShelf = book.shelf;
+        var currentShelf = book.shelf || 'Recommended Reading';
+        if (!grid || currentShelf !== lastShelf) {
+          if (currentShelf !== 'Recommended Reading') {
+            var h = document.createElement('h2');
+            h.className = 'shelf-title';
+            h.appendChild(textNode(currentShelf));
+            box.appendChild(h);
+          }
+          grid = document.createElement('div');
+          grid.className = 'reading-books';
+          box.appendChild(grid);
+          lastShelf = currentShelf;
         }
         btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'library-card';
+        btn.className = 'library-card reading-book';
+        var layout = document.createElement('div');
+        layout.className = 'reading-book-layout';
+        var cover = document.createElement('div');
+        cover.className = 'reading-cover';
+        if (book.image) {
+          var img = document.createElement('img');
+          img.className = 'reading-cover-image';
+          img.alt = '';
+          img.src = String(book.image);
+          cover.appendChild(img);
+        } else {
+          cover.className += ' reading-cover-placeholder';
+          cover.setAttribute('aria-hidden', 'true');
+          var mark = document.createElement('div');
+          mark.className = 'reading-cover-mark';
+          var line = document.createElement('div');
+          line.className = 'reading-cover-line';
+          mark.appendChild(line);
+          cover.appendChild(mark);
+        }
+        var details = document.createElement('div');
+        details.className = 'reading-book-details';
         title = document.createElement('div');
+        title.className = 'reading-book-title';
         title.appendChild(textNode(book.title));
-        btn.appendChild(title);
+        details.appendChild(title);
         if (book.blurb) {
           blurb = document.createElement('p');
           blurb.className = 'blurb';
           blurb.appendChild(textNode(book.blurb));
-          btn.appendChild(blurb);
+          blurb.className = 'blurb reading-book-blurb';
         }
+        var open = document.createElement('div');
+        open.className = 'reading-book-open';
+        open.appendChild(textNode('Open \u203a'));
+        layout.appendChild(cover);
+        layout.appendChild(details);
+        btn.appendChild(layout);
+        if (book.blurb) { btn.appendChild(blurb); }
+        btn.appendChild(open);
         on(btn, 'click', function () {
           state.libOpen = book.id;
           lsSet(KEY_LIB_BOOK, book.id);
           lsSet(KEY_LIB_SCROLL, 0);
           drawLibraryBook(book, false);
         });
-        box.appendChild(btn);
+        grid.appendChild(btn);
       })(books[i]);
     }
   }
@@ -695,7 +732,7 @@
     back = document.createElement('button');
     back.type = 'button';
     back.className = 'back-list';
-    back.appendChild(textNode('\u2039 Recommended Reading'));
+    back.appendChild(textNode('\u2190 Recommended Reading'));
     on(back, 'click', function () {
       state.libOpen = null;
       lsSet(KEY_LIB_BOOK, '');
@@ -982,6 +1019,16 @@
   }
 
   function fillStudySide(parent, card, side, deckName, index, total) {
+    var body = document.createElement('div');
+    fillStudySideContent(parent, card, side, deckName, index, total);
+    body.className = side === 'back' ? 'study-back-body' : 'study-front-body';
+    while (parent.childNodes.length > 1) {
+      body.appendChild(parent.childNodes[1]);
+    }
+    parent.appendChild(body);
+  }
+
+  function fillStudySideContent(parent, card, side, deckName, index, total) {
     var p, title, prompt, lines, examples, i, v, label, back, group, verses;
     label = deckName === 'etymology' ? 'Etymology' : 'Grammar';
     group = card && typeof card === 'object' && card.group ? String(card.group) : label;
@@ -2811,7 +2858,7 @@
   }
 
   /* ---------- Automatic offline saving (iOS 9 AppCache) ---------- */
-  var APP_VERSION = '63';
+  var APP_VERSION = '64';
   var ac = window.applicationCache || null;
   var offlineDetail = 'Offline cache: checking...';
   var hadOfflineCopy = false;

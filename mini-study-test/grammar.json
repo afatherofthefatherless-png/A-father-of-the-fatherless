@@ -37,7 +37,7 @@
         "prompt": "What does a noun do?"
       },
       "back": {
-        "explanation": "A noun names a person, a place, a thing or an idea. Every sentence needs something to talk about, and a noun gives it a name.",
+        "explanation": "A noun names a person, a place, a thing or an idea. Every sentence needs something to talk about, and a noun gives it a name. To spot a noun, ask who or what the sentence talks about. A noun can follow a, an or the, as in a shepherd or the lamp. One word can work as a noun or a verb. Love is a noun in God’s love, and a verb in I love. Watch the job, not the spelling.",
         "examples": [
           "Shepherd names a person.",
           "Bethlehem names a place.",
@@ -45,7 +45,7 @@
         ],
         "kjb_quote": "“The LORD is my shepherd; I shall not want.”",
         "kjb_ref": "Psalm 23:1",
-        "verse_note": "LORD and shepherd are nouns."
+        "verse_note": "LORD and shepherd are nouns. The verse names the LORD, and it names the shepherd he is to the writer."
       }
     },
     {
@@ -56,7 +56,7 @@
         "prompt": "Why does a name start with a capital letter?"
       },
       "back": {
-        "explanation": "A proper noun is the name of one person, one place or one thing. It starts with a capital letter.",
+        "explanation": "A proper noun is the name of one person, one place or one thing. It starts with a capital letter, even in the middle of a sentence. A common noun names any member of a group, as in city or king. A proper noun names one of them, as in Jerusalem or Herod. To spot a proper noun, look for the capital letter and ask whether the word names one particular person, place or thing. The capital letter tells the reader that this name belongs to one alone.",
         "examples": [
           "Jesus is a proper noun.",
           "Jerusalem is a proper noun.",
@@ -64,7 +64,7 @@
         ],
         "kjb_quote": "“Now when Jesus was born in Bethlehem of Judaea in the days of Herod the king, behold, there came wise men from the east to Jerusalem,”",
         "kjb_ref": "Matthew 2:1",
-        "verse_note": "Jesus, Bethlehem and Judaea are proper nouns."
+        "verse_note": "Jesus, Bethlehem, Judaea, Herod and Jerusalem are proper nouns. King is a common noun. Each capital letter marks one person or one place."
       }
     },
     {
@@ -75,7 +75,7 @@
         "prompt": "Which word stands in for a noun?"
       },
       "back": {
-        "explanation": "A pronoun stands in for a noun. It saves us from repeating the same name.",
+        "explanation": "A pronoun stands in for a noun, and it saves us from repeating the same name. Common pronouns are I, me, my, he, she, it, we, they, thou, thee, ye and you. To spot a pronoun, ask which noun it replaces. The King James Bible keeps the old pronouns thou, thee, ye and you. Thou and thee speak to one person, and ye speaks to more than one. A trap is to read thee as a name, but it is a pronoun that stands in for the person addressed.",
         "examples": [
           "He stands in for a man.",
           "She stands in for a woman.",
@@ -83,7 +83,7 @@
         ],
         "kjb_quote": "“The LORD is my shepherd; I shall not want.”",
         "kjb_ref": "Psalm 23:1",
-        "verse_note": "My and I are pronouns. They stand in for the writer."
+        "verse_note": "My and I are pronouns. My stands before shepherd, and I stands before shall. Both point to the writer of the psalm."
       }
     },
     {
@@ -94,7 +94,7 @@
         "prompt": "What is a doing word or a being word?"
       },
       "back": {
-        "explanation": "A verb is a doing word or a being word. It tells what happens, or what something is.",
+        "explanation": "A verb is a doing word or a being word. It tells what happens, or what something is. Every complete sentence needs a verb. To spot a verb, ask what the subject does, or what the subject is. In the King James Bible, many verbs end in -eth or -th, as in doeth and walketh. A trap is to think a verb must show action. Is, am, are and was are verbs too, because they tell what something is.",
         "examples": [
           "Run is a doing word.",
           "Wept is a doing word.",
@@ -102,7 +102,7 @@
         ],
         "kjb_quote": "“Jesus wept.”",
         "kjb_ref": "John 11:35",
-        "verse_note": "Wept is the verb. It tells what Jesus did."
+        "verse_note": "Wept is the verb. It is the past form of weep, and it tells what Jesus did at the grave of Lazarus."
       }
     },
     {
@@ -113,7 +113,7 @@
         "prompt": "Which word describes a noun?"
       },
       "back": {
-        "explanation": "An adjective describes a noun. It tells what kind, or how many.",
+        "explanation": "An adjective describes a noun, and it tells what kind, or how many. An adjective adds colour and detail to the name. To spot an adjective, find the noun and ask which word describes it. An adjective sits before the noun, as in a merry heart, or after a being verb, as in the heart is merry. A trap is to mix up an adjective and an adverb: an adjective describes a noun, and an adverb describes a verb.",
         "examples": [
           "Merry describes heart.",
           "Good describes shepherd.",
@@ -121,7 +121,7 @@
         ],
         "kjb_quote": "“A merry heart doeth good like a medicine: but a broken spirit drieth the bones.”",
         "kjb_ref": "Proverbs 17:22",
-        "verse_note": "Merry is an adjective. It describes heart."
+        "verse_note": "Merry is an adjective. It sits before heart and tells what kind of heart does good like a medicine."
       }
     },
     {
@@ -132,7 +132,7 @@
         "prompt": "Which word tells how, when or where?"
       },
       "back": {
-        "explanation": "An adverb describes a verb, an adjective or another adverb. It tells how, when or where.",
+        "explanation": "An adverb describes a verb, an adjective or another adverb. It tells how, when or where. Many adverbs end in -ly, as in slow and slowly, but not all do. To spot an adverb, find the verb and ask how, when or where it happens. A trap is to treat every -ly word as an adverb. Friendly ends in -ly, yet it describes a noun, so it is an adjective. In Genesis 1:31, very describes the adjective good, not a verb.",
         "examples": [
           "Well tells how.",
           "Soon tells when.",
@@ -140,7 +140,7 @@
         ],
         "kjb_quote": "“And God saw every thing that he had made, and, behold, it was very good. And the evening and the morning were the sixth day.”",
         "kjb_ref": "Genesis 1:31",
-        "verse_note": "Very is an adverb. It describes the adjective good."
+        "verse_note": "Very is an adverb. It describes the adjective good, and it lifts the goodness of all God made on the sixth day."
       }
     },
     {
@@ -151,7 +151,7 @@
         "prompt": "Which small word shows where or which way?"
       },
       "back": {
-        "explanation": "A preposition shows where, which way, or how one thing links to another. It comes before a noun or a pronoun.",
+        "explanation": "A preposition shows where, which way, or how one thing links to another. It comes before a noun or a pronoun. Common prepositions are in, on, under, to, unto, from, with and by. The noun or pronoun after it is its object, as in unto my feet. To spot a preposition, look for a small word that links a noun to the rest of the sentence. A trap is to mix up a preposition and a conjunction: a preposition links a noun, and a conjunction joins words or clauses.",
         "examples": [
           "In the house.",
           "Under the shadow.",
@@ -159,7 +159,7 @@
         ],
         "kjb_quote": "“Thy word is a lamp unto my feet, and a light unto my path.”",
         "kjb_ref": "Psalm 119:105",
-        "verse_note": "Unto is a preposition. It links lamp and feet, and light and path."
+        "verse_note": "Unto is a preposition. It appears twice, and it links lamp to feet and light to path, so the word of God lights each step."
       }
     },
     {
@@ -170,7 +170,7 @@
         "prompt": "Which word joins words or parts of a sentence?"
       },
       "back": {
-        "explanation": "A conjunction joins words, or joins parts of a sentence. And, but and or are conjunctions.",
+        "explanation": "A conjunction joins words, or joins parts of a sentence. And, but and or are conjunctions: and adds, but contrasts, and or offers a choice. To spot a conjunction, look for the word that links two nouns, two verbs or two clauses. A conjunction can join two main clauses into one compound sentence. A trap is to mix up a conjunction and a preposition: with is a preposition, as in bread with water, and and is a conjunction, as in bread and water.",
         "examples": [
           "Bread and water.",
           "Small but strong.",
@@ -178,7 +178,7 @@
         ],
         "kjb_quote": "“In the beginning God created the heaven and the earth.”",
         "kjb_ref": "Genesis 1:1",
-        "verse_note": "And is a conjunction. It joins the heaven and the earth."
+        "verse_note": "And is a conjunction. It joins the heaven and the earth, the two parts of all that God created in the beginning."
       }
     },
     {
@@ -189,7 +189,7 @@
         "prompt": "Which word bursts out with feeling?"
       },
       "back": {
-        "explanation": "An interjection bursts out with feeling. It can stand apart from the rest of the sentence.",
+        "explanation": "An interjection bursts out with feeling. It can stand apart from the rest of the sentence. Common interjections are O, oh, behold, alas and amen. To spot an interjection, look for a short word of feeling, set off by a comma or an exclamation mark. The King James Bible uses O in prayer and praise, and behold to call for attention. A trap is to skip the interjection as a spare word. It carries the feeling of the speaker.",
         "examples": [
           "O!",
           "Oh!",
@@ -197,7 +197,7 @@
         ],
         "kjb_quote": "“O LORD my God, I cried unto thee, and thou hast healed me.”",
         "kjb_ref": "Psalm 30:2",
-        "verse_note": "O is an interjection. It opens the cry to God."
+        "verse_note": "O is an interjection. It opens the cry to God, and it carries the voice of one who cried and was healed."
       }
     },
     {
@@ -208,7 +208,7 @@
         "prompt": "Who or what is the sentence about?"
       },
       "back": {
-        "explanation": "The subject is who or what the sentence is about. The subject is a noun or a pronoun.",
+        "explanation": "The subject is who or what the sentence is about. The subject is a noun or a pronoun. To find the subject, find the verb and ask who or what does it. In Jesus wept, ask who wept, and the answer is Jesus. In most English sentences, the subject comes before the verb. The King James Bible can move words for weight, so the subject can follow the verb. A trap is to pick the first noun as the subject, so ask who does the action.",
         "examples": [
           "Jesus wept. Jesus is the subject.",
           "The LORD is my shepherd. The LORD is the subject.",
@@ -216,7 +216,7 @@
         ],
         "kjb_quote": "“Jesus wept.”",
         "kjb_ref": "John 11:35",
-        "verse_note": "Jesus is the subject. The sentence tells us about him."
+        "verse_note": "Jesus is the subject. The shortest verse in the Bible holds a subject and a verb, and it tells us about him."
       }
     },
     {
@@ -227,14 +227,15 @@
         "prompt": "What does the sentence say about the subject?"
       },
       "back": {
-        "explanation": "The predicate tells what the subject does or is. It holds the verb.",
+        "explanation": "The predicate tells what the subject does or is, and it holds the verb. Every complete sentence has two parts, a subject and a predicate. To find the predicate, find the subject and read what the sentence says about it. In Jesus wept, wept is the predicate. In the LORD is my shepherd, is my shepherd is the predicate. A trap is to think the predicate is the verb alone. The predicate holds the verb and all the words that go with it.",
         "examples": [
           "Jesus wept. Wept is the predicate.",
-          "The LORD is my shepherd. Is my shepherd is the predicate."
+          "The LORD is my shepherd. Is my shepherd is the predicate.",
+          "Birds sing. Sing is the predicate."
         ],
         "kjb_quote": "“Jesus wept.”",
         "kjb_ref": "John 11:35",
-        "verse_note": "Wept is the predicate. It tells what Jesus did."
+        "verse_note": "Wept is the predicate. It is one word, and it tells what Jesus did. The subject names him, and the predicate tells his action."
       }
     },
     {
@@ -245,14 +246,15 @@
         "prompt": "What makes a group of words a clause?"
       },
       "back": {
-        "explanation": "A clause is a group of words with a subject and a verb. A main clause makes sense on its own. A dependent clause leans on a main clause.",
+        "explanation": "A clause is a group of words with a subject and a verb. A main clause makes sense on its own. A dependent clause leans on a main clause. Words such as because, when, if and that open many dependent clauses. To spot a clause, look for a subject and a verb together. A trap is to mix up a clause and a phrase: a phrase has no subject and verb pair of its own, and a clause has both.",
         "examples": [
           "Jesus wept. This is a main clause.",
-          "Because he loved. This is a dependent clause."
+          "Because he loved. This is a dependent clause.",
+          "When the rain stopped. This is a dependent clause."
         ],
         "kjb_quote": "“For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.”",
         "kjb_ref": "John 3:16",
-        "verse_note": "God so loved the world is a main clause. That he gave his Son leans on it."
+        "verse_note": "For God so loved the world is a main clause. That he gave his only begotten Son leans on it, and tells what that love did."
       }
     },
     {
@@ -263,7 +265,7 @@
         "prompt": "Which group of words works as one unit?"
       },
       "back": {
-        "explanation": "A phrase is a group of words that works as one unit. It has no subject and verb pair of its own.",
+        "explanation": "A phrase is a group of words that works as one unit. It has no subject and verb pair of its own. A phrase can act as a noun, as in the bread of life. It can show place, as in in the beginning. To spot a phrase, look for a group of words that belongs together and lacks a subject and verb pair. A trap is to call every group of words a phrase. If the group has its own subject and verb, it is a clause.",
         "examples": [
           "The bread of life.",
           "In the beginning.",
@@ -271,7 +273,7 @@
         ],
         "kjb_quote": "“And Jesus said unto them, I am the bread of life: he that cometh to me shall never hunger; and he that believeth on me shall never thirst.”",
         "kjb_ref": "John 6:35",
-        "verse_note": "The bread of life is a phrase. It names who Jesus is."
+        "verse_note": "The bread of life is a phrase. It works as one name, and Jesus gives that name to himself."
       }
     },
     {
@@ -282,7 +284,7 @@
         "prompt": "What does a simple sentence hold?"
       },
       "back": {
-        "explanation": "A simple sentence holds one main clause. It tells one complete thought.",
+        "explanation": "A simple sentence holds one main clause, and it tells one complete thought. It has one subject and one verb, or verbs that share one subject. To spot a simple sentence, count the main clauses. One main clause makes a simple sentence. A simple sentence can be short, as in Jesus wept, or long, with many added words. A trap is to judge by length, because a long sentence with one main clause is simple.",
         "examples": [
           "Jesus wept.",
           "The LORD is my shepherd.",
@@ -290,7 +292,7 @@
         ],
         "kjb_quote": "“Jesus wept.”",
         "kjb_ref": "John 11:35",
-        "verse_note": "This verse is one simple sentence."
+        "verse_note": "This verse is one simple sentence. Jesus is the subject, and wept is the verb. Two words make one complete thought."
       }
     },
     {
@@ -301,14 +303,15 @@
         "prompt": "How do two main clauses join?"
       },
       "back": {
-        "explanation": "A compound sentence joins two main clauses. A conjunction such as and, but or or joins them.",
+        "explanation": "A compound sentence joins two main clauses. A conjunction such as and, but or or joins them. Each main clause makes sense on its own. To spot a compound sentence, look for two subjects, each with its own verb, joined by a conjunction. A comma comes before the conjunction. A trap is to mix up a compound sentence and a simple sentence with two verbs. If the two verbs share one subject, the sentence can be simple.",
         "examples": [
           "The sun rose, and the birds sang.",
-          "I called, but no one answered."
+          "I called, but no one answered.",
+          "Come in, or wait outside."
         ],
         "kjb_quote": "“A soft answer turneth away wrath: but grievous words stir up anger.”",
         "kjb_ref": "Proverbs 15:1",
-        "verse_note": "Two main clauses join in this verse. But is the conjunction."
+        "verse_note": "A soft answer turneth away wrath is one main clause. Grievous words stir up anger is the second. But joins them and sets the two answers side by side."
       }
     },
     {
@@ -319,14 +322,15 @@
         "prompt": "What happens when one clause leans on another?"
       },
       "back": {
-        "explanation": "A complex sentence holds a main clause and a dependent clause. The dependent clause cannot stand alone.",
+        "explanation": "A complex sentence holds a main clause and a dependent clause. The dependent clause cannot stand alone. Words such as when, if, because, which and whosoever open many dependent clauses. To spot a complex sentence, find the clause that leans on another. A compound sentence joins two main clauses. A complex sentence joins a main clause to a dependent clause. That contrast is the trap to watch.",
         "examples": [
           "When the rain stopped, we walked home.",
-          "I will come if you call."
+          "I will come if you call.",
+          "He rested because the work was done."
         ],
         "kjb_quote": "“Therefore whosoever heareth these sayings of mine, and doeth them, I will liken him unto a wise man, which built his house upon a rock:”",
         "kjb_ref": "Matthew 7:24",
-        "verse_note": "I will liken him unto a wise man is the main clause. Whosoever heareth these sayings of mine leans on it."
+        "verse_note": "I will liken him unto a wise man is the main clause. Whosoever heareth these sayings of mine, and doeth them, leans on it and names the wise man."
       }
     },
     {
@@ -337,14 +341,15 @@
         "prompt": "Who does the action?"
       },
       "back": {
-        "explanation": "In the active voice, the subject does the action. In the passive voice, the subject receives the action.",
+        "explanation": "In the active voice, the subject does the action. In the passive voice, the subject receives the action. The passive voice uses a form of be with a past form of the verb, as in was created. To spot the voice, ask whether the subject acts or receives. God created is active, because God acts. The heaven was created is passive, because the heaven receives the action. A trap is to mix up passive voice and past tense: voice asks who acts, and tense asks when.",
         "examples": [
           "God created the heaven. Active.",
-          "The heaven was created by God. Passive."
+          "The heaven was created by God. Passive.",
+          "The shepherd leads the sheep. Active."
         ],
         "kjb_quote": "“In the beginning God created the heaven and the earth.”",
         "kjb_ref": "Genesis 1:1",
-        "verse_note": "Created is active. God does the action."
+        "verse_note": "Created is active. God is the subject, and God does the action. The verse opens the Bible with God at work."
       }
     },
     {
@@ -355,7 +360,7 @@
         "prompt": "How does a sentence ask or tell?"
       },
       "back": {
-        "explanation": "A question asks. It ends with a question mark. A command tells someone to do something. It ends with a full stop, or with an exclamation mark when the feeling is strong.",
+        "explanation": "A question asks, and it ends with a question mark. A command tells someone to do something. It ends with a full stop, or with an exclamation mark when the feeling is strong. To spot a question, look for a question word such as who, what or where, or for a verb placed before the subject, as in have ye. To spot a command, look for a verb that tells someone to act, with no subject named, as in follow me. A trap is to read a command as a statement, and the missing subject is the clue.",
         "examples": [
           "Have ye any meat? A question.",
           "Follow me. A command.",
@@ -363,7 +368,7 @@
         ],
         "kjb_quote": "“Then Jesus saith unto them, Children, have ye any meat? They answered him, No.”",
         "kjb_ref": "John 21:5",
-        "verse_note": "Have ye any meat? is a question."
+        "verse_note": "Have ye any meat? is a question. The verb have comes before ye, and the question mark ends it. Jesus asks his disciples from the shore."
       }
     },
     {
@@ -374,7 +379,7 @@
         "prompt": "What ends a statement?"
       },
       "back": {
-        "explanation": "A full stop ends a statement. It tells the reader to stop and rest.",
+        "explanation": "A full stop ends a statement, and it tells the reader to stop and rest. In American writing, the full stop is called a period. To spot a full stop, look for the small dot at the end of a sentence that tells something. A question ends with a question mark, and a strong feeling ends with an exclamation mark. A trap is to use a comma where a full stop belongs: a comma joins, and a full stop ends.",
         "examples": [
           "Jesus wept.",
           "God is love.",
@@ -382,7 +387,7 @@
         ],
         "kjb_quote": "“Jesus wept.”",
         "kjb_ref": "John 11:35",
-        "verse_note": "A full stop ends this verse."
+        "verse_note": "A full stop ends this verse. It closes the shortest verse in the Bible, and it gives the reader a place to rest."
       }
     },
     {
@@ -393,14 +398,15 @@
         "prompt": "Where does a comma go?"
       },
       "back": {
-        "explanation": "A comma marks a short pause. It separates items in a list, and it sets off a name when we speak to someone.",
+        "explanation": "A comma marks a short pause. It separates items in a list, and it sets off a name when we speak to someone. A comma does not end a sentence. To spot the need for a comma, read aloud and listen for the short pause. The King James Bible uses commas in lists, as in the way, the truth, and the life. A trap is to use a comma in place of a full stop: a comma keeps the sentence going, and a full stop ends it.",
         "examples": [
           "Bread, fish and water.",
-          "Children, have ye any meat?"
+          "Children, have ye any meat?",
+          "Faith, hope and love."
         ],
         "kjb_quote": "“Jesus saith unto him, I am the way, the truth, and the life: no man cometh unto the Father, but by me.”",
         "kjb_ref": "John 14:6",
-        "verse_note": "Commas separate the way, the truth, and the life."
+        "verse_note": "Commas separate the way, the truth, and the life. Each comma gives a short pause, so the reader hears each name Jesus gives himself."
       }
     },
     {
@@ -411,7 +417,7 @@
         "prompt": "What ends a question?"
       },
       "back": {
-        "explanation": "A question mark ends a question. It tells the reader that the sentence asks.",
+        "explanation": "A question mark ends a question. It tells the reader that the sentence asks. A statement ends with a full stop. To spot a question, look for a question word such as who, whom or where, or for a verb placed before the subject. In the King James Bible, a question can begin in the middle of a verse, after a semicolon. A trap is to read a question as a statement. The question mark changes the meaning.",
         "examples": [
           "Have ye any meat?",
           "Who touched my clothes?",
@@ -419,7 +425,7 @@
         ],
         "kjb_quote": "“The LORD is my light and my salvation; whom shall I fear? the LORD is the strength of my life; of whom shall I be afraid?”",
         "kjb_ref": "Psalm 27:1",
-        "verse_note": "Two questions stand in this verse. Each ends with a question mark."
+        "verse_note": "Two questions stand in this verse. Whom shall I fear? and of whom shall I be afraid? Each ends with a question mark, and each expects the answer, no one."
       }
     },
     {
@@ -430,7 +436,7 @@
         "prompt": "What ends a cry or a strong feeling?"
       },
       "back": {
-        "explanation": "An exclamation mark ends a cry, a strong feeling, or a strong command.",
+        "explanation": "An exclamation mark ends a cry, a strong feeling, or a strong command. It tells the reader to hear the feeling in the words. To spot an exclamation mark, look for the upright stroke with a dot below it. It follows words of wonder, joy, grief or strong command. A trap is to use an exclamation mark on a plain statement. Keep it for strong feeling.",
         "examples": [
           "Behold!",
           "What a day!",
@@ -438,7 +444,7 @@
         ],
         "kjb_quote": "“How excellent is thy lovingkindness, O God! therefore the children of men put their trust under the shadow of thy wings.”",
         "kjb_ref": "Psalm 36:7",
-        "verse_note": "An exclamation mark follows O God. It carries the wonder."
+        "verse_note": "An exclamation mark follows O God. It carries the wonder of the psalm, How excellent is thy lovingkindness, O God!"
       }
     },
     {
@@ -449,14 +455,15 @@
         "prompt": "What does a colon point to?"
       },
       "back": {
-        "explanation": "A colon points forward. It tells the reader that more follows, such as an explanation or a list.",
+        "explanation": "A colon points forward. It tells the reader that more follows, such as an explanation, a list or spoken words. The words before the colon make sense on their own. To spot a colon, look for two dots, one above the other. A trap is to mix up a colon and a semicolon. A colon points forward to what follows. A semicolon joins two main clauses that belong as one.",
         "examples": [
           "Bring three things: bread, water and oil.",
-          "One thing matters: trust God."
+          "One thing matters: trust God.",
+          "He said this: follow me."
         ],
         "kjb_quote": "“Jesus saith unto him, I am the way, the truth, and the life: no man cometh unto the Father, but by me.”",
         "kjb_ref": "John 14:6",
-        "verse_note": "The colon follows him. It points forward to the words of Jesus."
+        "verse_note": "The colon follows him. It points forward to the words of Jesus, I am the way, the truth, and the life."
       }
     },
     {
@@ -467,14 +474,15 @@
         "prompt": "What joins two close thoughts?"
       },
       "back": {
-        "explanation": "A semicolon joins two main clauses that belong as one. It is stronger than a comma and lighter than a full stop.",
+        "explanation": "A semicolon joins two main clauses that belong as one. It is stronger than a comma and lighter than a full stop. Each side of a semicolon can stand as a sentence. To spot a semicolon, look for a dot above a comma. A trap is to mix up a semicolon and a colon. A semicolon joins two close thoughts. A colon points forward to an explanation or a list.",
         "examples": [
           "The LORD is my shepherd; I shall not want.",
-          "The day ended; the house grew quiet."
+          "The day ended; the house grew quiet.",
+          "The rain stopped; the sun came out."
         ],
         "kjb_quote": "“The LORD is my shepherd; I shall not want.”",
         "kjb_ref": "Psalm 23:1",
-        "verse_note": "A semicolon joins the two parts of this verse."
+        "verse_note": "A semicolon joins the two parts of this verse. The LORD is my shepherd, and I shall not want. The second part rests on the first."
       }
     },
     {
@@ -485,7 +493,7 @@
         "prompt": "What does an apostrophe show?"
       },
       "back": {
-        "explanation": "An apostrophe shows that something belongs to someone. It shows ownership. It marks missing letters in a contraction, as in don’t.",
+        "explanation": "An apostrophe shows that something belongs to someone, so it shows ownership. It marks missing letters in a contraction, as in don’t. To show ownership for one owner, add ’s, as in the man’s coat. To spot an apostrophe, look for the small raised mark. A trap is to mix up its and it’s: it’s means it is, and its shows ownership and takes no apostrophe.",
         "examples": [
           "The man’s coat.",
           "The girl’s book.",
@@ -493,7 +501,7 @@
         ],
         "kjb_quote": "“Whoso sheddeth man’s blood, by man shall his blood be shed: for in the image of God made he man.”",
         "kjb_ref": "Genesis 9:6",
-        "verse_note": "Man’s shows ownership. The blood belongs to the man."
+        "verse_note": "Man’s shows ownership. The blood belongs to the man, and the apostrophe before the s marks that ownership."
       }
     },
     {
@@ -504,14 +512,15 @@
         "prompt": "How do we show the words someone spoke?"
       },
       "back": {
-        "explanation": "Speech marks enclose the words someone spoke. In British writing they are called inverted commas. The King James Bible reports speech without speech marks, so the word saying and a comma show where speech begins.",
+        "explanation": "Speech marks enclose the words someone spoke. In British writing they are called inverted commas. The King James Bible reports speech without speech marks, so the word saying and a comma show where speech begins. To spot speech in the King James Bible, look for said, saith or saying, followed by a comma. A trap is to think the King James Bible lacks speech. The speech is present, and the marks are not.",
         "examples": [
           "Jesus said, “Follow me.”",
-          "“Come,” she said, “and see.”"
+          "“Come,” she said, “and see.”",
+          "The LORD said, “Let there be light.”"
         ],
         "kjb_quote": "“And Jesus said unto them, I am the bread of life: he that cometh to me shall never hunger; and he that believeth on me shall never thirst.”",
         "kjb_ref": "John 6:35",
-        "verse_note": "The words of Jesus begin after said. In modern writing, speech marks would enclose them."
+        "verse_note": "The words of Jesus begin after said. In modern writing, speech marks would enclose I am the bread of life and the words that follow."
       }
     },
     {
@@ -522,7 +531,7 @@
         "prompt": "What do a hyphen and brackets do?"
       },
       "back": {
-        "explanation": "A hyphen joins parts of a word, as in God-ward. Brackets enclose extra words that sit inside a sentence. The sentence makes sense without them.",
+        "explanation": "A hyphen joins parts of a word, as in God-ward. Brackets enclose extra words that sit inside a sentence. The sentence makes sense without them. To spot a hyphen, look for the short line between two parts of a word. To spot brackets, look for the pair of curved marks. The King James Bible uses hyphens in names, as in Beth-el and Ben-oni. A trap is to mix up a hyphen and a dash: a hyphen joins, and a dash breaks.",
         "examples": [
           "God-ward.",
           "Loving-kindness.",
@@ -530,7 +539,7 @@
         ],
         "kjb_quote": "“And it came to pass, as her soul was in departing, (for she died) that she called his name Ben-oni: but his father called him Benjamin.”",
         "kjb_ref": "Genesis 35:18",
-        "verse_note": "The brackets enclose for she died. Ben-oni holds a hyphen."
+        "verse_note": "The brackets enclose for she died. The sentence reads on without them. Ben-oni holds a hyphen, and it joins Ben and oni into one name."
       }
     },
     {
@@ -541,7 +550,7 @@
         "prompt": "How do we tell what happens as a rule?"
       },
       "back": {
-        "explanation": "The present simple tells what happens as a rule, or what is true. In the King James Bible, a verb with he, she or it ends in -eth or -th.",
+        "explanation": "The present simple tells what happens as a rule, or what is true. In the King James Bible, a verb with he, she or it ends in -eth or -th. Modern English adds -s, as in she walks. To spot the present simple, look for a verb that tells what is true, or what happens as a rule. A trap is to read -eth as a past ending. Walketh is present. Walked is past.",
         "examples": [
           "I walk.",
           "She walks.",
@@ -549,7 +558,7 @@
         ],
         "kjb_quote": "“The LORD is my shepherd; I shall not want.”",
         "kjb_ref": "Psalm 23:1",
-        "verse_note": "Is is present simple. It tells what is true."
+        "verse_note": "Is is present simple. It tells what is true of the LORD, who is the shepherd of the writer."
       }
     },
     {
@@ -560,7 +569,7 @@
         "prompt": "How do we tell what happened?"
       },
       "back": {
-        "explanation": "The past simple tells what happened before this time. Many verbs add -ed. Some verbs change form, as weep becomes wept.",
+        "explanation": "The past simple tells what happened before this time. Many verbs add -ed. Some verbs change form, as weep becomes wept. To spot the past simple, look for -ed, or for a changed form such as wept, went or created. A trap is to add -ed to a verb that changes form. Weep becomes wept, not weeped.",
         "examples": [
           "Walk becomes walked.",
           "Weep becomes wept.",
@@ -568,7 +577,7 @@
         ],
         "kjb_quote": "“In the beginning God created the heaven and the earth.”",
         "kjb_ref": "Genesis 1:1",
-        "verse_note": "Created is past simple. It tells what God did."
+        "verse_note": "Created is past simple. It tells what God did in the beginning, and it opens the Bible with his finished act."
       }
     },
     {
@@ -579,7 +588,7 @@
         "prompt": "How do we tell what is to come?"
       },
       "back": {
-        "explanation": "The future tells what is to come. English uses shall or will before the verb. The King James Bible uses shall and will.",
+        "explanation": "The future tells what is to come. English uses shall or will before the verb. The King James Bible uses shall and will. To spot the future, look for shall or will before the main verb. A trap is to read shall as a command. In many verses, shall tells what is to come.",
         "examples": [
           "I shall go.",
           "You will see.",
@@ -587,7 +596,7 @@
         ],
         "kjb_quote": "“Heaven and earth shall pass away, but my words shall not pass away.”",
         "kjb_ref": "Matthew 24:35",
-        "verse_note": "Shall pass is future. It tells what is to come."
+        "verse_note": "Shall pass is future. It appears twice, and it tells what is to come for heaven and earth, and what shall not come for the words of Jesus."
       }
     },
     {
@@ -598,7 +607,7 @@
         "prompt": "How do we tell what is happening at this time?"
       },
       "back": {
-        "explanation": "The present continuous tells what is happening at this time. It uses am, is or are with a verb ending in -ing.",
+        "explanation": "The present continuous tells what is happening at this time. It uses am, is or are with a verb ending in -ing. To spot the present continuous, look for am, is or are followed by an -ing verb. The present simple tells what happens as a rule. The present continuous tells what is happening at this time. That contrast is the trap to watch.",
         "examples": [
           "I am reading.",
           "She is walking.",
@@ -606,7 +615,7 @@
         ],
         "kjb_quote": "“Verily, verily, I say unto you, The hour is coming, and now is, when the dead shall hear the voice of the Son of God: and they that hear shall live.”",
         "kjb_ref": "John 5:25",
-        "verse_note": "Is coming tells of an hour on its way."
+        "verse_note": "Is coming tells of an hour on its way. Jesus says the hour is coming, and now is, when the dead shall hear the voice of the Son of God."
       }
     },
     {
@@ -617,7 +626,7 @@
         "prompt": "How do we tell what was going on?"
       },
       "back": {
-        "explanation": "The past continuous tells what was going on at a time in the past. It uses was or were with a verb ending in -ing.",
+        "explanation": "The past continuous tells what was going on at a time in the past. It uses was or were with a verb ending in -ing. To spot the past continuous, look for was or were followed by an -ing verb. The past simple tells what happened. The past continuous tells what was going on. That contrast is the trap to watch.",
         "examples": [
           "I was reading.",
           "He was teaching.",
@@ -625,7 +634,7 @@
         ],
         "kjb_quote": "“And he was teaching in one of the synagogues on the sabbath.”",
         "kjb_ref": "Luke 13:10",
-        "verse_note": "Was teaching is past continuous."
+        "verse_note": "Was teaching is past continuous. It tells what Jesus was doing in one of the synagogues on the sabbath."
       }
     },
     {
@@ -636,7 +645,7 @@
         "prompt": "How do we link the past to the present?"
       },
       "back": {
-        "explanation": "The present perfect links the past to the present. It uses have or hath with a past form of the verb.",
+        "explanation": "The present perfect links the past to the present. It uses have or hath with a past form of the verb. To spot the present perfect, look for have, has or hath before a past form, as in have finished. The past simple tells what happened. The present perfect links that past action to the present. That contrast is the trap to watch.",
         "examples": [
           "I have finished.",
           "She has come.",
@@ -644,7 +653,7 @@
         ],
         "kjb_quote": "“I have fought a good fight, I have finished my course, I have kept the faith:”",
         "kjb_ref": "2 Timothy 4:7",
-        "verse_note": "Have fought, have finished and have kept are present perfect."
+        "verse_note": "Have fought, have finished and have kept are present perfect. Paul looks back on his course, and the fight, the course and the faith stand complete."
       }
     },
     {
@@ -655,7 +664,7 @@
         "prompt": "How do we tell what happened before another past event?"
       },
       "back": {
-        "explanation": "The past perfect tells what happened before another past event. It uses had with a past form of the verb.",
+        "explanation": "The past perfect tells what happened before another past event. It uses had with a past form of the verb. To spot the past perfect, look for had before a past form, as in had rested. The past simple tells what happened. The past perfect tells what happened before another past event. That contrast is the trap to watch.",
         "examples": [
           "He had rested.",
           "They had gone.",
@@ -663,7 +672,7 @@
         ],
         "kjb_quote": "“And God blessed the seventh day, and sanctified it: because that in it he had rested from all his work which God created and made.”",
         "kjb_ref": "Genesis 2:3",
-        "verse_note": "Had rested is past perfect. The rest came before the blessing."
+        "verse_note": "Had rested is past perfect. The rest came before the blessing, and God blessed the seventh day because in it he had rested."
       }
     },
     {
@@ -674,7 +683,7 @@
         "prompt": "Which verbs help the main verb?"
       },
       "back": {
-        "explanation": "A helping verb stands before the main verb. It helps to show time, or to show that something can, must or shall happen. Be, have, do, shall, will, can and must are helping verbs.",
+        "explanation": "A helping verb stands before the main verb. It helps to show time, or to show that something can, must or shall happen. Be, have, do, shall, will, can and must are helping verbs. To spot a helping verb, look for the verb that stands before the main verb. A trap is to treat the helping verb as the main verb. In I will give, will helps, and give is the main verb.",
         "examples": [
           "I will give.",
           "He hath finished.",
@@ -682,7 +691,7 @@
         ],
         "kjb_quote": "“Come unto me, all ye that labour and are heavy laden, and I will give you rest.”",
         "kjb_ref": "Matthew 11:28",
-        "verse_note": "Will is the helping verb. Give is the main verb."
+        "verse_note": "Will is the helping verb. Give is the main verb. Jesus promises rest to all ye that labour and are heavy laden."
       }
     },
     {
@@ -693,7 +702,7 @@
         "prompt": "How do the subject and the verb match?"
       },
       "back": {
-        "explanation": "A singular subject takes a singular verb. A plural subject takes a plural verb. The subject and the verb agree.",
+        "explanation": "A singular subject takes a singular verb. A plural subject takes a plural verb. The subject and the verb agree. In modern English, a singular verb with he, she or it ends in -s, as in the bird sings. In the King James Bible, it ends in -eth or -th, as in sheweth. To check agreement, find the subject, decide whether it is singular or plural, and match the verb. A trap is to match the verb to a noun that sits near it but is not the subject.",
         "examples": [
           "The bird sings. Singular.",
           "The birds sing. Plural.",
@@ -701,7 +710,7 @@
         ],
         "kjb_quote": "“The heavens declare the glory of God; and the firmament sheweth his handywork.”",
         "kjb_ref": "Psalm 19:1",
-        "verse_note": "Heavens is plural, so the verb is declare. Firmament is singular, so the verb is sheweth."
+        "verse_note": "Heavens is plural, so the verb is declare. Firmament is singular, so the verb is sheweth. The verse shows both agreements side by side."
       }
     }
   ]

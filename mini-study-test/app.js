@@ -423,7 +423,7 @@
     clearNode(box);
     h = document.createElement('h1');
     h.className = 'chapter-title';
-    h.appendChild(textNode(bookLabel(state.book) + ' ' + state.chapter));
+    h.appendChild(textNode(BOOKS[state.book][1] + ' ' + state.chapter));
     box.appendChild(h);
     for (i = 0; i < verses.length; i++) {
       v = verses[i];
@@ -2858,7 +2858,7 @@
   }
 
   /* ---------- Automatic offline saving (iOS 9 AppCache) ---------- */
-  var APP_VERSION = '66';
+  var APP_VERSION = '67';
   var ac = window.applicationCache || null;
   var offlineDetail = 'Offline cache: checking...';
   var hadOfflineCopy = false;

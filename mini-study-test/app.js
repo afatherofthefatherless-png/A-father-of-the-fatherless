@@ -1420,10 +1420,17 @@
     on(tick, 'click', function () {
       item.done = !item.done;
       saveDays();
+      if (item.done) { removeRingingAlert('day:' + item.id); }
       redraw();
     });
     text.className = 'day-text';
     text.appendChild(textNode(item.text));
+    if (validAlertTime(item.alertTime)) {
+      var alertBadge = document.createElement('span');
+      alertBadge.className = 'day-alert-badge';
+      alertBadge.appendChild(textNode(formatAlertTime(item.alertTime)));
+      text.appendChild(alertBadge);
+    }
     del.type = 'button';
     del.className = 'day-del';
     del.appendChild(textNode('\u2715'));
@@ -1447,6 +1454,7 @@
       for (i = 0; i < dayItems.length; i++) {
         if (dayItems[i].id === item.id) { dayItems.splice(i, 1); break; }
       }
+      removeRingingAlert('day:' + item.id);
       saveDays();
       redraw();
     });
@@ -1457,13 +1465,426 @@
     return row;
   }
 
+  function validAlertTime(value) {
+    return typeof value === 'string' && /^([01][0-9]|2[0-3]):[0-5][0-9]$/.test(value);
+  }
+
+  function formatAlertTime(value) {
+    var h = parseInt(value.substring(0, 2), 10);
+    var m = value.substring(3, 5);
+    if (clockPrefs.hour24) { return pad2(h) + ':' + m; }
+    return (h % 12 === 0 ? 12 : h % 12) + ':' + m + (h >= 12 ? ' PM' : ' AM');
+  }
+
+  function setDayAlert(enabled) {
+    $('dayAlertTimes').style.display = enabled ? 'block' : 'none';
+    $('dayAlertToggle').setAttribute('aria-expanded', enabled ? 'true' : 'false');
+    setText($('dayAlertToggle'), enabled ? 'Remove alert' : 'Set alert (optional)');
+  }
+
   function addDayItem() {
     var text = trimText($('dayItemText').value);
+    var alertTime = '';
     if (!text) { return; }
-    dayItems.push({ id: newId(), date: calSelected, text: text, done: false });
+    if ($('dayAlertToggle').getAttribute('aria-expanded') === 'true') {
+      alertTime = pad2(parseInt($('dayAlertHour').value, 10)) + ':' + pad2(parseInt($('dayAlertMinute').value, 10));
+      unlockAlarmAudio();
+    }
+    dayItems.push({ id: newId(), date: calSelected, text: text, done: false, alertTime: alertTime });
     saveDays();
     $('dayItemText').value = '';
+    setDayAlert(false);
     drawCalendar();
+    drawClockToday();
+    checkCalendarAlerts();
+  }
+
+  /* ----- Alarm ----- */
+
+  var KEY_ALARM = 'bd_mini_alarm_v1';
+  var alarm = { enabled: false, hour: 7, minute: 30, label: '', lastFiredKey: '' };
+  var alarmReady = false;
+  var alarmRinging = false;
+  var alarmTimer = null;
+  var alarmContext = null;
+  var alarmUnlocked = false;
+  var alarmBuffer = null;
+  var alarmSources = [];
+  var alarmFormat = null;
+
+  function alarmInteger(value, max) {
+    return typeof value === 'number' && value >= 0 && value <= max && Math.floor(value) === value;
+  }
+
+  function readAlarm() {
+    var raw = lsGet(KEY_ALARM);
+    var p = raw ? parseJSON(raw) : null;
+    if (p && typeof p === 'object' && alarmInteger(p.hour, 23) && alarmInteger(p.minute, 59)) {
+      alarm = {
+        enabled: p.enabled === true,
+        hour: p.hour,
+        minute: p.minute,
+        label: typeof p.label === 'string' ? p.label.substring(0, 40) : '',
+        lastFiredKey: typeof p.lastFiredKey === 'string' ? p.lastFiredKey : ''
+      };
+    }
+  }
+
+  function saveAlarm() {
+    var ok = lsSet(KEY_ALARM, JSON.stringify(alarm));
+    $('alarmSaveError').style.display = ok ? 'none' : 'block';
+    return ok;
+  }
+
+  function alarmHourLabel(h) {
+    var n;
+    if (clockPrefs.hour24) { return pad2(h); }
+    n = h % 12;
+    if (n === 0) { n = 12; }
+    return n + (h >= 12 ? ' PM' : ' AM');
+  }
+
+  function alarmTime() {
+    var h = alarm.hour;
+    if (clockPrefs.hour24) { return pad2(h) + ':' + pad2(alarm.minute); }
+    return (h % 12 === 0 ? 12 : h % 12) + ':' + pad2(alarm.minute) + (h >= 12 ? ' PM' : ' AM');
+  }
+
+  function drawAlarmFormat() {
+    var i, opts, status;
+    if (!alarmReady) { return; }
+    if (alarmFormat !== clockPrefs.hour24) {
+      opts = $('alarmHour').options;
+      for (i = 0; i < opts.length; i++) {
+        opts[i].text = alarmHourLabel(i);
+        if ($('dayAlertHour').options[i]) { $('dayAlertHour').options[i].text = alarmHourLabel(i); }
+      }
+      if (alarmFormat !== null) {
+        drawCalendar();
+        drawClockToday();
+      }
+      alarmFormat = clockPrefs.hour24;
+    }
+    status = alarm.enabled ? 'Alarm set for ' + alarmTime() : 'Alarm is off';
+    if (alarm.enabled && alarm.label) { status += ' \u2014 ' + alarm.label; }
+    setText($('alarmStatus'), status);
+  }
+
+  function drawAlarm() {
+    $('alarmHour').value = String(alarm.hour);
+    $('alarmMinute').value = String(alarm.minute);
+    $('alarmLabel').value = alarm.label;
+    $('alarmHour').disabled = alarm.enabled;
+    $('alarmMinute').disabled = alarm.enabled;
+    $('alarmLabel').disabled = alarm.enabled;
+    setText($('alarmToggle'), alarm.enabled ? 'Turn off' : 'Set alarm');
+    drawAlarmFormat();
+  }
+
+  function startAlarmNode(node, when) {
+    if (node.start) { node.start(when); }
+    else if (node.noteOn) { node.noteOn(when); }
+  }
+
+  function stopAlarmNode(node) {
+    if (node.stop) { node.stop(0); }
+    else if (node.noteOff) { node.noteOff(0); }
+  }
+
+  function getAlarmContext() {
+    var Context = window.AudioContext || window.webkitAudioContext;
+    try {
+      if (!Context) { return null; }
+      if (!alarmContext || alarmContext.state === 'closed') {
+        alarmContext = new Context();
+        alarmBuffer = null;
+        alarmUnlocked = false;
+      }
+      return alarmContext;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function unlockAlarmAudio() {
+    var ctx = getAlarmContext();
+    var source, result;
+    if (!ctx) { return false; }
+    try {
+      if (typeof ctx.resume === 'function' && ctx.state !== 'running') {
+        result = ctx.resume();
+        if (result && typeof result['catch'] === 'function') {
+          result['catch'](function () {});
+        }
+      }
+      source = ctx.createBufferSource();
+      source.buffer = ctx.createBuffer(1, 1, ctx.sampleRate || 22050);
+      source.connect(ctx.destination);
+      startAlarmNode(source, 0);
+      alarmUnlocked = true;
+      return true;
+    } catch (e) {
+      alarmUnlocked = false;
+      return false;
+    }
+  }
+
+  function makeAlarmBuffer(ctx) {
+    var rate = ctx.sampleRate || 22050;
+    var length = Math.floor(rate * 2.2);
+    var buffer = ctx.createBuffer(1, length, rate);
+    var data = buffer.getChannelData(0);
+    var notes = [523.25, 659.25, 783.99];
+    var i, n, t, start, env, value;
+    for (n = 0; n < notes.length; n++) {
+      start = Math.floor(n * 0.22 * rate);
+      for (i = start; i < length; i++) {
+        t = (i - start) / rate;
+        env = t < 0.015 ? t / 0.015 : Math.exp(-2.6 * (t - 0.015));
+        value = Math.sin(2 * Math.PI * notes[n] * t) + 0.25 * Math.sin(4 * Math.PI * notes[n] * t);
+        data[i] += 0.13 * env * value;
+      }
+    }
+    for (i = length - Math.floor(rate * 0.1); i < length; i++) {
+      data[i] *= (length - 1 - i) / (rate * 0.1);
+    }
+    return buffer;
+  }
+
+  function stopAlarmSound() {
+    var i;
+    for (i = 0; i < alarmSources.length; i++) {
+      try { stopAlarmNode(alarmSources[i]); } catch (e) {}
+      try { alarmSources[i].disconnect(); } catch (e2) {}
+    }
+    alarmSources = [];
+  }
+
+  function playAlarmChime() {
+    var ctx = alarmContext;
+    var source;
+    if (!ctx) { return false; }
+    try {
+      stopAlarmSound();
+      if (!alarmBuffer) { alarmBuffer = makeAlarmBuffer(ctx); }
+      source = ctx.createBufferSource();
+      source.buffer = alarmBuffer;
+      source.connect(ctx.destination);
+      startAlarmNode(source, 0);
+      alarmSources.push(source);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  var ringingAlerts = [];
+
+  function renderRingingAlerts() {
+    var box = $('alarmBannerText');
+    var i, line;
+    clearNode(box);
+    for (i = 0; i < ringingAlerts.length; i++) {
+      line = document.createElement('span');
+      line.className = 'alarm-banner-line';
+      line.appendChild(textNode(ringingAlerts[i].text));
+      box.appendChild(line);
+    }
+    setText($('alarmStop'), ringingAlerts.length === 1 && ringingAlerts[0].id === 'alarm' ? 'Stop alarm' : 'Stop');
+  }
+
+  function stopRingingAlarm() {
+    alarmRinging = false;
+    ringingAlerts = [];
+    if (alarmTimer !== null) {
+      window.clearInterval(alarmTimer);
+      alarmTimer = null;
+    }
+    stopAlarmSound();
+    $('alarmBanner').style.display = 'none';
+  }
+
+  function removeRingingAlert(id) {
+    var i;
+    for (i = ringingAlerts.length - 1; i >= 0; i--) {
+      if (ringingAlerts[i].id === id) { ringingAlerts.splice(i, 1); }
+    }
+    if (!ringingAlerts.length) {
+      if (alarmRinging) { stopRingingAlarm(); }
+    } else {
+      renderRingingAlerts();
+    }
+  }
+
+  function startRingingAlert(id, text) {
+    var i;
+    for (i = 0; i < ringingAlerts.length; i++) {
+      if (ringingAlerts[i].id === id) { ringingAlerts.splice(i, 1); break; }
+    }
+    ringingAlerts.push({ id: id, text: text });
+    renderRingingAlerts();
+    $('alarmBanner').style.display = 'block';
+    if (!alarmRinging) {
+      alarmRinging = true;
+      playAlarmChime();
+      alarmTimer = window.setInterval(function () {
+        if (alarmRinging) { playAlarmChime(); }
+      }, 2500);
+    }
+  }
+
+  function checkCalendarAlerts() {
+    var now, today, time, key, i, j, item, stored, changed = false, fired = [];
+    if (!alarmReady) { return; }
+    now = new Date();
+    today = dateKey(now);
+    time = pad2(now.getHours()) + ':' + pad2(now.getMinutes());
+    key = today + ' ' + time;
+    for (i = 0; i < dayItems.length; i++) {
+      item = dayItems[i];
+      if (!item || item.done || item.date !== today || item.alertTime !== time || item.alertFired === key) { continue; }
+      if (!stored) { stored = loadList(KEY_DAYS); }
+      item.alertFired = key;
+      var already = false;
+      for (j = 0; j < stored.length; j++) {
+        if (stored[j] && stored[j].id === item.id && (stored[j].alertFired === key || stored[j].done)) { already = true; }
+      }
+      if (!already) {
+        fired.push(item);
+        changed = true;
+      }
+    }
+    if (changed) { saveDays(); }
+    for (i = 0; i < fired.length; i++) {
+      startRingingAlert('day:' + fired[i].id, 'Calendar \u00b7 ' + formatAlertTime(time) + ' \u2014 ' + fired[i].text);
+    }
+  }
+
+  function checkAlarm() {
+    var now, key, text, stored;
+    if (!alarmReady || !alarm.enabled) { return; }
+    now = new Date();
+    if (now.getHours() !== alarm.hour || now.getMinutes() !== alarm.minute) { return; }
+    key = dateKey(now) + ' ' + pad2(alarm.hour) + ':' + pad2(alarm.minute);
+    if (alarm.lastFiredKey === key) { return; }
+    stored = parseJSON(lsGet(KEY_ALARM));
+    if (stored && stored.lastFiredKey === key) {
+      alarm.lastFiredKey = key;
+      return;
+    }
+    alarm.lastFiredKey = key;
+    saveAlarm();
+    text = 'Alarm \u00b7 ' + alarmTime();
+    if (alarm.label) { text += ' \u2014 ' + alarm.label; }
+    startRingingAlert('alarm', text);
+  }
+
+  function bindAlarm() {
+    var i, opt, select;
+    select = $('alarmHour');
+    for (i = 0; i < 24; i++) {
+      opt = document.createElement('option');
+      opt.value = String(i);
+      opt.appendChild(textNode(alarmHourLabel(i)));
+      select.appendChild(opt);
+    }
+    select = $('alarmMinute');
+    for (i = 0; i < 60; i++) {
+      opt = document.createElement('option');
+      opt.value = String(i);
+      opt.appendChild(textNode(pad2(i)));
+      select.appendChild(opt);
+    }
+    function fillAlertSelect(id, count, hours) {
+      var n, option;
+      for (n = 0; n < count; n++) {
+        option = document.createElement('option');
+        option.value = String(n);
+        option.appendChild(textNode(hours ? alarmHourLabel(n) : pad2(n)));
+        $(id).appendChild(option);
+      }
+    }
+    fillAlertSelect('dayAlertHour', 24, true);
+    fillAlertSelect('dayAlertMinute', 60, false);
+    on($('dayAlertToggle'), 'click', function () {
+      var enable = $('dayAlertToggle').getAttribute('aria-expanded') !== 'true';
+      var now = new Date();
+      if (enable) {
+        $('dayAlertHour').value = String(now.getHours());
+        $('dayAlertMinute').value = String(now.getMinutes());
+        unlockAlarmAudio();
+      }
+      setDayAlert(enable);
+    });
+    setDayAlert(false);
+
+    readAlarm();
+    alarmReady = true;
+    drawAlarm();
+
+    on($('alarmToggle'), 'click', function () {
+      setText($('alarmSoundStatus'), '');
+      if (alarm.enabled) {
+        alarm.enabled = false;
+        removeRingingAlert('alarm');
+      } else {
+        unlockAlarmAudio();
+        alarm.hour = parseInt($('alarmHour').value, 10);
+        alarm.minute = parseInt($('alarmMinute').value, 10);
+        alarm.label = $('alarmLabel').value.replace(/^\s+|\s+$/g, '').substring(0, 40);
+        alarm.enabled = true;
+        if (!alarmContext) {
+          setText($('alarmSoundStatus'), 'Sound is not available in this browser. The alarm banner will still appear.');
+        }
+      }
+      saveAlarm();
+      drawAlarm();
+      checkAlarm();
+    });
+
+    on($('alarmTest'), 'click', function () {
+      var ok = unlockAlarmAudio() && playAlarmChime();
+      setText($('alarmSoundStatus'), ok ? 'Test chime played.' : 'Sound is not available in this browser. The alarm banner will still appear.');
+    });
+
+    on($('alarmStop'), 'click', stopRingingAlarm);
+
+    function unlockOnTap(e) {
+      var target = e.target || e.srcElement;
+      var n, needed = alarm.enabled || timer.running;
+      if (target === $('alarmStop')) { return; }
+      for (n = 0; !needed && n < dayItems.length; n++) {
+        if (dayItems[n] && !dayItems[n].done && validAlertTime(dayItems[n].alertTime)) { needed = true; }
+      }
+      if (!needed) { return; }
+      if (alarmUnlocked && (!alarmContext || !alarmContext.state || alarmContext.state === 'running')) { return; }
+      if (unlockAlarmAudio() && alarmRinging) { playAlarmChime(); }
+    }
+    on(document, 'touchend', unlockOnTap);
+    on(document, 'click', unlockOnTap);
+    on(document, 'keydown', unlockOnTap);
+
+    on(window, 'storage', function (e) {
+      if (e.key !== KEY_ALARM) { return; }
+      if (e.newValue === null) {
+        alarm = { enabled: false, hour: 7, minute: 30, label: '', lastFiredKey: '' };
+      } else {
+        readAlarm();
+      }
+      if (!alarm.enabled) { removeRingingAlert('alarm'); }
+      drawAlarm();
+    });
+    on(window, 'storage', function (e) {
+      if (e.key === KEY_DAYS) {
+        loadDays();
+        drawCalendar();
+        drawClockToday();
+      }
+    });
+    on(window, 'pageshow', function () { checkAlarm(); checkCalendarAlerts(); });
+    on(document, 'visibilitychange', function () { checkAlarm(); checkCalendarAlerts(); });
+    checkAlarm();
+    checkCalendarAlerts();
   }
 
   /* ----- Clock ----- */
@@ -1507,6 +1928,7 @@
     setText($('clockHour'), clockPrefs.hour24 ? '12-hour' : '24-hour');
     setText($('clockSeconds'), clockPrefs.seconds ? 'Hide seconds' : 'Show seconds');
     if ($('tabTime')) { setText($('tabTime'), pad2(now.getHours()) + ':' + pad2(now.getMinutes())); }
+    drawAlarmFormat();
   }
 
   function drawClockToday() {
@@ -1546,6 +1968,7 @@
       timer.running = false;
       timer.remaining = 0;
       timer.done = true;
+      startRingingAlert('timer', 'Study timer finished');
     }
     setText($('timerDisplay'), pad2(m) + ':' + pad2(s));
     setText($('timerStart'), timer.running ? 'Pause' : (timer.done ? 'Start again' : (timer.remaining < timer.minutes * 60 ? 'Resume' : 'Start')));
@@ -1557,6 +1980,7 @@
   }
 
   function setTimerMinutes(min) {
+    removeRingingAlert('timer');
     timer.minutes = min;
     timer.remaining = min * 60;
     timer.running = false;
@@ -1569,6 +1993,8 @@
       timer.remaining = timerSecondsLeft();
       timer.running = false;
     } else {
+      unlockAlarmAudio();
+      removeRingingAlert('timer');
       if (timer.done || timer.remaining <= 0) { timer.remaining = timer.minutes * 60; }
       timer.done = false;
       timer.endsAt = new Date().getTime() + timer.remaining * 1000;
@@ -1578,6 +2004,7 @@
   }
 
   function resetTimer() {
+    removeRingingAlert('timer');
     timer.remaining = timer.minutes * 60;
     timer.running = false;
     timer.done = false;
@@ -1586,6 +2013,8 @@
 
   function tickClock() {
     drawClock();
+    checkAlarm();
+    checkCalendarAlerts();
     if (timer.running || timer.done) { drawTimer(); }
     if (state.tab === 'clock') { drawClockTodayIfDateChanged(); }
   }
@@ -1690,6 +2119,7 @@
     goToday();
     drawClock();
     drawTimer();
+    bindAlarm();
     setInterval(tickClock, 1000);
     fitTabs();
   }
@@ -1705,7 +2135,7 @@
   }
 
   /* ---------- Automatic offline saving (iOS 9 AppCache) ---------- */
-  var APP_VERSION = '59';
+  var APP_VERSION = '60';
   var ac = window.applicationCache || null;
   var offlineDetail = 'Offline cache: checking...';
   var hadOfflineCopy = false;

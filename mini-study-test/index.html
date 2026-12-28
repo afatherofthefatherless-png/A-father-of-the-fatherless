@@ -11,7 +11,7 @@
 <title>Biblia Study | King James Bible</title>
 <link rel="apple-touch-icon" href="apple-touch-icon-76x76.png">
 <link rel="icon" href="apple-touch-icon-76x76.png">
-<link rel="stylesheet" href="style.css?v=59">
+<link rel="stylesheet" href="style.css?v=60">
 <style>
 /* Disclaimer email button */
 .credits-email-group{white-space:nowrap}
@@ -78,7 +78,7 @@ p.disclaimer-line{line-height:1.8;margin-bottom:12px}
 <div id="panelUpdate" class="panel" style="display:none">
   <div class="reading">
     <h1 class="chapter-title">Updates</h1>
-    <p id="versionLine" class="update-line">Content version 59 · 2026-12-28</p>
+    <p id="versionLine" class="update-line">Content version 60 · 2026-12-28</p>
     <p id="offlineDiagnostic" class="update-line" role="status">Offline status: checking&#8230;</p>
     <p id="cacheLine" class="update-line" role="status">Offline cache: checking&#8230;</p>
     <p id="offlineNoteAll" class="update-line">Once saved, the entire Biblia Study app (Bible, Sounds cards, Library, Notes, Calendar, and Clock) works 100% offline.</p>
@@ -152,6 +152,19 @@ p.disclaimer-line{line-height:1.8;margin-bottom:12px}
       <input id="dayItemText" class="field day-input" type="text" autocomplete="off" placeholder="Add an item for this day">
       <button type="button" id="dayItemAdd" class="tool btn-primary">Add</button>
     </div>
+    <div class="day-alert">
+      <button type="button" id="dayAlertToggle" class="tool" aria-expanded="false" aria-controls="dayAlertTimes">Set alert (optional)</button>
+      <div id="dayAlertTimes" class="alarm-times day-alert-times" style="display:none">
+        <div class="alarm-time">
+          <label for="dayAlertHour">Hour</label>
+          <select id="dayAlertHour" class="alarm-select"></select>
+        </div>
+        <div class="alarm-time">
+          <label for="dayAlertMinute">Minute</label>
+          <select id="dayAlertMinute" class="alarm-select"></select>
+        </div>
+      </div>
+    </div>
     <div id="dayItems"></div>
   </div>
 </div>
@@ -163,6 +176,30 @@ p.disclaimer-line{line-height:1.8;margin-bottom:12px}
     <div class="notes-bar">
       <button type="button" id="clockHour" class="tool">12-hour</button>
       <button type="button" id="clockSeconds" class="tool">Hide seconds</button>
+    </div>
+
+    <div class="card-panel" id="alarmCard">
+      <h2 class="day-title">Alarm / Alerts</h2>
+      <div class="alarm-times">
+        <div class="alarm-time">
+          <label for="alarmHour">Hour</label>
+          <select id="alarmHour" class="alarm-select"></select>
+        </div>
+        <div class="alarm-time">
+          <label for="alarmMinute">Minute</label>
+          <select id="alarmMinute" class="alarm-select"></select>
+        </div>
+      </div>
+      <label class="alarm-label" for="alarmLabel">Label</label>
+      <input type="text" id="alarmLabel" class="alarm-input" maxlength="40" placeholder="Optional note, e.g. Prayer" autocomplete="off">
+      <div class="alarm-actions">
+        <button type="button" id="alarmToggle" class="tool btn-primary">Set alarm</button>
+        <button type="button" id="alarmTest" class="tool">Test chime</button>
+      </div>
+      <p id="alarmStatus" class="alarm-status" role="status">Alarm is off</p>
+      <p id="alarmSoundStatus" class="hint" role="status"></p>
+      <p id="alarmSaveError" class="hint" role="alert" style="display:none">Could not save the alarm on this iPad. It will only work until this page is closed.</p>
+      <p class="alarm-hint">Keep Biblia Study open and the screen awake for the alarm to chime.</p>
     </div>
 
     <div class="card-panel">
@@ -221,6 +258,11 @@ p.disclaimer-line{line-height:1.8;margin-bottom:12px}
   <div id="cardBig" class="card-big"></div>
 </div>
 
-<script src="app.js?v=59"></script>
+<div id="alarmBanner" class="alarm-banner" role="alert" style="display:none">
+  <span id="alarmBannerText" class="alarm-banner-text">Alarm</span>
+  <button type="button" id="alarmStop" class="alarm-stop">Stop alarm</button>
+</div>
+
+<script src="app.js?v=60"></script>
 </body>
 </html>

@@ -2032,16 +2032,81 @@
     }
   }
 
+  var alarmMediaUnlocked = false;
+  var alarmMediaActive = false;
+  var alarmMediaGeneration = 0;
+  var alarmMediaTest = false;
+  var alarmMediaBound = false;
+
+  function getAlarmMedia() {
+    var audio = $('alarmAudio');
+    if (!audio || typeof audio.play !== 'function' || typeof audio.pause !== 'function') { return null; }
+    if (!alarmMediaBound) {
+      alarmMediaBound = true;
+      on(audio, 'error', function () {
+        if (alarmMediaActive) { alarmMediaFailed(alarmMediaGeneration); }
+      });
+      on(audio, 'ended', function () {
+        alarmMediaActive = false;
+      });
+    }
+    return audio;
+  }
+
+  function resetAlarmMediaTime(audio) {
+    try { audio.currentTime = 0; } catch (e) {}
+  }
+
+  function catchAlarmPromise(result, fail) {
+    if (result && typeof result['catch'] === 'function') {
+      result['catch'](fail);
+    }
+  }
+
+  function primeAlarmMedia() {
+    var audio = getAlarmMedia();
+    var result, ok = true;
+    if (!audio) { return false; }
+    if (alarmMediaUnlocked) { return true; }
+    if (alarmMediaActive) { return true; }
+    try {
+      audio.muted = true;
+      try {
+        result = audio.play();
+      } finally {
+        audio.pause();
+        resetAlarmMediaTime(audio);
+        audio.muted = false;
+      }
+      alarmMediaUnlocked = true;
+      catchAlarmPromise(result, function (err) {
+        /* Pausing the silent priming playback normally aborts it; that is expected. */
+        if (err && err.name === 'NotAllowedError') {
+          alarmMediaUnlocked = false;
+        }
+      });
+    } catch (e) {
+      ok = false;
+      alarmMediaUnlocked = false;
+      try { audio.muted = false; } catch (e2) {}
+    }
+    return ok;
+  }
+
   function unlockAlarmAudio() {
+    var media = primeAlarmMedia();
+    var web = unlockWebAlarmAudio();
+    return media || web;
+  }
+
+  function unlockWebAlarmAudio() {
     var ctx = getAlarmContext();
     var source, result;
     if (!ctx) { return false; }
     try {
       if (typeof ctx.resume === 'function' && ctx.state !== 'running') {
         result = ctx.resume();
-        if (result && typeof result['catch'] === 'function') {
-          result['catch'](function () {});
-        }
+        catchAlarmPromise(result, function () {});
       }
       source = ctx.createBufferSource();
       source.buffer = ctx.createBuffer(1, 1, ctx.sampleRate || 22050);
@@ -2061,24 +2126,38 @@
     var buffer = ctx.createBuffer(1, length, rate);
     var data = buffer.getChannelData(0);
     var notes = [523.25, 659.25, 783.99];
-    var i, n, t, start, env, value;
+    var i, n, t, start, env, value, peak = 0;
     for (n = 0; n < notes.length; n++) {
       start = Math.floor(n * 0.22 * rate);
       for (i = start; i < length; i++) {
         t = (i - start) / rate;
         env = t < 0.015 ? t / 0.015 : Math.exp(-2.6 * (t - 0.015));
         value = Math.sin(2 * Math.PI * notes[n] * t) + 0.25 * Math.sin(4 * Math.PI * notes[n] * t);
-        data[i] += 0.13 * env * value;
+        data[i] += env * value;
       }
     }
     for (i = length - Math.floor(rate * 0.1); i < length; i++) {
       data[i] *= (length - 1 - i) / (rate * 0.1);
     }
+    for (i = 0; i < length; i++) {
+      if (Math.abs(data[i]) > peak) { peak = Math.abs(data[i]); }
+    }
+    if (peak > 0) {
+      for (i = 0; i < length; i++) { data[i] /= peak; }
+    }
     return buffer;
   }
 
   function stopAlarmSound() {
-    var i;
+    var i, audio = $('alarmAudio');
+    alarmMediaGeneration += 1;
+    alarmMediaActive = false;
+    alarmMediaTest = false;
+    if (audio && typeof audio.pause === 'function') {
+      try { audio.pause(); } catch (e3) {}
+      resetAlarmMediaTime(audio);
+      try { audio.muted = false; } catch (e4) {}
+    }
     for (i = 0; i < alarmSources.length; i++) {
       try { stopAlarmNode(alarmSources[i]); } catch (e) {}
       try { alarmSources[i].disconnect(); } catch (e2) {}
@@ -2086,22 +2165,94 @@
     alarmSources = [];
   }
 
-  function playAlarmChime() {
-    var ctx = alarmContext;
-    var source;
+  function playWebAlarmChime() {
+    var ctx = getAlarmContext();
+    var source, gain, result;
     if (!ctx) { return false; }
     try {
-      stopAlarmSound();
+      if (typeof ctx.resume === 'function' && ctx.state !== 'running') {
+        result = ctx.resume();
+        catchAlarmPromise(result, function () {});
+      }
       if (!alarmBuffer) { alarmBuffer = makeAlarmBuffer(ctx); }
       source = ctx.createBufferSource();
       source.buffer = alarmBuffer;
-      source.connect(ctx.destination);
+      if (typeof ctx.createGain === 'function') {
+        gain = ctx.createGain();
+      } else if (typeof ctx.createGainNode === 'function') {
+        gain = ctx.createGainNode();
+      }
+      if (gain) {
+        gain.gain.value = 0.65;
+        source.connect(gain);
+        gain.connect(ctx.destination);
+      } else {
+        /* Older WebKit without gain nodes: scale a separate buffer safely. */
+        return playScaledWebAlarm(ctx, source);
+      }
       startAlarmNode(source, 0);
       alarmSources.push(source);
       return true;
     } catch (e) {
       return false;
     }
+  }
+
+  function playScaledWebAlarm(ctx, source) {
+    var i, buffer = ctx.createBuffer(1, alarmBuffer.length, alarmBuffer.sampleRate);
+    var from = alarmBuffer.getChannelData(0);
+    var to = buffer.getChannelData(0);
+    for (i = 0; i < from.length; i++) { to[i] = from[i] * 0.65; }
+    source.buffer = buffer;
+    source.connect(ctx.destination);
+    startAlarmNode(source, 0);
+    alarmSources.push(source);
+    return true;
+  }
+
+  function alarmMediaFailed(generation) {
+    var audio, wasTest, ok;
+    if (generation !== alarmMediaGeneration || !alarmMediaActive) { return; }
+    wasTest = alarmMediaTest;
+    alarmMediaActive = false;
+    audio = $('alarmAudio');
+    if (audio) {
+      try { audio.pause(); } catch (e) {}
+      resetAlarmMediaTime(audio);
+    }
+    ok = playWebAlarmChime();
+    if (wasTest) {
+      setText($('alarmSoundStatus'), ok ? 'Test chime played using the backup sound.' :
+        'Sound is not available in this browser. The alarm banner will still appear.');
+    }
+  }
+
+  function playAlarmChime() {
+    var audio = getAlarmMedia();
+    var result, generation;
+    stopAlarmSound();
+    generation = alarmMediaGeneration;
+    if (audio && !audio.error) {
+      try {
+        resetAlarmMediaTime(audio);
+        try { audio.volume = 1; } catch (e) {}
+        audio.muted = false;
+        alarmMediaActive = true;
+        result = audio.play();
+        alarmMediaUnlocked = true;
+        catchAlarmPromise(result, function (err) {
+          if (generation !== alarmMediaGeneration) { return; }
+          if (err && err.name === 'NotAllowedError') { alarmMediaUnlocked = false; }
+          alarmMediaFailed(generation);
+        });
+        return true;
+      } catch (e2) {
+        alarmMediaActive = false;
+        try { audio.pause(); } catch (e3) {}
+        resetAlarmMediaTime(audio);
+      }
+    }
+    return playWebAlarmChime();
   }
 
   var ringingAlerts = [];
@@ -2259,7 +2410,7 @@
         alarm.minute = parseInt($('alarmMinute').value, 10);
         alarm.label = $('alarmLabel').value.replace(/^\s+|\s+$/g, '').substring(0, 40);
         alarm.enabled = true;
-        if (!alarmContext) {
+        if (!getAlarmMedia() && !alarmContext) {
           setText($('alarmSoundStatus'), 'Sound is not available in this browser. The alarm banner will still appear.');
         }
       }
@@ -2269,8 +2420,13 @@
     });
 
     on($('alarmTest'), 'click', function () {
-      var ok = unlockAlarmAudio() && playAlarmChime();
-      setText($('alarmSoundStatus'), ok ? 'Test chime played.' : 'Sound is not available in this browser. The alarm banner will still appear.');
+      var ok = playAlarmChime();
+      var primary = ok && alarmMediaActive;
+      alarmMediaTest = primary;
+      unlockWebAlarmAudio();
+      setText($('alarmSoundStatus'), primary ? 'Test chime played.' :
+        (ok ? 'Test chime played using the backup sound.' :
+        'Sound is not available in this browser. The alarm banner will still appear.'));
     });
 
     on($('alarmStop'), 'click', stopRingingAlarm);
@@ -2279,12 +2435,22 @@
       var target = e.target || e.srcElement;
       var n, needed = alarm.enabled || timer.running;
       if (target === $('alarmStop')) { return; }
+      for (n = target; n; n = n.parentNode) {
+        if (n === $('alarmTest')) { return; }
+      }
       for (n = 0; !needed && n < dayItems.length; n++) {
         if (dayItems[n] && !dayItems[n].done && validAlertTime(dayItems[n].alertTime)) { needed = true; }
       }
       if (!needed) { return; }
-      if (alarmUnlocked && (!alarmContext || !alarmContext.state || alarmContext.state === 'running')) { return; }
-      if (unlockAlarmAudio() && alarmRinging) { playAlarmChime(); }
+      if ((alarmMediaUnlocked || !getAlarmMedia()) &&
+          (alarmUnlocked || !(window.AudioContext || window.webkitAudioContext)) &&
+          (!alarmContext || !alarmContext.state || alarmContext.state === 'running')) { return; }
+      if (unlockAlarmAudio() && alarmRinging) {
+        var audio = getAlarmMedia();
+        if (!alarmMediaActive || !audio || audio.paused) {
+          if (!alarmSources.length) { playAlarmChime(); }
+        }
+      }
     }
     on(document, 'touchend', unlockOnTap);
     on(document, 'click', unlockOnTap);
@@ -2561,7 +2727,7 @@
   }
 
   /* ---------- Automatic offline saving (iOS 9 AppCache) ---------- */
-  var APP_VERSION = '61';
+  var APP_VERSION = '62';
   var ac = window.applicationCache || null;
   var offlineDetail = 'Offline cache: checking...';
   var hadOfflineCopy = false;
@@ -2857,11 +3023,11 @@
     } else {
       var st = ac.status;
       if (st === 2) {
-        text = cacheIsSaved() ? 'Offline status: Saved (75 files) — checking for updates' : 'Offline status: Not saved yet — checking';
+        text = cacheIsSaved() ? 'Offline status: Saved (78 files) — checking for updates' : 'Offline status: Not saved yet — checking';
       } else if (st === 3) {
         text = 'Offline status: Saving' + (diagProgress ? ' (' + diagProgress + ')' : '') + '...';
       } else if (st === 1 || st === 4) {
-        text = 'Offline status: Saved (75 files)';
+        text = 'Offline status: Saved (78 files)';
         if (diagEvent === 'error') { text += ' — last event: error'; }
       } else {
         text = 'Offline status: Not saved yet — last event: ' + diagEvent;

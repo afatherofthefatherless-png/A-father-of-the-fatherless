@@ -3048,13 +3048,14 @@
   var alarmRinging = false;
   var alarmTimer = null;
   var alarmDeadline = 0;
+  var alarmPreviewTimer = null;
   var alarmContext = null;
   var alarmUnlocked = false;
   var alarmBuffer = null;
   var alarmSources = [];
   var KEY_TIMER_SOUND = PREFIX + 'timer.sound';
   var TIMER_SOUNDS = {
-    ngoni: 'ngoni-sting-1.mp3'
+    ngoni: 'ngoni-timer-minute.mp3'
   };
 
   /* The timer uses Robin's recorded ngoni. Move any earlier choice to it. */
@@ -3111,7 +3112,10 @@
         if (alarmMediaActive) { alarmMediaFailed(alarmMediaGeneration); }
       });
       on(audio, 'ended', function () {
+        if (!alarmMediaActive) { return; }
         alarmMediaActive = false;
+        if (alarmRinging) { stopRingingAlarm(); }
+        else { clearAlarmPreview(); }
       });
     }
     return audio;
@@ -3179,7 +3183,6 @@
       source.connect(ctx.destination);
       startAlarmNode(source, 0);
       alarmUnlocked = true;
-      loadAlarmBuffer(ctx, null);
       return true;
     } catch (e) {
       alarmUnlocked = false;
@@ -3228,8 +3231,16 @@
     } catch (e2) { finish(null); }
   }
 
+  function clearAlarmPreview() {
+    if (alarmPreviewTimer !== null) {
+      window.clearTimeout(alarmPreviewTimer);
+      alarmPreviewTimer = null;
+    }
+  }
+
   function stopAlarmSound() {
     var i, audio = $('alarmAudio');
+    clearAlarmPreview();
     alarmMediaGeneration += 1;
     alarmMediaActive = false;
     if (audio && typeof audio.pause === 'function') {
@@ -3250,7 +3261,13 @@
     try {
       source = ctx.createBufferSource();
       source.buffer = alarmBuffer;
-      source.loop = alarmRinging;
+      source.loop = false;
+      source.onended = function () {
+        if (alarmSources.indexOf(source) !== -1) {
+          if (alarmRinging) { stopRingingAlarm(); }
+          else { stopAlarmSound(); }
+        }
+      };
       if (typeof ctx.createGain === 'function') {
         gain = ctx.createGain();
       } else if (typeof ctx.createGainNode === 'function') {
@@ -3282,9 +3299,14 @@
         result = ctx.resume();
         catchAlarmPromise(result, function () {});
       }
-      if (alarmBuffer) { return startRecordedAlarm(ctx); }
+      if (alarmBuffer) {
+        scheduleAlarmPreview(generation);
+        return startRecordedAlarm(ctx);
+      }
+      clearAlarmPreview();
       loadAlarmBuffer(ctx, function (ok) {
         if (ok && generation === alarmMediaGeneration && ctx === alarmContext && !checkAlarmDeadline()) {
+          scheduleAlarmPreview(generation);
           startRecordedAlarm(ctx);
         }
       });
@@ -3317,8 +3339,9 @@
         resetAlarmMediaTime(audio);
         try { audio.volume = 1; } catch (e) {}
         audio.muted = false;
-        audio.loop = alarmRinging;
+        audio.loop = false;
         alarmMediaActive = true;
+        scheduleAlarmPreview(generation);
         result = audio.play();
         alarmMediaUnlocked = true;
         catchAlarmPromise(result, function (err) {
@@ -3334,6 +3357,23 @@
       }
     }
     return playWebAlarmChime();
+  }
+
+  /* Test sound uses the same file and element, so iOS only has to unlock one source. */
+  function scheduleAlarmPreview(generation) {
+    clearAlarmPreview();
+    if (alarmRinging) { return; }
+    alarmPreviewTimer = window.setTimeout(function () {
+      alarmPreviewTimer = null;
+      if (generation === alarmMediaGeneration && !alarmRinging) { stopAlarmSound(); }
+    }, 2200);
+  }
+
+  function checkAlarmPreview() {
+    var audio = $('alarmAudio');
+    if (!alarmRinging && alarmMediaActive && audio && audio.currentTime >= 2.2) {
+      stopAlarmSound();
+    }
   }
 
   var ringingAlerts = [];
@@ -3385,11 +3425,12 @@
     $('alarmBanner').style.display = 'block';
     if (!alarmRinging) {
       alarmRinging = true;
-      alarmDeadline = new Date().getTime() + 60000;
+      /* The file ends itself after 59.45 seconds. This only clears a stuck alarm. */
+      alarmDeadline = new Date().getTime() + 65000;
       alarmTimer = window.setTimeout(function () {
         alarmTimer = null;
         if (alarmRinging) { stopRingingAlarm(); }
-      }, 60000);
+      }, 65000);
       playAlarmChime();
     }
   }
@@ -3404,7 +3445,7 @@
   }
 
   function bindAlarm() {
-    on($('alarmAudio'), 'timeupdate', checkAlarmDeadline);
+    on($('alarmAudio'), 'timeupdate', checkAlarmPreview);
     on($('alarmStop'), 'click', stopRingingAlarm);
 
     timerSound();
@@ -3415,7 +3456,6 @@
     });
     function unlockOnTap(e) {
       var target = e.target || e.srcElement;
-      checkAlarmDeadline();
       var needed = timer.running;
       if (target === $('alarmStop')) { return; }
       if (!needed) { return; }
@@ -3554,7 +3594,6 @@
   }
 
   function tickClock() {
-    checkAlarmDeadline();
     drawClock();
     if (timer.running || timer.done) { drawTimer(); }
     watchStreakDay();
@@ -3688,7 +3727,7 @@
   }
 
   /* ---------- Automatic offline saving (iOS 9 AppCache) ---------- */
-  var APP_VERSION = '79.1';
+  var APP_VERSION = '81';
   var ac = window.applicationCache || null;
   var offlineDetail = 'Offline cache: checking...';
   var hadOfflineCopy = false;

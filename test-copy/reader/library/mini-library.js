@@ -1,6 +1,6 @@
 /* Biblia Dyslexia Test Copy Library: card decks, Research and Sources brought over
    from the Biblia Study iPad mini Library (mini-study-test v81). ES5 only.
-   Each page sets data-mini-page on <body>: pronunciation | grammar | root-patterns | etymology | research | sources */
+   Each page sets data-mini-page on <body>: grammar | root-patterns | etymology | research | sources */
 (function () {
   'use strict';
   var body = document.body;
@@ -66,7 +66,7 @@
     if (last < text.length) { parent.appendChild(document.createTextNode(text.substring(last))); }
   }
 
-  /* Marked spans (grammar and sound highlights): yellow underline, letters stay readable. */
+  /* Marked spans (grammar highlights): yellow underline, letters stay readable. */
   function marked(parent, text, marks) {
     text = String(text);
     if (!isArray(marks) || !marks.length) { parent.appendChild(document.createTextNode(text)); return; }
@@ -92,102 +92,6 @@
     card.appendChild(s);
     return s;
   }
-  /* ---------- Pronunciation deck: one recording at a time ---------- */
-  var deckAudio = null;
-
-  function stopDeckAudio() {
-    if (!deckAudio) { return; }
-    var current = deckAudio;
-    deckAudio = null;
-    current.audio.onended = null;
-    current.audio.onerror = null;
-    current.audio.onpause = null;
-    try {
-      current.audio.pause();
-      current.audio.currentTime = 0;
-    } catch (e) {}
-    current.button.className = 'mini-play';
-    current.button.setAttribute('aria-pressed', 'false');
-  }
-
-  function addDeckAudio(face, c, sideName) {
-    var path = c.recordings && c.recordings[sideName];
-    if (!has(path)) { return; }
-    var word = c.audioWord || c.plainCue || ('card ' + c.number);
-    var row = el('div', 'mini-play-row');
-    var button = el('button', 'mini-play');
-    button.type = 'button';
-    button.setAttribute('data-audio', path);
-    button.setAttribute('aria-label', 'Play ' + word + ', ' + sideName);
-    button.setAttribute('aria-pressed', 'false');
-
-    var ns = 'http://www.w3.org/2000/svg';
-    var icon = document.createElementNS(ns, 'svg');
-    icon.setAttribute('class', 'mini-play-icon');
-    icon.setAttribute('viewBox', '0 0 32 32');
-    icon.setAttribute('aria-hidden', 'true');
-    icon.setAttribute('focusable', 'false');
-    var shape = document.createElementNS(ns, 'path');
-    shape.setAttribute('d', 'M5 12h6l7-7v22l-7-7H5z');
-    shape.setAttribute('fill', 'currentColor');
-    icon.appendChild(shape);
-    var waves = document.createElementNS(ns, 'path');
-    waves.setAttribute('d', 'M21 11c2 3 2 7 0 10M25 7c5 6 5 12 0 18');
-    waves.setAttribute('fill', 'none');
-    waves.setAttribute('stroke', 'currentColor');
-    waves.setAttribute('stroke-width', '2.4');
-    waves.setAttribute('stroke-linecap', 'round');
-    icon.appendChild(waves);
-    button.appendChild(icon);
-    button.appendChild(el('span', '', 'Play'));
-    row.appendChild(button);
-
-    var error = el('p', 'mini-play-error', 'The recording could not be played. Tap Play to try again.');
-    error.setAttribute('role', 'status');
-    error.hidden = true;
-    row.appendChild(error);
-    face.appendChild(row);
-
-    button.addEventListener('click', function (event) {
-      event.stopPropagation();
-      stopDeckAudio();
-      error.hidden = true;
-      var a;
-      try {
-        a = new window.Audio(path);
-      } catch (e) {
-        error.hidden = false;
-        return;
-      }
-      a.preload = 'auto';
-      var current = { audio: a, button: button };
-      deckAudio = current;
-      button.className = 'mini-play mini-playing';
-      button.setAttribute('aria-pressed', 'true');
-      function finish() {
-        if (deckAudio === current) { stopDeckAudio(); }
-      }
-      function failed() {
-        if (deckAudio !== current) { return; }
-        stopDeckAudio();
-        error.hidden = false;
-      }
-      a.onended = finish;
-      a.onerror = failed;
-      a.onpause = finish;
-      /* Call play during the tap so older iPad Safari allows it. */
-      try {
-        var playing = a.play();
-        if (playing && typeof playing.then === 'function') { playing.then(null, failed); }
-      } catch (e) { failed(); }
-    });
-  }
-
-  window.addEventListener('pagehide', stopDeckAudio);
-  document.addEventListener('visibilitychange', function () {
-    if (document.hidden) { stopDeckAudio(); }
-  });
-
   /* One visible face at a time; the card's height follows that face. */
   function addFlip(card, number) {
     var front = card.querySelector('.mini-side-front');
@@ -203,7 +107,6 @@
     button.type = 'button';
     function setSide(isBack) {
       var hidden = isBack ? front : back;
-      stopDeckAudio();
       var media = hidden.querySelectorAll('audio, video');
       for (var i = 0; i < media.length; i++) {
         if (typeof media[i].pause === 'function') { media[i].pause(); }
@@ -317,73 +220,6 @@
       if (has(back.explanation) && front && has(front.explanation)) { para(b, 'mini-text', back.explanation); }
       if (has(c.source)) { para(b, 'mini-source', 'Source: ' + c.source); }
       addFlip(card, i + 1);
-      root.appendChild(card);
-    }
-  }
-
-  /* ---------- Pronunciation Cards ---------- */
-  function soundClass(card) {
-    var g = card.group || '', sub = card.subgroup || '';
-    if (g === 'Short vowel') { return 'g-yellow'; }
-    if (g === 'Long vowel') { return 'g-terracotta'; }
-    if (g === 'Diphthong') { return 'g-lavender'; }
-    if (sub.indexOf('pairs') !== -1) { return 'g-sage'; }
-    return 'g-sky';
-  }
-  function wordList(parent, label, words, marks) {
-    if (!isArray(words) || !words.length) { return; }
-    parent.appendChild(el('p', 'mini-label', label));
-    var ul = el('ul', 'mini-words');
-    for (var i = 0; i < words.length; i++) {
-      var li = el('li');
-      marked(li, words[i], isArray(marks) ? marks[i] : null);
-      ul.appendChild(li);
-    }
-    parent.appendChild(ul);
-  }
-  function drawSounds(data) {
-    var cards = isArray(data.cards) ? data.cards : [];
-    root.innerHTML = '';
-    root.appendChild(el('p', 'status mini-status', cards.length + ' cards, ' + (cards.length * 2) + ' card sides' + (data.accent ? ' \u00b7 ' + data.accent : '')));
-    var last = null;
-    for (var i = 0; i < cards.length; i++) {
-      var c = cards[i];
-      var sub = c.subgroup || c.group || '';
-      var cls = soundClass(c);
-      if (sub !== last) {
-        root.appendChild(el('h2', 'mini-group-title ' + cls, sub));
-        last = sub;
-      }
-      var card = el('article', 'mini-card mini-sound ' + cls);
-      card.id = c.slug || ('sound-' + (i + 1));
-      var fm = c.frontMarks || {};
-      var f = side(card, 'Front');
-      para(f, 'mini-card-top', 'Card ' + (c.number || (i + 1)) + ' of ' + cards.length);
-      var head = el('h3', 'mini-card-title');
-      marked(head, c.plainCue || '', fm.cue);
-      if (has(c.ipa)) { head.appendChild(el('span', 'mini-ipa', ' ' + c.ipa)); }
-      f.appendChild(head);
-      wordList(f, 'Anchor words', c.anchorWords, fm.anchors);
-      if (has(c.spellings)) { para(f, 'mini-text', 'Spellings: ' + c.spellings); }
-      if (has(c.howToSay)) {
-        f.appendChild(el('p', 'mini-label', 'How to say it'));
-        var hp = el('p', 'mini-text');
-        marked(hp, c.howToSay, fm.how);
-        f.appendChild(hp);
-      }
-      wordList(f, 'Everyday words', c.everydayWords, fm.everyday);
-      var b = side(card, 'Back');
-      var bv = isArray(c.backVerses) ? c.backVerses : [];
-      if (bv.length) { b.appendChild(el('p', 'mini-label', 'King James Bible')); }
-      for (var v = 0; v < bv.length; v++) {
-        var q = el('blockquote', 'mini-quote');
-        marked(q, bv[v].text || '', isArray(c.backMarks) ? c.backMarks[v] : null);
-        b.appendChild(q);
-        para(b, 'mini-ref', bv[v].ref);
-      }
-      addDeckAudio(f, c, 'front');
-      addDeckAudio(b, c, 'back');
-      addFlip(card, c.number || (i + 1));
       root.appendChild(card);
     }
   }
@@ -503,11 +339,6 @@
     getJSON(DECKS[page].file, function (err, data) {
       if (err) { fail('These cards could not be loaded. Please try again.'); return; }
       drawStudyDeck(page, data);
-    });
-  } else if (page === 'pronunciation') {
-    getJSON('mini/sounds.json?v=12', function (err, data) {
-      if (err) { fail('These cards could not be loaded. Please try again.'); return; }
-      drawSounds(data);
     });
   } else if (page === 'research') {
     getText('mini/the-singing-religion.md', function (err, text) {

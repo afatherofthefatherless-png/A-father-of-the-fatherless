@@ -13,14 +13,11 @@
 .mini-prompt{font-weight:700;margin:0 0 12px}
 .mini-text,.mini-note{margin:0 0 12px}
 .mini-label{margin:14px 0 6px;font-weight:700;color:#fff}
-.mini-examples,.mini-words{margin:0 0 12px;padding-left:26px}
-.mini-examples li,.mini-words li{margin:0 0 6px}
-.mini-words{list-style:none;padding-left:0}
-.mini-words li{display:inline-block;margin:0 8px 8px 0;padding:2px 10px;border:1px solid #777;border-radius:8px}
+.mini-examples{margin:0 0 12px;padding-left:26px}
+.mini-examples li{margin:0 0 6px}
 .mini-quote{margin:0 0 6px;padding:0 0 0 16px;border-left:3px solid #bbb;color:#fff}
 .mini-ref{margin:0 0 12px;color:#fff}
 .mini-source{margin:8px 0 0;color:#fff;font-size:.95rem}
-.mini-ipa{font-weight:400}
 .mini-mark{color:#FACC15;font-weight:700;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.28em}
 .g-yellow{border-top-color:#FACC15}
 .g-terracotta{border-top-color:#E06452}
@@ -143,17 +140,3 @@ body.library-home main .card .card-action:focus{outline:none}
 .mini-flip:hover,.mini-card.mini-showing-back .mini-flip:hover{background:#222}
 .mini-flip:focus{outline:3px solid #FACC15;outline-offset:3px}
 @media (max-width:639px){.mini-card .mini-side,.mini-card .mini-side:first-child{padding:16px 16px 12px}.mini-flip-row{padding:0 16px 16px}}
-
-/* Pronunciation deck Play buttons: compact speaker controls from the Pronunciation page. */
-.mini-card .mini-play-row{margin-top:12px;margin-bottom:0;line-height:1.3}
-.mini-play{display:inline-flex;align-items:center;justify-content:center;gap:6px;position:static;box-sizing:border-box;-webkit-box-sizing:border-box;width:auto;height:auto;margin:0;padding:4px 12px;border:2px solid #fff;border-radius:6px;background:transparent;color:#fff;font-family:inherit;font-size:1rem;font-weight:400;line-height:1.5;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-appearance:none;appearance:none}
-.mini-card.g-yellow .mini-play{border-color:#FACC15}
-.mini-card.g-terracotta .mini-play{border-color:#E06452}
-.mini-card.g-sky .mini-play{border-color:#5BA4E5}
-.mini-card.g-lavender .mini-play{border-color:#B58BE0}
-.mini-card.g-sage .mini-play{border-color:#6CC47E}
-.mini-play.mini-playing{text-decoration:underline;text-underline-offset:3px}
-.mini-play:focus{outline:3px solid #FACC15;outline-offset:3px}
-.mini-play-icon{display:block;width:18px;height:18px;flex:none;color:#fff}
-.mini-card .mini-play-error{margin:8px 0 0;color:#fff}
-.mini-play-error[hidden]{display:none!important}

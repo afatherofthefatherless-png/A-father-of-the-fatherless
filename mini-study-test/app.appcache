@@ -1,11 +1,11 @@
 CACHE MANIFEST
-# version 75
-# revision: streak counter and notes and calendar backup
+# version 76
+# revision: tidy decks and navigation, seeded streak days, simpler clock and calendar alerts
 
 CACHE:
 index.html
-style.css?v=75
-app.js?v=75
+style.css?v=76
+app.js?v=76
 apple-touch-icon-76x76.png
 fonts/OpenDyslexic-Regular.woff
 fonts/OpenDyslexic-Bold.woff
@@ -15,6 +15,9 @@ grammar.json
 etymology.json
 root-patterns.json
 chime.wav
+timer-soft-bell.wav
+timer-two-tones.wav
+timer-wood-block.wav
 version.json
 
 offline-books/GEN.txt

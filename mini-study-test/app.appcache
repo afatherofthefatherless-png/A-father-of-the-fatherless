@@ -1,11 +1,11 @@
 CACHE MANIFEST
-# version 77
-# revision: Help tab and how to use this iPad
+# version 77.1
+# revision: Help wording matched to the app
 
 CACHE:
 index.html
-style.css?v=77
-app.js?v=77
+style.css?v=77.1
+app.js?v=77.1
 apple-touch-icon-76x76.png
 fonts/OpenDyslexic-Regular.woff
 fonts/OpenDyslexic-Bold.woff

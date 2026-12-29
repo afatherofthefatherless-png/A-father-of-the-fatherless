@@ -1,6 +1,6 @@
 {
   "title": "How to use this iPad",
-  "intro": "This iPad is for reading and learning. Tap a tab at the bottom to move around. You cannot break anything.",
+  "intro": "This iPad is for reading and learning. Tap a tab at the top to move around. You cannot break anything.",
   "sections": [
     {
       "tab": "Bible",
@@ -28,7 +28,7 @@
       "lines": [
         "Tap New note to start a note.",
         "You can link a note to the Bible chapter you are reading.",
-        "Tap Backup to copy all your notes and your calendar. Keep the copy safe."
+        "Tap Backup / Copy all notes and calendar to copy all your notes and your calendar. Keep the copy safe."
       ]
     },
     {
@@ -36,7 +36,7 @@
       "heading": "Plan your days",
       "lines": [
         "Each day you open the app turns green.",
-        "The flame counts the days in a row.",
+        "The flame counts the days you've studied.",
         "Tap a day, type an item, then tap + to add it.",
         "The calendar does not send alerts."
       ]
@@ -56,7 +56,7 @@
       "heading": "Updates and offline use",
       "lines": [
         "Tap Check for updates to get the newest version.",
-        "Tap Save for offline when you have Wi-Fi.",
+        "Tap Download all for offline when you have Wi-Fi.",
         "Once saved, everything works without the internet."
       ]
     }

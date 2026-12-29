@@ -92,6 +92,102 @@
     card.appendChild(s);
     return s;
   }
+  /* ---------- Pronunciation deck: one recording at a time ---------- */
+  var deckAudio = null;
+
+  function stopDeckAudio() {
+    if (!deckAudio) { return; }
+    var current = deckAudio;
+    deckAudio = null;
+    current.audio.onended = null;
+    current.audio.onerror = null;
+    current.audio.onpause = null;
+    try {
+      current.audio.pause();
+      current.audio.currentTime = 0;
+    } catch (e) {}
+    current.button.className = 'mini-play';
+    current.button.setAttribute('aria-pressed', 'false');
+  }
+
+  function addDeckAudio(face, c, sideName) {
+    var path = c.recordings && c.recordings[sideName];
+    if (!has(path)) { return; }
+    var word = c.audioWord || c.plainCue || ('card ' + c.number);
+    var row = el('div', 'mini-play-row');
+    var button = el('button', 'mini-play');
+    button.type = 'button';
+    button.setAttribute('data-audio', path);
+    button.setAttribute('aria-label', 'Play ' + word + ', ' + sideName);
+    button.setAttribute('aria-pressed', 'false');
+
+    var ns = 'http://www.w3.org/2000/svg';
+    var icon = document.createElementNS(ns, 'svg');
+    icon.setAttribute('class', 'mini-play-icon');
+    icon.setAttribute('viewBox', '0 0 32 32');
+    icon.setAttribute('aria-hidden', 'true');
+    icon.setAttribute('focusable', 'false');
+    var shape = document.createElementNS(ns, 'path');
+    shape.setAttribute('d', 'M5 12h6l7-7v22l-7-7H5z');
+    shape.setAttribute('fill', 'currentColor');
+    icon.appendChild(shape);
+    var waves = document.createElementNS(ns, 'path');
+    waves.setAttribute('d', 'M21 11c2 3 2 7 0 10M25 7c5 6 5 12 0 18');
+    waves.setAttribute('fill', 'none');
+    waves.setAttribute('stroke', 'currentColor');
+    waves.setAttribute('stroke-width', '2.4');
+    waves.setAttribute('stroke-linecap', 'round');
+    icon.appendChild(waves);
+    button.appendChild(icon);
+    button.appendChild(el('span', '', 'Play'));
+    row.appendChild(button);
+
+    var error = el('p', 'mini-play-error', 'The recording could not be played. Tap Play to try again.');
+    error.setAttribute('role', 'status');
+    error.hidden = true;
+    row.appendChild(error);
+    face.appendChild(row);
+
+    button.addEventListener('click', function (event) {
+      event.stopPropagation();
+      stopDeckAudio();
+      error.hidden = true;
+      var a;
+      try {
+        a = new window.Audio(path);
+      } catch (e) {
+        error.hidden = false;
+        return;
+      }
+      a.preload = 'auto';
+      var current = { audio: a, button: button };
+      deckAudio = current;
+      button.className = 'mini-play mini-playing';
+      button.setAttribute('aria-pressed', 'true');
+      function finish() {
+        if (deckAudio === current) { stopDeckAudio(); }
+      }
+      function failed() {
+        if (deckAudio !== current) { return; }
+        stopDeckAudio();
+        error.hidden = false;
+      }
+      a.onended = finish;
+      a.onerror = failed;
+      a.onpause = finish;
+      /* Call play during the tap so older iPad Safari allows it. */
+      try {
+        var playing = a.play();
+        if (playing && typeof playing.then === 'function') { playing.then(null, failed); }
+      } catch (e) { failed(); }
+    });
+  }
+
+  window.addEventListener('pagehide', stopDeckAudio);
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { stopDeckAudio(); }
+  });
+
   /* One visible face at a time; the card's height follows that face. */
   function addFlip(card, number) {
     var front = card.querySelector('.mini-side-front');
@@ -107,6 +203,7 @@
     button.type = 'button';
     function setSide(isBack) {
       var hidden = isBack ? front : back;
+      stopDeckAudio();
       var media = hidden.querySelectorAll('audio, video');
       for (var i = 0; i < media.length; i++) {
         if (typeof media[i].pause === 'function') { media[i].pause(); }
@@ -291,6 +388,8 @@
         b.appendChild(q);
         para(b, 'mini-ref', bv[v].ref);
       }
+      addDeckAudio(f, c, 'front');
+      addDeckAudio(b, c, 'back');
       addFlip(card, c.number || (i + 1));
       root.appendChild(card);
     }
@@ -413,7 +512,7 @@
       drawStudyDeck(page, data);
     });
   } else if (page === 'pronunciation') {
-    getJSON('mini/sounds.json', function (err, data) {
+    getJSON('mini/sounds.json?v=12', function (err, data) {
       if (err) { fail('These cards could not be loaded. Please try again.'); return; }
       drawSounds(data);
     });

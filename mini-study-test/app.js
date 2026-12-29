@@ -3047,21 +3047,20 @@
 
   var alarmRinging = false;
   var alarmTimer = null;
+  var alarmDeadline = 0;
   var alarmContext = null;
   var alarmUnlocked = false;
   var alarmBuffer = null;
   var alarmSources = [];
   var KEY_TIMER_SOUND = PREFIX + 'timer.sound';
   var TIMER_SOUNDS = {
-    chime: 'chime.wav',
-    bell: 'timer-soft-bell.wav',
-    tones: 'timer-two-tones.wav',
-    wood: 'timer-wood-block.wav'
+    ngoni: 'ngoni-sting-1.mp3'
   };
 
+  /* The timer uses Robin's recorded ngoni. Move any earlier choice to it. */
   function timerSound() {
-    var saved = lsGet(KEY_TIMER_SOUND);
-    return saved && TIMER_SOUNDS.hasOwnProperty(saved) ? saved : 'chime';
+    if (lsGet(KEY_TIMER_SOUND) !== 'ngoni') { lsSet(KEY_TIMER_SOUND, 'ngoni'); }
+    return 'ngoni';
   }
 
   function syncTimerSoundSource(audio) {
@@ -3137,6 +3136,7 @@
     if (alarmMediaActive) { return true; }
     try {
       audio.muted = true;
+      audio.loop = false;
       try {
         result = audio.play();
       } finally {
@@ -3179,6 +3179,7 @@
       source.connect(ctx.destination);
       startAlarmNode(source, 0);
       alarmUnlocked = true;
+      loadAlarmBuffer(ctx, null);
       return true;
     } catch (e) {
       alarmUnlocked = false;
@@ -3186,57 +3187,45 @@
     }
   }
 
-  function makeAlarmBuffer(ctx) {
-    var chosen = timerSound();
-    var rate = ctx.sampleRate || 22050;
-    var duration = chosen === 'bell' ? 1.8 : (chosen === 'tones' ? 1.6 : (chosen === 'wood' ? 1.1 : 2.2));
-    var length = Math.floor(rate * duration);
-    var buffer = ctx.createBuffer(1, length, rate);
-    var data = buffer.getChannelData(0);
-    var notes = [523.25, 659.25, 783.99];
-    var i, n, t, start, env, value, peak = 0;
+  var alarmBufferLoading = false;
+  var alarmBufferCallbacks = [];
 
-    function addNote(hz, delay, decay, attack, harmonic, level) {
-      var j, u;
-      start = Math.floor(delay * rate);
-      for (j = start; j < length; j++) {
-        u = (j - start) / rate;
-        env = u < attack ? u / attack : Math.exp(-decay * (u - attack));
-        value = Math.sin(2 * Math.PI * hz * u) + harmonic * Math.sin(4 * Math.PI * hz * u);
-        data[j] += level * env * value;
-      }
+  function loadAlarmBuffer(ctx, done) {
+    var xhr;
+    if (alarmBuffer) {
+      if (done) { done(true); }
+      return;
     }
+    if (done) { alarmBufferCallbacks.push(done); }
+    if (alarmBufferLoading) { return; }
+    alarmBufferLoading = true;
 
-    if (chosen === 'bell') {
-      addNote(440, 0, 2.8, 0.02, 0.35, 1);
-      addNote(1318, 0, 6.3, 0.02, 0, 0.16);
-    } else if (chosen === 'tones') {
-      addNote(392, 0, 4.2, 0.035, 0.12, 1);
-      addNote(523.25, 0.55, 4.2, 0.035, 0.12, 1);
-    } else if (chosen === 'wood') {
-      for (n = 0; n < 2; n++) {
-        for (i = 0; i < Math.floor(rate * 0.25); i++) {
-          t = i / rate;
-          start = Math.floor((n === 0 ? 0.05 : 0.48) * rate) + i;
-          if (start < length) {
-            env = (t < 0.004 ? t / 0.004 : 1) * Math.exp(-30 * t);
-            data[start] += (n === 0 ? 1 : 0.85) * env * (Math.sin(2 * Math.PI * 620 * t) + 0.45 * Math.sin(2 * Math.PI * 970 * t));
-          }
+    function finish(buffer) {
+      var callbacks = alarmBufferCallbacks;
+      var i;
+      if (!alarmBufferLoading) { return; }
+      alarmBufferLoading = false;
+      alarmBufferCallbacks = [];
+      if (buffer && ctx === alarmContext) { alarmBuffer = buffer; }
+      for (i = 0; i < callbacks.length; i++) { callbacks[i](!!alarmBuffer); }
+    }
+    try {
+      xhr = new XMLHttpRequest();
+      xhr.open('GET', TIMER_SOUNDS.ngoni, true);
+      xhr.responseType = 'arraybuffer';
+      xhr.onreadystatechange = function () {
+        if (xhr.readyState !== 4) { return; }
+        if (!((xhr.status >= 200 && xhr.status < 300) || xhr.status === 0) || !xhr.response) {
+          finish(null);
+          return;
         }
-      }
-    } else {
-      for (n = 0; n < notes.length; n++) { addNote(notes[n], n * 0.22, 2.6, 0.015, 0.25, 1); }
-    }
-    for (i = length - Math.floor(rate * 0.1); i < length; i++) {
-      data[i] *= (length - 1 - i) / (rate * 0.1);
-    }
-    for (i = 0; i < length; i++) {
-      if (Math.abs(data[i]) > peak) { peak = Math.abs(data[i]); }
-    }
-    if (peak > 0) {
-      for (i = 0; i < length; i++) { data[i] /= peak; }
-    }
-    return buffer;
+        try {
+          ctx.decodeAudioData(xhr.response, function (buffer) { finish(buffer); }, function () { finish(null); });
+        } catch (e) { finish(null); }
+      };
+      xhr.onerror = function () { finish(null); };
+      xhr.send(null);
+    } catch (e2) { finish(null); }
   }
 
   function stopAlarmSound() {
@@ -3244,6 +3233,7 @@
     alarmMediaGeneration += 1;
     alarmMediaActive = false;
     if (audio && typeof audio.pause === 'function') {
+      try { audio.loop = false; } catch (e5) {}
       try { audio.pause(); } catch (e3) {}
       resetAlarmMediaTime(audio);
       try { audio.muted = false; } catch (e4) {}
@@ -3255,37 +3245,26 @@
     alarmSources = [];
   }
 
-  var alarmBufferSound = '';
-
-  function playWebAlarmChime() {
-    var ctx = getAlarmContext();
-    var source, gain, result;
-    var chosen = timerSound();
-    if (!ctx) { return false; }
+  function startRecordedAlarm(ctx) {
+    var source, gain;
     try {
-      if (typeof ctx.resume === 'function' && ctx.state !== 'running') {
-        result = ctx.resume();
-        catchAlarmPromise(result, function () {});
-      }
-      if (!alarmBuffer || alarmBufferSound !== chosen) {
-        alarmBuffer = makeAlarmBuffer(ctx);
-        alarmBufferSound = chosen;
-      }
       source = ctx.createBufferSource();
       source.buffer = alarmBuffer;
+      source.loop = alarmRinging;
       if (typeof ctx.createGain === 'function') {
         gain = ctx.createGain();
       } else if (typeof ctx.createGainNode === 'function') {
         gain = ctx.createGainNode();
       }
       if (gain) {
-        gain.gain.value = chosen === 'chime' ? 0.65 : 0.45;
+        gain.gain.value = 1;
         source.connect(gain);
         gain.connect(ctx.destination);
-      } else {
-        /* Older WebKit without gain nodes: scale a separate buffer safely. */
-        return playScaledWebAlarm(ctx, source);
+        startAlarmNode(source, 0);
+        alarmSources.push(source);
+        return true;
       }
+      source.connect(ctx.destination);
       startAlarmNode(source, 0);
       alarmSources.push(source);
       return true;
@@ -3294,16 +3273,25 @@
     }
   }
 
-  function playScaledWebAlarm(ctx, source) {
-    var i, buffer = ctx.createBuffer(1, alarmBuffer.length, alarmBuffer.sampleRate);
-    var from = alarmBuffer.getChannelData(0);
-    var to = buffer.getChannelData(0);
-    for (i = 0; i < from.length; i++) { to[i] = from[i] * (alarmBufferSound === 'chime' ? 0.65 : 0.45); }
-    source.buffer = buffer;
-    source.connect(ctx.destination);
-    startAlarmNode(source, 0);
-    alarmSources.push(source);
-    return true;
+  function playWebAlarmChime() {
+    var ctx = getAlarmContext();
+    var result, generation = alarmMediaGeneration;
+    if (!ctx) { return false; }
+    try {
+      if (typeof ctx.resume === 'function' && ctx.state !== 'running') {
+        result = ctx.resume();
+        catchAlarmPromise(result, function () {});
+      }
+      if (alarmBuffer) { return startRecordedAlarm(ctx); }
+      loadAlarmBuffer(ctx, function (ok) {
+        if (ok && generation === alarmMediaGeneration && ctx === alarmContext && !checkAlarmDeadline()) {
+          startRecordedAlarm(ctx);
+        }
+      });
+      return true;
+    } catch (e) {
+      return false;
+    }
   }
 
   function alarmMediaFailed(generation) {
@@ -3329,6 +3317,7 @@
         resetAlarmMediaTime(audio);
         try { audio.volume = 1; } catch (e) {}
         audio.muted = false;
+        audio.loop = alarmRinging;
         alarmMediaActive = true;
         result = audio.play();
         alarmMediaUnlocked = true;
@@ -3366,9 +3355,10 @@
     alarmRinging = false;
     ringingAlerts = [];
     if (alarmTimer !== null) {
-      window.clearInterval(alarmTimer);
+      window.clearTimeout(alarmTimer);
       alarmTimer = null;
     }
+    alarmDeadline = 0;
     stopAlarmSound();
     $('alarmBanner').style.display = 'none';
   }
@@ -3395,37 +3385,37 @@
     $('alarmBanner').style.display = 'block';
     if (!alarmRinging) {
       alarmRinging = true;
+      alarmDeadline = new Date().getTime() + 60000;
+      alarmTimer = window.setTimeout(function () {
+        alarmTimer = null;
+        if (alarmRinging) { stopRingingAlarm(); }
+      }, 60000);
       playAlarmChime();
-      alarmTimer = window.setInterval(function () {
-        if (alarmRinging) { playAlarmChime(); }
-      }, 2500);
     }
   }
 
+  /* Browsers may delay timers while the app is in the background. */
+  function checkAlarmDeadline() {
+    if (alarmRinging && alarmDeadline && new Date().getTime() >= alarmDeadline) {
+      stopRingingAlarm();
+      return true;
+    }
+    return false;
+  }
+
   function bindAlarm() {
+    on($('alarmAudio'), 'timeupdate', checkAlarmDeadline);
     on($('alarmStop'), 'click', stopRingingAlarm);
 
-    $('timerSound').value = timerSound();
-    on($('timerSound'), 'change', function () {
-      var value = $('timerSound').value;
-      if (!TIMER_SOUNDS.hasOwnProperty(value)) { value = 'chime'; }
-      lsSet(KEY_TIMER_SOUND, value);
-      $('timerSound').value = value;
-      stopAlarmSound();
-      syncTimerSoundSource(getAlarmMedia());
-      try { unlockAlarmAudio(); } catch (e) {}
-    });
+    timerSound();
     on($('timerTestSound'), 'click', function () {
       if (alarmRinging) { stopRingingAlarm(); }
       try { unlockAlarmAudio(); } catch (e) {}
       playAlarmChime();
     });
-    on(window, 'storage', function (e) {
-      if (e.key === KEY_TIMER_SOUND) { $('timerSound').value = timerSound(); }
-    });
-
     function unlockOnTap(e) {
       var target = e.target || e.srcElement;
+      checkAlarmDeadline();
       var needed = timer.running;
       if (target === $('alarmStop')) { return; }
       if (!needed) { return; }
@@ -3450,8 +3440,13 @@
         drawCalendar();
       }
     });
-    on(window, 'pageshow', function () { markStreakToday(); });
+    on(window, 'pageshow', function () { checkAlarmDeadline(); markStreakToday(); });
+    on(window, 'pagehide', function () {
+      if (alarmRinging) { stopRingingAlarm(); }
+      else { stopAlarmSound(); }
+    });
     on(document, 'visibilitychange', function () {
+      checkAlarmDeadline();
       if (!document.hidden) { markStreakToday(); }
     });
   }
@@ -3559,6 +3554,7 @@
   }
 
   function tickClock() {
+    checkAlarmDeadline();
     drawClock();
     if (timer.running || timer.done) { drawTimer(); }
     watchStreakDay();
@@ -3692,7 +3688,7 @@
   }
 
   /* ---------- Automatic offline saving (iOS 9 AppCache) ---------- */
-  var APP_VERSION = '78.1';
+  var APP_VERSION = '79';
   var ac = window.applicationCache || null;
   var offlineDetail = 'Offline cache: checking...';
   var hadOfflineCopy = false;

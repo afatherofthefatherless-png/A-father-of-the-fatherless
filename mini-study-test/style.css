@@ -2022,7 +2022,7 @@ div.fixed-card .card-scroll .study-back-body p.study-quote + p.study-quote {
 /* v76: study timer sound choice. */
 .timer-sound { text-align: center; margin: 12px 0 0 0; font-family: 'OpenDyslexic', sans-serif; }
 .timer-sound label { display: inline-block; vertical-align: middle; margin: 4px 6px 4px 0; font-size: 17px; color: #FFFFFF; }
-.timer-sound #timerSound, .timer-sound #timerTestSound {
+.timer-sound #timerTestSound {
   display: inline-block;
   vertical-align: middle;
   width: auto;

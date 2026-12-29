@@ -372,13 +372,6 @@
         f.appendChild(hp);
       }
       wordList(f, 'Everyday words', c.everydayWords, fm.everyday);
-      if (has(c.kjbPhrase)) {
-        f.appendChild(el('p', 'mini-label', 'King James Bible'));
-        var kp = el('p', 'mini-quote');
-        marked(kp, c.kjbPhrase, fm.kjb);
-        f.appendChild(kp);
-        para(f, 'mini-ref', c.kjbRef);
-      }
       var b = side(card, 'Back');
       var bv = isArray(c.backVerses) ? c.backVerses : [];
       if (bv.length) { b.appendChild(el('p', 'mini-label', 'King James Bible')); }

@@ -1089,12 +1089,94 @@
     addStudyPara(parent, 'grammar-mark-key', label.charAt(0).toUpperCase() + label.substring(1) + ' underlined');
   }
 
+  function hasStudyValue(value) {
+    if (value === null || value === undefined) { return false; }
+    return String(value).replace(/^\s+|\s+$/g, '') !== '';
+  }
+
   function hasDetail(back) {
-    return !!back.explanation && String(back.explanation).replace(/^\s+|\s+$/g, '') !== '';
+    return !!back && hasStudyValue(back.explanation);
+  }
+
+  function addStudyExamples(parent, face, deckName) {
+    var items = [], i, item, values, j, marked = false, labelIndex;
+    if (!face || !face.examples) { return; }
+    if (isArray(face.examples)) {
+      for (i = 0; i < face.examples.length; i++) {
+        item = face.examples[i];
+        if (item === null || item === undefined) { continue; }
+        if (typeof item === 'string') {
+          if (hasStudyValue(item)) {
+            items.push({
+              text: item,
+              marks: isArray(face.examples_marks) ? face.examples_marks[i] : null
+            });
+          }
+        } else {
+          values = linesOf([item]);
+          for (j = 0; j < values.length; j++) {
+            if (hasStudyValue(values[j])) { items.push({text: String(values[j]), marks: null}); }
+          }
+        }
+      }
+    } else {
+      values = linesOf(face.examples);
+      for (i = 0; i < values.length; i++) {
+        if (hasStudyValue(values[i])) { items.push({text: String(values[i]), marks: null}); }
+      }
+    }
+    if (!items.length) {
+      return null;
+    }
+    addStudyPara(parent, 'study-label', 'Examples');
+    for (i = 0; i < items.length; i++) {
+      if (deckName === 'grammar' && isArray(items[i].marks) &&
+          grammarMarks(items[i].text, items[i].marks).length) {
+        marked = true;
+      }
+    }
+    labelIndex = parent.childNodes.length;
+    for (i = 0; i < items.length; i++) {
+      item = items[i];
+      if (deckName === 'grammar' && isArray(face.examples_marks)) {
+        addGrammarPara(parent, 'study-example', item.text, item.marks, '- ');
+      } else {
+        addStudyPara(parent, 'study-example', '- ' + item.text);
+      }
+    }
+    return {count: items.length, marked: marked, labelIndex: labelIndex};
+  }
+
+  function insertStudyExampleKey(parent, card, result) {
+    var key;
+    if (!result || !result.marked) { return; }
+    if (typeof card.mark_label !== 'string' || !card.mark_label) { return; }
+    key = document.createElement('p');
+    key.className = 'grammar-mark-key';
+    key.appendChild(textNode(card.mark_label.charAt(0).toUpperCase() + card.mark_label.substring(1) + ' underlined'));
+    parent.insertBefore(key, parent.childNodes[result.labelIndex] || null);
+  }
+
+  function addNonEmptyStudyLines(parent, lines, cls) {
+    var i, clean = [];
+    for (i = 0; i < lines.length; i++) {
+      if (hasStudyValue(lines[i])) { clean.push(String(lines[i])); }
+    }
+    addStudyLines(parent, clean, cls);
+  }
+
+  function addOldBackKey(parent, card, result) {
+    var key;
+    if (typeof card.mark_label !== 'string' || !card.mark_label) { return; }
+    key = document.createElement('p');
+    key.className = 'grammar-mark-key';
+    key.appendChild(textNode(card.mark_label.charAt(0).toUpperCase() + card.mark_label.substring(1) + ' underlined'));
+    parent.insertBefore(key, parent.childNodes[result.labelIndex] || null);
   }
 
   function fillStudySideContent(parent, card, side, deckName, index, total) {
     var p, title, prompt, lines, examples, i, v, label, back, group, verses;
+    var front, frontExamples, backExamples, frontExplanationMarked = false;
     label = deckName === 'etymology' ? 'Etymology' : 'Grammar';
     group = card && typeof card === 'object' && card.group ? String(card.group) : label;
     p = document.createElement('p');
@@ -1102,27 +1184,37 @@
     p.appendChild(textNode('Card ' + (index + 1) + ' of ' + total + ' \u00b7 ' + group + ' \u00b7 ' + (side === 'back' ? 'Back' : 'Front')));
     parent.appendChild(p);
     if (typeof card !== 'object' || card === null) {
-      addStudyPara(parent, 'study-text', String(card));
+      if (hasStudyValue(card)) { addStudyPara(parent, 'study-text', String(card)); }
       return;
     }
     title = studyTitle(card);
-    if (title) { addStudyPara(parent, 'study-title', title); }
+    if (hasStudyValue(title)) { addStudyPara(parent, 'study-title', String(title)); }
 
+    front = card.front && typeof card.front === 'object' && !isArray(card.front) ? card.front : null;
     if (side !== 'back') {
       prompt = studyPrompt(card);
-      if (prompt || (card.front && typeof card.front === 'object' && (card.front.explanation || card.front.flip))) {
-        if (prompt) { addStudyPara(parent, 'study-prompt', prompt); }
-        if (card.front && typeof card.front === 'object') {
-          if (card.front.explanation) {
-            if (deckName === 'grammar' && isArray(card.front.explanation_marks)) {
-              p = addGrammarPara(parent, 'study-text study-front-explanation', String(card.front.explanation), card.front.explanation_marks, '');
-              if (p.getElementsByClassName('grammar-mark').length) { addGrammarKey(parent, card); }
+      if (hasStudyValue(prompt) || (front && (hasStudyValue(front.explanation) || hasStudyValue(front.flip) || front.examples))) {
+        if (hasStudyValue(prompt)) { addStudyPara(parent, 'study-prompt', String(prompt)); }
+        if (front) {
+          if (hasStudyValue(front.explanation)) {
+            if (deckName === 'grammar' && isArray(front.explanation_marks)) {
+              p = addGrammarPara(parent, 'study-text study-front-explanation', String(front.explanation), front.explanation_marks, '');
+              frontExplanationMarked = p.getElementsByClassName('grammar-mark').length > 0;
             } else {
-              addStudyPara(parent, 'study-text study-front-explanation', String(card.front.explanation));
+              addStudyPara(parent, 'study-text study-front-explanation', String(front.explanation));
             }
           }
-          if (card.front.flip) {
-            addStudyPara(parent, 'study-text study-front-flip', String(card.front.flip));
+          if (!front.examples && frontExplanationMarked) { addGrammarKey(parent, card); }
+          frontExamples = addStudyExamples(parent, front, deckName);
+          if (front.examples) {
+            if (frontExamples && frontExamples.marked) {
+              insertStudyExampleKey(parent, card, frontExamples);
+            } else if (frontExplanationMarked) {
+              addGrammarKey(parent, card);
+            }
+          }
+          if (hasStudyValue(front.flip)) {
+            addStudyPara(parent, 'study-text study-front-flip', String(front.flip));
           }
         }
         return;
@@ -1130,38 +1222,33 @@
       lines = typeof card.front === 'string' ? linesOf(card.front) : [];
       if (!lines.length) { lines = linesOf(card.rule); }
       if (!lines.length) { lines = linesOf(card.question); }
-      addStudyLines(parent, lines, 'study-text');
+      addNonEmptyStudyLines(parent, lines, 'study-text');
       return;
     }
 
     back = card.back;
     if (back && typeof back === 'object' && !isArray(back)) {
-      var explanationLast = !!(card.front && typeof card.front === 'object' && card.front.explanation);
-      if (hasDetail(back) && !explanationLast) { addStudyPara(parent, 'study-text', String(back.explanation)); }
-      examples = linesOf(back.examples);
-      if (examples.length) {
-        addStudyPara(parent, 'study-label', 'Examples');
-        if (deckName === 'grammar') { addGrammarKey(parent, card); }
-        if (deckName === 'grammar' && isArray(back.examples) && isArray(back.examples_marks)) {
-          for (i = 0; i < back.examples.length; i++) {
-            if (back.examples[i] === null || back.examples[i] === undefined) { continue; }
-            if (typeof back.examples[i] === 'string') {
-              addGrammarPara(parent, 'study-example', back.examples[i], back.examples_marks[i], '- ');
-            } else {
-              v = linesOf([back.examples[i]]);
-              if (v.length) { addStudyPara(parent, 'study-example', '- ' + v[0]); }
-            }
-          }
-        } else {
-          for (i = 0; i < examples.length; i++) {
-            addStudyPara(parent, 'study-example', '- ' + examples[i]);
-          }
-        }
+      var explanationLast = !!(front && (hasStudyValue(front.explanation) || front.examples || hasStudyValue(back.kjb_quote) || hasStudyValue(back.kjb_ref)));
+      if (hasDetail(back) && !explanationLast) {
+        if (deckName === 'grammar' && isArray(back.explanation_marks)) {
+          p = addGrammarPara(parent, 'study-text', String(back.explanation), back.explanation_marks, '');
+          if (p.getElementsByClassName('grammar-mark').length) { addGrammarKey(parent, card); }
+        } else { addStudyPara(parent, 'study-text', String(back.explanation)); }
       }
-      if (back.kjb_quote || back.kjb_ref) {
+      backExamples = addStudyExamples(parent, back, deckName);
+      if (deckName === 'grammar' && backExamples) {
+        // Preserve the existing key on older cards whose examples remain on the back.
+        addOldBackKey(parent, card, backExamples);
+      }
+      if (hasStudyValue(back.kjb_quote) || hasStudyValue(back.kjb_ref)) {
         addStudyPara(parent, 'study-label', 'King James Bible');
-        if (back.kjb_ref) { addStudyPara(parent, 'study-ref', String(back.kjb_ref)); }
-        if (back.kjb_quote) {
+        if (deckName === 'grammar' && !backExamples &&
+            ((hasStudyValue(back.kjb_quote) && grammarMarks(String(back.kjb_quote), back.kjb_quote_marks).length) ||
+             (hasDetail(back) && grammarMarks(String(back.explanation), back.explanation_marks).length))) {
+          addGrammarKey(parent, card);
+        }
+        if (hasStudyValue(back.kjb_ref)) { addStudyPara(parent, 'study-ref', String(back.kjb_ref)); }
+        if (hasStudyValue(back.kjb_quote)) {
           if (deckName === 'grammar' && isArray(back.kjb_quote_marks)) {
             addGrammarPara(parent, 'study-quote', String(back.kjb_quote), back.kjb_quote_marks, '');
           } else {
@@ -1169,9 +1256,13 @@
           }
         }
       }
-      if (back.verse_note) { addStudyPara(parent, 'study-note', String(back.verse_note)); }
+      if (hasStudyValue(back.verse_note)) { addStudyPara(parent, 'study-note', String(back.verse_note)); }
       if (hasDetail(back) && explanationLast) {
-        addStudyPara(parent, 'study-text study-back-detail', String(back.explanation));
+        if (deckName === 'grammar' && isArray(back.explanation_marks)) {
+          p = addGrammarPara(parent, 'study-text study-back-detail', String(back.explanation), back.explanation_marks, '');
+          if (!backExamples && !hasStudyValue(back.kjb_quote) && !hasStudyValue(back.kjb_ref) &&
+              p.getElementsByClassName('grammar-mark').length) { addGrammarKey(parent, card); }
+        } else { addStudyPara(parent, 'study-text study-back-detail', String(back.explanation)); }
       }
       return;
     }
@@ -1397,8 +1488,8 @@
       cs = window.getComputedStyle(el, null);
       left = parseFloat(cs.paddingLeft) || 0;
       right = parseFloat(cs.paddingRight) || 0;
-      top = (parseFloat(cs.paddingTop) || 0) + (header.offsetHeight || 34) + 8;
-      bottom = hasClass(el, 'big-card') ? 72 : 66;
+      top = (parseFloat(cs.paddingTop) || 0) + (header.offsetHeight || 21) + 3;
+      bottom = 44;
       scroll.style.top = top + 'px';
       scroll.style.left = left + 'px';
       scroll.style.right = right + 'px';
@@ -3253,7 +3344,7 @@
   }
 
   /* ---------- Automatic offline saving (iOS 9 AppCache) ---------- */
-  var APP_VERSION = '70';
+  var APP_VERSION = '71';
   var ac = window.applicationCache || null;
   var offlineDetail = 'Offline cache: checking...';
   var hadOfflineCopy = false;

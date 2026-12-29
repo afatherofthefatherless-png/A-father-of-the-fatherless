@@ -1605,3 +1605,169 @@ div.big-card.fixed-card { margin: 0 auto; }
 .fixed-card .study-front-body .grammar-mark-key {
   margin: 10px 0 0 0;
 }
+
+/* v71: slightly smaller card text and tighter spacing within fixed-size cards. */
+div.sound-card.fixed-card,
+div.big-card.fixed-card {
+  padding: 6px 10px 0 10px;
+}
+div.fixed-card > .card-header {
+  margin: 0 0 3px 0;
+}
+div.fixed-card > .card-header .sound-top {
+  margin: 0;
+  padding: 0;
+  font-size: 15px;
+  line-height: 1.4;
+}
+div.fixed-card > .card-scroll {
+  padding: 0 2px 2px 0;
+  font-family: 'OpenDyslexic', sans-serif;
+  font-size: 18px;
+  line-height: 1.45;
+}
+div.fixed-card > button.card-top-flip,
+div.fixed-card.big-card > button.card-top-flip {
+  height: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  line-height: 44px;
+  margin: 0;
+  bottom: 0;
+}
+div.fixed-card .card-scroll p {
+  margin: 4px 0 0 0;
+}
+div.fixed-card .card-scroll p:first-child {
+  margin-top: 0;
+}
+div.fixed-card .card-scroll .study-front-body,
+div.fixed-card .card-scroll .study-back-body {
+  margin: 0;
+  padding: 0;
+  font-size: 18px;
+  line-height: 1.45;
+}
+div.fixed-card .card-scroll .study-back-body {
+  padding: 4px 8px 6px 8px;
+}
+div.fixed-card .card-scroll p.study-title {
+  margin: 0 0 2px 0;
+  font-size: 24px;
+  line-height: 1.3;
+}
+div.fixed-card .card-scroll p.study-prompt {
+  font-size: 21px;
+  line-height: 1.4;
+}
+div.fixed-card .card-scroll .study-front-body p.study-text,
+div.fixed-card .card-scroll .study-back-body p.study-text {
+  margin: 6px 0 0 0;
+  font-size: 18px;
+  line-height: 1.45;
+}
+div.fixed-card .card-scroll p.study-label {
+  margin: 8px 0 0 0;
+  font-size: 17px;
+  line-height: 1.4;
+}
+div.fixed-card .card-scroll p.grammar-mark-key,
+div.fixed-card .card-scroll .study-front-body p.grammar-mark-key {
+  margin: 2px 0 0 0;
+  font-size: 15px;
+  line-height: 1.4;
+}
+div.fixed-card .card-scroll p.study-example {
+  margin: 2px 0 0 0.4em;
+  font-size: 18px;
+  line-height: 1.45;
+}
+div.fixed-card .card-scroll p.study-ref {
+  margin: 1px 0 0 0;
+  font-size: 17px;
+  line-height: 1.4;
+}
+div.fixed-card .card-scroll p.study-quote {
+  margin: 3px 0 0 0;
+  padding: 6px 10px;
+  border-left: 4px solid #5BA4E5;
+  background: #111111;
+  font-size: 18px;
+  line-height: 1.45;
+}
+div.fixed-card .card-scroll p.study-note {
+  margin: 6px 0 0 0;
+  font-size: 18px;
+  line-height: 1.45;
+}
+div.fixed-card .card-scroll p.sound-cue {
+  margin: 0 0 3px 0;
+  font-size: 24px;
+  line-height: 1.3;
+}
+div.fixed-card .card-scroll p.sound-line {
+  margin: 3px 0;
+  font-size: 18px;
+  line-height: 1.45;
+}
+div.fixed-card .card-scroll p.sound-top {
+  margin: 6px 0 0 0;
+  font-size: 16px;
+  line-height: 1.4;
+}
+div.fixed-card .card-scroll p.sound-note {
+  margin: 6px 0 0 0;
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+/* Expanded cards keep their larger text, reduced by one step. */
+div.big-card.fixed-card .card-scroll,
+div.big-card.fixed-card .card-scroll .study-front-body,
+div.big-card.fixed-card .card-scroll .study-front-body p.study-text,
+div.big-card.fixed-card .card-scroll p.sound-line {
+  font-size: 25px;
+  line-height: 1.45;
+}
+div.big-card.fixed-card .card-scroll .study-back-body {
+  font-size: 22px;
+  line-height: 1.45;
+}
+div.big-card.fixed-card .card-scroll p.study-example,
+div.big-card.fixed-card .card-scroll .study-back-body p.study-text,
+div.big-card.fixed-card .card-scroll p.study-quote,
+div.big-card.fixed-card .card-scroll p.study-note {
+  font-size: 22px;
+}
+div.big-card.fixed-card .card-scroll p.study-title,
+div.big-card.fixed-card .card-scroll p.sound-cue {
+  font-size: 28px;
+}
+div.big-card.fixed-card .card-scroll p.study-prompt {
+  font-size: 25px;
+}
+
+div.fixed-card .card-scroll > :first-child,
+div.fixed-card .card-scroll > .study-front-body > :first-child,
+div.fixed-card .card-scroll > .study-back-body > :first-child {
+  margin-top: 0;
+}
+div.fixed-card .card-scroll > :last-child,
+div.fixed-card .card-scroll > .study-front-body > :last-child,
+div.fixed-card .card-scroll > .study-back-body > :last-child {
+  margin-bottom: 0;
+}
+
+/* Keep underlines clear of the following line; match the Examples heading on both faces. */
+div.fixed-card .card-scroll .study-front-body p.study-text,
+div.fixed-card .card-scroll .study-back-body p.study-text,
+div.fixed-card .card-scroll p.study-example,
+div.fixed-card .card-scroll p.study-quote,
+div.fixed-card .card-scroll p.study-note,
+div.fixed-card .card-scroll p.sound-line {
+  line-height: 1.5;
+}
+div.fixed-card .card-scroll .study-front-body p.study-label {
+  color: #FACC15;
+  font-weight: bold;
+}

@@ -1515,11 +1515,10 @@
   }
 
   /* v73: Pronunciation cards fit their shorter text (Robin, 29 Dec).
-     The opened view uses larger text and therefore has its own heights. */
+     v74: the opened view uses the same text and size as the card list. */
   function pronunciationCardHeight(d, kind) {
     var h = d.height;
-    if (kind === 'list') { h = d.landscape ? 440 : 544; }
-    else if (kind === 'expanded') { h = d.landscape ? 622 : 644; }
+    if (kind === 'list' || kind === 'expanded') { h = d.landscape ? 440 : 544; }
     return Math.min(d.height, h);
   }
 
@@ -3423,7 +3422,7 @@
   }
 
   /* ---------- Automatic offline saving (iOS 9 AppCache) ---------- */
-  var APP_VERSION = '73';
+  var APP_VERSION = '74';
   var ac = window.applicationCache || null;
   var offlineDetail = 'Offline cache: checking...';
   var hadOfflineCopy = false;

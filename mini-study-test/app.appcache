@@ -1,11 +1,11 @@
 CACHE MANIFEST
-# version 73
-# revision: smaller Pronunciation cards, two Grammar verses and Root Patterns deck
+# version 74
+# revision: trimmed Speech Marks back and matching opened-card layout
 
 CACHE:
 index.html
-style.css?v=73&r=2
-app.js?v=73&r=2
+style.css?v=74
+app.js?v=74
 apple-touch-icon-76x76.png
 fonts/OpenDyslexic-Regular.woff
 fonts/OpenDyslexic-Bold.woff

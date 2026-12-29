@@ -1714,32 +1714,6 @@ div.fixed-card .card-scroll p.sound-note {
   line-height: 1.45;
 }
 
-/* Expanded cards keep their larger text, reduced by one step. */
-div.big-card.fixed-card .card-scroll,
-div.big-card.fixed-card .card-scroll .study-front-body,
-div.big-card.fixed-card .card-scroll .study-front-body p.study-text,
-div.big-card.fixed-card .card-scroll p.sound-line {
-  font-size: 25px;
-  line-height: 1.45;
-}
-div.big-card.fixed-card .card-scroll .study-back-body {
-  font-size: 22px;
-  line-height: 1.45;
-}
-div.big-card.fixed-card .card-scroll p.study-example,
-div.big-card.fixed-card .card-scroll .study-back-body p.study-text,
-div.big-card.fixed-card .card-scroll p.study-quote,
-div.big-card.fixed-card .card-scroll p.study-note {
-  font-size: 22px;
-}
-div.big-card.fixed-card .card-scroll p.study-title,
-div.big-card.fixed-card .card-scroll p.sound-cue {
-  font-size: 28px;
-}
-div.big-card.fixed-card .card-scroll p.study-prompt {
-  font-size: 25px;
-}
-
 div.fixed-card .card-scroll > :first-child,
 div.fixed-card .card-scroll > .study-front-body > :first-child,
 div.fixed-card .card-scroll > .study-back-body > :first-child {

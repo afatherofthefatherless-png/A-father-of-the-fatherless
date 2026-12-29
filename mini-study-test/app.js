@@ -3688,7 +3688,7 @@
   }
 
   /* ---------- Automatic offline saving (iOS 9 AppCache) ---------- */
-  var APP_VERSION = '79';
+  var APP_VERSION = '79.1';
   var ac = window.applicationCache || null;
   var offlineDetail = 'Offline cache: checking...';
   var hadOfflineCopy = false;

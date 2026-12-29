@@ -1,11 +1,11 @@
 CACHE MANIFEST
-# version 79
-# revision: recorded ngoni timer sound
+# version 79.1
+# revision: Research article corrections
 
 CACHE:
 index.html
-style.css?v=79
-app.js?v=79
+style.css?v=79.1
+app.js?v=79.1
 apple-touch-icon-76x76.png
 fonts/OpenDyslexic-Regular.woff
 fonts/OpenDyslexic-Bold.woff

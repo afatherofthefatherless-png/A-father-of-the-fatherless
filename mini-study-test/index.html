@@ -11,7 +11,7 @@
 <title>Biblia Study | King James Bible</title>
 <link rel="apple-touch-icon" href="apple-touch-icon-76x76.png">
 <link rel="icon" href="apple-touch-icon-76x76.png">
-<link rel="stylesheet" href="style.css?v=74">
+<link rel="stylesheet" href="style.css?v=75">
 <style>
 /* Disclaimer email button */
 .credits-email-group{white-space:nowrap}
@@ -130,7 +130,7 @@ p.disclaimer-line{line-height:1.8;margin-bottom:12px}
 <div id="panelUpdate" class="panel" style="display:none">
   <div class="reading">
     <h1 class="chapter-title">Updates</h1>
-    <p id="versionLine" class="update-line">Content version 74 · 2026-12-29</p>
+    <p id="versionLine" class="update-line">Content version 75 · 2026-12-29</p>
     <p id="offlineDiagnostic" class="update-line" role="status">Offline status: checking&#8230;</p>
     <p id="cacheLine" class="update-line" role="status">Offline cache: checking&#8230;</p>
     <p id="offlineNoteAll" class="update-line">Once saved, the entire Biblia Study app (Bible, Library and its cards, Notes, Calendar, and Clock) works 100% offline.</p>
@@ -146,14 +146,14 @@ p.disclaimer-line{line-height:1.8;margin-bottom:12px}
     <h1 class="chapter-title">Notes</h1>
     <div class="notes-bar">
       <button type="button" id="noteNew" class="tool btn-primary">+ New note</button>
-      <button type="button" id="noteBackupOpen" class="tool">Backup / Copy all notes</button>
+      <button type="button" id="noteBackupOpen" class="tool">Backup / Copy all notes and calendar</button>
     </div>
     <div class="notes-bar">
       <label class="search-label" for="noteSearch">Search</label>
       <input id="noteSearch" class="search note-search" type="search" autocomplete="off" spellcheck="false" placeholder="Title, tag, or words">
     </div>
     <div id="noteBackupBox" class="card-panel" style="display:none">
-      <p class="hint">This is a plain-text copy of every note saved on this iPad. Tap Select all, then Copy, and paste it somewhere safe.</p>
+      <p class="hint">Backup / Copy all notes and calendar. This is a plain-text copy of every note and calendar entry saved on this iPad. Tap Select all, then Copy, and paste it somewhere safe.</p>
       <textarea id="noteBackupText" class="backup-text" readonly="readonly" spellcheck="false"></textarea>
       <div class="notes-bar">
         <button type="button" id="noteBackupSelect" class="tool">Select all</button>
@@ -189,21 +189,29 @@ p.disclaimer-line{line-height:1.8;margin-bottom:12px}
 
 <div id="panelCalendar" class="panel" style="display:none">
   <div class="reading cal-page">
+    <div class="cal-head">
     <h1 id="calTitle" class="chapter-title">Calendar</h1>
     <div class="notes-bar">
       <button type="button" id="calPrev" class="tool">&#8249; Prev</button>
       <button type="button" id="calToday" class="tool">Today</button>
       <button type="button" id="calNext" class="tool">Next &#8250;</button>
     </div>
+    <div id="calStreak" class="cal-streak" aria-live="polite">
+      <div class="cal-streak-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="40" viewBox="0 0 64 80" focusable="false"><path d="M35 3C37 17 49 23 55 35C64 53 55 76 32 77C10 77 3 59 10 43C13 36 17 31 22 26C22 36 25 39 27 39C34 29 29 16 35 3Z" fill="#E06452" stroke="#E06452" stroke-width="2" stroke-linejoin="round"/><path d="M33 35C34 45 46 49 45 61C44 70 38 75 31 75C22 74 18 67 20 59C21 53 26 49 28 44C29 49 31 50 32 50C34 45 32 40 33 35Z" fill="#FACC15"/></svg></div>
+      <div class="cal-streak-label"><span id="calStreakCount" class="cal-streak-count">116</span><span class="cal-streak-words">Day Streak</span></div>
+    </div>
+    </div>
     <table id="calTable" class="cal-table">
       <thead><tr><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th><th>Sun</th></tr></thead>
       <tbody id="calBody"></tbody>
     </table>
+    <div class="cal-legend"><span class="cal-key"><span class="cal-swatch"></span>Marked day</span><span class="cal-key"><span class="cal-swatch cal-today-swatch"></span>Today</span></div>
     <h2 id="calDayTitle" class="day-title"></h2>
     <div class="day-add">
       <input id="dayItemText" class="field day-input" type="text" autocomplete="off" placeholder="Add an item for this day">
-      <button type="button" id="dayItemAdd" class="tool btn-primary">Add</button>
+      <button type="button" id="dayItemAdd" class="tool btn-primary day-add-plus" aria-label="Add item">+</button>
     </div>
+    <p id="dayAddStatus" class="day-add-status" role="status" aria-live="polite"></p>
     <div class="day-alert">
       <button type="button" id="dayAlertToggle" class="tool" aria-expanded="false" aria-controls="dayAlertTimes">Set alert (optional)</button>
       <div id="dayAlertTimes" class="alarm-times day-alert-times" style="display:none">
@@ -316,6 +324,6 @@ p.disclaimer-line{line-height:1.8;margin-bottom:12px}
 </div>
 
 <audio id="alarmAudio" preload="auto" src="chime.wav"></audio>
-<script src="app.js?v=74"></script>
+<script src="app.js?v=75"></script>
 </body>
 </html>

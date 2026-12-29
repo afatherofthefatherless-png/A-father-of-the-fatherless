@@ -2041,11 +2041,11 @@
     var parsed = stored ? parseJSON(stored) : null;
     if (parsed && parsed.contentVersion) { v = parsed; state.version = parsed; }
     if (!v.contentVersion || parseInt(v.contentVersion, 10) < parseInt(APP_VERSION, 10)) {
-      v = { contentVersion: APP_VERSION, updated: '2026-12-28' };
+      v = { contentVersion: APP_VERSION, updated: '2026-12-29' };
       state.version = v;
     }
     /* Show the version of the code actually running, not a newer version file. */
-    setText($('versionLine'), 'Content version ' + APP_VERSION + ' · 2026-12-28');
+    setText($('versionLine'), 'Content version ' + APP_VERSION + ' · 2026-12-29');
     setText($('cacheLine'), offlineDetail);
     renderDiagnostic();
   }
@@ -2384,7 +2384,45 @@
       lines.push(n.body || '');
       lines.push('');
     }
+    lines.push.apply(lines, calendarBackupLines());
     return lines.join('\n');
+  }
+
+  function calendarBackupLines() {
+    var items = dayItems.slice(0);
+    var dates = [];
+    var seen = {};
+    var lines = ['Calendar', 'Day Streak: ' + streakTotal(), ''];
+    var i, j, key, group, line;
+    items.sort(function (a, b) {
+      if (a.date < b.date) { return -1; }
+      if (a.date > b.date) { return 1; }
+      return 0;
+    });
+    for (i = 0; i < items.length; i++) {
+      key = items[i] && items[i].date ? String(items[i].date) : '';
+      if (!key || seen[key]) { continue; }
+      seen[key] = true;
+      dates.push(key);
+    }
+    if (!dates.length) {
+      lines.push('No calendar entries.');
+      lines.push('');
+      return lines;
+    }
+    for (i = 0; i < dates.length; i++) {
+      key = dates[i];
+      lines.push(longDate(keyToDate(key)));
+      group = itemsForDay(key);
+      for (j = 0; j < group.length; j++) {
+        line = '- ' + (group[j].text || '');
+        if (validAlertTime(group[j].alertTime)) { line += ' (' + formatAlertTime(group[j].alertTime) + ')'; }
+        if (group[j].done) { line += ' (done)'; }
+        lines.push(line);
+      }
+      lines.push('');
+    }
+    return lines;
   }
 
   function selectBackup() {
@@ -2397,6 +2435,80 @@
   }
 
   /* ----- Calendar ----- */
+
+
+  /* v75: streak counter. Counts every marked day, including after gaps. */
+  var KEY_STREAK_DAYS = PREFIX + 'streak.days';
+  var KEY_STREAK_OFFSET = PREFIX + 'streak.offset';
+  var STREAK_START_OFFSET = 115;
+  var streakSeenDay = '';
+
+  function streakOffset() {
+    var raw = lsGet(KEY_STREAK_OFFSET);
+    var n;
+    if (raw === null || raw === undefined || raw === '') {
+      lsSet(KEY_STREAK_OFFSET, String(STREAK_START_OFFSET));
+      return STREAK_START_OFFSET;
+    }
+    n = parseInt(raw, 10);
+    if (isNaN(n) || n < 0) { return STREAK_START_OFFSET; }
+    return n;
+  }
+
+  function streakDays() {
+    var raw = lsGet(KEY_STREAK_DAYS);
+    var data = raw ? parseJSON(raw) : null;
+    var out = [];
+    var seen = {};
+    var i, k;
+    if (!data || !isArray(data)) { return out; }
+    for (i = 0; i < data.length; i++) {
+      k = data[i];
+      if (typeof k !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(k) || seen[k]) { continue; }
+      seen[k] = true;
+      out.push(k);
+    }
+    return out;
+  }
+
+  function streakHasDay(days, key) {
+    var i;
+    for (i = 0; i < days.length; i++) {
+      if (days[i] === key) { return true; }
+    }
+    return false;
+  }
+
+  function streakTotal() {
+    return streakOffset() + streakDays().length;
+  }
+
+  function markStreakToday() {
+    var key = dateKey(new Date());
+    var days;
+    streakOffset();
+    days = streakDays();
+    if (!streakHasDay(days, key)) {
+      days.push(key);
+      lsSet(KEY_STREAK_DAYS, JSON.stringify(days));
+    }
+    streakSeenDay = key;
+    drawStreak();
+    if (state.tab === 'calendar') { drawCalendar(); }
+  }
+
+  function drawStreak() {
+    var el = $('calStreakCount');
+    var box = $('calStreak');
+    var total = streakTotal();
+    if (el) { setText(el, String(total)); }
+    if (box) { box.setAttribute('aria-label', total + ' Day Streak'); }
+  }
+
+  function watchStreakDay() {
+    var key = dateKey(new Date());
+    if (streakSeenDay && key !== streakSeenDay) { markStreakToday(); }
+  }
 
   function loadDays() { dayItems = loadList(KEY_DAYS); }
   function saveDays() { return lsSet(KEY_DAYS, JSON.stringify(dayItems)); }
@@ -2456,6 +2568,7 @@
       dot.className = 'cal-dot';
       btn.appendChild(dot);
     }
+    if (streakHasDay(streakDays(), key)) { addClass(btn, 'cal-marked'); }
     if (key === todayKey) { addClass(btn, 'cal-today'); }
     if (key === calSelected) { addClass(btn, 'cal-selected'); }
     on(btn, 'click', function () {
@@ -2578,21 +2691,55 @@
     setText($('dayAlertToggle'), enabled ? 'Remove alert' : 'Set alert (optional)');
   }
 
+  var dayAddTouchAt = 0;
+
+  function setDayAddStatus(text) {
+    var el = $('dayAddStatus');
+    if (el) { setText(el, text || ''); }
+  }
+
+  function requestAddDayItem(e) {
+    var input = $('dayItemText');
+    var now = new Date().getTime();
+    if (e && e.type === 'click' && dayAddTouchAt && (now - dayAddTouchAt) < 800) { return; }
+    if (e && e.type === 'touchend') {
+      dayAddTouchAt = now;
+      if (e.preventDefault) { e.preventDefault(); }
+    }
+    try {
+      if (input && input.blur) { input.blur(); }
+    } catch (err) {}
+    addDayItem();
+  }
+
   function addDayItem() {
-    var text = trimText($('dayItemText').value);
+    var input = $('dayItemText');
+    var text = trimText(input ? input.value : '');
     var alertTime = '';
-    if (!text) { return; }
+    var item;
+    var saved;
+    if (!text) {
+      setDayAddStatus('Type an item first, then tap Add');
+      return;
+    }
     if ($('dayAlertToggle').getAttribute('aria-expanded') === 'true') {
       alertTime = pad2(parseInt($('dayAlertHour').value, 10)) + ':' + pad2(parseInt($('dayAlertMinute').value, 10));
-      unlockAlarmAudio();
+      try { unlockAlarmAudio(); } catch (err) {}
     }
-    dayItems.push({ id: newId(), date: calSelected, text: text, done: false, alertTime: alertTime });
-    saveDays();
-    $('dayItemText').value = '';
+    item = { id: newId(), date: calSelected, text: text, done: false, alertTime: alertTime };
+    dayItems.push(item);
+    saved = saveDays();
+    if (!saved) {
+      dayItems.pop();
+      setDayAddStatus('Could not save on this iPad - storage is full');
+      return;
+    }
+    input.value = '';
     setDayAlert(false);
+    setDayAddStatus('');
     drawCalendar();
-    drawClockToday();
-    checkCalendarAlerts();
+    try { drawClockToday(); } catch (err2) {}
+    try { checkCalendarAlerts(); } catch (err3) {}
   }
 
   /* ----- Alarm ----- */
@@ -3144,8 +3291,12 @@
         drawClockToday();
       }
     });
-    on(window, 'pageshow', function () { checkAlarm(); checkCalendarAlerts(); });
-    on(document, 'visibilitychange', function () { checkAlarm(); checkCalendarAlerts(); });
+    on(window, 'pageshow', function () { checkAlarm(); checkCalendarAlerts(); markStreakToday(); });
+    on(document, 'visibilitychange', function () {
+      checkAlarm();
+      checkCalendarAlerts();
+      if (!document.hidden) { markStreakToday(); }
+    });
     checkAlarm();
     checkCalendarAlerts();
   }
@@ -3280,6 +3431,7 @@
     checkCalendarAlerts();
     if (timer.running || timer.done) { drawTimer(); }
     if (state.tab === 'clock') { drawClockTodayIfDateChanged(); }
+    watchStreakDay();
   }
 
   var clockTodayKey = '';
@@ -3349,10 +3501,11 @@
     on($('calPrev'), 'click', function () { goMonth(-1); });
     on($('calNext'), 'click', function () { goMonth(1); });
     on($('calToday'), 'click', goToday);
-    on($('dayItemAdd'), 'click', addDayItem);
+    on($('dayItemAdd'), 'click', requestAddDayItem);
+    on($('dayItemAdd'), 'touchend', requestAddDayItem);
     on($('dayItemText'), 'keydown', function (e) {
       e = e || window.event;
-      if (e && (e.keyCode === 13 || e.which === 13)) { addDayItem(); }
+      if (e && (e.keyCode === 13 || e.which === 13)) { requestAddDayItem(e); }
     });
 
     on($('clockHour'), 'click', function () {
@@ -3403,6 +3556,7 @@
       }
     }, 1000);
 
+    markStreakToday();
     goToday();
     drawClock();
     drawTimer();
@@ -3422,7 +3576,7 @@
   }
 
   /* ---------- Automatic offline saving (iOS 9 AppCache) ---------- */
-  var APP_VERSION = '74';
+  var APP_VERSION = '75';
   var ac = window.applicationCache || null;
   var offlineDetail = 'Offline cache: checking...';
   var hadOfflineCopy = false;

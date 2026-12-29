@@ -1045,8 +1045,16 @@
 
     if (side !== 'back') {
       prompt = studyPrompt(card);
-      if (prompt) {
-        addStudyPara(parent, 'study-prompt', prompt);
+      if (prompt || (card.front && typeof card.front === 'object' && (card.front.explanation || card.front.flip))) {
+        if (prompt) { addStudyPara(parent, 'study-prompt', prompt); }
+        if (card.front && typeof card.front === 'object') {
+          if (card.front.explanation) {
+            addStudyPara(parent, 'study-text study-front-explanation', String(card.front.explanation));
+          }
+          if (card.front.flip) {
+            addStudyPara(parent, 'study-text study-front-flip', String(card.front.flip));
+          }
+        }
         return;
       }
       lines = typeof card.front === 'string' ? linesOf(card.front) : [];
@@ -1058,7 +1066,8 @@
 
     back = card.back;
     if (back && typeof back === 'object' && !isArray(back)) {
-      if (back.explanation) { addStudyPara(parent, 'study-text', String(back.explanation)); }
+      var explanationLast = !!(card.front && typeof card.front === 'object' && card.front.explanation);
+      if (back.explanation && !explanationLast) { addStudyPara(parent, 'study-text', String(back.explanation)); }
       examples = linesOf(back.examples);
       if (examples.length) {
         addStudyPara(parent, 'study-label', 'Examples');
@@ -1072,6 +1081,9 @@
         if (back.kjb_quote) { addStudyPara(parent, 'study-quote', String(back.kjb_quote)); }
       }
       if (back.verse_note) { addStudyPara(parent, 'study-note', String(back.verse_note)); }
+      if (back.explanation && explanationLast) {
+        addStudyPara(parent, 'study-text study-back-detail', String(back.explanation));
+      }
       return;
     }
 
@@ -1153,13 +1165,158 @@
     flip.setAttribute('aria-label', 'Flip card');
     parent.insertBefore(row, meta);
     row.appendChild(meta);
-    row.appendChild(flip);
+    parent.appendChild(flip);
     on(flip, 'click', function (e) {
       e = e || window.event;
       if (e.stopPropagation) { e.stopPropagation(); }
       e.cancelBubble = true;
       handler();
     });
+  }
+
+  /* Measure both faces in batches so every card keeps the taller height. */
+  var bigCardSize = null;
+  var cardSizeTimer = null;
+  var cardFontProbe = null;
+  var cardFontsSeen = '';
+
+  function cardFontSignature() {
+    var regular, bold;
+    if (!cardFontProbe) {
+      if (!document.body) { return ''; }
+      cardFontProbe = document.createElement('div');
+      cardFontProbe.setAttribute('aria-hidden', 'true');
+      cardFontProbe.style.cssText = 'position:absolute;left:-9999px;top:0;width:auto;visibility:hidden;white-space:nowrap;pointer-events:none;font-family:OpenDyslexic,sans-serif;font-size:20px;line-height:normal;';
+      regular = document.createElement('div');
+      regular.style.fontWeight = 'normal';
+      regular.appendChild(textNode('The beginning of wisdom'));
+      bold = document.createElement('div');
+      bold.style.fontWeight = 'bold';
+      bold.appendChild(textNode('The beginning of wisdom'));
+      cardFontProbe.appendChild(regular);
+      cardFontProbe.appendChild(bold);
+      document.body.appendChild(cardFontProbe);
+    }
+    return cardFontProbe.firstChild.getBoundingClientRect().width + ':' +
+      cardFontProbe.lastChild.getBoundingClientRect().width;
+  }
+
+  function sizeCards(records) {
+    var active = [], i, r, el, copy, cs, h, extra, fonts;
+    var x = window.pageXOffset || 0;
+    var y = scrollY();
+    var overlay = $('cardOverlay');
+    var overlayY = overlay ? overlay.scrollTop : 0;
+    for (i = 0; i < records.length; i++) {
+      r = records[i];
+      if (r.el.parentNode && document.body.contains(r.el) && r.el.getClientRects().length) {
+        active.push(r);
+      } else {
+        r.dirty = true;
+      }
+    }
+    if (!active.length) { return; }
+    for (i = 0; i < active.length; i++) {
+      r = active[i];
+      el = r.el;
+      el.style.minHeight = '';
+      copy = document.createElement('div');
+      copy.className = el.className;
+      copy.setAttribute('aria-hidden', 'true');
+      r.render(copy, r.side() === 'back' ? 'front' : 'back');
+      attachCardFlip(copy, function () {});
+      el.parentNode.insertBefore(copy, el.nextSibling);
+      r.copy = copy;
+    }
+    for (i = 0; i < active.length; i++) {
+      r = active[i];
+      r.height = Math.max(r.el.getBoundingClientRect().height, r.copy.getBoundingClientRect().height);
+      r.width = r.el.getBoundingClientRect().width;
+      r.extra = 0;
+      if (hasClass(r.el, 'big-card')) {
+        cs = window.getComputedStyle(r.el, null);
+        if (cs.boxSizing !== 'border-box' && cs.webkitBoxSizing !== 'border-box') {
+          r.extra = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0) +
+            (parseFloat(cs.borderTopWidth) || 0) + (parseFloat(cs.borderBottomWidth) || 0);
+        }
+      }
+    }
+    fonts = cardFontSignature();
+    if (!cardFontsSeen) { cardFontsSeen = fonts; }
+    for (i = 0; i < active.length; i++) {
+      r = active[i];
+      r.copy.parentNode.removeChild(r.copy);
+      r.copy = null;
+      extra = r.extra;
+      h = r.height - extra;
+      if (h > 0) { r.el.style.minHeight = h + 'px'; }
+      r.dirty = false;
+      r.fonts = fonts;
+    }
+    if (scrollY() !== y) { setScroll(y); }
+    if ((window.pageXOffset || 0) !== x) { window.scrollTo(x, y); }
+    if (overlay && overlay.scrollTop !== overlayY) { overlay.scrollTop = overlayY; }
+  }
+
+  function sizeGridCards(grid) {
+    var records = [], i, el;
+    if (!grid) { return; }
+    for (i = 0; i < grid.children.length; i++) {
+      el = grid.children[i];
+      if (el.bibliaCardSize) { records.push(el.bibliaCardSize); }
+    }
+    sizeCards(records);
+  }
+
+  function sizeAllCards() {
+    var ids = ['grammarGrid', 'etymologyGrid', 'soundGrid'];
+    var records = [], i, j, grid, el;
+    for (i = 0; i < ids.length; i++) {
+      grid = $(ids[i]);
+      if (!grid) { continue; }
+      for (j = 0; j < grid.children.length; j++) {
+        el = grid.children[j];
+        if (el.bibliaCardSize) { records.push(el.bibliaCardSize); }
+      }
+    }
+    if (bigCardSize) { records.push(bigCardSize); }
+    cardFontsSeen = cardFontSignature();
+    sizeCards(records);
+  }
+
+  function scheduleCardSizing(delay) {
+    if (cardSizeTimer) { clearTimeout(cardSizeTimer); }
+    cardSizeTimer = setTimeout(function () {
+      cardSizeTimer = null;
+      sizeAllCards();
+    }, delay || 100);
+  }
+
+  function ensureCardSize(r) {
+    if (!r) { return; }
+    var fonts = cardFontSignature();
+    if (fonts !== cardFontsSeen) {
+      sizeAllCards();
+    } else if (r.dirty || r.fonts !== fonts ||
+        Math.abs(r.el.getBoundingClientRect().width - r.width) > 0.5) {
+      sizeCards([r]);
+    }
+  }
+
+  function registerBigCard(inner, render) {
+    var previous = bigCardSize;
+    bigCardSize = {
+      el: inner,
+      side: function () { return state.cardSide === 'back' ? 'back' : 'front'; },
+      render: render,
+      dirty: true,
+      width: 0,
+      fonts: ''
+    };
+    if (previous && previous.el.className === inner.className && !previous.dirty) {
+      inner.style.minHeight = previous.el.style.minHeight;
+    }
+    sizeCards([bigCardSize]);
   }
 
   function flipBigCard() {
@@ -1177,17 +1334,30 @@
 
   function bindListCard(el, render, open) {
     var side = 'front';
+    var sizing = {
+      el: el,
+      side: function () { return side; },
+      render: function (target, which) { render(which, target); },
+      dirty: true,
+      width: 0,
+      fonts: ''
+    };
+    el.bibliaCardSize = sizing;
     function draw() {
       clearNode(el);
       render(side);
       el.setAttribute('data-side', side);
       attachCardFlip(el, function () {
         var grid = el.parentNode;
-        var before = el.getBoundingClientRect().top;
         var y = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+        ensureCardSize(sizing);
+        var before = el.getBoundingClientRect().top;
         var oldHeight = grid ? grid.offsetHeight : 0;
         side = side === 'front' ? 'back' : 'front';
         draw();
+        if (Math.abs(el.getBoundingClientRect().height - sizing.height) > 0.5) {
+          sizeCards([sizing]);
+        }
         if (grid && oldHeight > grid.offsetHeight) {
           grid.style.minHeight = oldHeight + 'px';
         }
@@ -1218,6 +1388,29 @@
     });
   }
 
+  function addGroupIntro(grid, data, card, name) {
+    var groups = data && isArray(data.groups) ? data.groups : [];
+    var i, g, section, heading, paragraph;
+    if (!card) { return; }
+    for (i = 0; i < groups.length; i++) {
+      g = groups[i];
+      if (g && g.name === card.group && typeof g.intro === 'string' && g.intro) {
+        section = document.createElement('div');
+        section.className = 'grammar-group-intro ' + deckGroupClass(name, card);
+        heading = document.createElement('h2');
+        heading.className = 'grammar-group-heading';
+        heading.appendChild(textNode(g.title || g.name));
+        paragraph = document.createElement('p');
+        paragraph.className = 'grammar-group-text';
+        paragraph.appendChild(textNode(g.intro));
+        section.appendChild(heading);
+        section.appendChild(paragraph);
+        grid.appendChild(section);
+        return;
+      }
+    }
+  }
+
   function drawDeck(name) {
     var gridId = name === 'grammar' ? 'grammarGrid' : 'etymologyGrid';
     var emptyId = name === 'grammar' ? 'grammarEmpty' : 'etymologyEmpty';
@@ -1244,12 +1437,16 @@
         (function (index) {
           var listCard = document.createElement('div');
           listCard.className = 'sound-card study-card ' + deckGroupClass(name, cards[index]);
-          bindListCard(listCard, function (side) {
-            fillStudySide(listCard, cards[index], side, name, index, cards.length);
+          if (shown === 1 || !cards[index - 1] || cards[index - 1].group !== cards[index].group) {
+            addGroupIntro(grid, data, cards[index], name);
+          }
+          bindListCard(listCard, function (side, target) {
+            fillStudySide(target || listCard, cards[index], side, name, index, cards.length);
           }, function () { openStudyCard(name, index); });
           grid.appendChild(listCard);
         })(i);
       }
+      sizeGridCards(grid);
       if (group === 'All') {
         $(statusId).textContent = countLabel(cards.length, 'card', 'cards') + ', ' + (cards.length * 2) + ' card sides';
       } else {
@@ -1263,8 +1460,10 @@
     state.cardDeck = name;
     state.cardIndex = index;
     state.cardSide = 'front';
+    bigCardSize = null;
     drawBigCard();
     openOverlay('cardOverlay');
+    if (bigCardSize) { sizeCards([bigCardSize]); }
   }
 
   function drawStudyBigCard() {
@@ -1281,6 +1480,9 @@
     fillStudySide(inner, card, state.cardSide === 'back' ? 'back' : 'front', name, state.cardIndex, cards.length);
     attachCardFlip(inner, flipBigCard);
     box.appendChild(inner);
+    registerBigCard(inner, function (target, which) {
+      fillStudySide(target, card, which, name, state.cardIndex, cards.length);
+    });
   }
 
   /* ---------- Sounds ---------- */
@@ -1424,8 +1626,10 @@
     state.cardDeck = 'sounds';
     state.cardIndex = index;
     state.cardSide = 'front';
+    bigCardSize = null;
     drawBigCard();
     openOverlay('cardOverlay');
+    if (bigCardSize) { sizeCards([bigCardSize]); }
   }
 
   function drawBigCard() {
@@ -1445,6 +1649,10 @@
     else { fillFront(inner, card); }
     attachCardFlip(inner, flipBigCard);
     box.appendChild(inner);
+    registerBigCard(inner, function (target, which) {
+      if (which === 'back') { fillBack(target, card); }
+      else { fillFront(target, card); }
+    });
   }
 
   function drawFilters() {
@@ -1488,13 +1696,15 @@
         (function (index) {
           var listCard = document.createElement('div');
           listCard.className = 'sound-card ' + soundGroupClass(cards[i]);
-          bindListCard(listCard, function (side) {
-            if (side === 'back') { fillBack(listCard, cards[index]); }
-            else { fillFront(listCard, cards[index]); }
+          bindListCard(listCard, function (side, target) {
+            target = target || listCard;
+            if (side === 'back') { fillBack(target, cards[index]); }
+            else { fillFront(target, cards[index]); }
           }, function () { openCard(index); });
           grid.appendChild(listCard);
         })(i);
       }
+      sizeGridCards(grid);
       $('soundStatus').style.display = 'block';
       $('soundStatus').textContent = shown + ' of ' + cards.length + ' sounds, ' + (cards.length * 2) + ' card sides';
     });
@@ -2838,6 +3048,30 @@
     on(window, 'pagehide', flushNoteSave);
     on(window, 'resize', fitTabs);
     on(window, 'orientationchange', function () { setTimeout(fitTabs, 300); });
+    on(window, 'resize', function () { scheduleCardSizing(150); });
+    on(window, 'orientationchange', function () { scheduleCardSizing(400); });
+    on(window, 'load', function () {
+      scheduleCardSizing(100);
+      setTimeout(sizeAllCards, 800);
+    });
+    on(window, 'pageshow', function () { scheduleCardSizing(100); });
+    if (document.fonts) {
+      if (document.fonts.ready && document.fonts.ready.then) {
+        document.fonts.ready.then(function () { scheduleCardSizing(50); });
+      }
+      if (document.fonts.addEventListener) {
+        document.fonts.addEventListener('loadingdone', function () { scheduleCardSizing(50); });
+      }
+    }
+    /* iOS 9 has no Font Loading API. Watch a small text sample for late font changes. */
+    setInterval(function () {
+      var fonts;
+      if (!bigCardSize && !$('grammarGrid').firstChild && !$('etymologyGrid').firstChild && !$('soundGrid').firstChild) { return; }
+      fonts = cardFontSignature();
+      if (cardFontsSeen && fonts !== cardFontsSeen) {
+        sizeAllCards();
+      }
+    }, 1000);
 
     goToday();
     drawClock();
@@ -2858,7 +3092,7 @@
   }
 
   /* ---------- Automatic offline saving (iOS 9 AppCache) ---------- */
-  var APP_VERSION = '67';
+  var APP_VERSION = '68';
   var ac = window.applicationCache || null;
   var offlineDetail = 'Offline cache: checking...';
   var hadOfflineCopy = false;

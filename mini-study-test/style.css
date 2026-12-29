@@ -804,7 +804,7 @@ body { padding-bottom: 64px; }
 .deck-filters .filter.deck-e2 { border-color: #5BA4E5; border-bottom: 5px solid #5BA4E5; color: #FFFFFF; }
 .deck-filters .filter.current { border-color: #F2C14E; color: #F2C14E; }
 
-/* Top-right Flip controls on every card, on both sides. */
+/* Bottom-right Flip controls on every card, on both sides. */
 div.sound-card {
   -webkit-box-sizing: border-box;
   box-sizing: border-box;
@@ -1148,3 +1148,83 @@ div.sound-card.study-card {
 .reading-book .reading-book-blurb { margin-top: 14px; }
 .study-back-body .study-title { line-height: 1.6; }
 .study-back-body .study-example { line-height: 1.75; }
+
+/* v68: an introduction at the head of each Grammar group. */
+.grammar-group-intro {
+  margin: 24px 0 16px 0;
+  padding: 2px 0 2px 14px;
+  border-left: 6px solid #6CC47E;
+  color: #FFFFFF;
+  font-family: 'OpenDyslexic', sans-serif;
+}
+.grammar-group-intro:first-child { margin-top: 8px; }
+.grammar-group-intro.deck-g1 { border-left-color: #FACC15; }
+.grammar-group-intro.deck-g2 { border-left-color: #6CC47E; }
+.grammar-group-intro.deck-g3 { border-left-color: #5BA4E5; }
+.grammar-group-intro.deck-g4 { border-left-color: #B58BE0; }
+.grammar-group-heading {
+  margin: 0 0 8px 0;
+  font-family: 'OpenDyslexic', sans-serif;
+  font-size: 26px;
+  line-height: 1.3;
+  font-weight: bold;
+  color: #FFFFFF;
+}
+.grammar-group-text {
+  margin: 0;
+  color: #FFFFFF;
+  font-family: 'OpenDyslexic', sans-serif;
+  font-size: 20px;
+  line-height: 1.5;
+  word-wrap: break-word;
+}
+
+/* v68: Flip sits at the bottom-right of both faces, with space reserved below the text. */
+div.sound-card {
+  position: relative;
+  padding-bottom: 70px;
+}
+div.sound-card.study-card { padding-bottom: 68px; }
+.big-card, .big-card.study-big {
+  position: relative;
+  padding-bottom: 74px;
+}
+div.sound-card > button.card-top-flip,
+.big-card > button.card-top-flip {
+  position: absolute;
+  right: 4px;
+  bottom: 10px;
+  margin: 0;
+}
+.big-card > button.card-top-flip {
+  right: 6px;
+  bottom: 16px;
+}
+
+.grammar-group-intro.deck-e1 { border-left-color: #B58BE0; }
+.grammar-group-intro.deck-e2 { border-left-color: #5BA4E5; }
+.grammar-group-intro.deck-etymology { border-left-color: #B58BE0; }
+
+/* v68: explanation on the front; extra detail after the verse on the back. */
+.study-front-body .study-front-explanation {
+  margin: 14px 0 0 0;
+  font-size: 20px;
+  line-height: 1.5;
+  color: #FFFFFF;
+  word-wrap: break-word;
+}
+.study-front-body .study-front-flip {
+  margin: 14px 0 0 0;
+  font-size: 20px;
+  line-height: 1.5;
+  color: #FFFFFF;
+}
+.study-back-body .study-back-detail {
+  margin: 20px 0 0 0;
+}
+
+.big-card.study-big .study-front-body .study-front-explanation,
+.big-card.study-big .study-front-body .study-front-flip {
+  font-size: 28px;
+  line-height: 1.55;
+}

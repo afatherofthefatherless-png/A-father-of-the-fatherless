@@ -15,6 +15,129 @@
         "Sources: Britannica, \"Gregorian chant\"; Britannica, \"plainchant\".",
         "Sources: Britannica, \"Notre-Dame school\"; Britannica, \"organum\"; Wikipedia, \"Musica enchiriadis\" (citing Erickson, *New Grove*, 2001); Britannica, \"flying buttress\"; Britannica, \"Notre-Dame de Paris\".",
         "Sources: Britannica, \"A Mighty Fortress Is Our God\"; Britannica, \"Isaac Watts\"; Britannica, \"Charles Wesley\"; Britannica, \"John Newton\"; Wikipedia, \"And did those feet in ancient time\"; *Methodist Hymn Book* (1933), preface. The \"singing religion\" description is from a friend."
+      ],
+      "sections": [
+        {
+          "section": "1. The roots: singing as praise to God",
+          "sources": [
+            {
+              "label": "King James Bible, Exodus 15:1–21",
+              "url": "https://www.kingjamesbibleonline.org/Exodus-Chapter-15/"
+            },
+            {
+              "label": "1 Chronicles 25",
+              "url": "https://www.kingjamesbibleonline.org/1-Chronicles-Chapter-25/"
+            },
+            {
+              "label": "Matthew 26:30",
+              "url": "https://www.kingjamesbibleonline.org/Matthew-26-30/"
+            },
+            {
+              "label": "Colossians 3:16",
+              "url": "https://www.kingjamesbibleonline.org/Colossians-3-16/"
+            },
+            {
+              "label": "Ephesians 5:19",
+              "url": "https://www.kingjamesbibleonline.org/Ephesians-5-19/"
+            },
+            {
+              "label": "Pliny the Younger, *Letters* 10.96",
+              "url": "https://www.pbs.org/wgbh/pages/frontline/shows/religion/maps/primary/pliny.html"
+            }
+          ]
+        },
+        {
+          "section": "2. The Psalms: songs first",
+          "sources": [
+            {
+              "label": "King James Bible, Psalm 4",
+              "url": "https://www.kingjamesbibleonline.org/Psalms-Chapter-4/"
+            },
+            {
+              "label": "Psalm 33:2",
+              "url": "https://www.kingjamesbibleonline.org/Psalms-33-2/"
+            },
+            {
+              "label": "1 Samuel 16:23",
+              "url": "https://www.kingjamesbibleonline.org/1-Samuel-16-23/"
+            },
+            {
+              "label": "Britannica, \"Psalms\"",
+              "url": "https://www.britannica.com/topic/Psalms"
+            }
+          ]
+        },
+        {
+          "section": "3. Plainchant: the early Church sings",
+          "sources": [
+            {
+              "label": "Britannica, \"Gregorian chant\"",
+              "url": "https://www.britannica.com/art/Gregorian-chant"
+            },
+            {
+              "label": "Britannica, \"plainchant\"",
+              "url": "https://www.britannica.com/art/plainsong-music"
+            }
+          ]
+        },
+        {
+          "section": "4. From one voice to many: polyphony and the great churches",
+          "sources": [
+            {
+              "label": "Britannica, \"Notre-Dame school\"",
+              "url": "https://www.britannica.com/art/Notre-Dame-school"
+            },
+            {
+              "label": "Britannica, \"organum\"",
+              "url": "https://www.britannica.com/art/organum"
+            },
+            {
+              "label": "Wikipedia, \"Musica enchiriadis\" (citing Erickson, *New Grove*, 2001)",
+              "url": "https://en.wikipedia.org/wiki/Musica_enchiriadis"
+            },
+            {
+              "label": "Britannica, \"flying buttress\"",
+              "url": "https://www.britannica.com/technology/flying-buttress"
+            },
+            {
+              "label": "Britannica, \"Notre-Dame de Paris\"",
+              "url": "https://www.britannica.com/topic/Notre-Dame-de-Paris"
+            }
+          ]
+        },
+        {
+          "section": "5. \"The singing religion\": hymns that shaped cultures",
+          "sources": [
+            {
+              "label": "Britannica, \"A Mighty Fortress Is Our God\"",
+              "url": "https://www.britannica.com/art/chorale"
+            },
+            {
+              "label": "Britannica, \"Isaac Watts\"",
+              "url": "https://www.britannica.com/biography/Isaac-Watts"
+            },
+            {
+              "label": "Britannica, \"Charles Wesley\"",
+              "url": "https://www.britannica.com/biography/Charles-Wesley"
+            },
+            {
+              "label": "Britannica, \"John Newton\"",
+              "url": "https://www.britannica.com/biography/John-Newton"
+            },
+            {
+              "label": "Wikipedia, \"And did those feet in ancient time\"",
+              "url": "https://en.wikipedia.org/wiki/And_did_those_feet_in_ancient_time"
+            },
+            {
+              "label": "*Methodist Hymn Book* (1933), preface",
+              "url": "https://www.methodistheritage.org.uk/methodist-history/hymnody/"
+            },
+            {
+              "label": "The \"singing religion\" description is from a friend",
+              "url": null
+            }
+          ]
+        }
       ]
     }
   ]

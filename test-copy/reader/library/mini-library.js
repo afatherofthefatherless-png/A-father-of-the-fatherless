@@ -330,6 +330,35 @@
       h.appendChild(link);
       g.appendChild(h);
       var list = isArray(groups[i].sources) ? groups[i].sources : [];
+      if (isArray(groups[i].sections)) {
+        var sections = groups[i].sections;
+        for (var k = 0; k < sections.length; k++) {
+          var part = el('div', 'sources-line sources-section');
+          part.appendChild(el('h3', 'sources-part sources-section-title', sections[k].section));
+          var ul = el('ul', 'sources-link-list');
+          var entries = isArray(sections[k].sources) ? sections[k].sources : [];
+          for (var e = 0; e < entries.length; e++) {
+            var entry = entries[e];
+            var li = el('li', '');
+            if (typeof entry.url === 'string' && /^https?:\/\//i.test(entry.url)) {
+              var a = el('a', 'source-link');
+              a.href = entry.url;
+              a.target = '_blank';
+              a.rel = 'noopener';
+              inline(a, String(entry.label));
+              li.appendChild(a);
+            } else {
+              var plain = el('span', 'source-plain');
+              inline(plain, String(entry.label));
+              li.appendChild(plain);
+            }
+            ul.appendChild(li);
+          }
+          part.appendChild(ul);
+          g.appendChild(part);
+        }
+        list = [];
+      }
       for (var s = 0; s < list.length; s++) {
         var sp = el('p', 'sources-line');
         sp.appendChild(el('span', 'sources-part', 'Part ' + (s + 1) + '. '));
@@ -357,7 +386,7 @@
       document.title = 'The Singing Religion | Library | Biblia Dyslexia';
     });
   } else if (page === 'sources') {
-    getJSON('mini/sources.json', function (err, data) {
+    getJSON('mini/sources.json?v=9', function (err, data) {
       if (err) { fail('The sources could not be loaded. Please try again.'); return; }
       drawSources(data);
     });

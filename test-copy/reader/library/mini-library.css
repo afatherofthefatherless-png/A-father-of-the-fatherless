@@ -107,3 +107,15 @@ body.library-home footer a:not(:focus-visible):focus,body.library-home footer bu
 body.library-home main .card:has(.card-action:focus){outline:3px solid #FACC15;outline-offset:4px}
 body.library-home main .card:has(.card-action:focus:not(:focus-visible)){outline:none}
 body.library-home main .card .card-action:focus{outline:none}
+
+/* Sources page: tappable sources, in the Sources section's rose. */
+.sources-group.sources-group{border:2px solid #E98AC0;border-top:6px solid #E98AC0;background:#111111}
+.sources-section{padding-top:8px}
+.sources-section-title{font-size:1.125rem;line-height:1.45;margin:0 0 10px;color:#FFFFFF}
+.sources-link-list{margin:0;padding:0;list-style:none}
+.sources-link-list li{margin:0 0 8px;padding:0;color:#FFFFFF;overflow-wrap:anywhere;word-wrap:break-word}
+.sources-page .sources-link-list a.source-link,.sources-page .sources-link-list a.source-link:visited,.sources-page .sources-link-list a.source-link:hover,.sources-page .sources-link-list a.source-link:active{color:#FFFFFF;text-decoration:underline;text-decoration-color:#FFFFFF;text-underline-offset:.2em;overflow-wrap:anywhere;word-wrap:break-word}
+.sources-page .sources-link-list a.source-link:focus{outline:3px solid #FACC15;outline-offset:3px}
+.sources-page .source-plain{color:#FFFFFF}
+.sources-page .sources-contact,.sources-page .sources-group{box-sizing:border-box;max-width:100%;overflow-wrap:anywhere;word-wrap:break-word}
+@media (max-width:639px){.sources-page .sources-contact,.sources-page .sources-group{padding:16px}}

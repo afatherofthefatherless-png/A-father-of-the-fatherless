@@ -92,6 +92,42 @@
     card.appendChild(s);
     return s;
   }
+  /* One visible face at a time; the card's height follows that face. */
+  function addFlip(card, number) {
+    var front = card.querySelector('.mini-side-front');
+    var back = card.querySelector('.mini-side-back');
+    var footer = el('div', 'mini-flip-row');
+    var button = el('button', 'mini-flip', 'Flip');
+    front.id = card.id + '-front';
+    back.id = card.id + '-back';
+    front.setAttribute('role', 'region');
+    back.setAttribute('role', 'region');
+    front.setAttribute('aria-label', 'Card ' + number + ', front');
+    back.setAttribute('aria-label', 'Card ' + number + ', back');
+    button.type = 'button';
+    function setSide(isBack) {
+      var hidden = isBack ? front : back;
+      var media = hidden.querySelectorAll('audio, video');
+      for (var i = 0; i < media.length; i++) {
+        if (typeof media[i].pause === 'function') { media[i].pause(); }
+      }
+      front.hidden = isBack;
+      card.className = card.className.replace(/ ?mini-showing-back/g, '') + (isBack ? ' mini-showing-back' : '');
+      back.hidden = !isBack;
+      button.setAttribute('aria-pressed', isBack ? 'true' : 'false');
+      button.setAttribute('aria-controls', isBack ? back.id : front.id);
+      button.setAttribute('aria-label', 'Flip card ' + number + '. Showing ' + (isBack ? 'back' : 'front') + '.');
+      button.title = isBack ? 'Flip to front' : 'Flip to back';
+    }
+    setSide(false);
+    button.addEventListener('click', function (event) {
+      event.stopPropagation();
+      setSide(!front.hidden);
+    });
+    footer.appendChild(button);
+    card.appendChild(footer);
+  }
+
   function para(parent, cls, text) {
     if (!has(text)) { return null; }
     var p = el('p', cls);
@@ -183,6 +219,7 @@
       }
       if (has(back.explanation) && front && has(front.explanation)) { para(b, 'mini-text', back.explanation); }
       if (has(c.source)) { para(b, 'mini-source', 'Source: ' + c.source); }
+      addFlip(card, i + 1);
       root.appendChild(card);
     }
   }
@@ -254,6 +291,7 @@
         b.appendChild(q);
         para(b, 'mini-ref', bv[v].ref);
       }
+      addFlip(card, c.number || (i + 1));
       root.appendChild(card);
     }
   }

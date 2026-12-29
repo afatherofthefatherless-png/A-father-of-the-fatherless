@@ -1,11 +1,11 @@
 CACHE MANIFEST
-# version 68
-# revision: group-coloured selected filters
+# version 69
+# revision: separate consonant filters
 
 CACHE:
 index.html
-style.css?v=68
-app.js?v=68
+style.css?v=69
+app.js?v=69
 apple-touch-icon-76x76.png
 fonts/OpenDyslexic-Regular.woff
 fonts/OpenDyslexic-Bold.woff

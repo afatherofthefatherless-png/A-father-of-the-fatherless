@@ -1480,27 +1480,6 @@ div.sound-card > button.card-top-flip,
   box-shadow: inset 0 0 0 2px #5BA4E5;
   outline: none;
  }
-/* The combined Consonant filter contains both consonant-pair and single-consonant cards. */
-#soundFilters button.filter.sound-consonant {
-  border-top-color: #6CC47E;
-  border-left-color: #6CC47E;
-  border-bottom: 5px solid #5BA4E5;
-  border-right-color: #5BA4E5;
-  color: #FFFFFF;
-}
-#soundFilters button.filter.sound-consonant.current,
-#soundFilters button.filter.sound-consonant.current:hover,
-#soundFilters button.filter.sound-consonant.current:active,
-#soundFilters button.filter.sound-consonant.current:focus {
-  border-top-color: #6CC47E;
-  border-left-color: #6CC47E;
-  border-bottom-color: #5BA4E5;
-  border-right-color: #5BA4E5;
-  background: linear-gradient(to right, rgba(108, 196, 126, 0.28) 50%, rgba(91, 164, 229, 0.28) 50%);
-  -webkit-box-shadow: inset 2px 2px 0 #6CC47E, inset -2px -2px 0 #5BA4E5;
-  box-shadow: inset 2px 2px 0 #6CC47E, inset -2px -2px 0 #5BA4E5;
-  outline: none;
-}
 #grammarFilters button.filter:first-child.current,
 #grammarFilters button.filter:first-child.current:hover,
 #grammarFilters button.filter:first-child.current:active,

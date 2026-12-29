@@ -1535,7 +1535,11 @@
 
   function cardMatches(card, query, group) {
     var hay, i;
-    if (group && group !== 'All' && card.group !== group) { return false; }
+    if (group === 'Consonant pairs') {
+      if (card.subgroup !== 'Consonants — pairs') { return false; }
+    } else if (group === 'Single consonants') {
+      if (card.subgroup !== 'Consonants — single sounds') { return false; }
+    } else if (group && group !== 'All' && card.group !== group) { return false; }
     if (!query) { return true; }
     hay = [card.plainCue, card.ipa, card.spellings, card.howToSay, card.kjbPhrase, card.kjbRef, card.subgroup, card.group].join(' ');
     for (i = 0; i < card.anchorWords.length; i++) { hay += ' ' + card.anchorWords[i]; }
@@ -1657,14 +1661,14 @@
 
   function drawFilters() {
     var box = $('soundFilters');
-    var groups = ['All', 'Short vowel', 'Long vowel', 'Diphthong', 'Consonant'];
+    var groups = ['All', 'Short vowel', 'Long vowel', 'Diphthong', 'Consonant pairs', 'Single consonants'];
     var i;
     clearNode(box);
     for (i = 0; i < groups.length; i++) {
       (function (name) {
         var b = document.createElement('button');
         b.type = 'button';
-        var filterGroups = {'Short vowel': 'sound-short', 'Long vowel': 'sound-long', 'Diphthong': 'sound-diph', 'Consonant': 'sound-consonant'};
+        var filterGroups = {'Short vowel': 'sound-short', 'Long vowel': 'sound-long', 'Diphthong': 'sound-diph', 'Consonant pairs': 'sound-pairs', 'Single consonants': 'sound-single'};
         b.className = 'filter' + (state.soundGroup === name ? ' current' : '') + (filterGroups[name] ? ' ' + filterGroups[name] : '');
         b.appendChild(textNode(name));
         on(b, 'click', function () {
@@ -3092,7 +3096,7 @@
   }
 
   /* ---------- Automatic offline saving (iOS 9 AppCache) ---------- */
-  var APP_VERSION = '68';
+  var APP_VERSION = '69';
   var ac = window.applicationCache || null;
   var offlineDetail = 'Offline cache: checking...';
   var hadOfflineCopy = false;

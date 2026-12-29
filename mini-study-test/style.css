@@ -1499,3 +1499,109 @@ div.sound-card > button.card-top-flip,
   box-shadow: inset 0 0 0 2px #FFFFFF;
   outline: none;
 }
+
+/* v70: fixed-size cards. Only the text between the header and Flip scrolls. */
+div.sound-card.fixed-card,
+div.big-card.fixed-card {
+  position: relative;
+  display: block;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  width: 720px;
+  height: 800px;
+  min-height: 0;
+  max-height: none;
+  margin: 0 auto 24px auto;
+  -webkit-tap-highlight-color: transparent;
+  overflow: hidden;
+}
+div.big-card.fixed-card { margin: 0 auto; }
+#cardBig {
+  -webkit-box-sizing: content-box;
+  box-sizing: content-box;
+  max-width: none;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+.fixed-card > .card-header {
+  margin: 0 0 8px 0;
+}
+.fixed-card > .card-scroll {
+  position: absolute;
+  top: 52px;
+  left: 14px;
+  right: 14px;
+  bottom: 66px;
+  margin: 0;
+  padding: 0 4px 4px 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  word-wrap: break-word;
+}
+.fixed-card > .card-scroll > :first-child { margin-top: 0; }
+.fixed-card > .card-scroll > :last-child { margin-bottom: 0; }
+.fixed-card .study-back-body { min-height: 0; }
+.fixed-card > .card-scroll:focus {
+  outline: none;
+}
+.card-more {
+  position: absolute;
+  display: none;
+  height: 48px;
+  pointer-events: none;
+  text-align: center;
+  background: -webkit-linear-gradient(top, rgba(17, 17, 17, 0), rgba(17, 17, 17, 0.94) 55%, #111111);
+  background: linear-gradient(to bottom, rgba(17, 17, 17, 0), rgba(17, 17, 17, 0.94) 55%, #111111);
+  z-index: 2;
+}
+.fixed-card > .card-more.card-more-dark {
+  background: -webkit-linear-gradient(top, rgba(11, 13, 16, 0), rgba(11, 13, 16, 0.94) 55%, #0B0D10);
+  background: linear-gradient(to bottom, rgba(11, 13, 16, 0), rgba(11, 13, 16, 0.94) 55%, #0B0D10);
+}
+.card-more-label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  font-family: 'OpenDyslexic', sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: normal;
+  color: #CCCCCC;
+}
+
+/* Keep group introductions aligned with the centred cards. */
+#grammarGrid > .grammar-group-intro,
+#etymologyGrid > .grammar-group-intro {
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  width: 720px;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+@media (orientation: landscape) {
+  #grammarGrid > .grammar-group-intro,
+  #etymologyGrid > .grammar-group-intro {
+    width: 900px;
+  }
+}
+
+/* v70: Grammar marks reuse the Pronunciation highlight, with the requested yellow underline. */
+.fixed-card .hl.grammar-mark {
+  text-decoration-color: #FACC15;
+  border-bottom: 3px solid #FACC15;
+}
+.fixed-card .grammar-mark-key {
+  font-size: 15px;
+  line-height: 1.4;
+  font-weight: normal;
+  color: #FFFFFF;
+  margin: 0 0 8px 0;
+}
+.fixed-card .study-front-body .grammar-mark-key {
+  margin: 10px 0 0 0;
+}

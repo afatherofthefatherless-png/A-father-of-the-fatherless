@@ -1149,19 +1149,15 @@ div.sound-card.study-card {
 .study-back-body .study-title { line-height: 1.6; }
 .study-back-body .study-example { line-height: 1.75; }
 
-/* v68: an introduction at the head of each Grammar group. */
+/* v68: an introduction at the head of each Grammar group. v72: no side bar (Robin, 29 Dec). */
 .grammar-group-intro {
   margin: 24px 0 16px 0;
-  padding: 2px 0 2px 14px;
-  border-left: 6px solid #6CC47E;
+  padding: 2px 0;
+  border-left: 0;
   color: #FFFFFF;
   font-family: 'OpenDyslexic', sans-serif;
 }
 .grammar-group-intro:first-child { margin-top: 8px; }
-.grammar-group-intro.deck-g1 { border-left-color: #FACC15; }
-.grammar-group-intro.deck-g2 { border-left-color: #6CC47E; }
-.grammar-group-intro.deck-g3 { border-left-color: #5BA4E5; }
-.grammar-group-intro.deck-g4 { border-left-color: #B58BE0; }
 .grammar-group-heading {
   margin: 0 0 8px 0;
   font-family: 'OpenDyslexic', sans-serif;
@@ -1201,9 +1197,6 @@ div.sound-card > button.card-top-flip,
   bottom: 16px;
 }
 
-.grammar-group-intro.deck-e1 { border-left-color: #B58BE0; }
-.grammar-group-intro.deck-e2 { border-left-color: #5BA4E5; }
-.grammar-group-intro.deck-etymology { border-left-color: #B58BE0; }
 
 /* v68: explanation on the front; extra detail after the verse on the back. */
 .study-front-body .study-front-explanation {

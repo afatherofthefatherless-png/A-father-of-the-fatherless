@@ -98,6 +98,7 @@
     sounds: null,
     grammar: null,
     etymology: null,
+    'root-patterns': null,
     libSection: 'home',
     cardDeck: 'sounds',
     version: { contentVersion: '1', updated: '2026-12-27' },
@@ -808,6 +809,26 @@
 
   var KEY_GRAM_JSON = PREFIX + 'grammar.json';
   var KEY_ETY_JSON = PREFIX + 'etymology.json';
+  var KEY_ROOT_JSON = PREFIX + 'root-patterns.json';
+
+  function deckElementPrefix(name) {
+    if (name === 'root-patterns') { return 'rootPatterns'; }
+    return name === 'grammar' ? 'grammar' : 'etymology';
+  }
+
+  function studyDeckTitle(name) {
+    var data = state[name];
+    if (data && typeof data.title === 'string' && data.title) { return data.title; }
+    return name === 'root-patterns' ? 'Core English Root Patterns' : 'King James Bible Old Friends';
+  }
+
+  function updateStudyDeckTitle(name, data) {
+    if ((name === 'etymology' || name === 'root-patterns') && data && typeof data.title === 'string' && data.title) {
+      var prefix = deckElementPrefix(name);
+      setText($(prefix + 'Title'), data.title);
+      setText($(prefix + 'Empty'), data.title + ' \u2014 coming soon from The Librarian');
+    }
+  }
   var KEY_LIB_SECTION = PREFIX + 'library.section';
 
   var LIB_SECTIONS = {
@@ -815,7 +836,8 @@
     reading: 'libraryReading',
     pronunciation: 'libraryPronunciation',
     grammar: 'libraryGrammar',
-    etymology: 'libraryEtymology'
+    etymology: 'libraryEtymology',
+    'root-patterns': 'libraryRootPatterns'
   };
 
   function isArray(value) {
@@ -851,6 +873,7 @@
     if (section === 'pronunciation') { drawSounds(); }
     if (section === 'grammar') { drawDeck('grammar'); }
     if (section === 'etymology') { drawDeck('etymology'); }
+    if (section === 'root-patterns') { drawDeck('root-patterns'); }
     if (section === 'home') { drawLibraryHome(); }
     setScroll(0);
   }
@@ -862,7 +885,7 @@
 
   function loadDeck(name, done) {
     var file = name + '.json';
-    var key = name === 'grammar' ? KEY_GRAM_JSON : KEY_ETY_JSON;
+    var key = name === 'root-patterns' ? KEY_ROOT_JSON : (name === 'grammar' ? KEY_GRAM_JSON : KEY_ETY_JSON);
     if (state[name]) { done(state[name]); return; }
     xhrGet(file, function (err, text) {
       var data = null;
@@ -931,7 +954,11 @@
     grid.appendChild(tileButton('grammar', 'lib-grammar', 'Grammar Cards',
       deckMeta(grammarCount),
       'How sentences are built'));
-    grid.appendChild(tileButton('etymology', 'lib-etymology', 'Etymology Cards',
+    var rootData = state['root-patterns'];
+    grid.appendChild(tileButton('root-patterns', 'lib-root-patterns', studyDeckTitle('root-patterns'),
+      deckMeta(rootData ? deckCards(rootData).length : null),
+      'Roots, prefixes and suffixes'));
+    grid.appendChild(tileButton('etymology', 'lib-etymology', studyDeckTitle('etymology'),
       deckMeta(etymCount),
       'Where words come from'));
   }
@@ -948,6 +975,7 @@
     loadSounds(function () { refreshLibraryHomeCounts(); });
     loadDeck('grammar', function (data) { state.grammar = data; refreshLibraryHomeCounts(); });
     loadDeck('etymology', function (data) { state.etymology = data; refreshLibraryHomeCounts(); });
+    loadDeck('root-patterns', function (data) { state['root-patterns'] = data; refreshLibraryHomeCounts(); });
   }
 
   function linesOf(value) {
@@ -1006,6 +1034,7 @@
 
   function deckGroupClass(name, card) {
     var g = card && card.group ? String(card.group) : '';
+    if (name === 'root-patterns' && !g) { return 'deck-e2'; }
     if (name === 'grammar') {
       if (g === 'Parts of Speech') { return 'deck-g1'; }
       if (g === 'Sentence Building') { return 'deck-g2'; }
@@ -1177,7 +1206,7 @@
   function fillStudySideContent(parent, card, side, deckName, index, total) {
     var p, title, prompt, lines, examples, i, v, label, back, group, verses;
     var front, frontExamples, backExamples, frontExplanationMarked = false;
-    label = deckName === 'etymology' ? 'Etymology' : 'Grammar';
+    label = (deckName === 'etymology' || deckName === 'root-patterns') ? studyDeckTitle(deckName) : 'Grammar';
     group = card && typeof card === 'object' && card.group ? String(card.group) : label;
     p = document.createElement('p');
     p.className = 'sound-top';
@@ -1228,7 +1257,9 @@
 
     back = card.back;
     if (back && typeof back === 'object' && !isArray(back)) {
-      var explanationLast = !!(front && (hasStudyValue(front.explanation) || front.examples || hasStudyValue(back.kjb_quote) || hasStudyValue(back.kjb_ref)));
+      /* v73: show every verse in kjb_verses; the older single-verse fields are only a fallback. */
+      var multiVerses = isArray(back.kjb_verses) && back.kjb_verses.length ? back.kjb_verses : null;
+      var explanationLast = !!(front && (hasStudyValue(front.explanation) || front.examples || hasStudyValue(back.kjb_quote) || hasStudyValue(back.kjb_ref) || multiVerses));
       if (hasDetail(back) && !explanationLast) {
         if (deckName === 'grammar' && isArray(back.explanation_marks)) {
           p = addGrammarPara(parent, 'study-text', String(back.explanation), back.explanation_marks, '');
@@ -1240,7 +1271,33 @@
         // Preserve the existing key on older cards whose examples remain on the back.
         addOldBackKey(parent, card, backExamples);
       }
-      if (hasStudyValue(back.kjb_quote) || hasStudyValue(back.kjb_ref)) {
+      if (multiVerses) {
+        addStudyPara(parent, 'study-label', 'King James Bible');
+        var verse, multiMarked = false, qi;
+        for (qi = 0; qi < multiVerses.length; qi++) {
+          verse = multiVerses[qi];
+          if (verse && hasStudyValue(verse.quote) && grammarMarks(String(verse.quote), verse.quote_marks).length) {
+            multiMarked = true;
+          }
+        }
+        if (deckName === 'grammar' && !backExamples &&
+            (multiMarked || (hasDetail(back) && grammarMarks(String(back.explanation), back.explanation_marks).length))) {
+          addGrammarKey(parent, card);
+        }
+        for (qi = 0; qi < multiVerses.length; qi++) {
+          verse = multiVerses[qi];
+          if (!verse || typeof verse !== 'object') { continue; }
+          if (hasStudyValue(verse.quote)) {
+            if (deckName === 'grammar' && isArray(verse.quote_marks)) {
+              addGrammarPara(parent, 'study-quote', String(verse.quote), verse.quote_marks, '');
+            } else {
+              addStudyPara(parent, 'study-quote', String(verse.quote));
+            }
+          }
+          if (hasStudyValue(verse.ref)) { addStudyPara(parent, 'study-ref', String(verse.ref)); }
+          if (hasStudyValue(verse.note)) { addStudyPara(parent, 'study-note', String(verse.note)); }
+        }
+      } else if (hasStudyValue(back.kjb_quote) || hasStudyValue(back.kjb_ref)) {
         addStudyPara(parent, 'study-label', 'King James Bible');
         if (deckName === 'grammar' && !backExamples &&
             ((hasStudyValue(back.kjb_quote) && grammarMarks(String(back.kjb_quote), back.kjb_quote_marks).length) ||
@@ -1256,11 +1313,11 @@
           }
         }
       }
-      if (hasStudyValue(back.verse_note)) { addStudyPara(parent, 'study-note', String(back.verse_note)); }
+      if (!multiVerses && hasStudyValue(back.verse_note)) { addStudyPara(parent, 'study-note', String(back.verse_note)); }
       if (hasDetail(back) && explanationLast) {
         if (deckName === 'grammar' && isArray(back.explanation_marks)) {
           p = addGrammarPara(parent, 'study-text study-back-detail', String(back.explanation), back.explanation_marks, '');
-          if (!backExamples && !hasStudyValue(back.kjb_quote) && !hasStudyValue(back.kjb_ref) &&
+          if (!backExamples && !multiVerses && !hasStudyValue(back.kjb_quote) && !hasStudyValue(back.kjb_ref) &&
               p.getElementsByClassName('grammar-mark').length) { addGrammarKey(parent, card); }
         } else { addStudyPara(parent, 'study-text study-back-detail', String(back.explanation)); }
       }
@@ -1303,12 +1360,12 @@
   }
 
   function drawDeckFilters(name, data, cards) {
-    var box = $(name === 'grammar' ? 'grammarFilters' : 'etymologyFilters');
+    var box = $(deckElementPrefix(name) + 'Filters');
     var groups = deckGroups(data, cards);
     var current = state[name + 'Group'] || 'All';
     var i;
     clearNode(box);
-    if (groups.length < 2 || !cards.length) {
+    if (groups.length < 1 || !cards.length || (groups.length < 2 && name !== 'etymology' && name !== 'root-patterns')) {
       box.style.display = 'none';
       return;
     }
@@ -1444,7 +1501,7 @@
   }
 
   function expandCardContainers(dims) {
-    var ids = ['grammarGrid', 'etymologyGrid', 'soundGrid'];
+    var ids = ['grammarGrid', 'rootPatternsGrid', 'etymologyGrid', 'soundGrid'];
     var i, grid, big;
     for (i = 0; i < ids.length; i++) {
       grid = $(ids[i]);
@@ -1534,7 +1591,7 @@
   }
 
   function sizeAllCards() {
-    var ids = ['grammarGrid', 'etymologyGrid', 'soundGrid'];
+    var ids = ['grammarGrid', 'rootPatternsGrid', 'etymologyGrid', 'soundGrid'];
     var records = [], i, j, grid, el;
     for (i = 0; i < ids.length; i++) {
       grid = $(ids[i]);
@@ -1674,14 +1731,15 @@
   }
 
   function drawDeck(name) {
-    var gridId = name === 'grammar' ? 'grammarGrid' : 'etymologyGrid';
-    var emptyId = name === 'grammar' ? 'grammarEmpty' : 'etymologyEmpty';
-    var statusId = name === 'grammar' ? 'grammarStatus' : 'etymologyStatus';
+    var gridId = deckElementPrefix(name) + 'Grid';
+    var emptyId = deckElementPrefix(name) + 'Empty';
+    var statusId = deckElementPrefix(name) + 'Status';
     loadDeck(name, function (data) {
       var cards = deckCards(data);
       var grid = $(gridId);
       var i, btn, shown = 0, group;
       state[name] = data;
+      updateStudyDeckTitle(name, data);
       group = state[name + 'Group'] || 'All';
       drawDeckFilters(name, data, cards);
       clearNode(grid);
@@ -1900,7 +1958,7 @@
 
   function drawBigCard() {
     var card;
-    if (state.cardDeck === 'grammar' || state.cardDeck === 'etymology') {
+    if (state.cardDeck === 'grammar' || state.cardDeck === 'etymology' || state.cardDeck === 'root-patterns') {
       drawStudyBigCard();
       return;
     }
@@ -2029,6 +2087,12 @@
         xhrGet(cacheBust('sounds.json'), function (errSnd, sndText) {
          xhrGet(cacheBust('grammar.json'), function (errGram, gramText) {
           xhrGet(cacheBust('etymology.json'), function (errEty, etyText) {
+          xhrGet(cacheBust('root-patterns.json'), function (errRoot, rootText) {
+          var rootData = !errRoot && rootText ? parseJSON(rootText) : null;
+          if (rootData && (isArray(rootData) || isArray(rootData.cards))) {
+            lsSet(KEY_ROOT_JSON, rootText);
+            state['root-patterns'] = rootData;
+          }
           var changed = String(remote.contentVersion) !== current;
           var gramData, etyData;
           if (!errLib && libText && parseJSON(libText)) {
@@ -2058,6 +2122,7 @@
           } else {
             setUpdateStatus('Up to date');
           }
+          });
           });
          });
         });
@@ -3332,7 +3397,7 @@
     /* iOS 9 has no Font Loading API. Watch a small text sample for late font changes. */
     setInterval(function () {
       var fonts;
-      if (!bigCardSize && !$('grammarGrid').firstChild && !$('etymologyGrid').firstChild && !$('soundGrid').firstChild) { return; }
+      if (!bigCardSize && !$('grammarGrid').firstChild && !$('etymologyGrid').firstChild && !$('rootPatternsGrid').firstChild && !$('soundGrid').firstChild) { return; }
       fonts = cardFontSignature();
       if (cardFontsSeen && fonts !== cardFontsSeen) {
         sizeAllCards();
@@ -3846,6 +3911,7 @@
     on($('pronunciationBack'), 'click', backToLibraryHome);
     on($('grammarBack'), 'click', backToLibraryHome);
     on($('etymologyBack'), 'click', backToLibraryHome);
+    on($('rootPatternsBack'), 'click', backToLibraryHome);
     on($('tabUpdate'), 'click', function () { showTab('update'); });
     bindPlanner();
 

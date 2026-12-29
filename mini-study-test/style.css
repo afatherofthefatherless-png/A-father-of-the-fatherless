@@ -1764,3 +1764,173 @@ div.fixed-card .card-scroll .study-front-body p.study-label {
   color: #FACC15;
   font-weight: bold;
 }
+
+/* v73: Root Patterns uses the same deck layout as King James Bible Old Friends. */
+.deck-empty.deck-e2 { border-top-color: #5BA4E5; }
+.lib-tile.lib-root-patterns { border-top-color: #5BA4E5; border-color: #5BA4E5; }
+#rootPatternsGrid {
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+}
+#rootPatternsFilters button.filter.current,
+#rootPatternsFilters button.filter.current:hover,
+#rootPatternsFilters button.filter.current:active,
+#rootPatternsFilters button.filter.current:focus {
+  color: #FFFFFF;
+  text-decoration: underline;
+  -webkit-tap-highlight-color: transparent;
+}
+#rootPatternsFilters button.filter.deck-g1.current,
+#rootPatternsFilters button.filter.deck-g1.current:hover,
+#rootPatternsFilters button.filter.deck-g1.current:active,
+#rootPatternsFilters button.filter.deck-g1.current:focus {
+  border-color: #FACC15;
+  background-color: rgba(250, 204, 21, 0.28);
+  -webkit-box-shadow: inset 0 0 0 2px #FACC15;
+  box-shadow: inset 0 0 0 2px #FACC15;
+  outline: none;
+ }
+#rootPatternsFilters button.filter.deck-g2.current,
+#rootPatternsFilters button.filter.deck-g2.current:hover,
+#rootPatternsFilters button.filter.deck-g2.current:active,
+#rootPatternsFilters button.filter.deck-g2.current:focus {
+  border-color: #6CC47E;
+  background-color: rgba(108, 196, 126, 0.28);
+  -webkit-box-shadow: inset 0 0 0 2px #6CC47E;
+  box-shadow: inset 0 0 0 2px #6CC47E;
+  outline: none;
+ }
+#rootPatternsFilters button.filter.deck-g3.current,
+#rootPatternsFilters button.filter.deck-g3.current:hover,
+#rootPatternsFilters button.filter.deck-g3.current:active,
+#rootPatternsFilters button.filter.deck-g3.current:focus {
+  border-color: #5BA4E5;
+  background-color: rgba(91, 164, 229, 0.28);
+  -webkit-box-shadow: inset 0 0 0 2px #5BA4E5;
+  box-shadow: inset 0 0 0 2px #5BA4E5;
+  outline: none;
+ }
+#rootPatternsFilters button.filter.deck-g4.current,
+#rootPatternsFilters button.filter.deck-g4.current:hover,
+#rootPatternsFilters button.filter.deck-g4.current:active,
+#rootPatternsFilters button.filter.deck-g4.current:focus {
+  border-color: #B58BE0;
+  background-color: rgba(181, 139, 224, 0.28);
+  -webkit-box-shadow: inset 0 0 0 2px #B58BE0;
+  box-shadow: inset 0 0 0 2px #B58BE0;
+  outline: none;
+ }
+#rootPatternsFilters button.filter.deck-e1.current,
+#rootPatternsFilters button.filter.deck-e1.current:hover,
+#rootPatternsFilters button.filter.deck-e1.current:active,
+#rootPatternsFilters button.filter.deck-e1.current:focus {
+  border-color: #B58BE0;
+  background-color: rgba(181, 139, 224, 0.28);
+  -webkit-box-shadow: inset 0 0 0 2px #B58BE0;
+  box-shadow: inset 0 0 0 2px #B58BE0;
+  outline: none;
+ }
+#rootPatternsFilters button.filter.deck-e2.current,
+#rootPatternsFilters button.filter.deck-e2.current:hover,
+#rootPatternsFilters button.filter.deck-e2.current:active,
+#rootPatternsFilters button.filter.deck-e2.current:focus {
+  border-color: #5BA4E5;
+  background-color: rgba(91, 164, 229, 0.28);
+  -webkit-box-shadow: inset 0 0 0 2px #5BA4E5;
+  box-shadow: inset 0 0 0 2px #5BA4E5;
+  outline: none;
+ }
+#rootPatternsFilters button.filter.deck-grammar.current,
+#rootPatternsFilters button.filter.deck-grammar.current:hover,
+#rootPatternsFilters button.filter.deck-grammar.current:active,
+#rootPatternsFilters button.filter.deck-grammar.current:focus {
+  border-color: #6CC47E;
+  background-color: rgba(108, 196, 126, 0.28);
+  -webkit-box-shadow: inset 0 0 0 2px #6CC47E;
+  box-shadow: inset 0 0 0 2px #6CC47E;
+  outline: none;
+ }
+#rootPatternsFilters button.filter.deck-etymology.current,
+#rootPatternsFilters button.filter.deck-etymology.current:hover,
+#rootPatternsFilters button.filter.deck-etymology.current:active,
+#rootPatternsFilters button.filter.deck-etymology.current:focus {
+  border-color: #B58BE0;
+  background-color: rgba(181, 139, 224, 0.28);
+  -webkit-box-shadow: inset 0 0 0 2px #B58BE0;
+  box-shadow: inset 0 0 0 2px #B58BE0;
+  outline: none;
+ }
+#rootPatternsFilters button.filter.sound-short.current,
+#rootPatternsFilters button.filter.sound-short.current:hover,
+#rootPatternsFilters button.filter.sound-short.current:active,
+#rootPatternsFilters button.filter.sound-short.current:focus {
+  border-color: #FACC15;
+  background-color: rgba(250, 204, 21, 0.28);
+  -webkit-box-shadow: inset 0 0 0 2px #FACC15;
+  box-shadow: inset 0 0 0 2px #FACC15;
+  outline: none;
+ }
+#rootPatternsFilters button.filter.sound-long.current,
+#rootPatternsFilters button.filter.sound-long.current:hover,
+#rootPatternsFilters button.filter.sound-long.current:active,
+#rootPatternsFilters button.filter.sound-long.current:focus {
+  border-color: #E06452;
+  background-color: rgba(224, 100, 82, 0.28);
+  -webkit-box-shadow: inset 0 0 0 2px #E06452;
+  box-shadow: inset 0 0 0 2px #E06452;
+  outline: none;
+ }
+#rootPatternsFilters button.filter.sound-diph.current,
+#rootPatternsFilters button.filter.sound-diph.current:hover,
+#rootPatternsFilters button.filter.sound-diph.current:active,
+#rootPatternsFilters button.filter.sound-diph.current:focus {
+  border-color: #B58BE0;
+  background-color: rgba(181, 139, 224, 0.28);
+  -webkit-box-shadow: inset 0 0 0 2px #B58BE0;
+  box-shadow: inset 0 0 0 2px #B58BE0;
+  outline: none;
+ }
+#rootPatternsFilters button.filter.sound-pairs.current,
+#rootPatternsFilters button.filter.sound-pairs.current:hover,
+#rootPatternsFilters button.filter.sound-pairs.current:active,
+#rootPatternsFilters button.filter.sound-pairs.current:focus {
+  border-color: #6CC47E;
+  background-color: rgba(108, 196, 126, 0.28);
+  -webkit-box-shadow: inset 0 0 0 2px #6CC47E;
+  box-shadow: inset 0 0 0 2px #6CC47E;
+  outline: none;
+ }
+#rootPatternsFilters button.filter.sound-single.current,
+#rootPatternsFilters button.filter.sound-single.current:hover,
+#rootPatternsFilters button.filter.sound-single.current:active,
+#rootPatternsFilters button.filter.sound-single.current:focus {
+  border-color: #5BA4E5;
+  background-color: rgba(91, 164, 229, 0.28);
+  -webkit-box-shadow: inset 0 0 0 2px #5BA4E5;
+  box-shadow: inset 0 0 0 2px #5BA4E5;
+  outline: none;
+ }
+#rootPatternsFilters button.filter:first-child.current,
+#rootPatternsFilters button.filter:first-child.current:hover,
+#rootPatternsFilters button.filter:first-child.current:active,
+#rootPatternsFilters button.filter:first-child.current:focus {
+  border-color: #FFFFFF;
+  color: #FFFFFF;
+  background-color: rgba(255, 255, 255, 0.14);
+  -webkit-box-shadow: inset 0 0 0 2px #FFFFFF;
+  box-shadow: inset 0 0 0 2px #FFFFFF;
+  outline: none;
+}
+#rootPatternsGrid > .grammar-group-intro {
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  width: 720px;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+@media (orientation: landscape) {
+#rootPatternsGrid > .grammar-group-intro {
+    width: 900px;
+  }
+}

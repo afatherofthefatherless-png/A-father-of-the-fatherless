@@ -11,7 +11,7 @@
 <title>Biblia Study | King James Bible</title>
 <link rel="apple-touch-icon" href="apple-touch-icon-76x76.png">
 <link rel="icon" href="apple-touch-icon-76x76.png">
-<link rel="stylesheet" href="style.css?v=73">
+<link rel="stylesheet" href="style.css?v=73&r=2">
 <style>
 /* Disclaimer email button */
 .credits-email-group{white-space:nowrap}
@@ -100,15 +100,28 @@ p.disclaimer-line{line-height:1.8;margin-bottom:12px}
     </div>
   </div>
 
+  <div id="libraryRootPatterns" style="display:none">
+    <div class="reading lib-back-row">
+      <button type="button" id="rootPatternsBack" class="back-list lib-back">&#8592; Library</button>
+      <h1 id="rootPatternsTitle" class="chapter-title lib-section-title">Core English Root Patterns</h1>
+    </div>
+    <div class="reading">
+      <div id="rootPatternsFilters" class="filters deck-filters"></div>
+      <p id="rootPatternsStatus" class="status"></p>
+      <div id="rootPatternsEmpty" class="deck-empty deck-e2" style="display:none">Core English Root Patterns &#8212; coming soon from The Librarian</div>
+      <div id="rootPatternsGrid"></div>
+    </div>
+  </div>
+
   <div id="libraryEtymology" style="display:none">
     <div class="reading lib-back-row">
       <button type="button" id="etymologyBack" class="back-list lib-back">&#8592; Library</button>
-      <h1 class="chapter-title lib-section-title">Etymology Cards</h1>
+      <h1 id="etymologyTitle" class="chapter-title lib-section-title">King James Bible Old Friends</h1>
     </div>
     <div class="reading">
       <div id="etymologyFilters" class="filters deck-filters"></div>
       <p id="etymologyStatus" class="status"></p>
-      <div id="etymologyEmpty" class="deck-empty deck-etymology" style="display:none">Etymology Cards &#8212; coming soon from The Librarian</div>
+      <div id="etymologyEmpty" class="deck-empty deck-etymology" style="display:none">King James Bible Old Friends &#8212; coming soon from The Librarian</div>
       <div id="etymologyGrid"></div>
     </div>
   </div>
@@ -303,6 +316,6 @@ p.disclaimer-line{line-height:1.8;margin-bottom:12px}
 </div>
 
 <audio id="alarmAudio" preload="auto" src="chime.wav"></audio>
-<script src="app.js?v=73"></script>
+<script src="app.js?v=73&r=2"></script>
 </body>
 </html>

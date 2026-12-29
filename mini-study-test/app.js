@@ -827,7 +827,8 @@
     grammar: 'libraryGrammar',
     etymology: 'libraryEtymology',
     'root-patterns': 'libraryRootPatterns',
-    research: 'libraryResearch'
+    research: 'libraryResearch',
+    sources: 'librarySources'
   };
 
   function isArray(value) {
@@ -861,6 +862,7 @@
     showLibrarySection(section);
     if (section === 'reading') { drawLibrary(); }
     if (section === 'research') { drawResearch(); }
+    if (section === 'sources') { drawSources(); }
     if (section === 'pronunciation') { drawSounds(); }
     if (section === 'grammar') { drawDeck('grammar'); }
     if (section === 'etymology') { drawDeck('etymology'); }
@@ -2212,6 +2214,7 @@
         /* The shared disclaimer footer ends the article with the email address as plain text. */
         continue;
       }
+      if (block.indexOf('Sources: ') === 0) { continue; }
       lines = block.split('\n');
       heading = /^(#{1,6})\s+(.*)$/.exec(block);
       if (heading && lines.length === 1) {
@@ -2242,6 +2245,86 @@
       }
       box.appendChild(el);
     }
+    el = document.createElement('p');
+    el.className = 'lib-p research-sources';
+    el.id = 'researchSourcesNote';
+    el.appendChild(textNode('Sources are in the Library under Sources.'));
+    box.appendChild(el);
+  }
+
+  /* ---------- Sources ---------- */
+
+  var KEY_SOURCES = PREFIX + 'sources.json';
+  var sourcesData = null;
+  var sourcesRequest = 0;
+
+  function validSources(data) {
+    return !!(data && data.contact && typeof data.contact.heading === 'string' &&
+      isArray(data.contact.lines) && isArray(data.groups));
+  }
+
+  function savedSources() {
+    var text = lsGet(KEY_SOURCES);
+    var data = text ? parseJSON(text) : null;
+    return validSources(data) ? data : null;
+  }
+
+  function renderSources(loading) {
+    var box = $('sourcesContent');
+    var i, j, card;
+    if (!box) { return; }
+    clearNode(box);
+    function add(parent, tag, cls, text) {
+      var el = document.createElement(tag);
+      el.className = cls;
+      el.appendChild(textNode(text));
+      parent.appendChild(el);
+      return el;
+    }
+    add(box, 'h1', 'chapter-title research-title', 'Sources');
+    if (!sourcesData) {
+      add(box, 'p', 'status', loading ? 'Loading…' : 'Sources could not be loaded. Connect to Wi-Fi and open Sources again.');
+      return;
+    }
+    card = add(box, 'div', 'sources-contact', '');
+    add(card, 'h2', 'sources-contact-heading', sourcesData.contact.heading);
+    for (j = 0; j < sourcesData.contact.lines.length; j++) {
+      add(card, 'p', 'sources-contact-line', String(sourcesData.contact.lines[j]));
+    }
+    for (i = 0; i < sourcesData.groups.length; i++) {
+      card = add(box, 'div', 'sources-group', '');
+      add(card, 'h2', 'lib-h2 sources-heading', String(sourcesData.groups[i].title || ''));
+      var list = isArray(sourcesData.groups[i].sources) ? sourcesData.groups[i].sources : [];
+      for (j = 0; j < list.length; j++) {
+        var p = add(card, 'p', 'lib-p sources-line', '');
+        researchInline(p, String(list[j]));
+      }
+    }
+  }
+
+  function loadSources(url, done) {
+    var id = ++sourcesRequest;
+    if (!sourcesData) { sourcesData = savedSources(); }
+    function finish(err, text) {
+      var data;
+      if (id === sourcesRequest) {
+        data = !err && text ? parseJSON(text) : null;
+        if (validSources(data)) {
+          if (lsGet(KEY_SOURCES) !== text) { lsSet(KEY_SOURCES, text); }
+          sourcesData = data;
+        }
+        if (!sourcesData) { sourcesData = savedSources(); }
+        if (state.tab === 'library' && state.libSection === 'sources') { renderSources(false); }
+      }
+      if (done) { done(); }
+    }
+    xhrGet(url, finish);
+  }
+
+  function drawSources() {
+    if (!sourcesData) { sourcesData = savedSources(); }
+    renderSources(!sourcesData);
+    if (!sourcesData) { loadSources('sources.json', null); }
   }
 
   function loadResearch(url, updating, done) {
@@ -2340,6 +2423,7 @@
           state.version = remote;
           loadHelp(cacheBust('help.json'), function () {
           loadResearch(cacheBust(RESEARCH_FILE), true, function () {
+          loadSources(cacheBust('sources.json'), function () {
           refreshAppCache();
           drawUpdate();
           if (String(remote.contentVersion) !== APP_VERSION) {
@@ -2347,6 +2431,7 @@
           } else {
             setUpdateStatus('Up to date');
           }
+          });
           });
           });
           });
@@ -3602,12 +3687,12 @@
     if (scrollTimer) { clearTimeout(scrollTimer); }
     scrollTimer = setTimeout(function () {
       if (state.tab === 'bible') { lsSet(KEY_SCROLL, scrollY()); }
-      if (state.tab === 'library' && state.libOpen && state.libSection !== 'research') { lsSet(KEY_LIB_SCROLL, scrollY()); }
+      if (state.tab === 'library' && state.libOpen && state.libSection !== 'research' && state.libSection !== 'sources') { lsSet(KEY_LIB_SCROLL, scrollY()); }
     }, 200);
   }
 
   /* ---------- Automatic offline saving (iOS 9 AppCache) ---------- */
-  var APP_VERSION = '78';
+  var APP_VERSION = '78.1';
   var ac = window.applicationCache || null;
   var offlineDetail = 'Offline cache: checking...';
   var hadOfflineCopy = false;
@@ -4099,6 +4184,8 @@
     loadHelp('help.json', null);
     on($('researchItem'), 'click', function () { openLibrarySection('research'); });
     loadResearch(RESEARCH_FILE, false, null);
+    on($('libSourcesTile'), 'click', function () { openLibrarySection('sources'); });
+    loadSources('sources.json', null);
     bindPlanner();
 
     on($('bookBtn'), 'click', openBookPicker);

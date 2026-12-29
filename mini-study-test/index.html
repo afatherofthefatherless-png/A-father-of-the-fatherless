@@ -11,7 +11,7 @@
 <title>Biblia Study | King James Bible</title>
 <link rel="apple-touch-icon" href="apple-touch-icon-76x76.png">
 <link rel="icon" href="apple-touch-icon-76x76.png">
-<link rel="stylesheet" href="style.css?v=78">
+<link rel="stylesheet" href="style.css?v=78.1">
 <style>
 /* Disclaimer email button */
 .credits-email-group{white-space:nowrap}
@@ -68,10 +68,20 @@ p.disclaimer-line{line-height:1.8;margin-bottom:12px}
         <span class="research-open">Open &#8250;</span>
       </button>
     </div>
+    <div id="librarySourcesHome" class="sources-home">
+      <button type="button" id="libSourcesTile" class="lib-tile lib-sources">
+        <span class="lib-tile-title">Sources</span>
+        <span class="lib-tile-desc">Where the articles come from</span>
+      </button>
+    </div>
   </div>
 
   <div id="libraryResearch" style="display:none">
     <div id="researchArticle" class="reading research-article"></div>
+  </div>
+
+  <div id="librarySources" style="display:none">
+    <div id="sourcesContent" class="reading sources-page"></div>
   </div>
 
   <div id="libraryReading" style="display:none">
@@ -135,7 +145,7 @@ p.disclaimer-line{line-height:1.8;margin-bottom:12px}
 <div id="panelUpdate" class="panel" style="display:none">
   <div class="reading">
     <h1 class="chapter-title">Updates</h1>
-    <p id="versionLine" class="update-line">Content version 78 · 2026-12-29</p>
+    <p id="versionLine" class="update-line">Content version 78.1 · 2026-12-29</p>
     <p id="offlineDiagnostic" class="update-line" role="status">Offline status: checking&#8230;</p>
     <p id="cacheLine" class="update-line" role="status">Offline cache: checking&#8230;</p>
     <p id="offlineNoteAll" class="update-line">Once saved, the entire Biblia Study app (Bible, Library and its cards, Notes, Calendar, and Clock) works 100% offline.</p>
@@ -300,6 +310,6 @@ p.disclaimer-line{line-height:1.8;margin-bottom:12px}
 </div>
 
 <audio id="alarmAudio" preload="auto" src="chime.wav"></audio>
-<script src="app.js?v=78"></script>
+<script src="app.js?v=78.1"></script>
 </body>
 </html>

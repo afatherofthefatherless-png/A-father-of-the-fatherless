@@ -99,7 +99,6 @@
       '<header class="top"><div class="wrap">' +
         '<div class="row">' +
           '<h1 class="grow">Reading Tracker</h1>' +
-          '<a class="btnlink" id="back-to-reader" href="' + B.esc(back) + '">Back to reader</a>' +
           '<button type="button" class="btnlink reader-account-btn" aria-expanded="false">Sign in</button>' +
         '</div>' +
         '<div class="prog">' +
@@ -130,8 +129,6 @@
     if (text) text.textContent = summaryText();
     if (pctl) pctl.textContent = pct;
     if (bar) bar.style.width = barWidth(t.rCh, t.nCh);
-    var back = document.getElementById('back-to-reader');
-    if (back && B.lastChapterUrl) back.setAttribute('href', B.lastChapterUrl());
   }
 
   function updateBook(bi) {

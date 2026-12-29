@@ -194,9 +194,6 @@ body.viewer-open{overflow:hidden}
 
 .filter-btn:not(:first-child){border-color:var(--acc)}
 
-.home-nav{margin:0 0 18px}
-.home-link{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:46px;min-height:46px;padding:0 16px;border:2px solid var(--lab);border-radius:8px;background:var(--panel);color:#fff;font:400 18px/1.3 "OpenDyslexic",system-ui,sans-serif;letter-spacing:.02em;text-decoration:none;touch-action:manipulation}
-.home-link:hover{border-color:#fff;background:var(--panel2)}
 
 /* Introduction: schwa highlights, poems, and standard disclaimer */
 .site-head .lede-para + .lede-para{margin-top:16px}

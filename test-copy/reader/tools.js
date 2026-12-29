@@ -1,11 +1,13 @@
 (function () {
   'use strict';
-  /* Biblia Dyslexia — ONE shared site-wide Tools ∨ menu with the collapsible Font ▾ sub-menu.
-     Loaded by Home, Bible Reader chapters, Reading Tracker (via assets/reading-progress.js),
-     Pronunciation and every Library page. Any new page joins by loading this one file. */
+  /* Biblia Dyslexia Test Copy: ONE shared top bar for every Test Copy page.
+     A plain row of tabs for the site's own pages, modelled on the Biblia Study
+     iPad mini tab bar, plus one "Tools" dropdown on the right that holds only
+     Font and outside links. Plain ES5 and inline-block layout for old Safari.
+     Loaded by Home, Bible Reader books and chapters, Reading Tracker (via
+     assets/reading-progress.js), Pronunciation and every Library page. */
   var script = document.currentScript;
   var readerBase = new URL('./', script.src);
-  var siteBase = new URL('../../', readerBase);
   var root = document.documentElement;
 
   /* ---- Font choice: one localStorage key shared by every section ---- */
@@ -16,7 +18,10 @@
     ['comic-neue', 'Comic Neue'],
     ['lexend', 'Lexend']
   ];
-  function valid(font) { return FONTS.some(function (f) { return f[0] === font; }); }
+  function valid(font) {
+    for (var i = 0; i < FONTS.length; i++) if (FONTS[i][0] === font) return true;
+    return false;
+  }
   function savedFont() {
     try {
       var value = localStorage.getItem(KEY);
@@ -25,20 +30,6 @@
   }
   function applyFont(font) { root.setAttribute('data-font', font); }
   applyFont(savedFont());
-
-  function relative(target) {
-    var from = location.pathname.split('/').filter(Boolean);
-    if (from.length && !location.pathname.endsWith('/')) from.pop();
-    var to = target.pathname.split('/').filter(Boolean);
-    var common = 0;
-    while (common < from.length && common < to.length && from[common] === to[common]) common++;
-    var parts = [];
-    for (var i = common; i < from.length; i++) parts.push('..');
-    parts = parts.concat(to.slice(common));
-    var result = parts.join('/');
-    if (!result) return './';
-    return result + '/';
-  }
 
   var fontDir = new URL('library/fonts/', readerBase).href;
   var stacks = {
@@ -52,92 +43,217 @@
   var pinned = ['.test-copy-banner', '.search-summary', '.app-attribution', '.tracker-foot',
     '.ipa', '.poem-card', '.step .poem-card > summary', '.poem-body', '.poem-body *'];
   var fontCss = '';
-  Object.keys(stacks).forEach(function (key) {
-    var sel = 'html[data-font="' + key + '"] ';
+  for (var sk in stacks) {
+    if (!Object.prototype.hasOwnProperty.call(stacks, sk)) continue;
+    var sel = 'html[data-font="' + sk + '"] ';
     fontCss += sel + 'body,' + sel + 'body button,' + sel + 'body input,' + sel + 'body select,' + sel + 'body textarea{' +
-      'font-family:' + stacks[key] + '!important}';
-    fontCss += pinned.map(function (p) { return sel + p; }).join(',') + '{font-family:' + stacks[key] + '!important}';
-  });
+      'font-family:' + stacks[sk] + '!important}';
+    var pin = [];
+    for (var pi = 0; pi < pinned.length; pi++) pin.push(sel + pinned[pi]);
+    fontCss += pin.join(',') + '{font-family:' + stacks[sk] + '!important}';
+  }
+
+  /* ---- Tabs: the site's own main pages ---- */
+  var TABS = [
+    ['home', 'Home', new URL('../', readerBase).href, false],
+    ['tracker', 'Tracker', new URL('tracker/', readerBase).href, false],
+    ['library', 'Library', new URL('library/', readerBase).href, false],
+    ['pronunciation', 'Pronunciation', new URL('pronunciation/', readerBase).href, false],
+    ['concordance', 'Concordance', 'https://afatherofthefatherless-png.github.io/biblia-dyslexia-test/concordance/', true]
+  ];
+  /* ---- Outside links in Tools ---- */
+  var OUTSIDE = [
+    ['Buy Me a Coffee', 'https://buymeacoffee.com/bibliadyslexia'],
+    ['YouTube', 'https://www.youtube.com/@BibliaDyslexia'],
+    ['X', 'https://x.com/BibliaDyslexia']
+  ];
+
+  function currentTab() {
+    var p = location.pathname;
+    var siteRoot = new URL('../', readerBase).pathname;
+    if (p === siteRoot || p === siteRoot + 'index.html' || p === siteRoot.slice(0, -1)) return 'home';
+    var base = readerBase.pathname;
+    if (p.indexOf(base) !== 0) return '';
+    var rest = p.slice(base.length);
+    if (rest.indexOf('tracker/') === 0 || rest === 'tracker') return 'tracker';
+    if (rest.indexOf('library/') === 0 || rest === 'library') return 'library';
+    if (rest.indexOf('pronunciation/') === 0 || rest === 'pronunciation') return 'pronunciation';
+    return 'home';
+  }
 
   var style = document.createElement('style');
-  style.id = 'bd-tools-style';
+  style.id = 'bd-topbar-style';
   style.textContent =
     '@font-face{font-family:"Atkinson Hyperlegible Next";src:url("' + fontDir + 'atkinson-hyperlegible-next.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}' +
     '@font-face{font-family:"Lexend";src:url("' + fontDir + 'lexend.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}' +
     '@font-face{font-family:"Comic Neue";src:url("' + fontDir + 'comic-neue-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}' +
     '@font-face{font-family:"Comic Neue";src:url("' + fontDir + 'comic-neue-700.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}' +
     fontCss +
-    '.app-header,header.top,header.site-header,header.site-head{position:relative}' +
-    'header.top{position:sticky}' +
-    '.site-head .home-nav.bd-tools-host{display:flex;align-items:center;gap:8px;flex-wrap:wrap}' +
-    '#toolsBtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;box-sizing:border-box;min-height:48px;min-width:48px;margin:0;padding:4px 12px;border:2px solid #fff;border-radius:6px;background:#000;color:#fff;font:400 16px/1.3 "OpenDyslexic",system-ui,sans-serif;white-space:nowrap;cursor:pointer;flex:0 0 auto;touch-action:manipulation}' +
-    '#toolsBtn[aria-expanded="true"]{background:#222}' +
-    '#toolsMenu{position:absolute;z-index:100;top:calc(100% + 6px);right:12px;box-sizing:border-box;width:max-content;max-width:calc(100% - 24px);max-height:calc(100dvh - 160px);overflow:auto;padding:10px;background:#000;color:#fff;border:2px solid #fff;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.65);font:400 16px/1.4 "OpenDyslexic",system-ui,sans-serif;text-align:left;letter-spacing:.02em}' +
-    'header.site-head #toolsMenu{left:24px;right:auto}' +
-    '#toolsMenu[hidden],#toolsFontList[hidden]{display:none!important}' +
-    '#toolsMenu .tc-tools-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 0 8px 6px;margin-bottom:8px;border-bottom:1px solid #555;font-weight:700}' +
-    '#toolsMenu .tc-tools-close{box-sizing:border-box;min-height:44px;min-width:64px;margin:0;padding:4px 12px;border:1px solid #fff;border-radius:6px;background:#000;color:#fff;font:400 15px/1.3 "OpenDyslexic",system-ui,sans-serif;cursor:pointer}' +
-    '#toolsMenu ul{list-style:none;display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:0;padding:0}' +
-    '#toolsMenu li{margin:0;padding:0;max-width:100%}' +
-    '#toolsMenu a,#toolsMenu .tc-font-toggle,#toolsMenu .tc-font-choice{display:flex;align-items:center;justify-content:flex-start;gap:6px;box-sizing:border-box;width:auto;max-width:100%;min-height:46px;min-width:44px;margin:0;padding:4px 12px;border:1px solid #666;border-radius:6px;background:#111;color:#fff;text-decoration:none;font:400 16px/1.4 "OpenDyslexic",system-ui,sans-serif;text-align:left;cursor:pointer;touch-action:manipulation}' +
-    '#toolsMenu a:hover,#toolsMenu a[aria-current="page"],#toolsMenu .tc-font-toggle:hover,#toolsMenu .tc-font-choice:hover{border-color:#fff;background:#222}' +
-    '#toolsMenu a[aria-current="page"]{font-weight:700}' +
-    '#toolsMenu li.tc-font-section{align-self:stretch;margin-top:4px;padding-top:8px;border-top:1px solid #555}' +
-    '#toolsMenu .tc-font-toggle{width:100%;justify-content:space-between;gap:14px}' +
-    '#toolsMenu .tc-font-toggle[aria-expanded="true"]{border-color:#fff;background:#222}' +
-    '#toolsMenu .tc-font-list{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:6px 0 0 12px;padding:0 0 0 10px;border-left:2px solid #555}' +
-    '#toolsMenu .tc-font-choice{justify-content:space-between;gap:12px;background:#000}' +
-    '#toolsMenu .tc-font-choice[aria-pressed="true"]{background:#fff;color:#000;border-color:#fff;font-weight:700}' +
-    '#toolsMenu .tc-font-tick{visibility:hidden;font-weight:700}' +
-    '#toolsMenu .tc-font-choice[aria-pressed="true"] .tc-font-tick{visibility:visible}' +
-    '#toolsMenu .tc-font-choice[data-set="atkinson"] span:first-child{font-family:"Atkinson Hyperlegible Next",sans-serif!important;font-size:18px}' +
-    '#toolsMenu .tc-font-choice[data-set="comic-neue"] span:first-child{font-family:"Comic Neue",sans-serif!important;font-size:19px}' +
-    '#toolsMenu .tc-font-choice[data-set="lexend"] span:first-child{font-family:"Lexend",sans-serif!important;font-size:17px}' +
-    '#toolsMenu .tc-font-choice[data-set="opendyslexic"] span:first-child{font-family:"OpenDyslexic",sans-serif!important}' +
-    '#toolsMenu .tc-storage-note{margin:6px 0 0 12px;max-width:240px;color:#ccc;font-size:14px}' +
-    '#toolsBtn:focus-visible,#toolsMenu a:focus-visible,#toolsMenu button:focus-visible{outline:3px solid #fff;outline-offset:2px}' +
-    '.app-header .reader-header-tools{justify-self:end;gap:6px}' +
-    '.app-header .reader-account-btn{min-height:48px;min-width:44px;padding:4px 12px;font-size:16px;width:auto}' +
-    '@media(max-width:620px){#toolsBtn{padding:4px 10px}header.site-head #toolsMenu{left:14px}}';
+    /* Top bar */
+    '.bd-topbar{position:relative;z-index:60;box-sizing:border-box;width:100%;background:#000;border-bottom:2px solid #2A2A2A;padding:6px 104px 6px 6px;text-align:center;font:400 16px/1.3 "OpenDyslexic",sans-serif}' +
+    '.bd-topbar-tabs{display:block;box-sizing:border-box;text-align:center;white-space:nowrap}' +
+    '.bd-tab{display:inline-block;vertical-align:middle;box-sizing:border-box;height:40px;line-height:36px;margin:2px 3px;padding:0 10px;border:2px solid #3A3A3A;border-radius:10px;background:#111;color:#fff;font:400 16px/36px "OpenDyslexic",sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:rgba(242,193,78,.35)}' +
+    '.bd-tab:hover{border-color:#777}' +
+    '.bd-tab.current{border-color:#F2C14E;color:#F2C14E}' +
+    '.bd-tab:focus,.bd-tools-btn:focus,.bd-tools-menu button:focus,.bd-tools-menu a:focus{outline:3px solid #FACC15;outline-offset:2px}' +
+    '.bd-tools-btn{position:absolute;right:8px;top:6px;display:inline-block;vertical-align:middle;box-sizing:border-box;height:40px;line-height:36px;margin:2px 3px;padding:0 10px;border:2px solid #fff;border-radius:10px;background:#000;color:#fff;font:400 16px/36px "OpenDyslexic",sans-serif;white-space:nowrap;cursor:pointer;-webkit-appearance:none;appearance:none}' +
+    '.bd-tools-btn[aria-expanded="true"]{background:#222;border-color:#F2C14E;color:#F2C14E}' +
+    '.bd-topbar.bd-tools-right{padding-left:112px;padding-right:112px}' +
+    '.bd-topbar.bd-tools-right .bd-tools-btn{position:absolute;right:8px;top:6px;margin:2px 0}' +
+    '.bd-topbar.bd-scroll{padding-right:112px;padding-left:4px}.bd-topbar.bd-scroll .bd-topbar-tabs{overflow-x:auto;-webkit-overflow-scrolling:touch;text-align:left;padding:0 2px}.bd-topbar.bd-scroll .bd-tools-btn{position:absolute;right:6px;top:6px;margin:2px 0}.bd-topbar.bd-compact .bd-tab,.bd-topbar.bd-compact .bd-tools-btn{font-size:15px;padding:0 7px;margin:2px 2px}' +
+    /* Tools menu */
+    '.bd-tools-menu{position:absolute;z-index:70;top:100%;right:8px;box-sizing:border-box;width:270px;max-width:calc(100% - 16px);max-height:80vh;overflow:auto;margin:4px 0 0;padding:8px;background:#000;color:#fff;border:2px solid #fff;border-radius:10px;text-align:left;font:400 16px/1.4 "OpenDyslexic",sans-serif}' +
+    '.bd-tools-menu[hidden],.bd-font-list[hidden],.bd-storage-note[hidden]{display:none!important}' +
+    '.bd-tools-menu .bd-menu-label{margin:2px 4px 6px;color:#F2C14E;font-weight:700}' +
+    '.bd-tools-menu .bd-menu-sep{margin:8px 0;border:0;border-top:1px solid #555}' +
+    '.bd-tools-menu button,.bd-tools-menu a.bd-outside{display:block;box-sizing:border-box;width:100%;min-height:40px;margin:0 0 6px;padding:6px 10px;border:1px solid #666;border-radius:8px;background:#111;color:#fff;font:400 16px/1.4 "OpenDyslexic",sans-serif;text-align:left;text-decoration:none;cursor:pointer;-webkit-appearance:none;appearance:none}' +
+    '.bd-tools-menu button:hover,.bd-tools-menu a.bd-outside:hover{border-color:#fff;background:#222}' +
+    '.bd-font-toggle .bd-font-arrow{float:right}' +
+    '.bd-font-list{margin:0 0 6px 12px;padding:0 0 0 8px;border-left:2px solid #555}' +
+    '.bd-tools-menu .bd-font-choice{background:#000}' +
+    '.bd-tools-menu .bd-font-choice[aria-pressed="true"]{background:#fff;color:#000;border-color:#fff;font-weight:700}' +
+    '.bd-font-tick{float:right;visibility:hidden;font-weight:700}' +
+    '.bd-font-choice[aria-pressed="true"] .bd-font-tick{visibility:visible}' +
+    '.bd-font-choice[data-set="atkinson"] .bd-font-name{font-family:"Atkinson Hyperlegible Next",sans-serif!important;font-size:18px}' +
+    '.bd-font-choice[data-set="comic-neue"] .bd-font-name{font-family:"Comic Neue",sans-serif!important;font-size:19px}' +
+    '.bd-font-choice[data-set="lexend"] .bd-font-name{font-family:"Lexend",sans-serif!important;font-size:17px}' +
+    '.bd-font-choice[data-set="opendyslexic"] .bd-font-name{font-family:"OpenDyslexic",sans-serif!important}' +
+    '.bd-storage-note{margin:4px 0 6px;color:#ccc;font-size:14px}' +
+    '.bd-outside-mark{float:right;color:#bbb}' +
+    '.bd-search-row{box-sizing:border-box;width:100%;max-width:1320px;margin:0 auto;padding:8px 12px;text-align:center;background:#000}' +
+    '.bd-search-row .search-box{display:inline-block;vertical-align:middle;box-sizing:border-box;width:70%;max-width:760px;margin:2px 6px 2px 0;text-align:left}' +
+    '.bd-search-row .reader-account-btn{display:inline-flex!important;vertical-align:middle;margin:2px 0}' +
+    '@media (max-width:480px){.bd-search-row .search-box{width:100%;margin-right:0}}' ;
   (document.head || root).appendChild(style);
 
-  var button, panel, fontToggle, fontList, open = false, fontOpen = false;
+  var bar = null, tabsBox = null, toolsBtn = null, menu = null, fontToggle = null, fontList = null;
+  var open = false, fontOpen = false;
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.appendChild(document.createTextNode(text));
+    return e;
+  }
+
+  function build() {
+    bar = el('nav', 'bd-topbar');
+    bar.id = 'bd-topbar';
+    bar.setAttribute('aria-label', 'Main pages');
+    tabsBox = el('div', 'bd-topbar-tabs');
+    for (var i = 0; i < TABS.length; i++) {
+      var a = el('a', 'bd-tab', TABS[i][1]);
+      a.href = TABS[i][2];
+      a.setAttribute('data-tab', TABS[i][0]);
+      if (TABS[i][3]) a.setAttribute('data-long', 'Super Concordance');
+      tabsBox.appendChild(a);
+    }
+    toolsBtn = el('button', 'bd-tools-btn');
+    toolsBtn.type = 'button';
+    toolsBtn.id = 'bdToolsBtn';
+    toolsBtn.setAttribute('aria-controls', 'bdToolsMenu');
+    toolsBtn.setAttribute('aria-expanded', 'false');
+    toolsBtn.appendChild(document.createTextNode('Tools '));
+    var arrow = el('span', 'bd-tools-arrow', '\u25BE');
+    arrow.setAttribute('aria-hidden', 'true');
+    toolsBtn.appendChild(arrow);
+    bar.appendChild(tabsBox);
+    bar.appendChild(toolsBtn);
+
+    menu = el('div', 'bd-tools-menu');
+    menu.id = 'bdToolsMenu';
+    menu.setAttribute('role', 'group');
+    menu.setAttribute('aria-label', 'Tools');
+    menu.hidden = true;
+
+    fontToggle = el('button', 'bd-font-toggle');
+    fontToggle.type = 'button';
+    fontToggle.id = 'bdFontBtn';
+    fontToggle.setAttribute('aria-controls', 'bdFontList');
+    fontToggle.setAttribute('aria-expanded', 'false');
+    fontToggle.appendChild(document.createTextNode('Font '));
+    var fa = el('span', 'bd-font-arrow', '\u25BE');
+    fa.setAttribute('aria-hidden', 'true');
+    fontToggle.appendChild(fa);
+    menu.appendChild(fontToggle);
+
+    fontList = el('div', 'bd-font-list');
+    fontList.id = 'bdFontList';
+    fontList.setAttribute('role', 'group');
+    fontList.setAttribute('aria-label', 'Font');
+    fontList.hidden = true;
+    for (var f = 0; f < FONTS.length; f++) {
+      var b = el('button', 'bd-font-choice');
+      b.type = 'button';
+      b.setAttribute('data-set', FONTS[f][0]);
+      b.setAttribute('aria-pressed', 'false');
+      b.appendChild(el('span', 'bd-font-name', FONTS[f][1]));
+      var tick = el('span', 'bd-font-tick', '\u2713');
+      tick.setAttribute('aria-hidden', 'true');
+      b.appendChild(tick);
+      b.onclick = (function (key) { return function () { chooseFont(key); }; })(FONTS[f][0]);
+      fontList.appendChild(b);
+    }
+    menu.appendChild(fontList);
+    var note = el('p', 'bd-storage-note');
+    note.setAttribute('role', 'status');
+    note.hidden = true;
+    menu.appendChild(note);
+
+    var sep = document.createElement('hr');
+    sep.className = 'bd-menu-sep';
+    menu.appendChild(sep);
+    menu.appendChild(el('p', 'bd-menu-label', 'Outside links'));
+    for (var o = 0; o < OUTSIDE.length; o++) {
+      var link = el('a', 'bd-outside', OUTSIDE[o][0]);
+      link.href = OUTSIDE[o][1];
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      var mark = el('span', 'bd-outside-mark', '\u2197');
+      mark.setAttribute('aria-hidden', 'true');
+      link.appendChild(mark);
+      menu.appendChild(link);
+    }
+    bar.appendChild(menu);
+
+    toolsBtn.onclick = function () { setOpen(!open, false); };
+    fontToggle.onclick = function () { setFontOpen(!fontOpen); };
+  }
 
   function setFontOpen(value) {
     fontOpen = value;
-    if (fontList) fontList.hidden = !value;
-    if (fontToggle) {
-      fontToggle.setAttribute('aria-expanded', String(value));
-      fontToggle.querySelector('.tc-font-arrow').textContent = value ? '▴' : '▾';
-    }
+    if (!fontList) return;
+    fontList.hidden = !value;
+    fontToggle.setAttribute('aria-expanded', String(value));
+    fontToggle.querySelector('.bd-font-arrow').firstChild.nodeValue = value ? '\u25B4' : '\u25BE';
   }
 
   function setOpen(value, restoreFocus) {
     open = value;
-    if (panel) panel.hidden = !value;
-    if (button) {
-      button.setAttribute('aria-expanded', String(value));
-      button.querySelector('.tc-tools-arrow').textContent = value ? '▴' : '▾';
-    }
-    if (!value) setFontOpen(false); /* next time Tools opens, Font starts closed */
-    if (!value && restoreFocus && button) button.focus({preventScroll:true});
+    if (!menu) return;
+    menu.hidden = !value;
+    toolsBtn.setAttribute('aria-expanded', String(value));
+    toolsBtn.querySelector('.bd-tools-arrow').firstChild.nodeValue = value ? '\u25B4' : '\u25BE';
+    if (!value) setFontOpen(false);
+    if (!value && restoreFocus) toolsBtn.focus();
   }
 
   function paintFont() {
-    if (!panel) return;
+    if (!menu) return;
     var current = root.getAttribute('data-font');
-    panel.querySelectorAll('.tc-font-choice').forEach(function (b) {
-      b.setAttribute('aria-pressed', String(b.getAttribute('data-set') === current));
-    });
+    var bs = menu.querySelectorAll('.bd-font-choice');
+    for (var i = 0; i < bs.length; i++) {
+      bs[i].setAttribute('aria-pressed', String(bs[i].getAttribute('data-set') === current));
+    }
   }
 
   function chooseFont(font) {
     if (!valid(font)) return;
     applyFont(font);
-    var note = panel && panel.querySelector('.tc-storage-note');
+    var note = menu && menu.querySelector('.bd-storage-note');
     try {
       localStorage.setItem(KEY, font);
-      if (note) { note.hidden = true; note.textContent = ''; }
+      if (note) { note.hidden = true; note.firstChild && (note.removeChild(note.firstChild)); }
     } catch (error) {
       if (note) {
         note.textContent = 'This browser could not save your font choice. It will apply until you leave this page.';
@@ -147,164 +263,119 @@
     paintFont();
   }
 
-  function findHost() {
-    var readerHeader = document.querySelector('.app-header');
-    if (readerHeader) {
-      var rh = readerHeader.querySelector('.reader-header-tools');
-      return rh ? { header: readerHeader, host: rh } : null;
-    }
-    var trackerHeader = document.querySelector('header.top');
-    if (trackerHeader) {
-      var row = trackerHeader.querySelector('.row');
-      return row ? { header: trackerHeader, host: row } : null;
-    }
-    var libHeader = document.querySelector('header.site-header');
-    if (libHeader) {
-      var actions = libHeader.querySelector('.header-actions');
-      return actions ? { header: libHeader, host: actions } : null;
-    }
-    var pronHeader = document.querySelector('header.site-head');
-    if (pronHeader) {
-      var nav = pronHeader.querySelector('.home-nav');
-      if (!nav) {
-        nav = document.createElement('nav');
-        nav.className = 'home-nav';
-        pronHeader.insertBefore(nav, pronHeader.firstChild);
+  function paintTabs() {
+    if (!bar) return;
+    var cur = currentTab();
+    var tabs = bar.querySelectorAll('.bd-tab');
+    for (var i = 0; i < tabs.length; i++) {
+      var on = tabs[i].getAttribute('data-tab') === cur;
+      if (on) {
+        if (tabs[i].className.indexOf('current') === -1) tabs[i].className += ' current';
+        tabs[i].setAttribute('aria-current', 'page');
+      } else {
+        tabs[i].className = tabs[i].className.replace(/\s*current\b/, '');
+        tabs[i].removeAttribute('aria-current');
       }
-      nav.classList.add('bd-tools-host');
-      return { header: pronHeader, host: nav };
     }
-    return null;
+  }
+
+  /* Lay out: long concordance label if it fits; Tools on the right if the row
+     fits beside it; otherwise one sideways-scrolling row. */
+  function layout() {
+    if (!bar || !bar.parentNode) return;
+    var conc = bar.querySelector('.bd-tab[data-tab="concordance"]');
+    var fits = function () { return tabsBox.scrollWidth <= tabsBox.clientWidth + 1; };
+    var tries = [
+      ['bd-topbar bd-tools-right', 'Super Concordance'],
+      ['bd-topbar bd-tools-right bd-compact', 'Super Concordance'],
+      ['bd-topbar bd-tools-right bd-compact', 'Concordance'],
+      ['bd-topbar', 'Super Concordance'],
+      ['bd-topbar bd-compact', 'Super Concordance'],
+      ['bd-topbar bd-compact', 'Concordance']
+    ];
+    for (var i = 0; i < tries.length; i++) {
+      bar.className = tries[i][0];
+      conc.firstChild.nodeValue = tries[i][1];
+      if (fits()) { revealCurrent(); return; }
+    }
+    /* Still too narrow: tabs scroll sideways on one row, Tools stays pinned right. */
+    conc.firstChild.nodeValue = 'Concordance';
+    bar.className = 'bd-topbar bd-scroll bd-compact';
+    revealCurrent();
+  }
+
+  function revealCurrent() {
+    if (bar.className.indexOf('bd-scroll') === -1) { tabsBox.scrollLeft = 0; return; }
+    var cur = tabsBox.querySelector('.bd-tab.current');
+    if (!cur) return;
+    var left = cur.offsetLeft - tabsBox.offsetLeft;
+    if (left < tabsBox.scrollLeft) tabsBox.scrollLeft = left;
+    else if (left + cur.offsetWidth > tabsBox.scrollLeft + tabsBox.clientWidth) tabsBox.scrollLeft = left + cur.offsetWidth - tabsBox.clientWidth;
+  }
+
+  function placeBar() {
+    if (!bar) build();
+    if (bar.parentNode === document.body && isPlaced()) return;
+    var banner = document.querySelector('body > .test-copy-banner');
+    if (banner) {
+      if (banner.nextSibling !== bar) document.body.insertBefore(bar, banner.nextSibling);
+    } else if (document.body.firstChild !== bar) {
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+  function isPlaced() {
+    var banner = document.querySelector('body > .test-copy-banner');
+    if (banner) return banner.nextSibling === bar;
+    return document.body.firstChild === bar;
   }
 
   function ensure() {
-    var place = findHost();
-    if (!place) return;
-    var header = place.header, host = place.host;
-    if (button && button.parentNode === host && panel && panel.parentNode === header) return;
-
-    /* Drop any older page-specific Tools markup so only this shared menu remains. */
-    Array.prototype.forEach.call(document.querySelectorAll('#toolsBtn'), function (el) { if (el !== button) el.remove(); });
-    Array.prototype.forEach.call(document.querySelectorAll('#toolsMenu'), function (el) { if (el !== panel) el.remove(); });
-    if (button) button.remove();
-    if (panel) panel.remove();
-
-    button = document.createElement('button');
-    button.type = 'button';
-    button.id = 'toolsBtn';
-    button.className = 'bd-tools-btn';
-    button.setAttribute('aria-controls', 'toolsMenu');
-    button.setAttribute('aria-expanded', String(open));
-    button.innerHTML = 'Tools <span class="tc-tools-arrow" aria-hidden="true">' + (open ? '▴' : '▾') + '</span>';
-
-    panel = document.createElement('nav');
-    panel.id = 'toolsMenu';
-    panel.setAttribute('aria-label', 'Tools');
-    panel.hidden = !open;
-    panel.innerHTML = '<div class="tc-tools-head"><span>Tools</span><button type="button" class="tc-tools-close" aria-label="Close Tools">Close</button></div><ul></ul>';
-    var list = panel.querySelector('ul');
-    var entries = [
-      ['Bible reader', readerBase],
-      ['Tracker', new URL('tracker/', readerBase)],
-      ['Concordance', new URL('concordance-of-even/', siteBase)],
-      ['Library', new URL('library/', readerBase)],
-      ['Pronunciation Cards', new URL('pronunciation/', readerBase)]
-    ];
-    entries.forEach(function (entry) {
-      var li = document.createElement('li');
-      var a = document.createElement('a');
-      a.href = relative(entry[1]);
-      a.textContent = entry[0];
-      var current = location.pathname.replace(/index\.html$/, '');
-      if (current === entry[1].pathname) {
-        a.setAttribute('aria-current', 'page');
-        var mark = document.createElement('span');
-        mark.textContent = '✓';
-        mark.setAttribute('aria-hidden', 'true');
-        a.appendChild(mark);
-      }
-      a.addEventListener('click', function (event) {
-        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        event.stopImmediatePropagation();
-        location.assign(a.href);
-      });
-      li.appendChild(a);
-      list.appendChild(li);
-    });
-
-    /* Font ▾ — its own collapsible sub-dropdown at the bottom of Tools */
-    var section = document.createElement('li');
-    section.className = 'tc-font-section';
-    fontToggle = document.createElement('button');
-    fontToggle.type = 'button';
-    fontToggle.className = 'tc-font-toggle';
-    fontToggle.id = 'toolsFontBtn';
-    fontToggle.setAttribute('aria-controls', 'toolsFontList');
-    fontToggle.innerHTML = '<span>Font</span><span class="tc-font-arrow" aria-hidden="true">▾</span>';
-    fontList = document.createElement('div');
-    fontList.className = 'tc-font-list';
-    fontList.id = 'toolsFontList';
-    fontList.setAttribute('role', 'group');
-    fontList.setAttribute('aria-label', 'Font');
-    FONTS.forEach(function (f) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'tc-font-choice';
-      b.setAttribute('data-set', f[0]);
-      b.innerHTML = '<span></span><span class="tc-font-tick" aria-hidden="true">✓</span>';
-      b.firstChild.textContent = f[1];
-      b.addEventListener('click', function () { chooseFont(f[0]); });
-      fontList.appendChild(b);
-    });
-    var note = document.createElement('p');
-    note.className = 'tc-storage-note';
-    note.setAttribute('role', 'status');
-    note.hidden = true;
-    section.appendChild(fontToggle);
-    section.appendChild(fontList);
-    section.appendChild(note);
-    list.appendChild(section);
-    fontToggle.addEventListener('click', function () { setFontOpen(!fontOpen); });
-    setFontOpen(open && fontOpen);
+    if (!document.body) return;
+    placeBar();
+    paintTabs();
     paintFont();
-
-    button.addEventListener('click', function () { setOpen(!open, false); });
-    panel.querySelector('.tc-tools-close').addEventListener('click', function () { setOpen(false, true); });
-    host.appendChild(button);
-    header.appendChild(panel);
+    layout();
   }
 
   document.addEventListener('click', function (event) {
-    if (open && panel && button && !panel.contains(event.target) && !button.contains(event.target)) setOpen(false, false);
-  });
+    if (!open || !menu || !toolsBtn) return;
+    var t = event.target;
+    if (menu.contains(t) || toolsBtn.contains(t)) return;
+    setOpen(false, false);
+  }, false);
   document.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape' && open) {
+    var key = event.key || event.keyCode;
+    if ((key === 'Escape' || key === 'Esc' || key === 27) && open) {
       event.preventDefault();
       setOpen(false, true);
-    } else if (event.key === 'ArrowDown' && event.target === button) {
-      event.preventDefault();
-      setOpen(true, false);
-      panel.querySelector('a').focus({preventScroll:true});
     }
-  });
+  }, false);
+  /* Close Tools when a tab is chosen (same-page anchors included). */
   function syncFont() { applyFont(savedFont()); paintFont(); }
   window.addEventListener('storage', function (event) {
     if (event.key === KEY || event.key === null) syncFont();
   });
-  window.addEventListener('pageshow', function (event) {
-    if (event.persisted) syncFont();
+  window.addEventListener('pageshow', function () { syncFont(); });
+  var resizeTimer = null;
+  window.addEventListener('resize', function () {
+    if (resizeTimer) clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(layout, 80);
   });
+  window.addEventListener('orientationchange', function () { setTimeout(layout, 150); });
 
   var scheduled = false;
   function schedule() {
     if (scheduled) return;
     scheduled = true;
-    requestAnimationFrame(function () { scheduled = false; ensure(); });
+    setTimeout(function () { scheduled = false; ensure(); }, 0);
   }
   function start() {
     ensure();
-    new MutationObserver(schedule).observe(document.documentElement, {childList:true,subtree:true});
+    if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+      document.fonts.ready.then(function () { layout(); });
+    }
+    new MutationObserver(schedule).observe(document.documentElement, { childList: true, subtree: true });
+    window.addEventListener('popstate', schedule);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();

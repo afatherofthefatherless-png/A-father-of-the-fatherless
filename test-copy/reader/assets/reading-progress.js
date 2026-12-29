@@ -161,6 +161,12 @@ var COUNTS = [["Genesis",[31,25,24,26,32,22,24,22,29,32,32,20,18,24,21,16,27,33,
     return parts.slice(i + 1);
   }
 
+  /* The Test Copy root (/test-copy/) shows the front page itself. */
+  function isRootFront() {
+    var p = location.pathname.replace(/index[.]html$/, '');
+    return p === '/A-father-of-the-fatherless/test-copy/' || p === '/A-father-of-the-fatherless/test-copy';
+  }
+
   function isTrackerPage() {
     var after = readerParts();
     return after[0] === 'tracker';
@@ -383,7 +389,8 @@ var COUNTS = [["Genesis",[31,25,24,26,32,22,24,22,29,32,32,20,18,24,21,16,27,33,
   }
 
   function ensureAccountButton(host) {
-    var btn = host.querySelector('.reader-account-btn');
+    /* The shared top bar (tools.js) moves Sign in into its search row on reader pages. */
+    var btn = host.querySelector('.reader-account-btn') || document.querySelector('.reader-account-btn');
     if (btn) {
       paintAccountButton(btn);
       return btn;
@@ -411,16 +418,11 @@ var COUNTS = [["Genesis",[31,25,24,26,32,22,24,22,29,32,32,20,18,24,21,16,27,33,
 
   function ensureReaderChrome() {
     if (isTrackerPage()) return;
-    var header = document.querySelector('.app-header');
-    if (!header) return;
-
-    var tools = header.querySelector('.reader-header-tools');
-    if (!tools) {
-      tools = document.createElement('div');
-      tools.className = 'reader-header-tools';
-      header.appendChild(tools);
-    }
-    ensureAccountButton(tools);
+    /* Sign in sits in the reader's search row, under the shared top bar. */
+    var row = document.getElementById('bd-search-row');
+    if (!row) return;
+    var btn = ensureAccountButton(row);
+    if (btn && btn.nextSibling) row.appendChild(btn);
     var leftover = document.getElementById('reader-mark-read');
     if (leftover) leftover.remove();
     ensureChapterButtons();
@@ -570,13 +572,13 @@ var COUNTS = [["Genesis",[31,25,24,26,32,22,24,22,29,32,32,20,18,24,21,16,27,33,
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootTracker);
     else bootTracker();
-  } else if (readerParts().length || location.pathname.indexOf('/reader') !== -1) {
+  } else if (readerParts().length || location.pathname.indexOf('/reader') !== -1 || isRootFront()) {
     hookHistory();
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', scheduleHook);
     else scheduleHook();
   }
   var toolsScript = document.createElement('script');
-  toolsScript.src = READER_BASE + 'tools.js?v=3';
+  toolsScript.src = READER_BASE + 'tools.js?v=4';
   document.head.appendChild(toolsScript);
 
 })();

@@ -15,9 +15,11 @@
   }
   root.setAttribute('data-font', savedFont());
 
+  function list(nodes) { return Array.prototype.slice.call(nodes); }
+
   function init() {
     /* Tools and Font are run by the shared site-wide ../tools.js. */
-    document.querySelectorAll('button.card-action').forEach(function (button) {
+    list(document.querySelectorAll('button.card-action')).forEach(function (button) {
       button.addEventListener('click', function () {
         var notice = document.getElementById(button.getAttribute('aria-controls'));
         var open = button.getAttribute('aria-expanded') !== 'true';
@@ -30,16 +32,15 @@
     var form = document.getElementById('searchForm');
     if (!form) return;
     var input = document.getElementById('library-search');
-    var clear = document.getElementById('clearSearch');
-    var filters = Array.from(document.querySelectorAll('[data-filter]'));
-    var shelves = Array.from(document.querySelectorAll('.shelf'));
+    var toggle = document.getElementById('librarySearchBtn');
+    var shelves = list(document.querySelectorAll('.shelf'));
     var empty = document.getElementById('emptyState');
     var status = document.getElementById('searchStatus');
-    var selected = 'All';
+    var isOpen = false;
 
     shelves.forEach(function (shelf) {
-      shelf.querySelectorAll('.card').forEach(function (card) {
-        card._fields = Array.from(card.querySelectorAll('h3, .blurb, .tags li')).map(function (element) {
+      list(shelf.querySelectorAll('.card')).forEach(function (card) {
+        card._fields = list(card.querySelectorAll('h3, .blurb, .tags li')).map(function (element) {
           return { element: element, text: element.textContent };
         });
       });
@@ -77,12 +78,10 @@
       var total = 0;
       shelves.forEach(function (shelf) {
         var count = 0;
-        shelf.querySelectorAll('.card').forEach(function (card) {
-          var tags = card.getAttribute('data-tags').split('|');
-          var matchesText = !query || card._fields.some(function (field) {
+        list(shelf.querySelectorAll('.card')).forEach(function (card) {
+          var visible = !query || card._fields.some(function (field) {
             return normalise(field.text).indexOf(query) !== -1;
           });
-          var visible = matchesText && (selected === 'All' || tags.indexOf(selected) !== -1);
           card.hidden = !visible;
           if (visible) count++;
           card._fields.forEach(function (field) { highlight(field, query); });
@@ -91,57 +90,48 @@
         total += count;
       });
       empty.hidden = total !== 0;
-      filters.forEach(function (button) {
-        var active = button.getAttribute('data-filter') === selected;
-        button.setAttribute('aria-pressed', String(active));
-        var existing = button.querySelector('.tick');
-        if (existing) existing.remove();
-        if (active) {
-          var ns = 'http://www.w3.org/2000/svg';
-          var svg = document.createElementNS(ns, 'svg');
-          svg.setAttribute('class', 'tick');
-          svg.setAttribute('viewBox', '0 0 24 24');
-          svg.setAttribute('fill', 'none');
-          svg.setAttribute('stroke', 'currentColor');
-          svg.setAttribute('stroke-width', '3.5');
-          svg.setAttribute('stroke-linecap', 'round');
-          svg.setAttribute('stroke-linejoin', 'round');
-          svg.setAttribute('aria-hidden', 'true');
-          var path = document.createElementNS(ns, 'path');
-          path.setAttribute('d', 'M4 12.5l5 5L20 6');
-          svg.appendChild(path);
-          button.prepend(svg);
-        }
-      });
       status.textContent = total === 0
-        ? 'We found nothing for that search. Try another word or clear your search.'
+        ? 'We found nothing for that search. Try another word or close Search.'
         : total + (total === 1 ? ' item found.' : ' items found.');
     }
 
-    function reset() {
-      input.value = '';
-      selected = 'All';
-      apply();
+    function setSearchOpen(value, restoreFocus) {
+      isOpen = value;
+      form.hidden = !value;
+      toggle.setAttribute('aria-expanded', String(value));
+      if (value) {
+        input.focus();
+      } else {
+        input.value = '';
+        apply();
+        if (restoreFocus) toggle.focus();
+      }
     }
+
+    toggle.addEventListener('click', function () { setSearchOpen(!isOpen, false); });
     input.addEventListener('input', apply);
+    input.addEventListener('search', apply);
     form.addEventListener('submit', function (event) {
       event.preventDefault();
       apply();
     });
-    clear.addEventListener('click', function () {
-      reset();
-      input.focus();
+    document.addEventListener('keydown', function (event) {
+      var key = event.key || event.keyCode;
+      if ((key === 'Escape' || key === 'Esc' || key === 27) && isOpen) {
+        var tools = document.getElementById('bdToolsMenu');
+        if (tools && !tools.hidden) return;
+        event.preventDefault();
+        setSearchOpen(false, true);
+      }
     });
-    filters.forEach(function (button) {
-      button.addEventListener('click', function () {
-        selected = button.getAttribute('data-filter');
-        apply();
-      });
+    window.addEventListener('pageshow', function (event) {
+      if (event.persisted) setSearchOpen(false, false);
+      else apply();
     });
-    document.querySelectorAll('.jump a').forEach(function (link) {
+    list(document.querySelectorAll('.jump a')).forEach(function (link) {
       link.addEventListener('click', function () {
         var shelf = document.getElementById(link.getAttribute('href').slice(1));
-        if (shelf && shelf.hidden) reset();
+        if (shelf && shelf.hidden) setSearchOpen(false, false);
       });
     });
     apply();

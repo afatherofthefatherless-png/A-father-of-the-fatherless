@@ -54,3 +54,38 @@
 
 /* Narrow screens: let the boxed contact email wrap instead of widening the page. */
 @media (max-width:640px){.sources-contact a.credits-email{white-space:normal;overflow-wrap:anywhere;word-break:break-all}}
+
+/* Library home: text-sized jump buttons, coloured like their sections (Robin 29 Dec). */
+nav.jump{align-items:center}
+nav.jump a,nav.jump .jump-search{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;-webkit-box-sizing:border-box;min-width:0;min-height:0;width:auto;margin:0;padding:6px 12px;border:2px solid #fff;border-radius:10px;background:#000;color:#fff;font-size:1.125rem;font-weight:400;line-height:1.4;text-decoration:none;cursor:pointer;max-width:100%;overflow-wrap:anywhere;-webkit-appearance:none;appearance:none}
+nav.jump a:hover,nav.jump .jump-search:hover{background:#222}
+nav.jump a:visited,nav.jump a:active{color:#fff}
+nav.jump .jump-search,nav.jump .jump-search[aria-expanded="true"]{border-color:#fff;color:#fff}
+nav.jump .jump-search[aria-expanded="true"]{background:#222}
+nav.jump .jump-search-form{display:inline-block;margin:0;max-width:100%}
+nav.jump .jump-search-form input{display:block;box-sizing:border-box;width:260px;max-width:100%;margin:0;padding:6px 12px;border:2px solid #fff;border-radius:10px;background:#000;color:#fff;font-family:inherit;font-size:1.125rem;line-height:1.4}
+nav.jump .jump-search-form input::placeholder{color:#fff;opacity:1}
+nav.jump a[href="#card-decks"]{border:2px solid #5BA4E5;color:#fff}
+#card-decks>h2{border-bottom:4px solid #5BA4E5}
+#card-decks .card.shelf-added{border-top:6px solid #5BA4E5}
+nav.jump a[href="#study-guides"]{border:2px solid #E06452;color:#fff}
+#study-guides>h2{border-bottom:4px solid #E06452}
+#study-guides .card.shelf-added{border-top:6px solid #E06452}
+nav.jump a[href="#recommended-reading"]{border:2px solid #FACC15;color:#fff}
+#recommended-reading>h2{border-bottom:4px solid #FACC15}
+#recommended-reading .card.shelf-added{border-top:6px solid #FACC15}
+nav.jump a[href="#pronunciation"]{border:2px solid #5BA4E5;color:#fff}
+#pronunciation>h2{border-bottom:4px solid #5BA4E5}
+#pronunciation .card.shelf-added{border-top:6px solid #5BA4E5}
+nav.jump a[href="#research"]{border:2px solid #FACC15;color:#fff}
+#research>h2{border-bottom:4px solid #FACC15}
+#research .card.shelf-added{border-top:6px solid #FACC15}
+nav.jump a[href="#sources"]{border:2px solid #E06452;color:#fff}
+#sources>h2{border-bottom:4px solid #E06452}
+#sources .card.shelf-added{border-top:6px solid #E06452}
+/* Keep each tile's stripe visible when the pointer is over the card. */
+#card-decks .lib-tile-pron,#pronunciation .lib-tile-pron,#card-decks .lib-tile-grammar{border-top:6px solid #5BA4E5}
+#card-decks .lib-tile-roots,#research .lib-tile-research{border-top:6px solid #FACC15}
+#card-decks .lib-tile-friends,#sources .lib-tile-sources,#study-guides .shelf-card-friends{border-top:6px solid #E06452}
+#study-guides .shelf-card-letters{border-top:6px solid #6CC47E}
+#study-guides .shelf-card-grammar{border-top:6px solid #5BA4E5}

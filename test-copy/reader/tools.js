@@ -145,7 +145,6 @@
       var a = el('a', 'bd-tab', TABS[i][1]);
       a.href = TABS[i][2];
       a.setAttribute('data-tab', TABS[i][0]);
-      if (TABS[i][3]) a.setAttribute('data-long', 'Super Concordance');
       tabsBox.appendChild(a);
     }
     toolsBtn = el('button', 'bd-tools-btn');
@@ -279,18 +278,17 @@
     }
   }
 
-  /* Lay out: long concordance label if it fits; Tools on the right if the row
+  /* Lay out: the concordance tab always reads "Concordance" (Robin, 29 Dec); Tools on the right if the row
      fits beside it; otherwise one sideways-scrolling row. */
   function layout() {
     if (!bar || !bar.parentNode) return;
     var conc = bar.querySelector('.bd-tab[data-tab="concordance"]');
     var fits = function () { return tabsBox.scrollWidth <= tabsBox.clientWidth + 1; };
     var tries = [
-      ['bd-topbar bd-tools-right', 'Super Concordance'],
-      ['bd-topbar bd-tools-right bd-compact', 'Super Concordance'],
+      ['bd-topbar bd-tools-right', 'Concordance'],
       ['bd-topbar bd-tools-right bd-compact', 'Concordance'],
-      ['bd-topbar', 'Super Concordance'],
-      ['bd-topbar bd-compact', 'Super Concordance'],
+      ['bd-topbar', 'Concordance'],
+      ['bd-topbar bd-compact', 'Concordance'],
       ['bd-topbar bd-compact', 'Concordance']
     ];
     for (var i = 0; i < tries.length; i++) {

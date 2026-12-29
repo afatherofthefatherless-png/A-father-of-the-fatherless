@@ -1,0 +1,53 @@
+/* Biblia Study library parts inside the Test Copy Library. Group colours on borders and stripes only. */
+.mini-back{margin:0 0 20px}
+.mini-back a{display:inline-block;padding:4px 12px;border:2px solid #fff;border-radius:8px;background:#111;color:#fff;text-decoration:none;font-size:1rem;line-height:1.5}
+.mini-status{color:#fff;margin-bottom:24px}
+.mini-group-title{margin:40px 0 12px;padding:6px 0 6px 14px;border-left:8px solid #fff;font-size:1.625rem}
+.mini-group-intro{max-width:900px}
+.mini-card{display:block;margin:0 0 28px;background:#111;border:2px solid #555;border-top:8px solid #fff;border-radius:14px;padding:0;overflow:hidden}
+.mini-side{padding:20px 24px}
+.mini-side-back{border-top:2px solid #555;background:#0a0a0a}
+.mini-side-label{display:inline-block;margin:0 0 10px;padding:0 10px;border:1px solid #777;border-radius:6px;font-size:.9rem;color:#fff}
+.mini-card-top{margin:0 0 6px;color:#fff;font-size:.95rem}
+.mini-card-title{margin:0 0 12px;font-size:1.5rem}
+.mini-prompt{font-weight:700;margin:0 0 12px}
+.mini-text,.mini-note{margin:0 0 12px}
+.mini-label{margin:14px 0 6px;font-weight:700;color:#fff}
+.mini-examples,.mini-words{margin:0 0 12px;padding-left:26px}
+.mini-examples li,.mini-words li{margin:0 0 6px}
+.mini-words{list-style:none;padding-left:0}
+.mini-words li{display:inline-block;margin:0 8px 8px 0;padding:2px 10px;border:1px solid #777;border-radius:8px}
+.mini-quote{margin:0 0 6px;padding:0 0 0 16px;border-left:3px solid #bbb;color:#fff}
+.mini-ref{margin:0 0 12px;color:#fff}
+.mini-source{margin:8px 0 0;color:#fff;font-size:.95rem}
+.mini-ipa{font-weight:400}
+.mini-mark{color:#FACC15;font-weight:700;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.28em}
+.g-yellow{border-top-color:#FACC15}
+.g-terracotta{border-top-color:#E06452}
+.g-sky{border-top-color:#5BA4E5}
+.g-lavender{border-top-color:#B58BE0}
+.g-sage{border-top-color:#6CC47E}
+.mini-group-title.g-yellow{border-left-color:#FACC15}
+.mini-group-title.g-terracotta{border-left-color:#E06452}
+.mini-group-title.g-sky{border-left-color:#5BA4E5}
+.mini-group-title.g-lavender{border-left-color:#B58BE0}
+.mini-group-title.g-sage{border-left-color:#6CC47E}
+.lib-tile-mini{border-top:6px solid #fff}
+.lib-tile-pron{border-top-color:#5BA4E5}
+.lib-tile-grammar{border-top-color:#5BA4E5}
+.lib-tile-roots{border-top-color:#FACC15}
+.lib-tile-friends{border-top-color:#E06452}
+.lib-tile-research{border-top-color:#FACC15}
+.lib-tile-sources{border-top-color:#E06452}
+.research-title{font-size:2.2rem;margin-bottom:24px}
+.research-section{margin:36px 0 16px;padding-top:10px;border-top:4px solid #FACC15;font-size:1.6rem}
+.research-p{margin:0 0 18px;max-width:900px}
+.research-article blockquote{margin:0 0 18px;padding-left:16px;border-left:3px solid #bbb}
+.research-sources-note a{color:#FACC15}
+.sources-contact,.sources-group{margin:0 0 28px;padding:20px 24px;background:#111;border:2px solid #555;border-radius:14px}
+.sources-contact{border-top:6px solid #FACC15}
+.sources-group{border-top:6px solid #5BA4E5}
+.sources-contact-heading,.sources-heading{font-size:1.4rem;margin-bottom:12px}
+.sources-heading a{color:#fff}
+.sources-line{margin:0 0 12px}
+.sources-part{font-weight:700}

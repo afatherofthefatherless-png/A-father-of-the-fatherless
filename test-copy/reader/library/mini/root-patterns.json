@@ -1,0 +1,287 @@
+{
+  "deck_id": "root-patterns-cards",
+  "title": "Core English Root Patterns",
+  "app": "Biblia Study",
+  "format": "plain text, front and back, offline",
+  "card_count": 12,
+  "groups": [
+    {
+      "id": "core-english-root-patterns",
+      "title": "Core English Root Patterns",
+      "name": "Core English Root Patterns",
+      "card_count": 12,
+      "intro": "Many long words are built from small parts. A root carries the main meaning. A prefix sits at the front of a word, and a suffix sits at the end. Learn one of these parts, and you can open many words in the King James Bible and in everyday English. Read the front of each card to learn what the part means. Then flip the card to see the King James Bible."
+    }
+  ],
+  "sources": [
+    "Webster’s 1913 dictionary (public domain)"
+  ],
+  "verse_source": "The King James Bible text in the openbible JSON file on the box",
+  "disclaimer": "We do our best to check our sources and we share our work. Spot a mistake? Email us [here](mailto:afatherofthefatherless@gmail.com), and we will look together. All glory to God the Most High, our Lord and Saviour Jesus Christ.",
+  "cards": [
+    {
+      "id": "root-01",
+      "group": "Core English Root Patterns",
+      "front": {
+        "title": "con- / com-",
+        "prompt": "What does con- add to a word?",
+        "explanation": "Con- and com- come from Latin cum, with or together. They sit at the front of a word and add the sense of together. Com- stands before b, m and p, and sometimes f. Con- stands before most other consonants. Before a vowel, com- becomes co-. Comfort began as making someone strong.",
+        "examples": [
+          "Comfort joins con- and fortis, strong.",
+          "Compassion means suffering with another.",
+          "Confirm means make firm."
+        ],
+        "flip": "Flip."
+      },
+      "back": {
+        "kjb_quote": "“Comfort ye, comfort ye my people, saith your God.”",
+        "kjb_ref": "Isaiah 40:1",
+        "verse_note": "Comfort carries con-, together. In this verse, it joins fortis, strong, so the call is to strengthen God’s people.",
+        "explanation": ""
+      },
+      "source": "Webster 1913 (Com-.)"
+    },
+    {
+      "id": "root-02",
+      "group": "Core English Root Patterns",
+      "front": {
+        "title": "re-",
+        "prompt": "What does re- add to a word?",
+        "explanation": "Re- comes from Latin. It sits at the front of a word and means back, or again. Before a vowel, Latin kept an older form, red-.",
+        "examples": [
+          "Return means turn back.",
+          "Renew means make new again.",
+          "Rebuild means build again."
+        ],
+        "flip": "Flip."
+      },
+      "back": {
+        "kjb_quote": "“Create in me a clean heart, O God; and renew a right spirit within me.”",
+        "kjb_ref": "Psalm 51:10",
+        "verse_note": "Renew means make new again. David asks God to make his spirit right again.",
+        "explanation": "In the King James Bible, replenish carries re-, yet the verse means fill, not fill again."
+      },
+      "source": "Webster 1913 (Re-.)"
+    },
+    {
+      "id": "root-03",
+      "group": "Core English Root Patterns",
+      "front": {
+        "title": "un-",
+        "prompt": "What does un- do to a word?",
+        "explanation": "Un- sits at the front of a word and means not. It is an English prefix. It turns a word into its opposite, as kind becomes unkind. A second un- exists in English, and it means the reverse of an action, as in untie.",
+        "examples": [
+          "Unbelief means no belief.",
+          "Unkind means not kind.",
+          "Unclean means not clean."
+        ],
+        "flip": "Flip."
+      },
+      "back": {
+        "kjb_quote": "“So we see that they could not enter in because of unbelief.”",
+        "kjb_ref": "Hebrews 3:19",
+        "verse_note": "Unbelief is un- plus belief. It shows why they could not enter.",
+        "explanation": ""
+      },
+      "source": "Grammar Batch 1, Card 05"
+    },
+    {
+      "id": "root-04",
+      "group": "Core English Root Patterns",
+      "front": {
+        "title": "pre-",
+        "prompt": "What does pre- mean?",
+        "explanation": "Pre- comes from Latin prae, before. It sits at the front of a word and places the meaning before, in time or in place. Webster 1913 links prae to pro, and to the English preposition for. The prefix tells the reader to look ahead.",
+        "examples": [
+          "Prepare means make ready before.",
+          "Prevent began as come before.",
+          "Preview means a view before."
+        ],
+        "flip": "Flip."
+      },
+      "back": {
+        "kjb_quote": "“In my Father’s house are many mansions: if it were not so , I would have told you. I go to prepare a place for you.”",
+        "kjb_ref": "John 14:2",
+        "verse_note": "Prepare means make ready before. Jesus goes ahead of his disciples to make a place ready for them.",
+        "explanation": ""
+      },
+      "source": "Webster 1913 (Pre-.)"
+    },
+    {
+      "id": "root-05",
+      "group": "Core English Root Patterns",
+      "front": {
+        "title": "sub-",
+        "prompt": "What does sub- mean?",
+        "explanation": "Sub- comes from Latin sub, under or below. It sits at the front of a word and places the meaning under. Before some letters, sub- changes shape, as in suffer, support and succeed. Suffer joins sub, under, and ferre, to bear.",
+        "examples": [
+          "Submit means place under.",
+          "Subdue means bring under.",
+          "Submarine means under the sea."
+        ],
+        "flip": "Flip."
+      },
+      "back": {
+        "kjb_quote": "“And the angel of the LORD said unto her, Return to thy mistress, and submit thyself under her hands.”",
+        "kjb_ref": "Genesis 16:9",
+        "verse_note": "Submit means place under in this verse. The angel tells Hagar to place herself under her mistress.",
+        "explanation": ""
+      },
+      "source": "Webster 1913 (Sub-.)"
+    },
+    {
+      "id": "root-06",
+      "group": "Core English Root Patterns",
+      "front": {
+        "title": "trans-",
+        "prompt": "What does trans- mean?",
+        "explanation": "Trans- comes from Latin trans, across or over. It sits at the front of a word and moves the meaning across.",
+        "examples": [
+          "Translate means carry across.",
+          "Transform means change across into a new form.",
+          "Transport means carry across."
+        ],
+        "flip": "Flip."
+      },
+      "back": {
+        "kjb_quote": "“Who hath delivered us from the power of darkness, and hath translated us into the kingdom of his dear Son:”",
+        "kjb_ref": "Colossians 1:13",
+        "verse_note": "Translated means carried across in this verse.",
+        "explanation": "In the King James Bible, translated can mean carried from one place or state to another."
+      },
+      "source": "Webster 1913 (Trans-.)"
+    },
+    {
+      "id": "root-07",
+      "group": "Core English Root Patterns",
+      "front": {
+        "title": "-ful",
+        "prompt": "What does -ful add to a word?",
+        "explanation": "The suffix -ful means full of. It sits at the end of a word. It comes from the English word full. It turns a noun into a describing word, as joy becomes joyful.",
+        "examples": [
+          "Joyful means full of joy.",
+          "Faithful means full of faith.",
+          "Merciful means full of mercy."
+        ],
+        "flip": "Flip."
+      },
+      "back": {
+        "kjb_quote": "“The LORD is merciful and gracious, slow to anger, and plenteous in mercy.”",
+        "kjb_ref": "Psalm 103:8",
+        "verse_note": "Merciful means full of mercy. The suffix and the word mercy meet in one verse.",
+        "explanation": ""
+      },
+      "source": "Webster 1913 (-ful.); Grammar Batch 1, Card 06"
+    },
+    {
+      "id": "root-08",
+      "group": "Core English Root Patterns",
+      "front": {
+        "title": "-less",
+        "prompt": "What does -less add to a word?",
+        "explanation": "The suffix -less means without. It sits at the end of a word. It comes from Anglo-Saxon leas, loose, free from. This suffix is akin to loose and lose. It turns a noun into a describing word, as father becomes fatherless.",
+        "examples": [
+          "Fatherless means without a father.",
+          "Hopeless means without hope.",
+          "Endless means without end."
+        ],
+        "flip": "Flip."
+      },
+      "back": {
+        "kjb_quote": "“Ye shall not afflict any widow, or fatherless child.”",
+        "kjb_ref": "Exodus 22:22",
+        "verse_note": "Fatherless is father plus -less. God commands care for the child who is without a father.",
+        "explanation": ""
+      },
+      "source": "Webster 1913 (-less.); Grammar Batch 1, Card 06"
+    },
+    {
+      "id": "root-09",
+      "group": "Core English Root Patterns",
+      "front": {
+        "title": "-ness",
+        "prompt": "What does -ness add to a word?",
+        "explanation": "The suffix -ness turns a describing word into a noun. It names a state or a quality. It sits at the end of a word. It comes from Anglo-Saxon -ness.",
+        "examples": [
+          "Kindness is the state of being kind.",
+          "Goodness is the state of being good.",
+          "Darkness is the state of being dark."
+        ],
+        "flip": "Flip."
+      },
+      "back": {
+        "kjb_quote": "“He loveth righteousness and judgment: the earth is full of the goodness of the LORD .”",
+        "kjb_ref": "Psalm 33:5",
+        "verse_note": "Goodness is good plus -ness. The suffix turns good into the name of a quality that fills the earth.",
+        "explanation": ""
+      },
+      "source": "Webster 1913 (-ness.)"
+    },
+    {
+      "id": "root-10",
+      "group": "Core English Root Patterns",
+      "front": {
+        "title": "scrib / script",
+        "prompt": "Which root means write?",
+        "explanation": "Scrib and script come from Latin scribere, to write, and scriptum, written. A scribe is a writer. The root appears in scripture, describe, inscribe and prescribe.",
+        "examples": [
+          "Scripture means writing.",
+          "Describe means write down in words.",
+          "Inscribe means write on."
+        ],
+        "flip": "Flip."
+      },
+      "back": {
+        "kjb_quote": "“All scripture is given by inspiration of God, and is profitable for doctrine, for reproof, for correction, for instruction in righteousness:”",
+        "kjb_ref": "2 Timothy 3:16",
+        "verse_note": "Scripture means writing.",
+        "explanation": "In the King James Bible, scripture means the written word of God."
+      },
+      "source": "Webster 1913 (Scribe, Script)"
+    },
+    {
+      "id": "root-11",
+      "group": "Core English Root Patterns",
+      "front": {
+        "title": "aud",
+        "prompt": "Which root means hear?",
+        "explanation": "Aud comes from Latin audire, to hear. It appears in audience, audible and audio.",
+        "examples": [
+          "Audience means a hearing, or the people who hear.",
+          "Audible means able to be heard.",
+          "Audio means sound."
+        ],
+        "flip": "Flip."
+      },
+      "back": {
+        "kjb_quote": "“And he took the book of the covenant, and read in the audience of the people: and they said, All that the LORD hath said will we do, and be obedient.”",
+        "kjb_ref": "Exodus 24:7",
+        "verse_note": "In the audience of the people means within their hearing.",
+        "explanation": "In the King James Bible, audience means a hearing."
+      },
+      "source": "Webster 1913 (Audible, Audience)"
+    },
+    {
+      "id": "root-12",
+      "group": "Core English Root Patterns",
+      "front": {
+        "title": "vid / vis",
+        "prompt": "Which root means see?",
+        "explanation": "Vid and vis come from Latin videre, visum, to see. Vid appears in video. Vis appears in vision, visible and invisible. Knowing this root unlocks invisible. The prefix in- means not, and vis means see.",
+        "examples": [
+          "Vision means something seen.",
+          "Visible means able to be seen.",
+          "Invisible means not able to be seen."
+        ],
+        "flip": "Flip."
+      },
+      "back": {
+        "kjb_quote": "“Who is the image of the invisible God, the firstborn of every creature:”",
+        "kjb_ref": "Colossians 1:15",
+        "verse_note": "Invisible means not able to be seen. Christ is the image of the God whom no eye can see.",
+        "explanation": ""
+      },
+      "source": "Webster 1913 (Vision, Visible)"
+    }
+  ]
+}

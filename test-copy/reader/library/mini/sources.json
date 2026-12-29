@@ -1,0 +1,21 @@
+{
+  "contact": {
+    "heading": "Contact",
+    "lines": [
+      "afatherofthefatherless@gmail.com"
+    ]
+  },
+  "groups": [
+    {
+      "id": "the-singing-religion",
+      "title": "The Singing Religion: A Short History of Singing in Christianity",
+      "sources": [
+        "Sources: King James Bible, Exodus 15:1–21; 1 Chronicles 25; Matthew 26:30; Colossians 3:16; Ephesians 5:19. Pliny the Younger, *Letters* 10.96.",
+        "Sources: King James Bible, Psalm 4; Psalm 33:2; 1 Samuel 16:23. Britannica, \"Psalms\".",
+        "Sources: Britannica, \"Gregorian chant\"; Britannica, \"plainchant\".",
+        "Sources: Britannica, \"Notre-Dame school\"; Britannica, \"organum\"; Wikipedia, \"Musica enchiriadis\" (citing Erickson, *New Grove*, 2001); Britannica, \"flying buttress\"; Britannica, \"Notre-Dame de Paris\".",
+        "Sources: Britannica, \"A Mighty Fortress Is Our God\"; Britannica, \"Isaac Watts\"; Britannica, \"Charles Wesley\"; Britannica, \"John Newton\"; Wikipedia, \"And did those feet in ancient time\"; *Methodist Hymn Book* (1933), preface. The \"singing religion\" description is from a friend."
+      ]
+    }
+  ]
+}

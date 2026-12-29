@@ -1,0 +1,4779 @@
+{
+  "deck_id": "grammar-cards",
+  "title": "Grammar Cards",
+  "app": "Biblia Study",
+  "format": "plain text, front and back, offline",
+  "card_count": 36,
+  "groups": [
+    {
+      "id": "parts-of-speech",
+      "title": "Parts of Speech",
+      "name": "Parts of Speech",
+      "card_count": 9,
+      "intro": "Every word in a sentence has a job. Some words name people and things. Some words describe, and other words show action. The parts of speech give names to these jobs. Knowing the jobs helps you see who speaks and what happens in the King James Bible. Read the front of each card to learn the meaning. Then flip the card to see the King James Bible."
+    },
+    {
+      "id": "sentence-building",
+      "title": "Sentence Building",
+      "name": "Sentence Building",
+      "card_count": 9,
+      "intro": "Words join to make sentences, as stones join to make a house. A sentence carries a complete thought. These cards show how small parts fit into bigger ones. They begin with the subject and move on to longer sentences. This helps you follow the long verses of the King James Bible, one part at a time. Read the front of each card to learn the meaning. Then flip the card to see the King James Bible."
+    },
+    {
+      "id": "punctuation",
+      "title": "Punctuation",
+      "name": "Punctuation",
+      "card_count": 9,
+      "intro": "Punctuation marks guide the reader through a sentence. They are like signs on a road. Some marks tell us to pause, and some tell us to stop. Other marks show a question, strong feeling, or ownership. The King James Bible uses many of these marks to help us break long verses into small parts. Read the front of each card to learn what the mark does. Then flip the card to see the King James Bible."
+    },
+    {
+      "id": "tenses-and-time",
+      "title": "Tenses and Time",
+      "name": "Tenses and Time",
+      "card_count": 9,
+      "intro": "Verbs tell us when something happens. Some verbs speak of the past. Some speak of the present, and some speak of what is to come. This group shows the forms that verbs take to mark time. It helps you tell what God has done from what God promises in the King James Bible. Read the front of each card to learn the form. Then flip the card to see the King James Bible."
+    }
+  ],
+  "sources": [
+    "06 Research/Library - Grammar Batch 1 (Web Copy).md",
+    "08 Scripts/Grammar Shorts"
+  ],
+  "verse_source": "The King James Bible text in the openbible JSON file on the box",
+  "disclaimer": "We do our best to check our sources and we share our work. Spot a mistake? Email us [here](mailto:afatherofthefatherless@gmail.com), and we will look together. All glory to God the Most High, our Lord and Saviour Jesus Christ.",
+  "cards": [
+    {
+      "id": "gram-01",
+      "group": "Parts of Speech",
+      "front": {
+        "title": "Noun",
+        "prompt": "What does a noun do?",
+        "explanation": "A noun names a person, a place, a thing or an idea. Every sentence needs something to talk about, and a noun gives it a name. To spot a noun, ask who or what the sentence talks about. A noun can follow a, an or the, as in a shepherd or the lamp. One word can work as a noun or a verb. Love is a noun in God’s love, and a verb in I love. Watch the job, not the spelling.",
+        "examples": [
+          "Shepherd names a person.",
+          "Bethlehem names a place.",
+          "Love names an idea.",
+          "Fisherman names a person.",
+          "Ark names a thing.",
+          "Faith names an idea."
+        ],
+        "flip": "Flip.",
+        "explanation_marks": [
+          {
+            "start": 224,
+            "end": 232,
+            "text": "shepherd"
+          },
+          {
+            "start": 240,
+            "end": 244,
+            "text": "lamp"
+          }
+        ],
+        "examples_marks": [
+          [
+            {
+              "start": 0,
+              "end": 8,
+              "text": "Shepherd"
+            },
+            {
+              "start": 17,
+              "end": 23,
+              "text": "person"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 9,
+              "text": "Bethlehem"
+            },
+            {
+              "start": 18,
+              "end": 23,
+              "text": "place"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 4,
+              "text": "Love"
+            },
+            {
+              "start": 14,
+              "end": 18,
+              "text": "idea"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 9,
+              "text": "Fisherman"
+            },
+            {
+              "start": 18,
+              "end": 24,
+              "text": "person"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 3,
+              "text": "Ark"
+            },
+            {
+              "start": 12,
+              "end": 17,
+              "text": "thing"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 5,
+              "text": "Faith"
+            },
+            {
+              "start": 15,
+              "end": 19,
+              "text": "idea"
+            }
+          ]
+        ]
+      },
+      "back": {
+        "kjb_quote": "“The LORD is my shepherd; I shall not want.”",
+        "kjb_ref": "Psalm 23:1",
+        "verse_note": "LORD and shepherd are nouns. The verse names the LORD, and it names the shepherd he is to the writer.",
+        "explanation": "",
+        "kjb_quote_marks": [
+          {
+            "start": 5,
+            "end": 9,
+            "text": "LORD"
+          },
+          {
+            "start": 16,
+            "end": 24,
+            "text": "shepherd"
+          }
+        ],
+        "explanation_marks": [],
+        "kjb_verses": [
+          {
+            "quote": "“The LORD is my shepherd; I shall not want.”",
+            "ref": "Psalm 23:1",
+            "quote_marks": [
+              {
+                "start": 5,
+                "end": 9,
+                "text": "LORD"
+              },
+              {
+                "start": 16,
+                "end": 24,
+                "text": "shepherd"
+              }
+            ],
+            "note": "LORD and shepherd are nouns. The verse names the LORD, and it names the shepherd he is to the writer."
+          },
+          {
+            "quote": "“Sanctify them through thy truth: thy word is truth.”",
+            "ref": "John 17:17",
+            "quote_marks": [
+              {
+                "start": 27,
+                "end": 32,
+                "text": "truth"
+              },
+              {
+                "start": 38,
+                "end": 42,
+                "text": "word"
+              },
+              {
+                "start": 46,
+                "end": 51,
+                "text": "truth"
+              }
+            ],
+            "note": "Truth appears twice, and word appears once. Truth names an idea, and word names a thing."
+          }
+        ]
+      },
+      "mark_label": "nouns"
+    },
+    {
+      "id": "gram-02",
+      "group": "Parts of Speech",
+      "front": {
+        "title": "Proper Noun",
+        "prompt": "Why does a name start with a capital letter?",
+        "explanation": "A proper noun is the name of one person, one place or one thing. It starts with a capital letter, even in the middle of a sentence. A common noun names any member of a group, as in city or king. To spot a proper noun, look for the capital letter and ask whether the word names one particular person, place or thing.",
+        "examples": [
+          "Jesus is a proper noun.",
+          "Jerusalem is a proper noun.",
+          "Jordan is a proper noun.",
+          "David is a proper noun.",
+          "Egypt is a proper noun.",
+          "Sinai is a proper noun."
+        ],
+        "flip": "Flip.",
+        "explanation_marks": [],
+        "examples_marks": [
+          [
+            {
+              "start": 0,
+              "end": 5,
+              "text": "Jesus"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 9,
+              "text": "Jerusalem"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 6,
+              "text": "Jordan"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 5,
+              "text": "David"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 5,
+              "text": "Egypt"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 5,
+              "text": "Sinai"
+            }
+          ]
+        ]
+      },
+      "back": {
+        "kjb_quote": "“Now when Jesus was born in Bethlehem of Judaea in the days of Herod the king, behold, there came wise men from the east to Jerusalem,”",
+        "kjb_ref": "Matthew 2:1",
+        "verse_note": "Jesus, Bethlehem, Judaea, Herod and Jerusalem are proper nouns. King is a common noun. Each capital letter marks one person or one place.",
+        "explanation": "",
+        "kjb_quote_marks": [
+          {
+            "start": 10,
+            "end": 15,
+            "text": "Jesus"
+          },
+          {
+            "start": 28,
+            "end": 37,
+            "text": "Bethlehem"
+          },
+          {
+            "start": 41,
+            "end": 47,
+            "text": "Judaea"
+          },
+          {
+            "start": 63,
+            "end": 68,
+            "text": "Herod"
+          },
+          {
+            "start": 124,
+            "end": 133,
+            "text": "Jerusalem"
+          }
+        ],
+        "explanation_marks": [],
+        "kjb_verses": [
+          {
+            "quote": "“Now when Jesus was born in Bethlehem of Judaea in the days of Herod the king, behold, there came wise men from the east to Jerusalem,”",
+            "ref": "Matthew 2:1",
+            "quote_marks": [
+              {
+                "start": 10,
+                "end": 15,
+                "text": "Jesus"
+              },
+              {
+                "start": 28,
+                "end": 37,
+                "text": "Bethlehem"
+              },
+              {
+                "start": 41,
+                "end": 47,
+                "text": "Judaea"
+              },
+              {
+                "start": 63,
+                "end": 68,
+                "text": "Herod"
+              },
+              {
+                "start": 124,
+                "end": 133,
+                "text": "Jerusalem"
+              }
+            ],
+            "note": "Jesus, Bethlehem, Judaea, Herod and Jerusalem are proper nouns. King is a common noun. Each capital letter marks one person or one place."
+          },
+          {
+            "quote": "“And Obed begat Jesse, and Jesse begat David.”",
+            "ref": "Ruth 4:22",
+            "quote_marks": [
+              {
+                "start": 5,
+                "end": 9,
+                "text": "Obed"
+              },
+              {
+                "start": 16,
+                "end": 21,
+                "text": "Jesse"
+              },
+              {
+                "start": 27,
+                "end": 32,
+                "text": "Jesse"
+              },
+              {
+                "start": 39,
+                "end": 44,
+                "text": "David"
+              }
+            ],
+            "note": "Obed, Jesse and David are proper nouns. Each name belongs to one man in this family line."
+          }
+        ]
+      },
+      "mark_label": "proper nouns"
+    },
+    {
+      "id": "gram-03",
+      "group": "Parts of Speech",
+      "front": {
+        "title": "Pronoun",
+        "prompt": "Which word stands in for a noun?",
+        "explanation": "A pronoun stands in for a noun, and it saves us from repeating the same name. Common pronouns are I, me, my, he, she, it, we, they, thou, thee, ye and you. To spot a pronoun, ask which noun it replaces.",
+        "examples": [
+          "He stands in for a man.",
+          "She stands in for a woman.",
+          "Thou, thee, ye and you stand in for people.",
+          "We stands in for a group.",
+          "They and them stand in for many people.",
+          "Me stands in for the speaker."
+        ],
+        "flip": "Flip.",
+        "explanation_marks": [
+          {
+            "start": 98,
+            "end": 99,
+            "text": "I"
+          },
+          {
+            "start": 101,
+            "end": 103,
+            "text": "me"
+          },
+          {
+            "start": 105,
+            "end": 107,
+            "text": "my"
+          },
+          {
+            "start": 109,
+            "end": 111,
+            "text": "he"
+          },
+          {
+            "start": 113,
+            "end": 116,
+            "text": "she"
+          },
+          {
+            "start": 118,
+            "end": 120,
+            "text": "it"
+          },
+          {
+            "start": 122,
+            "end": 124,
+            "text": "we"
+          },
+          {
+            "start": 126,
+            "end": 130,
+            "text": "they"
+          },
+          {
+            "start": 132,
+            "end": 136,
+            "text": "thou"
+          },
+          {
+            "start": 138,
+            "end": 142,
+            "text": "thee"
+          },
+          {
+            "start": 144,
+            "end": 146,
+            "text": "ye"
+          },
+          {
+            "start": 151,
+            "end": 154,
+            "text": "you"
+          }
+        ],
+        "examples_marks": [
+          [
+            {
+              "start": 0,
+              "end": 2,
+              "text": "He"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 3,
+              "text": "She"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 4,
+              "text": "Thou"
+            },
+            {
+              "start": 6,
+              "end": 10,
+              "text": "thee"
+            },
+            {
+              "start": 12,
+              "end": 14,
+              "text": "ye"
+            },
+            {
+              "start": 19,
+              "end": 22,
+              "text": "you"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 2,
+              "text": "We"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 4,
+              "text": "They"
+            },
+            {
+              "start": 9,
+              "end": 13,
+              "text": "them"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 2,
+              "text": "Me"
+            }
+          ]
+        ]
+      },
+      "back": {
+        "kjb_quote": "“The LORD is my shepherd; I shall not want.”",
+        "kjb_ref": "Psalm 23:1",
+        "verse_note": "My and I are pronouns. My stands before shepherd, and I stands before shall. Both point to the writer of the psalm.",
+        "explanation": "The King James Bible keeps the old pronouns thou, thee, ye and you. Thou and thee speak to one person, and ye speaks to more than one. A trap is to read thee as a name, but it is a pronoun that stands in for the person addressed.",
+        "kjb_quote_marks": [
+          {
+            "start": 13,
+            "end": 15,
+            "text": "my"
+          },
+          {
+            "start": 26,
+            "end": 27,
+            "text": "I"
+          }
+        ],
+        "explanation_marks": [
+          {
+            "start": 44,
+            "end": 48,
+            "text": "thou"
+          },
+          {
+            "start": 50,
+            "end": 54,
+            "text": "thee"
+          },
+          {
+            "start": 56,
+            "end": 58,
+            "text": "ye"
+          },
+          {
+            "start": 63,
+            "end": 66,
+            "text": "you"
+          },
+          {
+            "start": 68,
+            "end": 72,
+            "text": "Thou"
+          },
+          {
+            "start": 77,
+            "end": 81,
+            "text": "thee"
+          },
+          {
+            "start": 107,
+            "end": 109,
+            "text": "ye"
+          }
+        ],
+        "kjb_verses": [
+          {
+            "quote": "“The LORD is my shepherd; I shall not want.”",
+            "ref": "Psalm 23:1",
+            "quote_marks": [
+              {
+                "start": 13,
+                "end": 15,
+                "text": "my"
+              },
+              {
+                "start": 26,
+                "end": 27,
+                "text": "I"
+              }
+            ],
+            "note": "My and I are pronouns. My stands before shepherd, and I stands before shall. Both point to the writer of the psalm."
+          },
+          {
+            "quote": "“Give us this day our daily bread.”",
+            "ref": "Matthew 6:11",
+            "quote_marks": [
+              {
+                "start": 6,
+                "end": 8,
+                "text": "us"
+              },
+              {
+                "start": 18,
+                "end": 21,
+                "text": "our"
+              }
+            ],
+            "note": "Us and our are pronouns. They stand in for the people who pray for daily bread."
+          }
+        ]
+      },
+      "mark_label": "pronouns"
+    },
+    {
+      "id": "gram-04",
+      "group": "Parts of Speech",
+      "front": {
+        "title": "Verb",
+        "prompt": "What is a doing word or a being word?",
+        "explanation": "A verb is a doing word or a being word. It tells what happens, or what something is. Every complete sentence needs a verb. To spot a verb, ask what the subject does, or what the subject is. A trap is to think a verb must show action. Is, am, are and was are verbs too, because they tell what something is.",
+        "examples": [
+          "Run is a doing word.",
+          "Wept is a doing word.",
+          "Is is a being word.",
+          "Pray is a doing word.",
+          "Built is a doing word.",
+          "Are is a being word."
+        ],
+        "flip": "Flip.",
+        "explanation_marks": [],
+        "examples_marks": [
+          [
+            {
+              "start": 0,
+              "end": 3,
+              "text": "Run"
+            },
+            {
+              "start": 4,
+              "end": 6,
+              "text": "is"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 4,
+              "text": "Wept"
+            },
+            {
+              "start": 5,
+              "end": 7,
+              "text": "is"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 2,
+              "text": "Is"
+            },
+            {
+              "start": 3,
+              "end": 5,
+              "text": "is"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 4,
+              "text": "Pray"
+            },
+            {
+              "start": 5,
+              "end": 7,
+              "text": "is"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 5,
+              "text": "Built"
+            },
+            {
+              "start": 6,
+              "end": 8,
+              "text": "is"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 3,
+              "text": "Are"
+            },
+            {
+              "start": 4,
+              "end": 6,
+              "text": "is"
+            }
+          ]
+        ]
+      },
+      "back": {
+        "kjb_quote": "“Jesus wept.”",
+        "kjb_ref": "John 11:35",
+        "verse_note": "Wept is the verb. It is the past form of weep, and it tells what Jesus did at the grave of Lazarus.",
+        "explanation": "In the King James Bible, many verbs end in -eth or -th, as in doeth and walketh.",
+        "kjb_quote_marks": [
+          {
+            "start": 7,
+            "end": 11,
+            "text": "wept"
+          }
+        ],
+        "explanation_marks": [
+          {
+            "start": 62,
+            "end": 67,
+            "text": "doeth"
+          },
+          {
+            "start": 72,
+            "end": 79,
+            "text": "walketh"
+          }
+        ],
+        "kjb_verses": [
+          {
+            "quote": "“Jesus wept.”",
+            "ref": "John 11:35",
+            "quote_marks": [
+              {
+                "start": 7,
+                "end": 11,
+                "text": "wept"
+              }
+            ],
+            "note": "Wept is the verb. It is the past form of weep, and it tells what Jesus did at the grave of Lazarus."
+          },
+          {
+            "quote": "“He healeth the broken in heart, and bindeth up their wounds.”",
+            "ref": "Psalm 147:3",
+            "quote_marks": [
+              {
+                "start": 4,
+                "end": 11,
+                "text": "healeth"
+              },
+              {
+                "start": 37,
+                "end": 44,
+                "text": "bindeth"
+              }
+            ],
+            "note": "Healeth and bindeth are verbs. Both tell what the LORD does."
+          }
+        ]
+      },
+      "mark_label": "verbs"
+    },
+    {
+      "id": "gram-05",
+      "group": "Parts of Speech",
+      "front": {
+        "title": "Adjective",
+        "prompt": "Which word describes a noun?",
+        "explanation": "An adjective describes a noun, and it tells what kind, or how many. An adjective adds colour and detail to the name. To spot an adjective, find the noun and ask which word describes it. An adjective sits before the noun, as in a merry heart, or after a being verb, as in the heart is merry. A trap is to mix up an adjective and an adverb: an adverb describes a verb, as in a man runs well.",
+        "examples": [
+          "Merry describes heart.",
+          "Good describes shepherd.",
+          "Three tells how many.",
+          "Holy describes mountain.",
+          "Little describes child.",
+          "Seven tells how many."
+        ],
+        "flip": "Flip.",
+        "explanation_marks": [
+          {
+            "start": 229,
+            "end": 234,
+            "text": "merry"
+          },
+          {
+            "start": 284,
+            "end": 289,
+            "text": "merry"
+          }
+        ],
+        "examples_marks": [
+          [
+            {
+              "start": 0,
+              "end": 5,
+              "text": "Merry"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 4,
+              "text": "Good"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 5,
+              "text": "Three"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 4,
+              "text": "Holy"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 6,
+              "text": "Little"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 5,
+              "text": "Seven"
+            }
+          ]
+        ]
+      },
+      "back": {
+        "kjb_quote": "“A merry heart doeth good like a medicine: but a broken spirit drieth the bones.”",
+        "kjb_ref": "Proverbs 17:22",
+        "verse_note": "Merry is an adjective. It sits before heart and tells what kind of heart does good like a medicine.",
+        "explanation": "",
+        "kjb_quote_marks": [
+          {
+            "start": 3,
+            "end": 8,
+            "text": "merry"
+          },
+          {
+            "start": 49,
+            "end": 55,
+            "text": "broken"
+          }
+        ],
+        "explanation_marks": [],
+        "kjb_verses": [
+          {
+            "quote": "“A merry heart doeth good like a medicine: but a broken spirit drieth the bones.”",
+            "ref": "Proverbs 17:22",
+            "quote_marks": [
+              {
+                "start": 3,
+                "end": 8,
+                "text": "merry"
+              },
+              {
+                "start": 49,
+                "end": 55,
+                "text": "broken"
+              }
+            ],
+            "note": "Merry is an adjective. It sits before heart and tells what kind of heart does good like a medicine."
+          },
+          {
+            "quote": "“A little leaven leaveneth the whole lump.”",
+            "ref": "Galatians 5:9",
+            "quote_marks": [
+              {
+                "start": 3,
+                "end": 9,
+                "text": "little"
+              },
+              {
+                "start": 31,
+                "end": 36,
+                "text": "whole"
+              }
+            ],
+            "note": "Little describes leaven, and whole describes lump. The verse sets a small amount of leaven against the size of the lump."
+          }
+        ]
+      },
+      "mark_label": "adjectives"
+    },
+    {
+      "id": "gram-06",
+      "group": "Parts of Speech",
+      "front": {
+        "title": "Adverb",
+        "prompt": "Which word tells how, when or where?",
+        "explanation": "An adverb describes a verb, an adjective or another adverb. It tells how, when or where. Many adverbs end in -ly, as in slow and slowly, but not all do. To spot an adverb, find the verb and ask how, when or where it happens. A trap is to treat every -ly word as an adverb. Friendly ends in -ly, yet it describes a noun, so it is an adjective.",
+        "examples": [
+          "Well tells how.",
+          "Soon tells when.",
+          "There tells where.",
+          "Softly tells how.",
+          "Now tells when.",
+          "Here tells where."
+        ],
+        "flip": "Flip.",
+        "explanation_marks": [
+          {
+            "start": 129,
+            "end": 135,
+            "text": "slowly"
+          }
+        ],
+        "examples_marks": [
+          [
+            {
+              "start": 0,
+              "end": 4,
+              "text": "Well"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 4,
+              "text": "Soon"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 5,
+              "text": "There"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 6,
+              "text": "Softly"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 3,
+              "text": "Now"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 4,
+              "text": "Here"
+            }
+          ]
+        ]
+      },
+      "back": {
+        "kjb_quote": "“And God saw every thing that he had made, and, behold, it was very good. And the evening and the morning were the sixth day.”",
+        "kjb_ref": "Genesis 1:31",
+        "verse_note": "Very is an adverb. It describes the adjective good, not a verb, and it lifts the goodness of all God made on the sixth day.",
+        "explanation": "",
+        "kjb_quote_marks": [
+          {
+            "start": 63,
+            "end": 67,
+            "text": "very"
+          }
+        ],
+        "explanation_marks": [],
+        "kjb_verses": [
+          {
+            "quote": "“And God saw every thing that he had made, and, behold, it was very good. And the evening and the morning were the sixth day.”",
+            "ref": "Genesis 1:31",
+            "quote_marks": [
+              {
+                "start": 63,
+                "end": 67,
+                "text": "very"
+              }
+            ],
+            "note": "Very is an adverb. It describes the adjective good, not a verb, and it lifts the goodness of all God made on the sixth day."
+          },
+          {
+            "quote": "“And Peter went out, and wept bitterly.”",
+            "ref": "Luke 22:62",
+            "quote_marks": [
+              {
+                "start": 16,
+                "end": 19,
+                "text": "out"
+              },
+              {
+                "start": 30,
+                "end": 38,
+                "text": "bitterly"
+              }
+            ],
+            "note": "Out tells where Peter went. Bitterly tells how Peter wept."
+          }
+        ]
+      },
+      "mark_label": "adverbs"
+    },
+    {
+      "id": "gram-07",
+      "group": "Parts of Speech",
+      "front": {
+        "title": "Preposition",
+        "prompt": "Which small word shows where or which way?",
+        "explanation": "A preposition shows where, which way, or how one thing links to another. It comes before a noun or a pronoun. Common prepositions are in, on, under, to, unto, from, with and by. The noun or pronoun after a preposition is its object, as in unto my feet. To spot a preposition, look for a small word that links a noun to the rest of the sentence. A trap is to mix up a preposition and a conjunction: a preposition links a noun, and a conjunction joins words or clauses.",
+        "examples": [
+          "In the house.",
+          "Under the shadow.",
+          "Unto my feet.",
+          "With the disciples.",
+          "From heaven."
+        ],
+        "flip": "Flip.",
+        "explanation_marks": [
+          {
+            "start": 134,
+            "end": 136,
+            "text": "in"
+          },
+          {
+            "start": 138,
+            "end": 140,
+            "text": "on"
+          },
+          {
+            "start": 142,
+            "end": 147,
+            "text": "under"
+          },
+          {
+            "start": 149,
+            "end": 151,
+            "text": "to"
+          },
+          {
+            "start": 153,
+            "end": 157,
+            "text": "unto"
+          },
+          {
+            "start": 159,
+            "end": 163,
+            "text": "from"
+          },
+          {
+            "start": 165,
+            "end": 169,
+            "text": "with"
+          },
+          {
+            "start": 174,
+            "end": 176,
+            "text": "by"
+          },
+          {
+            "start": 239,
+            "end": 243,
+            "text": "unto"
+          }
+        ],
+        "examples_marks": [
+          [
+            {
+              "start": 0,
+              "end": 2,
+              "text": "In"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 5,
+              "text": "Under"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 4,
+              "text": "Unto"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 4,
+              "text": "With"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 4,
+              "text": "From"
+            }
+          ]
+        ]
+      },
+      "back": {
+        "kjb_quote": "“Thy word is a lamp unto my feet, and a light unto my path.”",
+        "kjb_ref": "Psalm 119:105",
+        "verse_note": "Unto is a preposition. It appears twice, and it links lamp to feet and light to path, so the word of God lights each step.",
+        "explanation": "",
+        "kjb_quote_marks": [
+          {
+            "start": 20,
+            "end": 24,
+            "text": "unto"
+          },
+          {
+            "start": 46,
+            "end": 50,
+            "text": "unto"
+          }
+        ],
+        "explanation_marks": [],
+        "kjb_verses": [
+          {
+            "quote": "“Thy word is a lamp unto my feet, and a light unto my path.”",
+            "ref": "Psalm 119:105",
+            "quote_marks": [
+              {
+                "start": 20,
+                "end": 24,
+                "text": "unto"
+              },
+              {
+                "start": 46,
+                "end": 50,
+                "text": "unto"
+              }
+            ],
+            "note": "Unto is a preposition. It appears twice, and it links lamp to feet and light to path, so the word of God lights each step."
+          },
+          {
+            "quote": "“The same was in the beginning with God.”",
+            "ref": "John 1:2",
+            "quote_marks": [
+              {
+                "start": 14,
+                "end": 16,
+                "text": "in"
+              },
+              {
+                "start": 31,
+                "end": 35,
+                "text": "with"
+              }
+            ],
+            "note": "In links the Word to the beginning. With links the Word to God."
+          }
+        ]
+      },
+      "mark_label": "prepositions"
+    },
+    {
+      "id": "gram-08",
+      "group": "Parts of Speech",
+      "front": {
+        "title": "Conjunction",
+        "prompt": "Which word joins words or parts of a sentence?",
+        "explanation": "A conjunction joins words, or joins parts of a sentence. And, but and or are conjunctions: and adds, but contrasts, and or offers a choice. To spot a conjunction, look for the word that links two nouns, two verbs or two clauses. A conjunction can join two main clauses into one compound sentence. A trap is to mix up a conjunction and a preposition: with is a preposition, as in bread with water, whereas “and” is a conjunction, as in bread and water.",
+        "examples": [
+          "Bread and water.",
+          "Small but strong.",
+          "This or that.",
+          "Lost and found.",
+          "Fire or water."
+        ],
+        "flip": "Flip.",
+        "explanation_marks": [
+          {
+            "start": 57,
+            "end": 60,
+            "text": "And"
+          },
+          {
+            "start": 62,
+            "end": 65,
+            "text": "but"
+          },
+          {
+            "start": 66,
+            "end": 69,
+            "text": "and"
+          },
+          {
+            "start": 70,
+            "end": 72,
+            "text": "or"
+          },
+          {
+            "start": 91,
+            "end": 94,
+            "text": "and"
+          },
+          {
+            "start": 101,
+            "end": 104,
+            "text": "but"
+          },
+          {
+            "start": 116,
+            "end": 119,
+            "text": "and"
+          },
+          {
+            "start": 120,
+            "end": 122,
+            "text": "or"
+          }
+        ],
+        "examples_marks": [
+          [
+            {
+              "start": 6,
+              "end": 9,
+              "text": "and"
+            }
+          ],
+          [
+            {
+              "start": 6,
+              "end": 9,
+              "text": "but"
+            }
+          ],
+          [
+            {
+              "start": 5,
+              "end": 7,
+              "text": "or"
+            }
+          ],
+          [
+            {
+              "start": 5,
+              "end": 8,
+              "text": "and"
+            }
+          ],
+          [
+            {
+              "start": 5,
+              "end": 7,
+              "text": "or"
+            }
+          ]
+        ]
+      },
+      "back": {
+        "kjb_quote": "“In the beginning God created the heaven and the earth.”",
+        "kjb_ref": "Genesis 1:1",
+        "verse_note": "And is a conjunction. It joins the heaven and the earth, the two parts of all that God created in the beginning.",
+        "explanation": "",
+        "kjb_quote_marks": [
+          {
+            "start": 41,
+            "end": 44,
+            "text": "and"
+          }
+        ],
+        "explanation_marks": [],
+        "kjb_verses": [
+          {
+            "quote": "“In the beginning God created the heaven and the earth.”",
+            "ref": "Genesis 1:1",
+            "quote_marks": [
+              {
+                "start": 41,
+                "end": 44,
+                "text": "and"
+              }
+            ],
+            "note": "And is a conjunction. It joins the heaven and the earth, the two parts of all that God created in the beginning."
+          },
+          {
+            "quote": "“He must increase, but I must decrease.”",
+            "ref": "John 3:30",
+            "quote_marks": [
+              {
+                "start": 19,
+                "end": 22,
+                "text": "but"
+              }
+            ],
+            "note": "But is a conjunction. It joins two statements and sets one against the other."
+          }
+        ]
+      },
+      "mark_label": "conjunctions"
+    },
+    {
+      "id": "gram-09",
+      "group": "Parts of Speech",
+      "front": {
+        "title": "Interjection",
+        "prompt": "Which word bursts out with feeling?",
+        "explanation": "An interjection bursts out with feeling. It can stand apart from the rest of the sentence. Common interjections are O, oh, behold, alas and amen. To spot an interjection, look for a short word of feeling, set off by a comma or an exclamation mark. A trap is to skip the interjection as a spare word. It carries the feeling of the speaker.",
+        "examples": [
+          "O!",
+          "Oh!",
+          "Behold!",
+          "Alas!",
+          "Amen!",
+          "Lo!"
+        ],
+        "flip": "Flip.",
+        "explanation_marks": [
+          {
+            "start": 116,
+            "end": 117,
+            "text": "O"
+          },
+          {
+            "start": 119,
+            "end": 121,
+            "text": "oh"
+          },
+          {
+            "start": 123,
+            "end": 129,
+            "text": "behold"
+          },
+          {
+            "start": 131,
+            "end": 135,
+            "text": "alas"
+          },
+          {
+            "start": 140,
+            "end": 144,
+            "text": "amen"
+          }
+        ],
+        "examples_marks": [
+          [
+            {
+              "start": 0,
+              "end": 1,
+              "text": "O"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 2,
+              "text": "Oh"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 6,
+              "text": "Behold"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 4,
+              "text": "Alas"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 4,
+              "text": "Amen"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 2,
+              "text": "Lo"
+            }
+          ]
+        ]
+      },
+      "back": {
+        "kjb_quote": "“O LORD my God, I cried unto thee, and thou hast healed me.”",
+        "kjb_ref": "Psalm 30:2",
+        "verse_note": "O is an interjection. It opens the cry to God, and it carries the voice of one who cried and was healed.",
+        "explanation": "The King James Bible uses O in prayer and praise, and behold to call for attention.",
+        "kjb_quote_marks": [
+          {
+            "start": 1,
+            "end": 2,
+            "text": "O"
+          }
+        ],
+        "explanation_marks": [
+          {
+            "start": 26,
+            "end": 27,
+            "text": "O"
+          },
+          {
+            "start": 54,
+            "end": 60,
+            "text": "behold"
+          }
+        ],
+        "kjb_verses": [
+          {
+            "quote": "“O LORD my God, I cried unto thee, and thou hast healed me.”",
+            "ref": "Psalm 30:2",
+            "quote_marks": [
+              {
+                "start": 1,
+                "end": 2,
+                "text": "O"
+              }
+            ],
+            "note": "O is an interjection. It opens the cry to God, and it carries the voice of one who cried and was healed."
+          },
+          {
+            "quote": "“Blessed be the LORD for evermore. Amen, and Amen.”",
+            "ref": "Psalm 89:52",
+            "quote_marks": [
+              {
+                "start": 35,
+                "end": 39,
+                "text": "Amen"
+              },
+              {
+                "start": 45,
+                "end": 49,
+                "text": "Amen"
+              }
+            ],
+            "note": "Amen appears twice at the end of this psalm. Both carry the writer’s agreement with the praise."
+          }
+        ]
+      },
+      "mark_label": "interjections"
+    },
+    {
+      "id": "gram-10",
+      "group": "Sentence Building",
+      "front": {
+        "title": "Subject",
+        "prompt": "Who or what is the sentence about?",
+        "explanation": "The subject is who or what the sentence is about. The subject is a noun or a pronoun. To find the subject, find the verb and ask who or what does it. In most English sentences, the subject comes before the verb. A trap is to pick the first noun as the subject, so ask who does the action.",
+        "examples": [
+          "Jesus wept. Jesus is the subject.",
+          "The LORD is my shepherd. The LORD is the subject.",
+          "Birds sing. Birds is the subject.",
+          "Mary sang. Mary is the subject.",
+          "We pray. We is the subject.",
+          "David prayed. David is the subject."
+        ],
+        "flip": "Flip.",
+        "explanation_marks": [],
+        "examples_marks": [
+          [
+            {
+              "start": 0,
+              "end": 5,
+              "text": "Jesus"
+            },
+            {
+              "start": 12,
+              "end": 17,
+              "text": "Jesus"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 8,
+              "text": "The LORD"
+            },
+            {
+              "start": 25,
+              "end": 33,
+              "text": "The LORD"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 5,
+              "text": "Birds"
+            },
+            {
+              "start": 12,
+              "end": 17,
+              "text": "Birds"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 4,
+              "text": "Mary"
+            },
+            {
+              "start": 11,
+              "end": 15,
+              "text": "Mary"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 2,
+              "text": "We"
+            },
+            {
+              "start": 9,
+              "end": 11,
+              "text": "We"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 5,
+              "text": "David"
+            },
+            {
+              "start": 14,
+              "end": 19,
+              "text": "David"
+            }
+          ]
+        ]
+      },
+      "back": {
+        "kjb_quote": "“Jesus wept.”",
+        "kjb_ref": "John 11:35",
+        "verse_note": "Jesus is the subject. The shortest verse in the Bible holds a subject and a verb, and it tells us about him.",
+        "explanation": "The King James Bible can move words for weight, so the subject can follow the verb.",
+        "kjb_quote_marks": [
+          {
+            "start": 1,
+            "end": 6,
+            "text": "Jesus"
+          }
+        ],
+        "explanation_marks": [],
+        "kjb_verses": [
+          {
+            "quote": "“Jesus wept.”",
+            "ref": "John 11:35",
+            "quote_marks": [
+              {
+                "start": 1,
+                "end": 6,
+                "text": "Jesus"
+              }
+            ],
+            "note": "Jesus is the subject. The shortest verse in the Bible holds a subject and a verb, and it tells us about him."
+          },
+          {
+            "quote": "“The LORD shall reign for ever and ever.”",
+            "ref": "Exodus 15:18",
+            "quote_marks": [
+              {
+                "start": 1,
+                "end": 9,
+                "text": "The LORD"
+              }
+            ],
+            "note": "The LORD is the subject. Ask who shall reign, and the answer is the LORD."
+          }
+        ]
+      },
+      "mark_label": "subjects"
+    },
+    {
+      "id": "gram-11",
+      "group": "Sentence Building",
+      "front": {
+        "title": "Predicate",
+        "prompt": "What does the sentence say about the subject?",
+        "explanation": "The predicate tells what the subject does or is, and it holds the verb. Every complete sentence has two parts, a subject and a predicate. To find the predicate, find the subject and read what the sentence says about it. In Jesus wept, wept is the predicate. In the LORD is my shepherd, is my shepherd is the predicate. A trap is to think the predicate is the verb alone. The predicate holds the verb and all the words that go with it.",
+        "examples": [
+          "Jesus wept. Wept is the predicate.",
+          "The LORD is my shepherd. Is my shepherd is the predicate.",
+          "Birds sing. Sing is the predicate.",
+          "Mary sang. Sang is the predicate.",
+          "The ark floated. Floated is the predicate."
+        ],
+        "flip": "Flip.",
+        "explanation_marks": [
+          {
+            "start": 229,
+            "end": 233,
+            "text": "wept"
+          },
+          {
+            "start": 235,
+            "end": 239,
+            "text": "wept"
+          },
+          {
+            "start": 270,
+            "end": 284,
+            "text": "is my shepherd"
+          },
+          {
+            "start": 286,
+            "end": 300,
+            "text": "is my shepherd"
+          }
+        ],
+        "examples_marks": [
+          [
+            {
+              "start": 6,
+              "end": 10,
+              "text": "wept"
+            },
+            {
+              "start": 12,
+              "end": 16,
+              "text": "Wept"
+            }
+          ],
+          [
+            {
+              "start": 9,
+              "end": 23,
+              "text": "is my shepherd"
+            },
+            {
+              "start": 25,
+              "end": 39,
+              "text": "Is my shepherd"
+            }
+          ],
+          [
+            {
+              "start": 6,
+              "end": 10,
+              "text": "sing"
+            },
+            {
+              "start": 12,
+              "end": 16,
+              "text": "Sing"
+            }
+          ],
+          [
+            {
+              "start": 5,
+              "end": 9,
+              "text": "sang"
+            },
+            {
+              "start": 11,
+              "end": 15,
+              "text": "Sang"
+            }
+          ],
+          [
+            {
+              "start": 8,
+              "end": 15,
+              "text": "floated"
+            },
+            {
+              "start": 17,
+              "end": 24,
+              "text": "Floated"
+            }
+          ]
+        ]
+      },
+      "back": {
+        "kjb_quote": "“Jesus wept.”",
+        "kjb_ref": "John 11:35",
+        "verse_note": "Wept is the predicate. It is one word, and it tells what Jesus did. The subject names him, and the predicate tells his action.",
+        "explanation": "",
+        "kjb_quote_marks": [
+          {
+            "start": 7,
+            "end": 11,
+            "text": "wept"
+          }
+        ],
+        "explanation_marks": [],
+        "kjb_verses": [
+          {
+            "quote": "“Jesus wept.”",
+            "ref": "John 11:35",
+            "quote_marks": [
+              {
+                "start": 7,
+                "end": 11,
+                "text": "wept"
+              }
+            ],
+            "note": "Wept is the predicate. It is one word, and it tells what Jesus did. The subject names him, and the predicate tells his action."
+          },
+          {
+            "quote": "“The sower soweth the word.”",
+            "ref": "Mark 4:14",
+            "quote_marks": [
+              {
+                "start": 11,
+                "end": 26,
+                "text": "soweth the word"
+              }
+            ],
+            "note": "Soweth the word is the predicate. It holds the verb soweth and tells what the sower sows."
+          }
+        ]
+      },
+      "mark_label": "predicates"
+    },
+    {
+      "id": "gram-12",
+      "group": "Sentence Building",
+      "front": {
+        "title": "Clause",
+        "prompt": "What makes a group of words a clause?",
+        "explanation": "A clause is a group of words with a subject and a verb. A main clause makes sense on its own. A dependent clause leans on a main clause. Words such as because, when, if and that open many dependent clauses. To spot a clause, look for a subject and a verb together. A trap is to mix up a clause and a phrase: a phrase has no subject and verb pair of its own, and a clause has both.",
+        "examples": [
+          "Jesus wept. This is a main clause.",
+          "Because he loved. This is a dependent clause.",
+          "When the rain stopped. This is a dependent clause.",
+          "David sang a psalm. This is a main clause.",
+          "If the children pray. This is a dependent clause."
+        ],
+        "flip": "Flip.",
+        "explanation_marks": [],
+        "examples_marks": [
+          [
+            {
+              "start": 0,
+              "end": 10,
+              "text": "Jesus wept"
+            },
+            {
+              "start": 12,
+              "end": 33,
+              "text": "This is a main clause"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 16,
+              "text": "Because he loved"
+            },
+            {
+              "start": 18,
+              "end": 44,
+              "text": "This is a dependent clause"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 21,
+              "text": "When the rain stopped"
+            },
+            {
+              "start": 23,
+              "end": 49,
+              "text": "This is a dependent clause"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 18,
+              "text": "David sang a psalm"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 20,
+              "text": "If the children pray"
+            }
+          ]
+        ]
+      },
+      "back": {
+        "kjb_quote": "“For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.”",
+        "kjb_ref": "John 3:16",
+        "verse_note": "For God so loved the world is a main clause. That he gave his only begotten Son leans on it, and tells what that love did.",
+        "explanation": "",
+        "kjb_quote_marks": [
+          {
+            "start": 1,
+            "end": 27,
+            "text": "For God so loved the world"
+          },
+          {
+            "start": 29,
+            "end": 63,
+            "text": "that he gave his only begotten Son"
+          },
+          {
+            "start": 65,
+            "end": 141,
+            "text": "that whosoever believeth in him should not perish, but have everlasting life"
+          }
+        ],
+        "explanation_marks": [],
+        "kjb_verses": [
+          {
+            "quote": "“For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.”",
+            "ref": "John 3:16",
+            "quote_marks": [
+              {
+                "start": 1,
+                "end": 27,
+                "text": "For God so loved the world"
+              },
+              {
+                "start": 29,
+                "end": 63,
+                "text": "that he gave his only begotten Son"
+              },
+              {
+                "start": 65,
+                "end": 141,
+                "text": "that whosoever believeth in him should not perish, but have everlasting life"
+              }
+            ],
+            "note": "For God so loved the world is a main clause. That he gave his only begotten Son leans on it, and tells what that love did."
+          },
+          {
+            "quote": "“If ye shall ask any thing in my name, I will do it.”",
+            "ref": "John 14:14",
+            "quote_marks": [
+              {
+                "start": 1,
+                "end": 37,
+                "text": "If ye shall ask any thing in my name"
+              },
+              {
+                "start": 39,
+                "end": 51,
+                "text": "I will do it"
+              }
+            ],
+            "note": "If ye shall ask any thing in my name is a dependent clause. I will do it is the main clause."
+          }
+        ]
+      },
+      "mark_label": "clauses"
+    },
+    {
+      "id": "gram-13",
+      "group": "Sentence Building",
+      "front": {
+        "title": "Phrase",
+        "prompt": "Which group of words works as one unit?",
+        "explanation": "A phrase is a group of words that works as one unit. It has no subject and verb pair of its own. A phrase can act as a noun, as in the bread of life. It can show place, as in the phrase “in the beginning”. To spot a phrase, look for a group of words that belongs together and lacks a subject and verb pair. A trap is to call every group of words a phrase. If the group has its own subject and verb, it is a clause.",
+        "examples": [
+          "The bread of life.",
+          "In the beginning.",
+          "Unto my feet.",
+          "Under the fig tree.",
+          "The salt of the earth."
+        ],
+        "flip": "Flip.",
+        "explanation_marks": [
+          {
+            "start": 131,
+            "end": 148,
+            "text": "the bread of life"
+          },
+          {
+            "start": 187,
+            "end": 203,
+            "text": "in the beginning"
+          }
+        ],
+        "examples_marks": [
+          [
+            {
+              "start": 0,
+              "end": 17,
+              "text": "The bread of life"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 16,
+              "text": "In the beginning"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 12,
+              "text": "Unto my feet"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 18,
+              "text": "Under the fig tree"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 21,
+              "text": "The salt of the earth"
+            }
+          ]
+        ]
+      },
+      "back": {
+        "kjb_quote": "“And Jesus said unto them, I am the bread of life: he that cometh to me shall never hunger; and he that believeth on me shall never thirst.”",
+        "kjb_ref": "John 6:35",
+        "verse_note": "The bread of life is a phrase. It works as one name, and Jesus gives that name to himself.",
+        "explanation": "",
+        "kjb_quote_marks": [
+          {
+            "start": 16,
+            "end": 25,
+            "text": "unto them"
+          },
+          {
+            "start": 32,
+            "end": 49,
+            "text": "the bread of life"
+          },
+          {
+            "start": 66,
+            "end": 71,
+            "text": "to me"
+          },
+          {
+            "start": 72,
+            "end": 90,
+            "text": "shall never hunger"
+          },
+          {
+            "start": 114,
+            "end": 119,
+            "text": "on me"
+          },
+          {
+            "start": 120,
+            "end": 138,
+            "text": "shall never thirst"
+          }
+        ],
+        "explanation_marks": [],
+        "kjb_verses": [
+          {
+            "quote": "“And Jesus said unto them, I am the bread of life: he that cometh to me shall never hunger; and he that believeth on me shall never thirst.”",
+            "ref": "John 6:35",
+            "quote_marks": [
+              {
+                "start": 16,
+                "end": 25,
+                "text": "unto them"
+              },
+              {
+                "start": 32,
+                "end": 49,
+                "text": "the bread of life"
+              },
+              {
+                "start": 66,
+                "end": 71,
+                "text": "to me"
+              },
+              {
+                "start": 72,
+                "end": 90,
+                "text": "shall never hunger"
+              },
+              {
+                "start": 114,
+                "end": 119,
+                "text": "on me"
+              },
+              {
+                "start": 120,
+                "end": 138,
+                "text": "shall never thirst"
+              }
+            ],
+            "note": "The bread of life is a phrase. It works as one name, and Jesus gives that name to himself."
+          },
+          {
+            "quote": "“And he preached in the synagogues of Galilee.”",
+            "ref": "Luke 4:44",
+            "quote_marks": [
+              {
+                "start": 17,
+                "end": 34,
+                "text": "in the synagogues"
+              },
+              {
+                "start": 35,
+                "end": 45,
+                "text": "of Galilee"
+              }
+            ],
+            "note": "In the synagogues of Galilee tells where Jesus preached. Neither phrase has a subject and a verb of its own."
+          }
+        ]
+      },
+      "mark_label": "phrases"
+    },
+    {
+      "id": "gram-14",
+      "group": "Sentence Building",
+      "front": {
+        "title": "Simple Sentence",
+        "prompt": "What does a simple sentence hold?",
+        "explanation": "A simple sentence holds one main clause, and it tells one complete thought. It has one subject and one verb, or verbs that share one subject. To spot a simple sentence, count the main clauses. A simple sentence can be short, as in Jesus wept, or long, with many added words. A trap is to judge by length, because a long sentence with one main clause is simple.",
+        "examples": [
+          "Jesus wept.",
+          "The LORD is my shepherd.",
+          "God is love.",
+          "Mary sang a psalm.",
+          "The children gathered bread.",
+          "David watched the sheep."
+        ],
+        "flip": "Flip.",
+        "explanation_marks": [
+          {
+            "start": 231,
+            "end": 241,
+            "text": "Jesus wept"
+          }
+        ],
+        "examples_marks": [
+          [
+            {
+              "start": 0,
+              "end": 10,
+              "text": "Jesus wept"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 23,
+              "text": "The LORD is my shepherd"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 11,
+              "text": "God is love"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 17,
+              "text": "Mary sang a psalm"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 27,
+              "text": "The children gathered bread"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 23,
+              "text": "David watched the sheep"
+            }
+          ]
+        ]
+      },
+      "back": {
+        "kjb_quote": "“Jesus wept.”",
+        "kjb_ref": "John 11:35",
+        "verse_note": "This verse is one simple sentence. Jesus is the subject, and wept is the verb. Two words make one complete thought.",
+        "explanation": "",
+        "kjb_quote_marks": [
+          {
+            "start": 1,
+            "end": 11,
+            "text": "Jesus wept"
+          }
+        ],
+        "explanation_marks": [],
+        "kjb_verses": [
+          {
+            "quote": "“Jesus wept.”",
+            "ref": "John 11:35",
+            "quote_marks": [
+              {
+                "start": 1,
+                "end": 11,
+                "text": "Jesus wept"
+              }
+            ],
+            "note": "This verse is one simple sentence. Jesus is the subject, and wept is the verb. Two words make one complete thought."
+          },
+          {
+            "quote": "“And Jesus entered and passed through Jericho.”",
+            "ref": "Luke 19:1",
+            "quote_marks": [
+              {
+                "start": 1,
+                "end": 45,
+                "text": "And Jesus entered and passed through Jericho"
+              }
+            ],
+            "note": "This verse is one simple sentence. The two verbs, entered and passed, share the subject Jesus."
+          }
+        ]
+      },
+      "mark_label": "simple sentences"
+    },
+    {
+      "id": "gram-15",
+      "group": "Sentence Building",
+      "front": {
+        "title": "Compound Sentence",
+        "prompt": "How do two main clauses join?",
+        "explanation": "A compound sentence joins two main clauses. A conjunction such as and, but or or joins them. Each main clause makes sense on its own. To spot a compound sentence, look for two subjects, each with its own verb, joined by a conjunction. A comma comes before the conjunction. A trap is to mix up a compound sentence and a simple sentence with two verbs. If the two verbs share one subject, the sentence can be simple.",
+        "examples": [
+          "The sun rose, and the birds sang.",
+          "I called, but no one answered.",
+          "Come in, or wait outside.",
+          "David played, and the people sang.",
+          "Noah built the ark, but the neighbours laughed."
+        ],
+        "flip": "Flip.",
+        "explanation_marks": [],
+        "examples_marks": [
+          [
+            {
+              "start": 0,
+              "end": 32,
+              "text": "The sun rose, and the birds sang"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 29,
+              "text": "I called, but no one answered"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 24,
+              "text": "Come in, or wait outside"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 33,
+              "text": "David played, and the people sang"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 46,
+              "text": "Noah built the ark, but the neighbours laughed"
+            }
+          ]
+        ]
+      },
+      "back": {
+        "kjb_quote": "“A soft answer turneth away wrath: but grievous words stir up anger.”",
+        "kjb_ref": "Proverbs 15:1",
+        "verse_note": "A soft answer turneth away wrath is one main clause. Grievous words stir up anger is the second. But joins them and sets the two answers side by side.",
+        "explanation": "",
+        "kjb_quote_marks": [
+          {
+            "start": 1,
+            "end": 67,
+            "text": "A soft answer turneth away wrath: but grievous words stir up anger"
+          }
+        ],
+        "explanation_marks": [],
+        "kjb_verses": [
+          {
+            "quote": "“A soft answer turneth away wrath: but grievous words stir up anger.”",
+            "ref": "Proverbs 15:1",
+            "quote_marks": [
+              {
+                "start": 1,
+                "end": 67,
+                "text": "A soft answer turneth away wrath: but grievous words stir up anger"
+              }
+            ],
+            "note": "A soft answer turneth away wrath is one main clause. Grievous words stir up anger is the second. But joins them and sets the two answers side by side."
+          },
+          {
+            "quote": "“For many are called, but few are chosen.”",
+            "ref": "Matthew 22:14",
+            "quote_marks": [
+              {
+                "start": 1,
+                "end": 40,
+                "text": "For many are called, but few are chosen"
+              }
+            ],
+            "note": "Many are called is one main clause, and few are chosen is the second. But joins them."
+          }
+        ]
+      },
+      "mark_label": "compound sentences"
+    },
+    {
+      "id": "gram-16",
+      "group": "Sentence Building",
+      "front": {
+        "title": "Complex Sentence",
+        "prompt": "What happens when one clause leans on another?",
+        "explanation": "A complex sentence holds a main clause and a dependent clause. The dependent clause cannot stand alone. Words such as when, if, because, which and whosoever open many dependent clauses. To spot a complex sentence, find the clause that leans on another. A compound sentence joins two main clauses. Do not mix up these two kinds.",
+        "examples": [
+          "When the rain stopped, we walked home.",
+          "I will come if you call.",
+          "He rested because the work was done.",
+          "After the sun rose, we prayed.",
+          "Mary sang while the child slept.",
+          "I will wait until you return."
+        ],
+        "flip": "Flip.",
+        "explanation_marks": [],
+        "examples_marks": [
+          [
+            {
+              "start": 0,
+              "end": 37,
+              "text": "When the rain stopped, we walked home"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 23,
+              "text": "I will come if you call"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 35,
+              "text": "He rested because the work was done"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 29,
+              "text": "After the sun rose, we prayed"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 31,
+              "text": "Mary sang while the child slept"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 28,
+              "text": "I will wait until you return"
+            }
+          ]
+        ]
+      },
+      "back": {
+        "kjb_quote": "“Therefore whosoever heareth these sayings of mine, and doeth them, I will liken him unto a wise man, which built his house upon a rock:”",
+        "kjb_ref": "Matthew 7:24",
+        "verse_note": "I will liken him unto a wise man is the main clause. Whosoever heareth these sayings of mine, and doeth them, leans on it and names the wise man.",
+        "explanation": "",
+        "kjb_quote_marks": [
+          {
+            "start": 1,
+            "end": 135,
+            "text": "Therefore whosoever heareth these sayings of mine, and doeth them, I will liken him unto a wise man, which built his house upon a rock"
+          }
+        ],
+        "explanation_marks": [],
+        "kjb_verses": [
+          {
+            "quote": "“Therefore whosoever heareth these sayings of mine, and doeth them, I will liken him unto a wise man, which built his house upon a rock:”",
+            "ref": "Matthew 7:24",
+            "quote_marks": [
+              {
+                "start": 1,
+                "end": 135,
+                "text": "Therefore whosoever heareth these sayings of mine, and doeth them, I will liken him unto a wise man, which built his house upon a rock"
+              }
+            ],
+            "note": "I will liken him unto a wise man is the main clause. Whosoever heareth these sayings of mine, and doeth them, leans on it and names the wise man."
+          },
+          {
+            "quote": "“We love him, because he first loved us.”",
+            "ref": "1 John 4:19",
+            "quote_marks": [
+              {
+                "start": 1,
+                "end": 39,
+                "text": "We love him, because he first loved us"
+              }
+            ],
+            "note": "We love him is the main clause. Because he first loved us leans on it and gives the reason."
+          }
+        ]
+      },
+      "mark_label": "complex sentences"
+    },
+    {
+      "id": "gram-17",
+      "group": "Sentence Building",
+      "front": {
+        "title": "Active Voice",
+        "prompt": "Who does the action?",
+        "explanation": "In the active voice, the subject does the action. In the passive voice, the subject receives the action. The passive voice uses a form of be with a past form of the verb, as in was created. To spot the voice, ask whether the subject acts or receives. God created is active, because God acts. The heaven was created is passive, because the heaven receives the action. A trap is to mix up passive voice and past tense: voice asks who acts, and tense asks when.",
+        "examples": [
+          "God created the heaven. Active.",
+          "The heaven was created by God. Passive.",
+          "The shepherd leads the sheep. Active.",
+          "Jesus healed the man. Active.",
+          "The man was healed by Jesus. Passive."
+        ],
+        "flip": "Flip.",
+        "explanation_marks": [
+          {
+            "start": 251,
+            "end": 262,
+            "text": "God created"
+          },
+          {
+            "start": 282,
+            "end": 290,
+            "text": "God acts"
+          }
+        ],
+        "examples_marks": [
+          [
+            {
+              "start": 0,
+              "end": 22,
+              "text": "God created the heaven"
+            }
+          ],
+          [],
+          [
+            {
+              "start": 0,
+              "end": 28,
+              "text": "The shepherd leads the sheep"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 20,
+              "text": "Jesus healed the man"
+            }
+          ],
+          []
+        ]
+      },
+      "back": {
+        "kjb_quote": "“In the beginning God created the heaven and the earth.”",
+        "kjb_ref": "Genesis 1:1",
+        "verse_note": "Created is active. God is the subject, and God does the action. The verse opens the Bible with God at work.",
+        "explanation": "",
+        "kjb_quote_marks": [
+          {
+            "start": 1,
+            "end": 54,
+            "text": "In the beginning God created the heaven and the earth"
+          }
+        ],
+        "explanation_marks": [],
+        "kjb_verses": [
+          {
+            "quote": "“In the beginning God created the heaven and the earth.”",
+            "ref": "Genesis 1:1",
+            "quote_marks": [
+              {
+                "start": 1,
+                "end": 54,
+                "text": "In the beginning God created the heaven and the earth"
+              }
+            ],
+            "note": "Created is active. God is the subject, and God does the action. The verse opens the Bible with God at work."
+          },
+          {
+            "quote": "“And Abraham gave all that he had unto Isaac.”",
+            "ref": "Genesis 25:5",
+            "quote_marks": [
+              {
+                "start": 1,
+                "end": 44,
+                "text": "And Abraham gave all that he had unto Isaac"
+              }
+            ],
+            "note": "Gave is active. Abraham is the subject, and Abraham does the giving."
+          }
+        ]
+      },
+      "mark_label": "active voice"
+    },
+    {
+      "id": "gram-18",
+      "group": "Sentence Building",
+      "front": {
+        "title": "Questions and Commands",
+        "prompt": "How does a sentence ask or tell?",
+        "explanation": "A question asks, and it ends with a question mark. A command tells someone to do something. It ends with a full stop, or with an exclamation mark when the feeling is strong. To spot a question, look for who, what or where, or for a verb before the subject, as in have ye. To spot a command, look for a verb that tells someone to act, with no subject named, as in follow me. A trap is to read a command as a statement, and the missing subject is the clue.",
+        "examples": [
+          "Have ye any meat? A question.",
+          "Follow me. A command.",
+          "Be still. A command.",
+          "Where is thy brother? A question.",
+          "Give thanks. A command."
+        ],
+        "flip": "Flip.",
+        "explanation_marks": [
+          {
+            "start": 263,
+            "end": 270,
+            "text": "have ye"
+          },
+          {
+            "start": 363,
+            "end": 372,
+            "text": "follow me"
+          }
+        ],
+        "examples_marks": [
+          [
+            {
+              "start": 0,
+              "end": 17,
+              "text": "Have ye any meat?"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 9,
+              "text": "Follow me"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 8,
+              "text": "Be still"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 21,
+              "text": "Where is thy brother?"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 11,
+              "text": "Give thanks"
+            }
+          ]
+        ]
+      },
+      "back": {
+        "kjb_quote": "“Then Jesus saith unto them, Children, have ye any meat? They answered him, No.”",
+        "kjb_ref": "John 21:5",
+        "verse_note": "Have ye any meat? is a question. The verb have comes before ye, and the question mark ends it. Jesus asks his disciples from the shore.",
+        "explanation": "",
+        "kjb_quote_marks": [
+          {
+            "start": 39,
+            "end": 56,
+            "text": "have ye any meat?"
+          }
+        ],
+        "explanation_marks": [],
+        "kjb_verses": [
+          {
+            "quote": "“Then Jesus saith unto them, Children, have ye any meat? They answered him, No.”",
+            "ref": "John 21:5",
+            "quote_marks": [
+              {
+                "start": 39,
+                "end": 56,
+                "text": "have ye any meat?"
+              }
+            ],
+            "note": "Have ye any meat? is a question. The verb have comes before ye, and the question mark ends it. Jesus asks his disciples from the shore."
+          },
+          {
+            "quote": "“Pray without ceasing.”",
+            "ref": "1 Thessalonians 5:17",
+            "quote_marks": [
+              {
+                "start": 1,
+                "end": 21,
+                "text": "Pray without ceasing"
+              }
+            ],
+            "note": "Pray without ceasing is a command. Paul does not name the subject, because the command speaks to the reader."
+          }
+        ]
+      },
+      "mark_label": "questions and commands"
+    },
+    {
+      "id": "gram-19",
+      "group": "Punctuation",
+      "front": {
+        "title": "Full Stop",
+        "prompt": "What ends a statement?",
+        "explanation": "A full stop ends a statement, and it tells the reader to stop and rest. In American writing, the full stop is called a period. To spot a full stop, look for the small dot at the end of a sentence that tells something. A question ends with a question mark, and a strong feeling ends with an exclamation mark. A trap is to use a comma where a full stop belongs. A comma gives the reader a short pause.",
+        "examples": [
+          "Jesus wept.",
+          "God is love.",
+          "The door is open.",
+          "Noah built the ark.",
+          "The children sang a psalm.",
+          "David watched the sheep."
+        ],
+        "flip": "Flip.",
+        "explanation_marks": [],
+        "examples_marks": [
+          [
+            {
+              "start": 10,
+              "end": 11,
+              "text": "."
+            }
+          ],
+          [
+            {
+              "start": 11,
+              "end": 12,
+              "text": "."
+            }
+          ],
+          [
+            {
+              "start": 16,
+              "end": 17,
+              "text": "."
+            }
+          ],
+          [
+            {
+              "start": 18,
+              "end": 19,
+              "text": "."
+            }
+          ],
+          [
+            {
+              "start": 25,
+              "end": 26,
+              "text": "."
+            }
+          ],
+          [
+            {
+              "start": 23,
+              "end": 24,
+              "text": "."
+            }
+          ]
+        ]
+      },
+      "back": {
+        "kjb_quote": "“Jesus wept.”",
+        "kjb_ref": "John 11:35",
+        "verse_note": "A full stop ends this verse. It closes the shortest verse in the Bible, and it gives the reader a place to rest.",
+        "explanation": "",
+        "kjb_quote_marks": [
+          {
+            "start": 11,
+            "end": 12,
+            "text": "."
+          }
+        ],
+        "explanation_marks": [],
+        "kjb_verses": [
+          {
+            "quote": "“Jesus wept.”",
+            "ref": "John 11:35",
+            "quote_marks": [
+              {
+                "start": 11,
+                "end": 12,
+                "text": "."
+              }
+            ],
+            "note": "A full stop ends this verse. It closes the shortest verse in the Bible, and it gives the reader a place to rest."
+          },
+          {
+            "quote": "“I and my Father are one.”",
+            "ref": "John 10:30",
+            "quote_marks": [
+              {
+                "start": 24,
+                "end": 25,
+                "text": "."
+              }
+            ],
+            "note": "A full stop ends this statement. Jesus finishes his thought, and the reader stops."
+          }
+        ]
+      },
+      "mark_label": "full stops"
+    },
+    {
+      "id": "gram-20",
+      "group": "Punctuation",
+      "front": {
+        "title": "Comma",
+        "prompt": "Where does a comma go?",
+        "explanation": "A comma marks a short pause. It separates items in a list, and it sets off a name when we speak to someone. A comma does not end a sentence. To spot the need for a comma, read aloud and listen for the short pause. A trap is to use a comma in place of a full stop: a comma keeps the sentence going, and a full stop ends it.",
+        "examples": [
+          "Bread, fish and water.",
+          "Children, have ye any meat?",
+          "Faith, hope and love.",
+          "Oil, wine and water.",
+          "Peter, feed my sheep.",
+          "Sun, moon and stars."
+        ],
+        "flip": "Flip.",
+        "explanation_marks": [],
+        "examples_marks": [
+          [
+            {
+              "start": 5,
+              "end": 6,
+              "text": ","
+            }
+          ],
+          [
+            {
+              "start": 8,
+              "end": 9,
+              "text": ","
+            }
+          ],
+          [
+            {
+              "start": 5,
+              "end": 6,
+              "text": ","
+            }
+          ],
+          [
+            {
+              "start": 3,
+              "end": 4,
+              "text": ","
+            }
+          ],
+          [
+            {
+              "start": 5,
+              "end": 6,
+              "text": ","
+            }
+          ],
+          [
+            {
+              "start": 3,
+              "end": 4,
+              "text": ","
+            }
+          ]
+        ]
+      },
+      "back": {
+        "kjb_quote": "“Jesus saith unto him, I am the way, the truth, and the life: no man cometh unto the Father, but by me.”",
+        "kjb_ref": "John 14:6",
+        "verse_note": "Commas separate the way, the truth, and the life. Each comma gives a short pause.",
+        "explanation": "",
+        "kjb_quote_marks": [
+          {
+            "start": 21,
+            "end": 22,
+            "text": ","
+          },
+          {
+            "start": 35,
+            "end": 36,
+            "text": ","
+          },
+          {
+            "start": 46,
+            "end": 47,
+            "text": ","
+          },
+          {
+            "start": 91,
+            "end": 92,
+            "text": ","
+          }
+        ],
+        "explanation_marks": [],
+        "kjb_verses": [
+          {
+            "quote": "“Jesus saith unto him, I am the way, the truth, and the life: no man cometh unto the Father, but by me.”",
+            "ref": "John 14:6",
+            "quote_marks": [
+              {
+                "start": 21,
+                "end": 22,
+                "text": ","
+              },
+              {
+                "start": 35,
+                "end": 36,
+                "text": ","
+              },
+              {
+                "start": 46,
+                "end": 47,
+                "text": ","
+              },
+              {
+                "start": 91,
+                "end": 92,
+                "text": ","
+              }
+            ],
+            "note": "Commas separate the way, the truth, and the life. Each comma gives a short pause."
+          },
+          {
+            "quote": "“And Noah begat three sons, Shem, Ham, and Japheth.”",
+            "ref": "Genesis 6:10",
+            "quote_marks": [
+              {
+                "start": 26,
+                "end": 27,
+                "text": ","
+              },
+              {
+                "start": 32,
+                "end": 33,
+                "text": ","
+              },
+              {
+                "start": 37,
+                "end": 38,
+                "text": ","
+              }
+            ],
+            "note": "The first comma comes before a list of names. The next two commas separate Shem, Ham and Japheth."
+          }
+        ]
+      },
+      "mark_label": "commas"
+    },
+    {
+      "id": "gram-21",
+      "group": "Punctuation",
+      "front": {
+        "title": "Question Mark",
+        "prompt": "What ends a question?",
+        "explanation": "A question mark ends a question. It tells the reader that the sentence asks. A statement ends with a full stop. To spot a question, look for a question word such as who, whom or where, or for a verb placed before the subject. A trap is to read a question as a statement. The question mark changes the meaning.",
+        "examples": [
+          "Have ye any meat?",
+          "Who touched my clothes?",
+          "Where is he?",
+          "Who is my neighbour?",
+          "Where dost thou dwell?",
+          "Will the rain stop?"
+        ],
+        "flip": "Flip.",
+        "explanation_marks": [],
+        "examples_marks": [
+          [
+            {
+              "start": 16,
+              "end": 17,
+              "text": "?"
+            }
+          ],
+          [
+            {
+              "start": 22,
+              "end": 23,
+              "text": "?"
+            }
+          ],
+          [
+            {
+              "start": 11,
+              "end": 12,
+              "text": "?"
+            }
+          ],
+          [
+            {
+              "start": 19,
+              "end": 20,
+              "text": "?"
+            }
+          ],
+          [
+            {
+              "start": 21,
+              "end": 22,
+              "text": "?"
+            }
+          ],
+          [
+            {
+              "start": 18,
+              "end": 19,
+              "text": "?"
+            }
+          ]
+        ]
+      },
+      "back": {
+        "kjb_quote": "“The LORD is my light and my salvation; whom shall I fear? the LORD is the strength of my life; of whom shall I be afraid?”",
+        "kjb_ref": "Psalm 27:1",
+        "verse_note": "Psalm 27:1 holds two questions. Whom shall I fear? and of whom shall I be afraid? Each ends with a question mark, and each expects the answer, no one.",
+        "explanation": "In the King James Bible, a question can begin in the middle of a verse, after a semicolon.",
+        "kjb_quote_marks": [
+          {
+            "start": 57,
+            "end": 58,
+            "text": "?"
+          },
+          {
+            "start": 121,
+            "end": 122,
+            "text": "?"
+          }
+        ],
+        "explanation_marks": [],
+        "kjb_verses": [
+          {
+            "quote": "“The LORD is my light and my salvation; whom shall I fear? the LORD is the strength of my life; of whom shall I be afraid?”",
+            "ref": "Psalm 27:1",
+            "quote_marks": [
+              {
+                "start": 57,
+                "end": 58,
+                "text": "?"
+              },
+              {
+                "start": 121,
+                "end": 122,
+                "text": "?"
+              }
+            ],
+            "note": "Psalm 27:1 holds two questions. Whom shall I fear? and of whom shall I be afraid? Each ends with a question mark, and each expects the answer, no one."
+          },
+          {
+            "quote": "“Can two walk together, except they be agreed?”",
+            "ref": "Amos 3:3",
+            "quote_marks": [
+              {
+                "start": 45,
+                "end": 46,
+                "text": "?"
+              }
+            ],
+            "note": "A question mark ends this question. The verb Can comes before the subject, two."
+          }
+        ]
+      },
+      "mark_label": "question marks"
+    },
+    {
+      "id": "gram-22",
+      "group": "Punctuation",
+      "front": {
+        "title": "Exclamation Mark",
+        "prompt": "What ends a cry or a strong feeling?",
+        "explanation": "An exclamation mark ends a cry, a strong feeling, or a strong command. It tells the reader to hear the feeling in the words. To spot an exclamation mark, look for the upright stroke with a dot below it. This mark follows words of wonder, joy, grief or strong command. A trap is to use an exclamation mark on a plain statement. Keep it for strong feeling.",
+        "examples": [
+          "Behold!",
+          "What a day!",
+          "Stop!",
+          "Hosanna!",
+          "What a wonder!",
+          "The LORD is risen!"
+        ],
+        "flip": "Flip.",
+        "explanation_marks": [],
+        "examples_marks": [
+          [
+            {
+              "start": 6,
+              "end": 7,
+              "text": "!"
+            }
+          ],
+          [
+            {
+              "start": 10,
+              "end": 11,
+              "text": "!"
+            }
+          ],
+          [
+            {
+              "start": 4,
+              "end": 5,
+              "text": "!"
+            }
+          ],
+          [
+            {
+              "start": 7,
+              "end": 8,
+              "text": "!"
+            }
+          ],
+          [
+            {
+              "start": 13,
+              "end": 14,
+              "text": "!"
+            }
+          ],
+          [
+            {
+              "start": 17,
+              "end": 18,
+              "text": "!"
+            }
+          ]
+        ]
+      },
+      "back": {
+        "kjb_quote": "“How excellent is thy lovingkindness, O God! therefore the children of men put their trust under the shadow of thy wings.”",
+        "kjb_ref": "Psalm 36:7",
+        "verse_note": "An exclamation mark follows O God. It carries the wonder of the psalm.",
+        "explanation": "",
+        "kjb_quote_marks": [
+          {
+            "start": 43,
+            "end": 44,
+            "text": "!"
+          }
+        ],
+        "explanation_marks": [],
+        "kjb_verses": [
+          {
+            "quote": "“How excellent is thy lovingkindness, O God! therefore the children of men put their trust under the shadow of thy wings.”",
+            "ref": "Psalm 36:7",
+            "quote_marks": [
+              {
+                "start": 43,
+                "end": 44,
+                "text": "!"
+              }
+            ],
+            "note": "An exclamation mark follows O God. It carries the wonder of the psalm."
+          },
+          {
+            "quote": "“How amiable are thy tabernacles, O LORD of hosts!”",
+            "ref": "Psalm 84:1",
+            "quote_marks": [
+              {
+                "start": 49,
+                "end": 50,
+                "text": "!"
+              }
+            ],
+            "note": "An exclamation mark ends this cry of praise. It carries the writer’s love for the dwelling places of the LORD."
+          }
+        ]
+      },
+      "mark_label": "exclamation marks"
+    },
+    {
+      "id": "gram-23",
+      "group": "Punctuation",
+      "front": {
+        "title": "Colon",
+        "prompt": "What does a colon point to?",
+        "explanation": "A colon points forward. It tells the reader that more follows, such as an explanation, a list or spoken words. The words before the colon make sense on their own. To spot a colon, look for two dots, one above the other. A trap is to mix up a colon and a semicolon. A semicolon joins two complete thoughts of equal weight.",
+        "examples": [
+          "Bring three things: bread, water and oil.",
+          "One thing matters: trust God.",
+          "He said this: follow me.",
+          "Read two books: Ruth and Jonah.",
+          "Remember this: God is faithful.",
+          "Mary took three gifts: bread, oil and cloth."
+        ],
+        "flip": "Flip.",
+        "explanation_marks": [],
+        "examples_marks": [
+          [
+            {
+              "start": 18,
+              "end": 19,
+              "text": ":"
+            }
+          ],
+          [
+            {
+              "start": 17,
+              "end": 18,
+              "text": ":"
+            }
+          ],
+          [
+            {
+              "start": 12,
+              "end": 13,
+              "text": ":"
+            }
+          ],
+          [
+            {
+              "start": 14,
+              "end": 15,
+              "text": ":"
+            }
+          ],
+          [
+            {
+              "start": 13,
+              "end": 14,
+              "text": ":"
+            }
+          ],
+          [
+            {
+              "start": 21,
+              "end": 22,
+              "text": ":"
+            }
+          ]
+        ]
+      },
+      "back": {
+        "kjb_quote": "“Jesus saith unto him, I am the way, the truth, and the life: no man cometh unto the Father, but by me.”",
+        "kjb_ref": "John 14:6",
+        "verse_note": "The colon follows life. It points forward to what Jesus says next.",
+        "explanation": "",
+        "kjb_quote_marks": [
+          {
+            "start": 60,
+            "end": 61,
+            "text": ":"
+          }
+        ],
+        "explanation_marks": [],
+        "kjb_verses": [
+          {
+            "quote": "“Jesus saith unto him, I am the way, the truth, and the life: no man cometh unto the Father, but by me.”",
+            "ref": "John 14:6",
+            "quote_marks": [
+              {
+                "start": 60,
+                "end": 61,
+                "text": ":"
+              }
+            ],
+            "note": "The colon follows life. It points forward to what Jesus says next."
+          },
+          {
+            "quote": "“Thus dwelt Esau in mount Seir: Esau is Edom.”",
+            "ref": "Genesis 36:8",
+            "quote_marks": [
+              {
+                "start": 30,
+                "end": 31,
+                "text": ":"
+              }
+            ],
+            "note": "The colon follows Seir. It points forward to a line that tells the reader who Esau is."
+          }
+        ]
+      },
+      "mark_label": "colons"
+    },
+    {
+      "id": "gram-24",
+      "group": "Punctuation",
+      "front": {
+        "title": "Semicolon",
+        "prompt": "What joins two close thoughts?",
+        "explanation": "A semicolon joins two main clauses that belong as one. It is stronger than a comma and lighter than a full stop. Each side of a semicolon can stand as a sentence. To spot a semicolon, look for a dot above a comma. A trap is to mix up a semicolon and a colon. In contrast, a colon points forward to an explanation or a list.",
+        "examples": [
+          "The LORD is my shepherd; I shall not want.",
+          "The day ended; the house grew quiet.",
+          "The rain stopped; the sun came out.",
+          "Moses prayed; Israel listened.",
+          "Night fell; stars shone.",
+          "The ark closed; rain fell."
+        ],
+        "flip": "Flip.",
+        "explanation_marks": [],
+        "examples_marks": [
+          [
+            {
+              "start": 23,
+              "end": 24,
+              "text": ";"
+            }
+          ],
+          [
+            {
+              "start": 13,
+              "end": 14,
+              "text": ";"
+            }
+          ],
+          [
+            {
+              "start": 16,
+              "end": 17,
+              "text": ";"
+            }
+          ],
+          [
+            {
+              "start": 12,
+              "end": 13,
+              "text": ";"
+            }
+          ],
+          [
+            {
+              "start": 10,
+              "end": 11,
+              "text": ";"
+            }
+          ],
+          [
+            {
+              "start": 14,
+              "end": 15,
+              "text": ";"
+            }
+          ]
+        ]
+      },
+      "back": {
+        "kjb_quote": "“The LORD is my shepherd; I shall not want.”",
+        "kjb_ref": "Psalm 23:1",
+        "verse_note": "A semicolon joins the two parts of this verse. The second part rests on the first.",
+        "explanation": "",
+        "kjb_quote_marks": [
+          {
+            "start": 24,
+            "end": 25,
+            "text": ";"
+          }
+        ],
+        "explanation_marks": [],
+        "kjb_verses": [
+          {
+            "quote": "“The LORD is my shepherd; I shall not want.”",
+            "ref": "Psalm 23:1",
+            "quote_marks": [
+              {
+                "start": 24,
+                "end": 25,
+                "text": ";"
+              }
+            ],
+            "note": "A semicolon joins the two parts of this verse. The second part rests on the first."
+          },
+          {
+            "quote": "“Ye judge after the flesh; I judge no man.”",
+            "ref": "John 8:15",
+            "quote_marks": [
+              {
+                "start": 25,
+                "end": 26,
+                "text": ";"
+              }
+            ],
+            "note": "A semicolon joins two complete thoughts. Each side can stand as a sentence of its own."
+          }
+        ]
+      },
+      "mark_label": "semicolons"
+    },
+    {
+      "id": "gram-25",
+      "group": "Punctuation",
+      "front": {
+        "title": "Apostrophe",
+        "prompt": "What does an apostrophe show?",
+        "explanation": "An apostrophe shows that something belongs to someone, so it shows ownership. It marks missing letters in a contraction, as in don’t. To show ownership for one owner, add ’s, as in the man’s coat. To spot an apostrophe, look for the small raised mark. A trap is to mix up its and it’s. It’s means it is, and its shows ownership and takes no apostrophe.",
+        "examples": [
+          "The man’s coat.",
+          "The girl’s book.",
+          "Do not becomes don’t.",
+          "David’s harp.",
+          "The shepherd’s flock.",
+          "It is becomes it’s."
+        ],
+        "flip": "Flip.",
+        "explanation_marks": [
+          {
+            "start": 130,
+            "end": 131,
+            "text": "’"
+          },
+          {
+            "start": 171,
+            "end": 172,
+            "text": "’"
+          },
+          {
+            "start": 188,
+            "end": 189,
+            "text": "’"
+          },
+          {
+            "start": 282,
+            "end": 283,
+            "text": "’"
+          }
+        ],
+        "examples_marks": [
+          [
+            {
+              "start": 7,
+              "end": 8,
+              "text": "’"
+            }
+          ],
+          [
+            {
+              "start": 8,
+              "end": 9,
+              "text": "’"
+            }
+          ],
+          [
+            {
+              "start": 18,
+              "end": 19,
+              "text": "’"
+            }
+          ],
+          [
+            {
+              "start": 5,
+              "end": 6,
+              "text": "’"
+            }
+          ],
+          [
+            {
+              "start": 12,
+              "end": 13,
+              "text": "’"
+            }
+          ],
+          [
+            {
+              "start": 16,
+              "end": 17,
+              "text": "’"
+            }
+          ]
+        ]
+      },
+      "back": {
+        "kjb_quote": "“Whoso sheddeth man’s blood, by man shall his blood be shed: for in the image of God made he man.”",
+        "kjb_ref": "Genesis 9:6",
+        "verse_note": "Man’s shows ownership. The blood belongs to the man, and the apostrophe before the s marks that ownership.",
+        "explanation": "",
+        "kjb_quote_marks": [
+          {
+            "start": 19,
+            "end": 20,
+            "text": "’"
+          }
+        ],
+        "explanation_marks": [],
+        "kjb_verses": [
+          {
+            "quote": "“Whoso sheddeth man’s blood, by man shall his blood be shed: for in the image of God made he man.”",
+            "ref": "Genesis 9:6",
+            "quote_marks": [
+              {
+                "start": 19,
+                "end": 20,
+                "text": "’"
+              }
+            ],
+            "note": "Man’s shows ownership. The blood belongs to the man, and the apostrophe before the s marks that ownership."
+          },
+          {
+            "quote": "“And ye are Christ’s; and Christ is God’s.”",
+            "ref": "1 Corinthians 3:23",
+            "quote_marks": [
+              {
+                "start": 18,
+                "end": 19,
+                "text": "’"
+              },
+              {
+                "start": 39,
+                "end": 40,
+                "text": "’"
+              }
+            ],
+            "note": "Both apostrophes show ownership. Ye belong to Christ, and Christ belongs to God."
+          }
+        ]
+      },
+      "mark_label": "apostrophes"
+    },
+    {
+      "id": "gram-26",
+      "group": "Punctuation",
+      "front": {
+        "title": "Speech Marks",
+        "prompt": "How do we show the words someone spoke?",
+        "explanation": "Speech marks enclose the words someone spoke. In British writing they are called inverted commas.",
+        "examples": [
+          "Jesus said, “Follow me.”",
+          "“Come,” she said, “and see.”",
+          "The LORD said, “Let there be light.”",
+          "Peter said, “I will pray.”",
+          "“Peace,” said Jesus.",
+          "Mary asked, “Where is the bread?”"
+        ],
+        "flip": "Flip.",
+        "explanation_marks": [],
+        "examples_marks": [
+          [
+            {
+              "start": 12,
+              "end": 13,
+              "text": "“"
+            },
+            {
+              "start": 23,
+              "end": 24,
+              "text": "”"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 1,
+              "text": "“"
+            },
+            {
+              "start": 6,
+              "end": 7,
+              "text": "”"
+            },
+            {
+              "start": 18,
+              "end": 19,
+              "text": "“"
+            },
+            {
+              "start": 27,
+              "end": 28,
+              "text": "”"
+            }
+          ],
+          [
+            {
+              "start": 15,
+              "end": 16,
+              "text": "“"
+            },
+            {
+              "start": 35,
+              "end": 36,
+              "text": "”"
+            }
+          ],
+          [
+            {
+              "start": 12,
+              "end": 13,
+              "text": "“"
+            },
+            {
+              "start": 25,
+              "end": 26,
+              "text": "”"
+            }
+          ],
+          [
+            {
+              "start": 0,
+              "end": 1,
+              "text": "“"
+            },
+            {
+              "start": 7,
+              "end": 8,
+              "text": "”"
+            }
+          ],
+          [
+            {
+              "start": 12,
+              "end": 13,
+              "text": "“"
+            },
+            {
+              "start": 32,
+              "end": 33,
+              "text": "”"
+            }
+          ]
+        ]
+      },
+      "back": {
+        "kjb_quote": "“And Jesus said unto them, I am the bread of life: he that cometh to me shall never hunger; and he that believeth on me shall never thirst.”",
+        "kjb_ref": "John 6:35",
+        "verse_note": "The words of Jesus begin after said. In modern writing, speech marks would enclose I am the bread of life and the words that follow.",
+        "explanation": "The King James Bible reports speech without speech marks. The word said or saith, then a comma, shows where speech begins. The speech is present, and the marks are not.",
+        "kjb_quote_marks": [],
+        "explanation_marks": [],
+        "kjb_verses": [
+          {
+            "quote": "“And Jesus said unto them, I am the bread of life: he that cometh to me shall never hunger; and he that believeth on me shall never thirst.”",
+            "ref": "John 6:35",
+            "quote_marks": [],
+            "note": "The words of Jesus begin after said. In modern writing, speech marks would enclose I am the bread of life and the words that follow."
+          },
+          {
+            "quote": "“And God said, Let there be light: and there was light.”",
+            "ref": "Genesis 1:3",
+            "quote_marks": [],
+            "note": "God’s words begin after said. In modern writing, speech marks would enclose Let there be light."
+          }
+        ]
+      },
+      "mark_label": "speech marks"
+    },
+    {
+      "id": "gram-27",
+      "group": "Punctuation",
+      "front": {
+        "title": "Hyphen and Brackets",
+        "prompt": "What do a hyphen and brackets do?",
+        "explanation": "A hyphen joins parts of a word, as in God-ward. Brackets enclose extra words that sit inside a sentence. The sentence makes sense without them. To spot a hyphen, look for the short line between two parts of a word. To spot brackets, look for the pair of curved marks. A trap is to mix up a hyphen and a dash: a hyphen joins, and a dash breaks.",
+        "examples": [
+          "God-ward.",
+          "Loving-kindness.",
+          "The city (a little one) stood near.",
+          "Beth-el.",
+          "The shepherd (young David) sang.",
+          "Heaven-ward."
+        ],
+        "flip": "Flip.",
+        "explanation_marks": [
+          {
+            "start": 41,
+            "end": 42,
+            "text": "-"
+          }
+        ],
+        "examples_marks": [
+          [
+            {
+              "start": 3,
+              "end": 4,
+              "text": "-"
+            }
+          ],
+          [
+            {
+              "start": 6,
+              "end": 7,
+              "text": "-"
+            }
+          ],
+          [
+            {
+              "start": 9,
+              "end": 10,
+              "text": "("
+            },
+            {
+              "start": 22,
+              "end": 23,
+              "text": ")"
+            }
+          ],
+          [
+            {
+              "start": 4,
+              "end": 5,
+              "text": "-"
+            }
+          ],
+          [
+            {
+              "start": 13,
+              "end": 14,
+              "text": "("
+            },
+            {
+              "start": 25,
+              "end": 26,
+              "text": ")"
+            }
+          ],
+          [
+            {
+              "start": 6,
+              "end": 7,
+              "text": "-"
+            }
+          ]
+        ]
+      },
+      "back": {
+        "kjb_quote": "“And it came to pass, as her soul was in departing, (for she died) that she called his name Ben-oni: but his father called him Benjamin.”",
+        "kjb_ref": "Genesis 35:18",
+        "verse_note": "The brackets enclose for she died. The sentence reads on without them. Ben-oni holds a hyphen, and it joins Ben and oni into one name.",
+        "explanation": "The King James Bible uses hyphens in names, as in Beth-el and Ben-oni.",
+        "kjb_quote_marks": [
+          {
+            "start": 52,
+            "end": 53,
+            "text": "("
+          },
+          {
+            "start": 65,
+            "end": 66,
+            "text": ")"
+          },
+          {
+            "start": 95,
+            "end": 96,
+            "text": "-"
+          }
+        ],
+        "explanation_marks": [
+          {
+            "start": 54,
+            "end": 55,
+            "text": "-"
+          },
+          {
+            "start": 65,
+            "end": 66,
+            "text": "-"
+          }
+        ],
+        "kjb_verses": [
+          {
+            "quote": "“And it came to pass, as her soul was in departing, (for she died) that she called his name Ben-oni: but his father called him Benjamin.”",
+            "ref": "Genesis 35:18",
+            "quote_marks": [
+              {
+                "start": 52,
+                "end": 53,
+                "text": "("
+              },
+              {
+                "start": 65,
+                "end": 66,
+                "text": ")"
+              },
+              {
+                "start": 95,
+                "end": 96,
+                "text": "-"
+              }
+            ],
+            "note": "The brackets enclose for she died. The sentence reads on without them. Ben-oni holds a hyphen, and it joins Ben and oni into one name."
+          },
+          {
+            "quote": "“And the house of Joseph sent to descry Beth-el. (Now the name of the city before was Luz.)”",
+            "ref": "Judges 1:23",
+            "quote_marks": [
+              {
+                "start": 44,
+                "end": 45,
+                "text": "-"
+              },
+              {
+                "start": 49,
+                "end": 50,
+                "text": "("
+              },
+              {
+                "start": 90,
+                "end": 91,
+                "text": ")"
+              }
+            ],
+            "note": "Beth-el holds a hyphen that joins two parts of one name. The brackets enclose the former name of the city."
+          }
+        ]
+      },
+      "mark_label": "hyphens and brackets"
+    },
+    {
+      "id": "gram-28",
+      "group": "Tenses and Time",
+      "front": {
+        "title": "Present Simple",
+        "prompt": "How do we tell what happens as a rule?",
+        "explanation": "The present simple tells what happens as a rule, or what is true. Modern English adds -s, as in she walks.",
+        "examples": [
+          "I walk.",
+          "She walks.",
+          "He walketh.",
+          "I pray.",
+          "She prays.",
+          "He prayeth."
+        ],
+        "flip": "Flip.",
+        "explanation_marks": [
+          {
+            "start": 100,
+            "end": 105,
+            "text": "walks"
+          }
+        ],
+        "examples_marks": [
+          [
+            {
+              "start": 2,
+              "end": 6,
+              "text": "walk"
+            }
+          ],
+          [
+            {
+              "start": 4,
+              "end": 9,
+              "text": "walks"
+            }
+          ],
+          [
+            {
+              "start": 3,
+              "end": 10,
+              "text": "walketh"
+            }
+          ],
+          [
+            {
+              "start": 2,
+              "end": 6,
+              "text": "pray"
+            }
+          ],
+          [
+            {
+              "start": 4,
+              "end": 9,
+              "text": "prays"
+            }
+          ],
+          [
+            {
+              "start": 3,
+              "end": 10,
+              "text": "prayeth"
+            }
+          ]
+        ]
+      },
+      "back": {
+        "kjb_quote": "“The LORD is my shepherd; I shall not want.”",
+        "kjb_ref": "Psalm 23:1",
+        "verse_note": "Is is present simple. It tells what is true of the LORD, who is the shepherd of the writer.",
+        "explanation": "A trap is to read -eth as a past ending. Walketh is present. Walked is past. In the King James Bible, a verb with he, she or it ends in -eth or -th.",
+        "kjb_quote_marks": [
+          {
+            "start": 10,
+            "end": 12,
+            "text": "is"
+          }
+        ],
+        "explanation_marks": [],
+        "kjb_verses": [
+          {
+            "quote": "“The LORD is my shepherd; I shall not want.”",
+            "ref": "Psalm 23:1",
+            "quote_marks": [
+              {
+                "start": 10,
+                "end": 12,
+                "text": "is"
+              }
+            ],
+            "note": "Is is present simple. It tells what is true of the LORD, who is the shepherd of the writer."
+          },
+          {
+            "quote": "“A friend loveth at all times, and a brother is born for adversity.”",
+            "ref": "Proverbs 17:17",
+            "quote_marks": [
+              {
+                "start": 10,
+                "end": 16,
+                "text": "loveth"
+              },
+              {
+                "start": 45,
+                "end": 47,
+                "text": "is"
+              }
+            ],
+            "note": "Loveth is present simple. It tells what a friend does as a rule, at all times."
+          }
+        ]
+      },
+      "mark_label": "present simple"
+    },
+    {
+      "id": "gram-29",
+      "group": "Tenses and Time",
+      "front": {
+        "title": "Past Simple",
+        "prompt": "How do we tell what happened?",
+        "explanation": "The past simple tells what happened before this time. Many verbs add -ed. Some verbs change form, as weep becomes wept. A trap is to add -ed to a verb that changes form. Weep becomes wept, not weeped.",
+        "examples": [
+          "Walk becomes walked.",
+          "Weep becomes wept.",
+          "Create becomes created.",
+          "Pray becomes prayed.",
+          "Build becomes built.",
+          "Speak becomes spake."
+        ],
+        "flip": "Flip.",
+        "explanation_marks": [
+          {
+            "start": 114,
+            "end": 118,
+            "text": "wept"
+          },
+          {
+            "start": 183,
+            "end": 187,
+            "text": "wept"
+          }
+        ],
+        "examples_marks": [
+          [
+            {
+              "start": 13,
+              "end": 19,
+              "text": "walked"
+            }
+          ],
+          [
+            {
+              "start": 13,
+              "end": 17,
+              "text": "wept"
+            }
+          ],
+          [
+            {
+              "start": 15,
+              "end": 22,
+              "text": "created"
+            }
+          ],
+          [
+            {
+              "start": 13,
+              "end": 19,
+              "text": "prayed"
+            }
+          ],
+          [
+            {
+              "start": 14,
+              "end": 19,
+              "text": "built"
+            }
+          ],
+          [
+            {
+              "start": 14,
+              "end": 19,
+              "text": "spake"
+            }
+          ]
+        ]
+      },
+      "back": {
+        "kjb_quote": "“In the beginning God created the heaven and the earth.”",
+        "kjb_ref": "Genesis 1:1",
+        "verse_note": "Created is past simple. It tells what God did in the beginning, and it opens the Bible with his finished act.",
+        "explanation": "",
+        "kjb_quote_marks": [
+          {
+            "start": 22,
+            "end": 29,
+            "text": "created"
+          }
+        ],
+        "explanation_marks": [],
+        "kjb_verses": [
+          {
+            "quote": "“In the beginning God created the heaven and the earth.”",
+            "ref": "Genesis 1:1",
+            "quote_marks": [
+              {
+                "start": 22,
+                "end": 29,
+                "text": "created"
+              }
+            ],
+            "note": "Created is past simple. It tells what God did in the beginning, and it opens the Bible with his finished act."
+          },
+          {
+            "quote": "“But Mary kept all these things, and pondered them in her heart.”",
+            "ref": "Luke 2:19",
+            "quote_marks": [
+              {
+                "start": 10,
+                "end": 14,
+                "text": "kept"
+              },
+              {
+                "start": 37,
+                "end": 45,
+                "text": "pondered"
+              }
+            ],
+            "note": "Kept and pondered are past simple. Keep changes form to kept, and ponder adds -ed."
+          }
+        ]
+      },
+      "mark_label": "past simple"
+    },
+    {
+      "id": "gram-30",
+      "group": "Tenses and Time",
+      "front": {
+        "title": "Future",
+        "prompt": "How do we tell what is to come?",
+        "explanation": "The future tells what is to come. English uses shall or will before the verb. To spot the future, look for shall or will before the main verb. A trap is to read shall as a command.",
+        "examples": [
+          "I shall go.",
+          "You will see.",
+          "They shall come.",
+          "We shall sing.",
+          "He will return.",
+          "The LORD shall preserve."
+        ],
+        "flip": "Flip.",
+        "explanation_marks": [
+          {
+            "start": 47,
+            "end": 52,
+            "text": "shall"
+          },
+          {
+            "start": 56,
+            "end": 60,
+            "text": "will"
+          },
+          {
+            "start": 107,
+            "end": 112,
+            "text": "shall"
+          },
+          {
+            "start": 116,
+            "end": 120,
+            "text": "will"
+          }
+        ],
+        "examples_marks": [
+          [
+            {
+              "start": 2,
+              "end": 10,
+              "text": "shall go"
+            }
+          ],
+          [
+            {
+              "start": 4,
+              "end": 12,
+              "text": "will see"
+            }
+          ],
+          [
+            {
+              "start": 5,
+              "end": 15,
+              "text": "shall come"
+            }
+          ],
+          [
+            {
+              "start": 3,
+              "end": 13,
+              "text": "shall sing"
+            }
+          ],
+          [
+            {
+              "start": 3,
+              "end": 14,
+              "text": "will return"
+            }
+          ],
+          [
+            {
+              "start": 9,
+              "end": 23,
+              "text": "shall preserve"
+            }
+          ]
+        ]
+      },
+      "back": {
+        "kjb_quote": "“Heaven and earth shall pass away, but my words shall not pass away.”",
+        "kjb_ref": "Matthew 24:35",
+        "verse_note": "Shall pass is future. It appears twice, and it tells what is to come for heaven and earth, and what shall not come for the words of Jesus.",
+        "explanation": "In other verses, as in the Ten Commandments, shall gives a command.",
+        "kjb_quote_marks": [
+          {
+            "start": 18,
+            "end": 28,
+            "text": "shall pass"
+          },
+          {
+            "start": 48,
+            "end": 62,
+            "text": "shall not pass"
+          }
+        ],
+        "explanation_marks": [],
+        "kjb_verses": [
+          {
+            "quote": "“Heaven and earth shall pass away, but my words shall not pass away.”",
+            "ref": "Matthew 24:35",
+            "quote_marks": [
+              {
+                "start": 18,
+                "end": 28,
+                "text": "shall pass"
+              },
+              {
+                "start": 48,
+                "end": 62,
+                "text": "shall not pass"
+              }
+            ],
+            "note": "Shall pass is future. It appears twice, and it tells what is to come for heaven and earth, and what shall not come for the words of Jesus."
+          },
+          {
+            "quote": "“The LORD shall preserve thee from all evil: he shall preserve thy soul.”",
+            "ref": "Psalm 121:7",
+            "quote_marks": [
+              {
+                "start": 10,
+                "end": 24,
+                "text": "shall preserve"
+              },
+              {
+                "start": 48,
+                "end": 62,
+                "text": "shall preserve"
+              }
+            ],
+            "note": "Shall preserve appears twice. Both are future, and both promise the care of the LORD."
+          }
+        ]
+      },
+      "mark_label": "future"
+    },
+    {
+      "id": "gram-31",
+      "group": "Tenses and Time",
+      "front": {
+        "title": "Present Continuous",
+        "prompt": "How do we tell what is happening at this time?",
+        "explanation": "The present continuous tells what is happening at this time. It uses am, is or are with a verb ending in -ing. The present simple tells what happens as a rule. Compare the two to see whether the writer speaks of a habit or of an action in progress.",
+        "examples": [
+          "I am reading.",
+          "She is walking.",
+          "They are singing.",
+          "I am praying.",
+          "He is building.",
+          "The children are listening."
+        ],
+        "flip": "Flip.",
+        "explanation_marks": [],
+        "examples_marks": [
+          [
+            {
+              "start": 2,
+              "end": 12,
+              "text": "am reading"
+            }
+          ],
+          [
+            {
+              "start": 4,
+              "end": 14,
+              "text": "is walking"
+            }
+          ],
+          [
+            {
+              "start": 5,
+              "end": 16,
+              "text": "are singing"
+            }
+          ],
+          [
+            {
+              "start": 2,
+              "end": 12,
+              "text": "am praying"
+            }
+          ],
+          [
+            {
+              "start": 3,
+              "end": 14,
+              "text": "is building"
+            }
+          ],
+          [
+            {
+              "start": 13,
+              "end": 26,
+              "text": "are listening"
+            }
+          ]
+        ]
+      },
+      "back": {
+        "kjb_quote": "“Verily, verily, I say unto you, The hour is coming, and now is, when the dead shall hear the voice of the Son of God: and they that hear shall live.”",
+        "kjb_ref": "John 5:25",
+        "verse_note": "Is coming tells of an hour on its way.",
+        "explanation": "",
+        "kjb_quote_marks": [
+          {
+            "start": 42,
+            "end": 51,
+            "text": "is coming"
+          }
+        ],
+        "explanation_marks": [],
+        "kjb_verses": [
+          {
+            "quote": "“Verily, verily, I say unto you, The hour is coming, and now is, when the dead shall hear the voice of the Son of God: and they that hear shall live.”",
+            "ref": "John 5:25",
+            "quote_marks": [
+              {
+                "start": 42,
+                "end": 51,
+                "text": "is coming"
+              }
+            ],
+            "note": "Is coming tells of an hour on its way."
+          },
+          {
+            "quote": "“The Lord shall laugh at him: for he seeth that his day is coming.”",
+            "ref": "Psalm 37:13",
+            "quote_marks": [
+              {
+                "start": 56,
+                "end": 65,
+                "text": "is coming"
+              }
+            ],
+            "note": "Is coming is present continuous. It joins is to coming and shows the day on its way."
+          }
+        ]
+      },
+      "mark_label": "present continuous"
+    },
+    {
+      "id": "gram-32",
+      "group": "Tenses and Time",
+      "front": {
+        "title": "Past Continuous",
+        "prompt": "How do we tell what was going on?",
+        "explanation": "The past continuous tells what was going on at a time in the past. It uses was or were with a verb ending in -ing. Jesus was teaching tells of an action going on in the past. Jesus taught tells of a past event. The past simple tells what happened. Compare the two to see whether the writer reports a finished event or shows an action in progress.",
+        "examples": [
+          "I was reading.",
+          "He was teaching.",
+          "They were walking.",
+          "She was praying.",
+          "We were listening.",
+          "The shepherds were watching."
+        ],
+        "flip": "Flip.",
+        "explanation_marks": [
+          {
+            "start": 121,
+            "end": 133,
+            "text": "was teaching"
+          }
+        ],
+        "examples_marks": [
+          [
+            {
+              "start": 2,
+              "end": 13,
+              "text": "was reading"
+            }
+          ],
+          [
+            {
+              "start": 3,
+              "end": 15,
+              "text": "was teaching"
+            }
+          ],
+          [
+            {
+              "start": 5,
+              "end": 17,
+              "text": "were walking"
+            }
+          ],
+          [
+            {
+              "start": 4,
+              "end": 15,
+              "text": "was praying"
+            }
+          ],
+          [
+            {
+              "start": 3,
+              "end": 17,
+              "text": "were listening"
+            }
+          ],
+          [
+            {
+              "start": 14,
+              "end": 27,
+              "text": "were watching"
+            }
+          ]
+        ]
+      },
+      "back": {
+        "kjb_quote": "“And he was teaching in one of the synagogues on the sabbath.”",
+        "kjb_ref": "Luke 13:10",
+        "verse_note": "Was teaching is past continuous. It tells what Jesus was doing in one of the synagogues on the sabbath.",
+        "explanation": "",
+        "kjb_quote_marks": [
+          {
+            "start": 8,
+            "end": 20,
+            "text": "was teaching"
+          }
+        ],
+        "explanation_marks": [],
+        "kjb_verses": [
+          {
+            "quote": "“And he was teaching in one of the synagogues on the sabbath.”",
+            "ref": "Luke 13:10",
+            "quote_marks": [
+              {
+                "start": 8,
+                "end": 20,
+                "text": "was teaching"
+              }
+            ],
+            "note": "Was teaching is past continuous. It tells what Jesus was doing in one of the synagogues on the sabbath."
+          },
+          {
+            "quote": "“And there appeared unto them Elias with Moses: and they were talking with Jesus.”",
+            "ref": "Mark 9:4",
+            "quote_marks": [
+              {
+                "start": 57,
+                "end": 69,
+                "text": "were talking"
+              }
+            ],
+            "note": "Were talking is past continuous. It shows the talk with Jesus as an action in progress."
+          }
+        ]
+      },
+      "mark_label": "past continuous"
+    },
+    {
+      "id": "gram-33",
+      "group": "Tenses and Time",
+      "front": {
+        "title": "Present Perfect",
+        "prompt": "How do we link the past to the present?",
+        "explanation": "The present perfect links the past to the present. It uses have or hath with a past form of the verb. To spot the present perfect, look for have, has or hath before a past form, as in have finished. The past simple tells what happened. Ask whether the writer looks at the result from the present.",
+        "examples": [
+          "I have finished.",
+          "She has come.",
+          "He hath done.",
+          "I have prayed.",
+          "She has returned.",
+          "He hath given."
+        ],
+        "flip": "Flip.",
+        "explanation_marks": [
+          {
+            "start": 184,
+            "end": 197,
+            "text": "have finished"
+          }
+        ],
+        "examples_marks": [
+          [
+            {
+              "start": 2,
+              "end": 15,
+              "text": "have finished"
+            }
+          ],
+          [
+            {
+              "start": 4,
+              "end": 12,
+              "text": "has come"
+            }
+          ],
+          [
+            {
+              "start": 3,
+              "end": 12,
+              "text": "hath done"
+            }
+          ],
+          [
+            {
+              "start": 2,
+              "end": 13,
+              "text": "have prayed"
+            }
+          ],
+          [
+            {
+              "start": 4,
+              "end": 16,
+              "text": "has returned"
+            }
+          ],
+          [
+            {
+              "start": 3,
+              "end": 13,
+              "text": "hath given"
+            }
+          ]
+        ]
+      },
+      "back": {
+        "kjb_quote": "“I have fought a good fight, I have finished my course, I have kept the faith:”",
+        "kjb_ref": "2 Timothy 4:7",
+        "verse_note": "Have fought, have finished and have kept are present perfect. Paul looks back on his course, and the fight, the course and the faith stand complete.",
+        "explanation": "",
+        "kjb_quote_marks": [
+          {
+            "start": 3,
+            "end": 14,
+            "text": "have fought"
+          },
+          {
+            "start": 31,
+            "end": 44,
+            "text": "have finished"
+          },
+          {
+            "start": 58,
+            "end": 67,
+            "text": "have kept"
+          }
+        ],
+        "explanation_marks": [],
+        "kjb_verses": [
+          {
+            "quote": "“I have fought a good fight, I have finished my course, I have kept the faith:”",
+            "ref": "2 Timothy 4:7",
+            "quote_marks": [
+              {
+                "start": 3,
+                "end": 14,
+                "text": "have fought"
+              },
+              {
+                "start": 31,
+                "end": 44,
+                "text": "have finished"
+              },
+              {
+                "start": 58,
+                "end": 67,
+                "text": "have kept"
+              }
+            ],
+            "note": "Have fought, have finished and have kept are present perfect. Paul looks back on his course, and the fight, the course and the faith stand complete."
+          },
+          {
+            "quote": "“And my spirit hath rejoiced in God my Saviour.”",
+            "ref": "Luke 1:47",
+            "quote_marks": [
+              {
+                "start": 15,
+                "end": 28,
+                "text": "hath rejoiced"
+              }
+            ],
+            "note": "Hath rejoiced is present perfect. Mary joins her past joy to the moment in which she speaks."
+          }
+        ]
+      },
+      "mark_label": "present perfect"
+    },
+    {
+      "id": "gram-34",
+      "group": "Tenses and Time",
+      "front": {
+        "title": "Past Perfect",
+        "prompt": "How do we tell what happened before another past event?",
+        "explanation": "The past perfect tells what happened before another past event. It uses had with a past form of the verb. To spot the past perfect, look for had before a past form, as in had rested. The past simple tells what happened. When a story mentions two past events, check which one came first.",
+        "examples": [
+          "He had rested.",
+          "They had gone.",
+          "She had spoken.",
+          "I had prayed.",
+          "They had built.",
+          "He had sent."
+        ],
+        "flip": "Flip.",
+        "explanation_marks": [
+          {
+            "start": 171,
+            "end": 181,
+            "text": "had rested"
+          }
+        ],
+        "examples_marks": [
+          [
+            {
+              "start": 3,
+              "end": 13,
+              "text": "had rested"
+            }
+          ],
+          [
+            {
+              "start": 5,
+              "end": 13,
+              "text": "had gone"
+            }
+          ],
+          [
+            {
+              "start": 4,
+              "end": 14,
+              "text": "had spoken"
+            }
+          ],
+          [
+            {
+              "start": 2,
+              "end": 12,
+              "text": "had prayed"
+            }
+          ],
+          [
+            {
+              "start": 5,
+              "end": 14,
+              "text": "had built"
+            }
+          ],
+          [
+            {
+              "start": 3,
+              "end": 11,
+              "text": "had sent"
+            }
+          ]
+        ]
+      },
+      "back": {
+        "kjb_quote": "“And God blessed the seventh day, and sanctified it: because that in it he had rested from all his work which God created and made.”",
+        "kjb_ref": "Genesis 2:3",
+        "verse_note": "Had rested is past perfect. The rest came before the blessing, and God blessed the seventh day because in it he had rested.",
+        "explanation": "",
+        "kjb_quote_marks": [
+          {
+            "start": 75,
+            "end": 85,
+            "text": "had rested"
+          }
+        ],
+        "explanation_marks": [],
+        "kjb_verses": [
+          {
+            "quote": "“And God blessed the seventh day, and sanctified it: because that in it he had rested from all his work which God created and made.”",
+            "ref": "Genesis 2:3",
+            "quote_marks": [
+              {
+                "start": 75,
+                "end": 85,
+                "text": "had rested"
+              }
+            ],
+            "note": "Had rested is past perfect. The rest came before the blessing, and God blessed the seventh day because in it he had rested."
+          },
+          {
+            "quote": "“He sent Moses his servant; and Aaron whom he had chosen.”",
+            "ref": "Psalm 105:26",
+            "quote_marks": [
+              {
+                "start": 46,
+                "end": 56,
+                "text": "had chosen"
+              }
+            ],
+            "note": "Had chosen is past perfect. God chose before he sent Moses and Aaron."
+          }
+        ]
+      },
+      "mark_label": "past perfect"
+    },
+    {
+      "id": "gram-35",
+      "group": "Tenses and Time",
+      "front": {
+        "title": "Helping Verbs",
+        "prompt": "Which verbs help the main verb?",
+        "explanation": "A helping verb stands before the main verb. It helps to show time, or to show that something can, must or shall happen. Be, have, do, shall, will, can and must are helping verbs. A trap is to treat the helping verb as the main verb.",
+        "examples": [
+          "I will give.",
+          "He hath finished.",
+          "We must work.",
+          "I can hear.",
+          "She shall sing.",
+          "They have prayed."
+        ],
+        "flip": "Flip.",
+        "explanation_marks": [
+          {
+            "start": 120,
+            "end": 122,
+            "text": "Be"
+          },
+          {
+            "start": 124,
+            "end": 128,
+            "text": "have"
+          },
+          {
+            "start": 130,
+            "end": 132,
+            "text": "do"
+          },
+          {
+            "start": 134,
+            "end": 139,
+            "text": "shall"
+          },
+          {
+            "start": 141,
+            "end": 145,
+            "text": "will"
+          },
+          {
+            "start": 147,
+            "end": 150,
+            "text": "can"
+          },
+          {
+            "start": 155,
+            "end": 159,
+            "text": "must"
+          }
+        ],
+        "examples_marks": [
+          [
+            {
+              "start": 2,
+              "end": 6,
+              "text": "will"
+            }
+          ],
+          [
+            {
+              "start": 3,
+              "end": 7,
+              "text": "hath"
+            }
+          ],
+          [
+            {
+              "start": 3,
+              "end": 7,
+              "text": "must"
+            }
+          ],
+          [
+            {
+              "start": 2,
+              "end": 5,
+              "text": "can"
+            }
+          ],
+          [
+            {
+              "start": 4,
+              "end": 9,
+              "text": "shall"
+            }
+          ],
+          [
+            {
+              "start": 5,
+              "end": 9,
+              "text": "have"
+            }
+          ]
+        ]
+      },
+      "back": {
+        "kjb_quote": "“Come unto me, all ye that labour and are heavy laden, and I will give you rest.”",
+        "kjb_ref": "Matthew 11:28",
+        "verse_note": "Will is the helping verb. Give is the main verb. Jesus promises rest to all ye that labour and are heavy laden.",
+        "explanation": "",
+        "kjb_quote_marks": [
+          {
+            "start": 61,
+            "end": 65,
+            "text": "will"
+          }
+        ],
+        "explanation_marks": [],
+        "kjb_verses": [
+          {
+            "quote": "“Come unto me, all ye that labour and are heavy laden, and I will give you rest.”",
+            "ref": "Matthew 11:28",
+            "quote_marks": [
+              {
+                "start": 61,
+                "end": 65,
+                "text": "will"
+              }
+            ],
+            "note": "Will is the helping verb. Give is the main verb. Jesus promises rest to all ye that labour and are heavy laden."
+          },
+          {
+            "quote": "“I can do all things through Christ which strengtheneth me.”",
+            "ref": "Philippians 4:13",
+            "quote_marks": [
+              {
+                "start": 3,
+                "end": 6,
+                "text": "can"
+              }
+            ],
+            "note": "Can is the helping verb, and do is the main verb. Can tells what Paul has the strength to do through Christ."
+          }
+        ]
+      },
+      "mark_label": "helping verbs"
+    },
+    {
+      "id": "gram-36",
+      "group": "Tenses and Time",
+      "front": {
+        "title": "Singular and Plural Agreement",
+        "prompt": "How do the subject and the verb match?",
+        "explanation": "A singular subject takes a singular verb. A plural subject takes a plural verb. The subject and the verb agree. In modern English, a singular verb with he, she or it ends in -s, as in the bird sings. To check agreement, find the subject, decide whether it is singular or plural, and match the verb. A trap is to match the verb to a noun that sits near it but is not the subject.",
+        "examples": [
+          "The bird sings. Singular.",
+          "The birds sing. Plural.",
+          "The heavens declare. Plural.",
+          "The lamb follows. Singular.",
+          "The lambs follow. Plural."
+        ],
+        "flip": "Flip.",
+        "explanation_marks": [
+          {
+            "start": 188,
+            "end": 192,
+            "text": "bird"
+          },
+          {
+            "start": 193,
+            "end": 198,
+            "text": "sings"
+          }
+        ],
+        "examples_marks": [
+          [
+            {
+              "start": 4,
+              "end": 8,
+              "text": "bird"
+            },
+            {
+              "start": 9,
+              "end": 14,
+              "text": "sings"
+            }
+          ],
+          [
+            {
+              "start": 4,
+              "end": 9,
+              "text": "birds"
+            },
+            {
+              "start": 10,
+              "end": 14,
+              "text": "sing"
+            }
+          ],
+          [
+            {
+              "start": 4,
+              "end": 11,
+              "text": "heavens"
+            },
+            {
+              "start": 12,
+              "end": 19,
+              "text": "declare"
+            }
+          ],
+          [
+            {
+              "start": 4,
+              "end": 8,
+              "text": "lamb"
+            },
+            {
+              "start": 9,
+              "end": 16,
+              "text": "follows"
+            }
+          ],
+          [
+            {
+              "start": 4,
+              "end": 9,
+              "text": "lambs"
+            },
+            {
+              "start": 10,
+              "end": 16,
+              "text": "follow"
+            }
+          ]
+        ]
+      },
+      "back": {
+        "kjb_quote": "“The heavens declare the glory of God; and the firmament sheweth his handywork.”",
+        "kjb_ref": "Psalm 19:1",
+        "verse_note": "Heavens is plural, so the verb is declare. Firmament is singular, so the verb is sheweth. The verse shows both agreements side by side.",
+        "explanation": "In the King James Bible, a singular verb with he, she or it ends in -eth or -th, as in sheweth.",
+        "kjb_quote_marks": [
+          {
+            "start": 5,
+            "end": 12,
+            "text": "heavens"
+          },
+          {
+            "start": 13,
+            "end": 20,
+            "text": "declare"
+          },
+          {
+            "start": 47,
+            "end": 56,
+            "text": "firmament"
+          },
+          {
+            "start": 57,
+            "end": 64,
+            "text": "sheweth"
+          }
+        ],
+        "explanation_marks": [
+          {
+            "start": 87,
+            "end": 94,
+            "text": "sheweth"
+          }
+        ],
+        "kjb_verses": [
+          {
+            "quote": "“The heavens declare the glory of God; and the firmament sheweth his handywork.”",
+            "ref": "Psalm 19:1",
+            "quote_marks": [
+              {
+                "start": 5,
+                "end": 12,
+                "text": "heavens"
+              },
+              {
+                "start": 13,
+                "end": 20,
+                "text": "declare"
+              },
+              {
+                "start": 47,
+                "end": 56,
+                "text": "firmament"
+              },
+              {
+                "start": 57,
+                "end": 64,
+                "text": "sheweth"
+              }
+            ],
+            "note": "Heavens is plural, so the verb is declare. Firmament is singular, so the verb is sheweth. The verse shows both agreements side by side."
+          },
+          {
+            "quote": "“My sheep hear my voice, and I know them, and they follow me:”",
+            "ref": "John 10:27",
+            "quote_marks": [
+              {
+                "start": 4,
+                "end": 9,
+                "text": "sheep"
+              },
+              {
+                "start": 10,
+                "end": 14,
+                "text": "hear"
+              },
+              {
+                "start": 29,
+                "end": 30,
+                "text": "I"
+              },
+              {
+                "start": 31,
+                "end": 35,
+                "text": "know"
+              },
+              {
+                "start": 46,
+                "end": 50,
+                "text": "they"
+              },
+              {
+                "start": 51,
+                "end": 57,
+                "text": "follow"
+              }
+            ],
+            "note": "Sheep means many sheep here, and hear agrees with it. Know agrees with I, and follow agrees with they."
+          }
+        ]
+      },
+      "mark_label": "agreeing subjects and verbs"
+    }
+  ]
+}

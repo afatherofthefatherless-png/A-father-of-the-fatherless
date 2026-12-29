@@ -1457,6 +1457,15 @@
     }
   }
 
+  /* v73: Pronunciation cards fit their shorter text (Robin, 29 Dec).
+     The opened view uses larger text and therefore has its own heights. */
+  function pronunciationCardHeight(d, kind) {
+    var h = d.height;
+    if (kind === 'list') { h = d.landscape ? 440 : 544; }
+    else if (kind === 'expanded') { h = d.landscape ? 622 : 644; }
+    return Math.min(d.height, h);
+  }
+
   function sizeCards(records, preserveScroll) {
     var i, r, el, scroll, cue, header, cs, d, top, bottom, left, right, visible;
     var x = window.pageXOffset || 0;
@@ -1472,9 +1481,9 @@
       el = r.el;
       el.style.minHeight = '';
       el.style.width = d.width + 'px';
-      el.style.height = d.height + 'px';
+      el.style.height = (r.pronunciation ? pronunciationCardHeight(d, r.pronunciation) : d.height) + 'px';
       r.width = d.width;
-      r.height = d.height;
+      r.height = r.pronunciation ? pronunciationCardHeight(d, r.pronunciation) : d.height;
       r.dirty = false;
     }
     for (i = 0; i < records.length; i++) {
@@ -1556,6 +1565,7 @@
       width: 0,
       fonts: ''
     };
+    if (state.cardDeck === 'sounds') { bigCardSize.pronunciation = 'expanded'; }
     sizeCards([bigCardSize]);
   }
 
@@ -1577,7 +1587,7 @@
     restoreCardPageScroll(x, pageY);
   }
 
-  function bindListCard(el, render, open) {
+  function bindListCard(el, render, open, pronunciation) {
     var side = 'front';
     var sizing = {
       el: el,
@@ -1587,9 +1597,13 @@
       width: 0,
       fonts: ''
     };
+    if (pronunciation) { sizing.pronunciation = 'list'; }
     el.bibliaCardSize = sizing;
     function draw(keepSize) {
       var d = keepSize && el.style.width && el.style.height ? {width: parseFloat(el.style.width), height: parseFloat(el.style.height)} : fixedCardDimensions();
+      if (pronunciation && !(keepSize && el.style.width && el.style.height)) {
+        d.height = pronunciationCardHeight(d, 'list');
+      }
       clearNode(el);
       render(side);
       el.setAttribute('data-side', side);
@@ -1952,7 +1966,7 @@
             target = target || listCard;
             if (side === 'back') { fillBack(target, cards[index]); }
             else { fillFront(target, cards[index]); }
-          }, function () { openCard(index); });
+          }, function () { openCard(index); }, true);
           grid.appendChild(listCard);
         })(i);
       }
@@ -3344,7 +3358,7 @@
   }
 
   /* ---------- Automatic offline saving (iOS 9 AppCache) ---------- */
-  var APP_VERSION = '72';
+  var APP_VERSION = '73';
   var ac = window.applicationCache || null;
   var offlineDetail = 'Offline cache: checking...';
   var hadOfflineCopy = false;

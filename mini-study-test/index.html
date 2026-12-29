@@ -7,11 +7,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Biblia Study">
-<meta name="format-detection" content="telephone=no">
+<meta name="format-detection" content="telephone=no, email=no">
 <title>Biblia Study | King James Bible</title>
 <link rel="apple-touch-icon" href="apple-touch-icon-76x76.png">
 <link rel="icon" href="apple-touch-icon-76x76.png">
-<link rel="stylesheet" href="style.css?v=77.1">
+<link rel="stylesheet" href="style.css?v=78">
 <style>
 /* Disclaimer email button */
 .credits-email-group{white-space:nowrap}
@@ -61,6 +61,17 @@ p.disclaimer-line{line-height:1.8;margin-bottom:12px}
   <div id="libraryHome" class="reading">
     <h1 class="chapter-title">Library</h1>
     <div id="libraryGrid" class="lib-grid"></div>
+    <div id="libraryResearchHome" class="research-home">
+      <h2 id="researchHeading" class="research-home-heading">Research</h2>
+      <button type="button" id="researchItem" class="library-card research-item">
+        <span class="reading-book-title">The Singing Religion: A Short History of Singing in Christianity</span>
+        <span class="research-open">Open &#8250;</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="libraryResearch" style="display:none">
+    <div id="researchArticle" class="reading research-article"></div>
   </div>
 
   <div id="libraryReading" style="display:none">
@@ -124,7 +135,7 @@ p.disclaimer-line{line-height:1.8;margin-bottom:12px}
 <div id="panelUpdate" class="panel" style="display:none">
   <div class="reading">
     <h1 class="chapter-title">Updates</h1>
-    <p id="versionLine" class="update-line">Content version 77.1 · 2026-12-29</p>
+    <p id="versionLine" class="update-line">Content version 78 · 2026-12-29</p>
     <p id="offlineDiagnostic" class="update-line" role="status">Offline status: checking&#8230;</p>
     <p id="cacheLine" class="update-line" role="status">Offline cache: checking&#8230;</p>
     <p id="offlineNoteAll" class="update-line">Once saved, the entire Biblia Study app (Bible, Library and its cards, Notes, Calendar, and Clock) works 100% offline.</p>
@@ -251,7 +262,7 @@ p.disclaimer-line{line-height:1.8;margin-bottom:12px}
 </div>
 
 <div class="site-footer">
-  <p class="disclaimer-line">We do our best to check our sources and we share our work. Spot a mistake? Email us <span class="credits-email-group"><a class="credits-email" href="mailto:afatherofthefatherless@gmail.com">here</a>,</span> and we will look together.</p>
+  <p class="disclaimer-line">We do our best to check our sources and we share our work. Spot a mistake? Email us at <span class="offline-email">afatherofthefatherless@gmail.com</span> and we will look together.</p>
   <p>All glory to God the Most High, our Lord and Saviour Jesus Christ.</p>
 </div>
 
@@ -289,6 +300,6 @@ p.disclaimer-line{line-height:1.8;margin-bottom:12px}
 </div>
 
 <audio id="alarmAudio" preload="auto" src="chime.wav"></audio>
-<script src="app.js?v=77.1"></script>
+<script src="app.js?v=78"></script>
 </body>
 </html>

@@ -1,11 +1,11 @@
 CACHE MANIFEST
-# version 77.1
-# revision: Help wording matched to the app
+# version 78
+# revision: Research article, updated Help, offline email address
 
 CACHE:
 index.html
-style.css?v=77.1
-app.js?v=77.1
+style.css?v=78
+app.js?v=78
 apple-touch-icon-76x76.png
 fonts/OpenDyslexic-Regular.woff
 fonts/OpenDyslexic-Bold.woff
@@ -14,6 +14,7 @@ sounds.json
 grammar.json
 etymology.json
 root-patterns.json
+the-singing-religion.md
 help.json
 chime.wav
 timer-soft-bell.wav

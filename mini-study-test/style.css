@@ -2067,3 +2067,77 @@ div.fixed-card .card-scroll .study-back-body p.study-quote + p.study-quote {
   box-sizing: border-box;
   -webkit-box-sizing: border-box;
 }
+
+/* Research in the Library. */
+.research-home { clear: both; margin: 10px 0 0 0; }
+.research-home-heading {
+  font-family: 'OpenDyslexic', sans-serif;
+  color: #FACC15;
+  font-size: 30px;
+  line-height: 1.35;
+  margin: 24px 0 16px 0;
+}
+button.library-card.research-item {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  -webkit-box-sizing: border-box;
+  margin: 0;
+  padding: 16px;
+  background: #101820;
+  border: 2px solid #B58BE0;
+  border-top: 8px solid #B58BE0;
+  border-radius: 12px;
+  color: #FFFFFF;
+  font-family: 'OpenDyslexic', sans-serif;
+  text-align: left;
+  white-space: normal;
+  word-wrap: break-word;
+}
+button.research-item:focus { outline: 3px solid #FACC15; outline-offset: 3px; }
+.research-item .reading-book-title, .research-open { display: block; }
+.research-open {
+  color: #FACC15;
+  font-size: 18px;
+  font-weight: bold;
+  line-height: 1.4;
+  margin-top: 12px;
+  text-decoration: underline;
+}
+.research-article, .research-article * {
+  font-family: 'OpenDyslexic', sans-serif;
+}
+.research-article {
+  color: #FFFFFF;
+  background: #000000;
+  word-wrap: break-word;
+}
+.research-title { color: #FACC15; line-height: 1.4; }
+.research-section {
+  color: #FACC15;
+  border-bottom: 2px solid #B58BE0;
+  padding-bottom: 6px;
+}
+.research-sources { font-size: 20px; color: #DDDDDD; }
+
+/* Biblia Study is treated as offline: show the email address as plain text. */
+.offline-email {
+  display: inline-block;
+  max-width: 100%;
+  box-sizing: border-box;
+  -webkit-box-sizing: border-box;
+  margin: 3px .2em;
+  padding: .14em .5em;
+  border: 1.5px solid #FFFFFF;
+  border-radius: 6px;
+  background: #111111;
+  color: #FFFFFF;
+  font-family: 'OpenDyslexic', sans-serif;
+  line-height: 1.5;
+  vertical-align: middle;
+  white-space: normal;
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  text-align: center;
+}

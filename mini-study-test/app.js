@@ -826,7 +826,8 @@
     pronunciation: 'libraryPronunciation',
     grammar: 'libraryGrammar',
     etymology: 'libraryEtymology',
-    'root-patterns': 'libraryRootPatterns'
+    'root-patterns': 'libraryRootPatterns',
+    research: 'libraryResearch'
   };
 
   function isArray(value) {
@@ -859,6 +860,7 @@
   function openLibrarySection(section) {
     showLibrarySection(section);
     if (section === 'reading') { drawLibrary(); }
+    if (section === 'research') { drawResearch(); }
     if (section === 'pronunciation') { drawSounds(); }
     if (section === 'grammar') { drawDeck('grammar'); }
     if (section === 'etymology') { drawDeck('etymology'); }
@@ -2092,7 +2094,18 @@
       card.setAttribute('data-tab', section.tab || '');
       add(card, 'h2', 'help-heading', section.heading);
       for (j = 0; j < (isArray(section.lines) ? section.lines.length : 0); j++) {
-        add(card, 'p', 'help-line', section.lines[j]);
+        var line = section.lines[j];
+        var email = 'afatherofthefatherless@gmail.com';
+        var at = typeof line === 'string' ? line.indexOf(email) : -1;
+        if (at >= 0) {
+          var helpLine = add(card, 'p', 'help-line', line.substring(0, at));
+          add(helpLine, 'span', 'offline-email', email);
+          if (at + email.length < line.length) {
+            helpLine.appendChild(textNode(line.substring(at + email.length)));
+          }
+        } else {
+          add(card, 'p', 'help-line', line);
+        }
       }
       box.appendChild(card);
     }
@@ -2136,6 +2149,146 @@
       }
     }
     renderHelp();
+  }
+
+  /* ---------- Research ---------- */
+
+  var RESEARCH_FILE = 'the-singing-religion.md';
+  var KEY_RESEARCH = PREFIX + 'research.the-singing-religion';
+  var RESEARCH_TITLE = '### The Singing Religion: A Short History of Singing in Christianity';
+  var RESEARCH_DISCLAIMER = 'We do our best to check our sources and we share our work. Spot a mistake? Email us here (afatherofthefatherless@gmail.com), and we will look together. All glory to God the Most High, our Lord and Saviour Jesus Christ.';
+  var researchText = null;
+  var researchRequest = 0;
+  var researchLoading = false;
+
+  function validResearch(text) {
+    return !!text && text.indexOf(RESEARCH_TITLE) === 0;
+  }
+
+  function savedResearch() {
+    var saved = lsGet(KEY_RESEARCH);
+    return validResearch(saved) ? saved : null;
+  }
+
+  function researchInline(parent, text) {
+    var re = /\*\*([^*]+)\*\*|\*([^*]+)\*|\[([^\]]+)\]\(([^)]+)\)/g;
+    var last = 0, m, el;
+    while ((m = re.exec(text)) !== null) {
+      if (m.index > last) { parent.appendChild(textNode(text.substring(last, m.index))); }
+      if (m[1] !== undefined && m[0].indexOf('**') === 0) {
+        el = document.createElement('strong');
+        researchInline(el, m[1]);
+        parent.appendChild(el);
+      } else if (m[2] !== undefined) {
+        el = document.createElement('em');
+        researchInline(el, m[2]);
+        parent.appendChild(el);
+      } else {
+        /* Write links out as text for the old iPad. */
+        parent.appendChild(textNode(m[3] + ' (' + m[4] + ')'));
+      }
+      last = re.lastIndex;
+    }
+    if (last < text.length) { parent.appendChild(textNode(text.substring(last))); }
+  }
+
+  function renderResearch() {
+    var box = $('researchArticle');
+    var blocks, i, block, lines, j, el, heading;
+    if (!box) { return; }
+    clearNode(box);
+    if (!researchText) {
+      el = document.createElement('p');
+      el.className = 'status';
+      el.appendChild(textNode(researchLoading ? 'Loading…' : 'This article could not be loaded. Connect to Wi-Fi and open it again.'));
+      box.appendChild(el);
+      return;
+    }
+    blocks = researchText.replace(/\r\n?/g, '\n').split(/\n\s*\n/);
+    for (i = 0; i < blocks.length; i++) {
+      block = blocks[i].replace(/^\s+|\s+$/g, '');
+      if (!block) { continue; }
+      if (i === blocks.length - 1 && block === RESEARCH_DISCLAIMER) {
+        /* The shared disclaimer footer ends the article with the email address as plain text. */
+        continue;
+      }
+      lines = block.split('\n');
+      heading = /^(#{1,6})\s+(.*)$/.exec(block);
+      if (heading && lines.length === 1) {
+        if (i === 0) {
+          el = document.createElement('h1');
+          el.className = 'chapter-title research-title';
+        } else {
+          el = document.createElement('h2');
+          el.className = 'lib-h2 research-section';
+        }
+        researchInline(el, heading[2]);
+      } else if (/^>\s?/.test(block)) {
+        el = document.createElement('blockquote');
+        el.className = 'lib-p';
+        researchInline(el, block.replace(/^>\s?/gm, '').replace(/\n/g, ' '));
+      } else if (/^(?:[-*+]|\d+\.)\s+/.test(block)) {
+        el = document.createElement(/^\d+\./.test(block) ? 'ol' : 'ul');
+        for (j = 0; j < lines.length; j++) {
+          var li = document.createElement('li');
+          li.className = 'lib-p';
+          researchInline(li, lines[j].replace(/^(?:[-*+]|\d+\.)\s+/, ''));
+          el.appendChild(li);
+        }
+      } else {
+        el = document.createElement('p');
+        el.className = 'lib-p' + (block.indexOf('Sources: ') === 0 ? ' research-sources' : '');
+        researchInline(el, lines.join(' '));
+      }
+      box.appendChild(el);
+    }
+  }
+
+  function loadResearch(url, updating, done) {
+    var id = ++researchRequest;
+    var xhr, finished = false;
+    if (!researchText) { researchText = savedResearch(); }
+    researchLoading = true;
+    function finish(text) {
+      if (finished) { return; }
+      finished = true;
+      if (id === researchRequest) {
+        researchLoading = false;
+        if (validResearch(text)) {
+          if (lsGet(KEY_RESEARCH) !== text) { lsSet(KEY_RESEARCH, text); }
+          if (researchText !== text || !$('researchArticle').querySelector('h1')) {
+            researchText = text;
+            renderResearch();
+          }
+        }
+        if (!researchText) { researchText = savedResearch(); renderResearch(); }
+      }
+      if (done) { done(); }
+    }
+    try {
+      xhr = new XMLHttpRequest();
+      xhr.open('GET', url, true);
+      if (typeof xhr.overrideMimeType === 'function') {
+        xhr.overrideMimeType('text/plain; charset=utf-8');
+      }
+      xhr.onreadystatechange = function () {
+        if (xhr.readyState !== 4) { return; }
+        if ((xhr.status >= 200 && xhr.status < 300) || xhr.status === 0) {
+          finish(xhr.responseText);
+        } else { finish(null); }
+      };
+      xhr.send(null);
+    } catch (e) {
+      finish(null);
+    }
+  }
+
+  function drawResearch() {
+    if (!researchText) { researchText = savedResearch(); }
+    if (!researchText && !researchLoading) {
+      loadResearch(RESEARCH_FILE, false, null);
+    }
+    renderResearch();
   }
 
   function checkUpdates() {
@@ -2186,6 +2339,7 @@
           lsSet(KEY_VERSION, JSON.stringify(remote));
           state.version = remote;
           loadHelp(cacheBust('help.json'), function () {
+          loadResearch(cacheBust(RESEARCH_FILE), true, function () {
           refreshAppCache();
           drawUpdate();
           if (String(remote.contentVersion) !== APP_VERSION) {
@@ -2193,6 +2347,7 @@
           } else {
             setUpdateStatus('Up to date');
           }
+          });
           });
           });
           });
@@ -3447,12 +3602,12 @@
     if (scrollTimer) { clearTimeout(scrollTimer); }
     scrollTimer = setTimeout(function () {
       if (state.tab === 'bible') { lsSet(KEY_SCROLL, scrollY()); }
-      if (state.tab === 'library' && state.libOpen) { lsSet(KEY_LIB_SCROLL, scrollY()); }
+      if (state.tab === 'library' && state.libOpen && state.libSection !== 'research') { lsSet(KEY_LIB_SCROLL, scrollY()); }
     }, 200);
   }
 
   /* ---------- Automatic offline saving (iOS 9 AppCache) ---------- */
-  var APP_VERSION = '77.1';
+  var APP_VERSION = '78';
   var ac = window.applicationCache || null;
   var offlineDetail = 'Offline cache: checking...';
   var hadOfflineCopy = false;
@@ -3942,6 +4097,8 @@
     on($('tabHelp'), 'click', function () { showTab('help'); });
     on($('updateHelp'), 'click', function () { showTab('help'); });
     loadHelp('help.json', null);
+    on($('researchItem'), 'click', function () { openLibrarySection('research'); });
+    loadResearch(RESEARCH_FILE, false, null);
     bindPlanner();
 
     on($('bookBtn'), 'click', openBookPicker);

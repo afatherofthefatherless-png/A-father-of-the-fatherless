@@ -3698,7 +3698,7 @@
   }
 
   /* ---------- Automatic offline saving (iOS 9 AppCache) ---------- */
-  var APP_VERSION = '83';
+  var APP_VERSION = '83.1';
   var ac = window.applicationCache || null;
   var offlineDetail = 'Offline cache: checking...';
   var hadOfflineCopy = false;
@@ -4186,6 +4186,26 @@
     });
     on($('tabUpdate'), 'click', function () { showTab('update'); });
     on($('tabHelp'), 'click', function () { showTab('help'); });
+    on($('helpStorageOpen'), 'click', function () {
+      var panel = $('helpStoragePanel');
+      var button = $('helpStorageOpen');
+      if (panel.style.display !== 'none') {
+        panel.style.display = 'none';
+        button.setAttribute('aria-expanded', 'false');
+        button.textContent = 'Storage test';
+        return;
+      }
+      panel.style.display = 'block';
+      button.setAttribute('aria-expanded', 'true');
+      button.textContent = 'Close storage test';
+      if (window.BibliaStorageTest) {
+        var path = window.location.pathname.replace(/[^/]*$/, '');
+        window.BibliaStorageTest.mount(panel, {embedded: true, baseUrl: path + 'storage-test/'});
+      } else {
+        panel.textContent = 'The storage test could not be opened. Update Biblia Study on Wi-Fi.';
+      }
+      panel.scrollIntoView();
+    });
     on($('updateHelp'), 'click', function () { showTab('help'); });
     loadHelp('help.json', null);
     on($('researchItem'), 'click', function () { openLibrarySection('research'); });

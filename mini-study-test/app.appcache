@@ -1,11 +1,12 @@
 CACHE MANIFEST
-# version 83
-# revision: cards and boxes fit their text
+# version 83.1
+# revision: storage test in Help
 
 CACHE:
 index.html
-style.css?v=83
-app.js?v=83
+style.css?v=83.1
+storage-test/storage-test.js?v=83.1
+app.js?v=83.1
 apple-touch-icon-76x76.png
 fonts/OpenDyslexic-Regular.woff
 fonts/OpenDyslexic-Bold.woff

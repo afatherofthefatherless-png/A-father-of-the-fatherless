@@ -11,7 +11,7 @@
 <title>Biblia Study | King James Bible</title>
 <link rel="apple-touch-icon" href="apple-touch-icon-76x76.png">
 <link rel="icon" href="apple-touch-icon-76x76.png">
-<link rel="stylesheet" href="style.css?v=76">
+<link rel="stylesheet" href="style.css?v=77">
 <style>
 /* Disclaimer email button */
 .credits-email-group{white-space:nowrap}
@@ -31,6 +31,7 @@ p.disclaimer-line{line-height:1.8;margin-bottom:12px}
   <button type="button" id="tabCalendar" class="tab">Calendar</button>
   <button type="button" id="tabClock" class="tab">Clock</button>
   <button type="button" id="tabUpdate" class="tab tab-update">Update</button>
+  <button type="button" id="tabHelp" class="tab">Help</button>
   <span id="tabTime" class="tab-time" aria-hidden="true"></span>
 </div>
 
@@ -123,14 +124,19 @@ p.disclaimer-line{line-height:1.8;margin-bottom:12px}
 <div id="panelUpdate" class="panel" style="display:none">
   <div class="reading">
     <h1 class="chapter-title">Updates</h1>
-    <p id="versionLine" class="update-line">Content version 76 · 2026-12-29</p>
+    <p id="versionLine" class="update-line">Content version 77 · 2026-12-29</p>
     <p id="offlineDiagnostic" class="update-line" role="status">Offline status: checking&#8230;</p>
     <p id="cacheLine" class="update-line" role="status">Offline cache: checking&#8230;</p>
     <p id="offlineNoteAll" class="update-line">Once saved, the entire Biblia Study app (Bible, Library and its cards, Notes, Calendar, and Clock) works 100% offline.</p>
     <p class="update-actions"><button type="button" id="downloadAll" class="tool tool-check">Download all for offline</button> <button type="button" id="checkUpdates" class="tool tool-check">Check for updates</button></p>
     <p id="updateStatus" class="update-status" role="status">The app, Library, and all 66 Bible books save automatically when you open Biblia Study on Wi-Fi.</p>
     <p class="footer-note">Keep this page open until it says saved for offline reading. Then you can turn Wi-Fi off and keep reading.</p>
+    <p class="update-help"><button type="button" id="updateHelp" class="tool">How to use this iPad</button></p>
   </div>
+</div>
+
+<div id="panelHelp" class="panel" style="display:none">
+  <div id="helpContent" class="reading help-page"></div>
 </div>
 
 
@@ -283,6 +289,6 @@ p.disclaimer-line{line-height:1.8;margin-bottom:12px}
 </div>
 
 <audio id="alarmAudio" preload="auto" src="chime.wav"></audio>
-<script src="app.js?v=76"></script>
+<script src="app.js?v=77"></script>
 </body>
 </html>

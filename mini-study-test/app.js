@@ -268,7 +268,8 @@
       notes: 'panelNotes',
       calendar: 'panelCalendar',
       clock: 'panelClock',
-      update: 'panelUpdate'
+      update: 'panelUpdate',
+      help: 'panelHelp'
     };
     var tabs = {
       bible: 'tabBible',
@@ -276,7 +277,8 @@
       notes: 'tabNotes',
       calendar: 'tabCalendar',
       clock: 'tabClock',
-      update: 'tabUpdate'
+      update: 'tabUpdate',
+      help: 'tabHelp'
     };
     var key;
     if (name === 'sounds') {
@@ -296,6 +298,7 @@
     }
     lsSet(KEY_TAB, name);
     if (name === 'update') { drawUpdate(); }
+    if (name === 'help') { drawHelp(); }
     if (name === 'library') {
       if (state.libSection && state.libSection !== 'home') { openLibrarySection(state.libSection); }
       else { loadLibraryHome(); }
@@ -2053,6 +2056,88 @@
     } catch (e) {}
   }
 
+  /* ---------- Help ---------- */
+
+  var KEY_HELP_JSON = PREFIX + 'help.json';
+  var helpLoading = false;
+  var helpUpdates = 0;
+
+  function validHelp(data) {
+    return !!(data && typeof data.title === 'string' && typeof data.intro === 'string' && isArray(data.sections));
+  }
+
+  function renderHelp() {
+    var box = $('helpContent');
+    var data = state.help;
+    var i, j, section, card;
+    if (!box) { return; }
+    clearNode(box);
+    function add(parent, tag, cls, text) {
+      var el = document.createElement(tag);
+      if (cls) { el.className = cls; }
+      el.appendChild(textNode(text));
+      parent.appendChild(el);
+      return el;
+    }
+    if (!data) {
+      add(box, 'p', 'status', helpLoading ? 'Loading…' : 'Help could not be loaded. Connect to Wi-Fi and open Help again.');
+      return;
+    }
+    add(box, 'h1', 'chapter-title', data.title);
+    add(box, 'p', 'help-intro', data.intro);
+    for (i = 0; i < data.sections.length; i++) {
+      section = data.sections[i];
+      card = document.createElement('div');
+      card.className = 'help-section';
+      card.setAttribute('data-tab', section.tab || '');
+      add(card, 'h2', 'help-heading', section.heading);
+      for (j = 0; j < (isArray(section.lines) ? section.lines.length : 0); j++) {
+        add(card, 'p', 'help-line', section.lines[j]);
+      }
+      box.appendChild(card);
+    }
+  }
+
+  function refreshHelpPanel() {
+    if (state.tab === 'help') { renderHelp(); }
+  }
+
+  function loadHelp(url, done) {
+    var first = !state.help;
+    var updates = helpUpdates;
+    var saved, parsed;
+    if (!state.help) {
+      saved = lsGet(KEY_HELP_JSON);
+      parsed = saved ? parseJSON(saved) : null;
+      if (validHelp(parsed)) { state.help = parsed; }
+    }
+    helpLoading = true;
+    xhrGet(url, function (err, text) {
+      var data = !err && text ? parseJSON(text) : null;
+      helpLoading = false;
+      if (validHelp(data) && (done || updates === helpUpdates)) {
+        lsSet(KEY_HELP_JSON, text);
+        state.help = data;
+        if (done) { helpUpdates += 1; }
+      }
+      if (first || state.tab === 'help' || done) { refreshHelpPanel(); }
+      if (done) { done(); }
+    });
+  }
+
+  function drawHelp() {
+    var saved, parsed;
+    if (!state.help) {
+      saved = lsGet(KEY_HELP_JSON);
+      parsed = saved ? parseJSON(saved) : null;
+      if (validHelp(parsed)) { state.help = parsed; }
+      if (!state.help && !helpLoading) {
+        loadHelp('help.json', null);
+      }
+    }
+    renderHelp();
+  }
+
   function checkUpdates() {
     setUpdateStatus('Checking for updates…');
     xhrGet(cacheBust('version.json'), function (err, text) {
@@ -2100,6 +2185,7 @@
           }
           lsSet(KEY_VERSION, JSON.stringify(remote));
           state.version = remote;
+          loadHelp(cacheBust('help.json'), function () {
           refreshAppCache();
           drawUpdate();
           if (String(remote.contentVersion) !== APP_VERSION) {
@@ -2107,6 +2193,7 @@
           } else {
             setUpdateStatus('Up to date');
           }
+          });
           });
           });
          });
@@ -3365,7 +3452,7 @@
   }
 
   /* ---------- Automatic offline saving (iOS 9 AppCache) ---------- */
-  var APP_VERSION = '76';
+  var APP_VERSION = '77';
   var ac = window.applicationCache || null;
   var offlineDetail = 'Offline cache: checking...';
   var hadOfflineCopy = false;
@@ -3852,6 +3939,9 @@
       showTab('library');
     });
     on($('tabUpdate'), 'click', function () { showTab('update'); });
+    on($('tabHelp'), 'click', function () { showTab('help'); });
+    on($('updateHelp'), 'click', function () { showTab('help'); });
+    loadHelp('help.json', null);
     bindPlanner();
 
     on($('bookBtn'), 'click', openBookPicker);

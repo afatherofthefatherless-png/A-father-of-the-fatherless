@@ -2040,3 +2040,30 @@ div.fixed-card .card-scroll .study-back-body p.study-quote + p.study-quote {
   -webkit-box-sizing: border-box;
   box-sizing: border-box;
 }
+
+/* v77: Help panel and the link to it from Updates. */
+.help-page, .help-page * { font-family: 'OpenDyslexic', sans-serif; }
+.help-page { color: #FFFFFF; background: #000000; font-size: 21px; line-height: 1.6; }
+.help-intro { margin: 0 0 18px 0; }
+.help-section {
+  background: #111111;
+  border: 2px solid #3A3A3A;
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin: 0 0 14px 0;
+}
+.help-heading { color: #FACC15; font-size: 23px; margin: 0 0 6px 0; }
+.help-line { margin: 0 0 4px 0; }
+.help-line:last-child { margin-bottom: 0; }
+.update-help { text-align: center; margin: 16px 0 0 0; }
+#updateHelp {
+  display: inline-block;
+  width: auto;
+  min-height: 44px;
+  padding: 4px 10px;
+  font-family: 'OpenDyslexic', sans-serif;
+  font-size: 17px;
+  line-height: 1.4;
+  box-sizing: border-box;
+  -webkit-box-sizing: border-box;
+}

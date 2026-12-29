@@ -1,0 +1,64 @@
+{
+  "title": "How to use this iPad",
+  "intro": "This iPad is for reading and learning. Tap a tab at the bottom to move around. You cannot break anything.",
+  "sections": [
+    {
+      "tab": "Bible",
+      "heading": "Read the Bible",
+      "lines": [
+        "Tap the book name to pick a book and chapter.",
+        "Tap Previous or Next to turn the chapter.",
+        "Tap the text size button to make the words bigger or smaller."
+      ]
+    },
+    {
+      "tab": "Library",
+      "heading": "Books and cards",
+      "lines": [
+        "Recommended Reading lists good books to read.",
+        "There are four card decks: Pronunciation, Grammar, Core English Root Patterns, and King James Bible Old Friends.",
+        "Tap a card to open it. Read the front first.",
+        "Tap Flip to see the back.",
+        "Tap Library to go back to the tiles."
+      ]
+    },
+    {
+      "tab": "Notes",
+      "heading": "Write notes",
+      "lines": [
+        "Tap New note to start a note.",
+        "You can link a note to the Bible chapter you are reading.",
+        "Tap Backup to copy all your notes and your calendar. Keep the copy safe."
+      ]
+    },
+    {
+      "tab": "Calendar",
+      "heading": "Plan your days",
+      "lines": [
+        "Each day you open the app turns green.",
+        "The flame counts the days in a row.",
+        "Tap a day, type an item, then tap + to add it.",
+        "The calendar does not send alerts."
+      ]
+    },
+    {
+      "tab": "Clock",
+      "heading": "Time and study timer",
+      "lines": [
+        "The clock shows the time and date.",
+        "You can choose a 12-hour clock or hide the seconds.",
+        "Set the Study timer for 10, 20 or 30 minutes.",
+        "Pick a sound to play when time is up."
+      ]
+    },
+    {
+      "tab": "Update",
+      "heading": "Updates and offline use",
+      "lines": [
+        "Tap Check for updates to get the newest version.",
+        "Tap Save for offline when you have Wi-Fi.",
+        "Once saved, everything works without the internet."
+      ]
+    }
+  ]
+}

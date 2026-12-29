@@ -220,3 +220,7 @@ main.wrap h2{margin-top:8px}
 @media (max-width:620px){
   .reader-sign-in{max-width:100%;width:calc(100% - 16px)}
 }
+
+/* Tracker names and boxes grow with their text. */
+.d-box{height:auto;max-height:none;overflow:visible;}
+.d-head .nm-text{overflow:visible;text-overflow:clip;white-space:normal;overflow-wrap:anywhere;}

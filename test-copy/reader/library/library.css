@@ -460,3 +460,13 @@ mark.hl{background:transparent}
   #mark-quotation-marks .letter-specimen-hw-svg.punc-hw-zoom img{transform:translateY(22.25px)}
   #mark-hyphen .letter-specimen-hw-svg.punc-hw-zoom img{transform:translateY(-24px)}
 }
+
+/* Library tiles and study boxes fit their own text (Robin, 29 Dec). */
+.grid,.meaning-compare,.letter-pair-grid{align-items:start;}
+.card,.study-card,.meaning,.letter-specimen,.letter-card{
+  align-self:start;height:auto;min-height:0;max-height:none;overflow:visible;
+}
+.card .card-action{margin-top:0;}
+.card > :last-child{margin-bottom:0;}
+body.library-home .grid{align-items:start;}
+.letter-specimen-od .punc-specimen-pair{padding-top:20px;padding-bottom:12px;}

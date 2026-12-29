@@ -242,3 +242,14 @@ a.poem-external:hover{background:#292d37}
  .poem-body{padding:18px 14px 20px;font-size:19px}
 }
 @media (prefers-reduced-motion:reduce){.step .poem-card > summary::before{transition:none}}
+
+/* The visible face determines the card height, including during and after a flip. */
+.card-grid{align-items:start;}
+.card{align-self:start;height:auto;min-height:0;max-height:none;}
+.flip,.flip-inner{height:auto;min-height:0;max-height:none;}
+.face,.face-front,.card.is-flipped .face-back{position:relative;top:auto;right:auto;bottom:auto;left:auto;height:auto;}
+.card:not(.is-flipped) .face-back,.card.is-flipped .face-front{
+  position:absolute;top:0;left:0;right:0;bottom:auto;height:auto;
+}
+.card.is-flipped .face-back{top:0;right:0;bottom:auto;left:0;height:auto;}
+.face-back .card-img{height:auto;object-fit:contain;}

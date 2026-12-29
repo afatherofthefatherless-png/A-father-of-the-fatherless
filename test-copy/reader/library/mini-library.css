@@ -119,3 +119,14 @@ body.library-home main .card .card-action:focus{outline:none}
 .sources-page .source-plain{color:#FFFFFF}
 .sources-page .sources-contact,.sources-page .sources-group{box-sizing:border-box;max-width:100%;overflow-wrap:anywhere;word-wrap:break-word}
 @media (max-width:639px){.sources-page .sources-contact,.sources-page .sources-group{padding:16px}}
+
+/* Every Library card and face fits its text (Robin, 29 Dec). */
+.mini-card,.mini-side,.sources-contact,.sources-group{
+  height:auto;min-height:0;max-height:none;overflow:visible;
+  overflow-wrap:break-word;word-wrap:break-word;
+}
+.mini-side-back{border-radius:0 0 12px 12px;}
+.mini-side:only-child{border-radius:0 0 12px 12px;}
+.mini-side:first-child{padding-bottom:16px;}
+.mini-side > :last-child{margin-bottom:0;}
+.mini-side .mini-examples > li:last-child{margin-bottom:0;}

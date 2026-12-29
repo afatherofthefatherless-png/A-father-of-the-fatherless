@@ -108,9 +108,9 @@
 
   /* ---------- Study decks: Grammar, Root Patterns, Old Friends ---------- */
   var DECKS = {
-    'grammar': { file: 'mini/grammar.json', title: 'Grammar Cards' },
-    'root-patterns': { file: 'mini/root-patterns.json', title: 'Core English Root Patterns' },
-    'etymology': { file: 'mini/etymology.json', title: 'King James Bible Old Friends' }
+    'grammar': { file: 'mini/grammar.json?v=82', title: 'Grammar Cards' },
+    'root-patterns': { file: 'mini/root-patterns.json?v=82', title: 'Core English Root Patterns' },
+    'etymology': { file: 'mini/etymology.json?v=82', title: 'King James Bible Old Friends' }
   };
   function groupClass(deck, group) {
     if (deck === 'grammar') {

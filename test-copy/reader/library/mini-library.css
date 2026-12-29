@@ -65,27 +65,45 @@ nav.jump .jump-search[aria-expanded="true"]{background:#222}
 nav.jump .jump-search-form{display:inline-block;margin:0;max-width:100%}
 nav.jump .jump-search-form input{display:block;box-sizing:border-box;width:260px;max-width:100%;margin:0;padding:6px 12px;border:2px solid #fff;border-radius:10px;background:#000;color:#fff;font-family:inherit;font-size:1.125rem;line-height:1.4}
 nav.jump .jump-search-form input::placeholder{color:#fff;opacity:1}
-nav.jump a[href="#card-decks"]{border:2px solid #5BA4E5;color:#fff}
-#card-decks>h2{border-bottom:4px solid #5BA4E5}
-#card-decks .card.shelf-added{border-top:6px solid #5BA4E5}
-nav.jump a[href="#study-guides"]{border:2px solid #E06452;color:#fff}
-#study-guides>h2{border-bottom:4px solid #E06452}
-#study-guides .card.shelf-added{border-top:6px solid #E06452}
-nav.jump a[href="#recommended-reading"]{border:2px solid #FACC15;color:#fff}
-#recommended-reading>h2{border-bottom:4px solid #FACC15}
-#recommended-reading .card.shelf-added{border-top:6px solid #FACC15}
-nav.jump a[href="#pronunciation"]{border:2px solid #5BA4E5;color:#fff}
-#pronunciation>h2{border-bottom:4px solid #5BA4E5}
-#pronunciation .card.shelf-added{border-top:6px solid #5BA4E5}
-nav.jump a[href="#research"]{border:2px solid #FACC15;color:#fff}
-#research>h2{border-bottom:4px solid #FACC15}
-#research .card.shelf-added{border-top:6px solid #FACC15}
-nav.jump a[href="#sources"]{border:2px solid #E06452;color:#fff}
-#sources>h2{border-bottom:4px solid #E06452}
-#sources .card.shelf-added{border-top:6px solid #E06452}
-/* Keep each tile's stripe visible when the pointer is over the card. */
-#card-decks .lib-tile-pron,#pronunciation .lib-tile-pron,#card-decks .lib-tile-grammar{border-top:6px solid #5BA4E5}
-#card-decks .lib-tile-roots,#research .lib-tile-research{border-top:6px solid #FACC15}
-#card-decks .lib-tile-friends,#sources .lib-tile-sources,#study-guides .shelf-card-friends{border-top:6px solid #E06452}
-#study-guides .shelf-card-letters{border-top:6px solid #6CC47E}
-#study-guides .shelf-card-grammar{border-top:6px solid #5BA4E5}
+/* Designer Library colour style (Robin 29 Dec): one colour per section. */
+body.library-home .shelf>h2{border-bottom:0;padding-bottom:0}
+body.library-home .shelf>h2::after{content:"";display:block;width:168px;max-width:100%;height:6px;margin-top:12px;border-radius:3px;background:#fff}
+body.library-home .shelf .card .tags li{border-color:#555555;color:#FFFFFF}
+body.library-home nav.jump a[href="#card-decks"],body.library-home nav.jump a[href="#card-decks"]:hover{border:2px solid #B58BE0;color:#FFFFFF}
+body.library-home #card-decks>h2::after{background:#B58BE0}
+body.library-home #card-decks .shelf-added,body.library-home #card-decks .card{background:#111111;border:2px solid #B58BE0;border-top:6px solid #B58BE0}
+body.library-home #card-decks .card:hover{background:#111111;border:2px solid #B58BE0;border-top:6px solid #B58BE0}
+body.library-home nav.jump a[href="#study-guides"],body.library-home nav.jump a[href="#study-guides"]:hover{border:2px solid #5BA4E5;color:#FFFFFF}
+body.library-home #study-guides>h2::after{background:#5BA4E5}
+body.library-home #study-guides .shelf-added,body.library-home #study-guides .card{background:#111111;border:2px solid #5BA4E5;border-top:6px solid #5BA4E5}
+body.library-home #study-guides .card:hover{background:#111111;border:2px solid #5BA4E5;border-top:6px solid #5BA4E5}
+body.library-home nav.jump a[href="#recommended-reading"],body.library-home nav.jump a[href="#recommended-reading"]:hover{border:2px solid #FACC15;color:#FFFFFF}
+body.library-home #recommended-reading>h2::after{background:#FACC15}
+body.library-home #recommended-reading .shelf-added,body.library-home #recommended-reading .card{background:#111111;border:2px solid #FACC15;border-top:6px solid #FACC15}
+body.library-home #recommended-reading .card:hover{background:#111111;border:2px solid #FACC15;border-top:6px solid #FACC15}
+body.library-home nav.jump a[href="#pronunciation"],body.library-home nav.jump a[href="#pronunciation"]:hover{border:2px solid #6CC47E;color:#FFFFFF}
+body.library-home #pronunciation>h2::after{background:#6CC47E}
+body.library-home #pronunciation .shelf-added,body.library-home #pronunciation .card{background:#111111;border:2px solid #6CC47E;border-top:6px solid #6CC47E}
+body.library-home #pronunciation .card:hover{background:#111111;border:2px solid #6CC47E;border-top:6px solid #6CC47E}
+body.library-home nav.jump a[href="#research"],body.library-home nav.jump a[href="#research"]:hover{border:2px solid #E06452;color:#FFFFFF}
+body.library-home #research>h2::after{background:#E06452}
+body.library-home #research .shelf-added,body.library-home #research .card{background:#111111;border:2px solid #E06452;border-top:6px solid #E06452}
+body.library-home #research .card:hover{background:#111111;border:2px solid #E06452;border-top:6px solid #E06452}
+body.library-home nav.jump a[href="#sources"],body.library-home nav.jump a[href="#sources"]:hover{border:2px solid #E98AC0;color:#FFFFFF}
+body.library-home #sources>h2::after{background:#E98AC0}
+body.library-home #sources .shelf-added,body.library-home #sources .card{background:#111111;border:2px solid #E98AC0;border-top:6px solid #E98AC0}
+body.library-home #sources .card:hover{background:#111111;border:2px solid #E98AC0;border-top:6px solid #E98AC0}
+body.library-home,body.library-home main{background:#000000;color:#FFFFFF}
+body.library-home main *,body.library-home .support *,body.library-home footer *,body.library-home main *::before,body.library-home main *::after,body.library-home main *::marker{color:#FFFFFF}
+body.library-home main .hl,body.library-home main mark.hl,body.library-home .support .hl,body.library-home .support a,body.library-home .support .email-part{color:#FFFFFF;text-decoration-color:#FFFFFF}
+body.library-home main a:visited,body.library-home main a:hover,body.library-home main a:active,body.library-home .support a:visited,body.library-home footer a:visited{color:#FFFFFF}
+body.library-home footer p{color:#FFFFFF}
+body.library-home main a:focus,body.library-home main button:focus,body.library-home main input:focus{outline:3px solid #FACC15;outline-offset:3px}
+body.library-home main a:not(:focus-visible):focus,body.library-home main button:not(:focus-visible):focus,body.library-home main input:not(:focus-visible):focus{outline:none}
+body.library-home .support a:focus,body.library-home .support button:focus,body.library-home .support input:focus{outline:3px solid #FACC15;outline-offset:3px}
+body.library-home .support a:not(:focus-visible):focus,body.library-home .support button:not(:focus-visible):focus,body.library-home .support input:not(:focus-visible):focus{outline:none}
+body.library-home footer a:focus,body.library-home footer button:focus,body.library-home footer input:focus{outline:3px solid #FACC15;outline-offset:3px}
+body.library-home footer a:not(:focus-visible):focus,body.library-home footer button:not(:focus-visible):focus,body.library-home footer input:not(:focus-visible):focus{outline:none}
+body.library-home main .card:has(.card-action:focus){outline:3px solid #FACC15;outline-offset:4px}
+body.library-home main .card:has(.card-action:focus:not(:focus-visible)){outline:none}
+body.library-home main .card .card-action:focus{outline:none}

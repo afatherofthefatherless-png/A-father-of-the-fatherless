@@ -51,3 +51,6 @@
 .sources-heading a{color:#fff}
 .sources-line{margin:0 0 12px}
 .sources-part{font-weight:700}
+
+/* Narrow screens: let the boxed contact email wrap instead of widening the page. */
+@media (max-width:640px){.sources-contact a.credits-email{white-space:normal;overflow-wrap:anywhere;word-break:break-all}}

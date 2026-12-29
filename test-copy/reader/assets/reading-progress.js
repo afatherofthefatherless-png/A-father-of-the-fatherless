@@ -578,7 +578,7 @@ var COUNTS = [["Genesis",[31,25,24,26,32,22,24,22,29,32,32,20,18,24,21,16,27,33,
     else scheduleHook();
   }
   var toolsScript = document.createElement('script');
-  toolsScript.src = READER_BASE + 'tools.js?v=5';
+  toolsScript.src = READER_BASE + 'tools.js?v=6';
   document.head.appendChild(toolsScript);
 
 })();

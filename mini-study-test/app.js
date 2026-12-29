@@ -1396,9 +1396,8 @@
     var cue = cardPart(el, 'card-more');
     var more;
     if (!scroll || !cue) { return; }
-    more = scroll.scrollHeight - scroll.clientHeight - scroll.scrollTop > 2 &&
-      scroll.scrollHeight - scroll.clientHeight > 2;
-    cue.style.display = more ? 'block' : 'none';
+    /* Every card now shows all of its text in the normal page flow. */
+    cue.style.display = 'none';
   }
 
   function attachCardFlip(parent, handler) {
@@ -1443,7 +1442,7 @@
     });
   }
 
-  /* v70: every card has the same fixed size for the current viewport. */
+  /* Card widths follow the viewport; card heights follow their content. */
   var bigCardSize = null;
   var cardSizeTimer = null;
   var cardFontProbe = null;
@@ -1474,22 +1473,9 @@
     var de = document.documentElement;
     var vw = de.clientWidth || window.innerWidth;
     var vh = de.clientHeight || window.innerHeight;
-    var tabs = $('tabs');
-    var offline = $('offlineNote');
-    var bar = $('cardOverlay') ? $('cardOverlay').getElementsByClassName('overlay-bar')[0] : null;
-    var top = Math.max(64, tabs ? tabs.offsetHeight : 0, bar ? bar.offsetHeight : 0);
-    var bottom = offline ? offline.offsetHeight : 0;
     var landscape = vw > vh;
-    var available = vh - top - bottom - 24;
-    var w, h;
-    if (landscape) {
-      w = Math.min(900, vw - 48);
-      h = Math.min(Math.floor(vh * 0.81), available);
-    } else {
-      w = Math.min(720, vw - 48);
-      h = Math.min(800, Math.floor(vh * 0.78125), available);
-    }
-    return {width: Math.max(1, Math.floor(w)), height: Math.max(1, Math.floor(h)), landscape: landscape};
+    var w = landscape ? Math.min(900, vw - 48) : Math.min(720, vw - 48);
+    return {width: Math.max(1, Math.floor(w)), landscape: landscape};
   }
 
   function expandCardContainers(dims) {
@@ -1506,16 +1492,9 @@
     }
   }
 
-  /* v73: Pronunciation cards fit their shorter text (Robin, 29 Dec).
-     v74: the opened view uses the same text and size as the card list. */
-  function pronunciationCardHeight(d, kind) {
-    var h = d.height;
-    if (kind === 'list' || kind === 'expanded') { h = d.landscape ? 440 : 544; }
-    return Math.min(d.height, h);
-  }
-
+  /* v83: only the visible face is rendered, and it sets the card's height. */
   function sizeCards(records, preserveScroll) {
-    var i, r, el, scroll, cue, header, cs, d, top, bottom, left, right, visible;
+    var i, r, el, scroll, cue, d;
     var x = window.pageXOffset || 0;
     var y = scrollY();
     var overlay = $('cardOverlay');
@@ -1528,36 +1507,16 @@
       r = records[i];
       el = r.el;
       el.style.minHeight = '';
+      el.style.maxHeight = '';
       el.style.width = d.width + 'px';
-      el.style.height = (r.pronunciation ? pronunciationCardHeight(d, r.pronunciation) : d.height) + 'px';
+      el.style.height = 'auto';
       r.width = d.width;
-      r.height = r.pronunciation ? pronunciationCardHeight(d, r.pronunciation) : d.height;
       r.dirty = false;
-    }
-    for (i = 0; i < records.length; i++) {
-      r = records[i];
-      el = r.el;
       scroll = cardPart(el, 'card-scroll');
       cue = cardPart(el, 'card-more');
-      header = cardPart(el, 'card-header');
-      if (!scroll || !cue || !header) { continue; }
-      visible = el.getClientRects().length > 0;
-      cs = window.getComputedStyle(el, null);
-      left = parseFloat(cs.paddingLeft) || 0;
-      right = parseFloat(cs.paddingRight) || 0;
-      top = (parseFloat(cs.paddingTop) || 0) + (header.offsetHeight || 21) + 3;
-      bottom = 44;
-      scroll.style.top = top + 'px';
-      scroll.style.left = left + 'px';
-      scroll.style.right = right + 'px';
-      scroll.style.bottom = bottom + 'px';
-      cue.style.left = left + 'px';
-      cue.style.right = right + 'px';
-      cue.style.bottom = bottom + 'px';
-      if (!visible) { r.dirty = true; }
-    }
-    for (i = 0; i < records.length; i++) {
-      if (!records[i].dirty) { updateCardCue(records[i].el); }
+      if (scroll) { scroll.removeAttribute('style'); }
+      if (cue) { cue.style.display = 'none'; }
+      if (!el.getClientRects().length) { r.dirty = true; }
     }
     if (preserveScroll !== false) {
       restoreCardPageScroll(x, y);
@@ -1648,29 +1607,17 @@
     if (pronunciation) { sizing.pronunciation = 'list'; }
     el.bibliaCardSize = sizing;
     function draw(keepSize) {
-      var d = keepSize && el.style.width && el.style.height ? {width: parseFloat(el.style.width), height: parseFloat(el.style.height)} : fixedCardDimensions();
-      if (pronunciation && !(keepSize && el.style.width && el.style.height)) {
-        d.height = pronunciationCardHeight(d, 'list');
-      }
+      var d = keepSize && el.style.width ? {width: parseFloat(el.style.width)} : fixedCardDimensions();
       clearNode(el);
       render(side);
       el.setAttribute('data-side', side);
       el.style.width = d.width + 'px';
-      el.style.height = d.height + 'px';
+      el.style.height = 'auto';
       attachCardFlip(el, function () {
         var x = window.pageXOffset || 0;
         var y = scrollY();
-        var scroll, cue, positions;
-        scroll = cardPart(el, 'card-scroll');
-        cue = cardPart(el, 'card-more');
-        positions = {
-          scroll: scroll.getAttribute('style') || '',
-          cue: cue.getAttribute('style') || ''
-        };
         side = side === 'front' ? 'back' : 'front';
         draw(true);
-        cardPart(el, 'card-scroll').setAttribute('style', positions.scroll);
-        cardPart(el, 'card-more').setAttribute('style', positions.cue);
         resetCardScroll(el);
         restoreCardPageScroll(x, y);
       });
@@ -2612,6 +2559,27 @@
     saveNotes();
   }
 
+  /* Notes and backup boxes grow and shrink with their text, including on iOS 9. */
+  function fitTextarea(ta) {
+    var cs, borders, x, y, overlay, overlayY;
+    if (!ta || !ta.getClientRects().length) { return; }
+    x = window.pageXOffset || 0;
+    y = window.pageYOffset || 0;
+    overlay = $('cardOverlay');
+    overlayY = overlay ? overlay.scrollTop : 0;
+    cs = window.getComputedStyle(ta, null);
+    borders = (parseFloat(cs.borderTopWidth) || 0) + (parseFloat(cs.borderBottomWidth) || 0);
+    ta.style.height = '0px';
+    ta.style.height = (ta.scrollHeight + borders) + 'px';
+    restoreCardPageScroll(x, y);
+    if (overlay && overlay.scrollTop !== overlayY) { overlay.scrollTop = overlayY; }
+  }
+
+  function fitNoteTextareas() {
+    fitTextarea($('noteBody'));
+    fitTextarea($('noteBackupText'));
+  }
+
   function openNote(id) {
     var n = findNote(id);
     if (!n) { return; }
@@ -2623,6 +2591,7 @@
     hideDeleteConfirm();
     $('notesListView').style.display = 'none';
     $('noteEditor').style.display = 'block';
+    fitTextarea($('noteBody'));
     setScroll(0);
   }
 
@@ -2661,6 +2630,7 @@
   }
 
   function noteTyped() {
+    fitTextarea($('noteBody'));
     setSaveStatus('Saving\u2026', false);
     if (noteSaveTimer) { clearTimeout(noteSaveTimer); }
     noteSaveTimer = setTimeout(saveOpenNote, 400);
@@ -3649,6 +3619,7 @@
     on($('noteBackupOpen'), 'click', function () {
       $('noteBackupText').value = backupText();
       $('noteBackupBox').style.display = 'block';
+      fitTextarea($('noteBackupText'));
     });
     on($('noteBackupSelect'), 'click', selectBackup);
     on($('noteBackupClose'), 'click', function () { $('noteBackupBox').style.display = 'none'; });
@@ -3682,7 +3653,7 @@
     on(window, 'pagehide', flushNoteSave);
     on(window, 'resize', fitTabs);
     on(window, 'orientationchange', function () { setTimeout(fitTabs, 300); });
-    on(window, 'resize', function () { scheduleCardSizing(150); });
+    on(window, 'resize', function () { scheduleCardSizing(150); fitNoteTextareas(); });
     on(window, 'orientationchange', function () { scheduleCardSizing(400); });
     on(window, 'load', function () {
       scheduleCardSizing(100);
@@ -3727,7 +3698,7 @@
   }
 
   /* ---------- Automatic offline saving (iOS 9 AppCache) ---------- */
-  var APP_VERSION = '82';
+  var APP_VERSION = '83';
   var ac = window.applicationCache || null;
   var offlineDetail = 'Offline cache: checking...';
   var hadOfflineCopy = false;

@@ -679,7 +679,7 @@ body { padding-bottom: 64px; }
   -webkit-box-sizing: border-box;
   box-sizing: border-box;
   width: 48.5%;
-  min-height: 190px;
+  min-height: 0;
   margin: 0 0 18px 0;
   padding: 22px 16px 18px 16px;
   text-align: left;
@@ -1046,7 +1046,7 @@ div.sound-card.study-card {
 .study-back-body {
   -webkit-box-sizing: border-box;
   box-sizing: border-box;
-  min-height: 360px;
+  min-height: 0;
   height: auto;
   max-height: none;
   overflow: visible;
@@ -2180,3 +2180,202 @@ button.lib-tile.lib-sources {
 .sources-heading { margin: 0 0 14px 0; color: #FACC15; line-height: 1.4; }
 .sources-line { font-size: 20px; line-height: 1.6; margin: 0 0 14px 0; }
 .sources-line:last-child { margin-bottom: 0; }
+
+/* v83: every content box fits its text (Robin, 29 Dec).
+   Only the current card face is rendered; no CSS Grid is needed on iOS 9. */
+div.sound-card,
+.big-card,
+.big-card.study-big,
+div.sound-card.fixed-card,
+div.big-card.fixed-card {
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  overflow: visible;
+  padding-bottom: 10px;
+}
+div.sound-card.fixed-card,
+div.big-card.fixed-card {
+  padding: 6px 10px 10px 10px;
+}
+div.fixed-card > .card-scroll {
+  position: static;
+  display: block;
+  top: auto;
+  right: auto;
+  bottom: auto;
+  left: auto;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  overflow: visible;
+  -webkit-overflow-scrolling: auto;
+  margin: 0;
+  word-wrap: break-word;
+}
+div.fixed-card .study-front-body,
+div.fixed-card .study-back-body,
+.study-back-body {
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  overflow: visible;
+}
+div.sound-card > button.card-top-flip,
+.big-card > button.card-top-flip,
+div.fixed-card > button.card-top-flip,
+div.fixed-card.big-card > button.card-top-flip {
+  position: static;
+  display: block;
+  float: none;
+  top: auto;
+  right: auto;
+  bottom: auto;
+  left: auto;
+  margin: 8px 0 0 auto;
+}
+div.fixed-card > .card-more { display: none; }
+
+div.fixed-card .card-header,
+div.fixed-card .card-scroll,
+div.fixed-card .card-scroll p {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+#libraryList .reading-books,
+#panelLibrary .lib-grid,
+.lib-grid,
+.reading-books {
+  -webkit-align-items: flex-start;
+  align-items: flex-start;
+  overflow: visible;
+}
+button.library-card.reading-book,
+.reading-book-layout,
+.reading-book-details,
+.library-card,
+button.library-card {
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  overflow: visible;
+}
+.note-card,
+button.note-card,
+.card-panel,
+.help-section,
+.sources-group,
+.sources-contact,
+.research-section,
+.grammar-group-intro {
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  overflow: visible;
+  word-wrap: break-word;
+}
+textarea.field.note-body,
+textarea.backup-text {
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  overflow: hidden;
+  resize: none;
+}
+
+/* Calendar header and day cells follow their content. */
+.cal-page .cal-head {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  -webkit-align-items: flex-start;
+  align-items: flex-start;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+}
+.cal-page .cal-head h1 {
+  position: static;
+  -webkit-order: 0;
+  order: 0;
+  -webkit-flex: 1 1 50%;
+  flex: 1 1 50%;
+  margin: 5px 0 10px 4px;
+}
+.cal-page .cal-head .cal-streak {
+  position: static;
+  -webkit-order: 1;
+  order: 1;
+  -webkit-flex: 0 0 204px;
+  flex: 0 0 204px;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  margin: 0 4px 0 0;
+}
+.cal-page .cal-head .notes-bar {
+  position: static;
+  -webkit-order: 2;
+  order: 2;
+  -webkit-flex: 0 0 100%;
+  flex: 0 0 100%;
+  width: 100%;
+  margin: 0;
+  padding-left: 1px;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+}
+body #panelCalendar .cal-page table .cal-day,
+body #panelCalendar .cal-page table .cal-day.cal-today {
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  padding: 8px 0 7px 0;
+  overflow: visible;
+}
+body #panelCalendar .cal-page table .cal-day .cal-num {
+  position: static;
+  top: auto;
+  left: auto;
+  right: auto;
+  margin: 0;
+  padding: 0;
+  line-height: 24px;
+}
+body #panelCalendar .cal-page table .cal-empty {
+  height: auto;
+}
+.day-item {
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  overflow: visible;
+}
+.day-item::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+.day-text {
+  min-height: 0;
+  word-wrap: break-word;
+}
+
+/* Leave room for the font's descenders without changing the visible spacing. */
+body div.fixed-card > .card-scroll { padding-bottom: 6px; }
+body div.fixed-card > button.card-top-flip,
+body div.fixed-card.big-card > button.card-top-flip,
+body div.fixed-card.study-big > button.card-top-flip { margin-top: 4px; }
+body #panelCalendar .cal-page table .cal-day { padding-bottom: 9px; }
+body #panelCalendar .cal-page table .cal-day.cal-today,
+body #panelCalendar .cal-page table .cal-day.cal-selected,
+body #panelCalendar .cal-page table .cal-day.cal-selected.cal-today { padding-top: 8px; padding-bottom: 9px; }
+body #panelCalendar .cal-page table .cal-day.cal-today .cal-num,
+body #panelCalendar .cal-page table .cal-day.cal-today.cal-selected .cal-num {
+  position: static; top: auto; left: auto; right: auto;
+  margin: 0; padding: 0; line-height: 24px;
+}

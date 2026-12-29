@@ -1664,7 +1664,7 @@
       (function (name) {
         var b = document.createElement('button');
         b.type = 'button';
-        var filterGroups = {'Short vowel': 'sound-short', 'Long vowel': 'sound-long', 'Diphthong': 'sound-diph'};
+        var filterGroups = {'Short vowel': 'sound-short', 'Long vowel': 'sound-long', 'Diphthong': 'sound-diph', 'Consonant': 'sound-consonant'};
         b.className = 'filter' + (state.soundGroup === name ? ' current' : '') + (filterGroups[name] ? ' ' + filterGroups[name] : '');
         b.appendChild(textNode(name));
         on(b, 'click', function () {

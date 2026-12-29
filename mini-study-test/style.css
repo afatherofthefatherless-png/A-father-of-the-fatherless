@@ -126,8 +126,8 @@ button[disabled] {
   padding: 0 10px;
 }
 .filter.current {
-  border-color: #F2C14E;
-  color: #F2C14E;
+  border-color: #FFFFFF;
+  color: #FFFFFF;
 }
 
 .reading {
@@ -802,7 +802,7 @@ body { padding-bottom: 64px; }
 .deck-filters .filter.deck-g4 { border-color: #B58BE0; border-bottom: 5px solid #B58BE0; color: #FFFFFF; }
 .deck-filters .filter.deck-e1 { border-color: #B58BE0; border-bottom: 5px solid #B58BE0; color: #FFFFFF; }
 .deck-filters .filter.deck-e2 { border-color: #5BA4E5; border-bottom: 5px solid #5BA4E5; color: #FFFFFF; }
-.deck-filters .filter.current { border-color: #F2C14E; color: #F2C14E; }
+/* Selected deck filters retain their own group colours (see v68 rules below). */
 
 /* Bottom-right Flip controls on every card, on both sides. */
 div.sound-card {
@@ -1227,4 +1227,296 @@ div.sound-card > button.card-top-flip,
 .big-card.study-big .study-front-body .study-front-flip {
   font-size: 28px;
   line-height: 1.55;
+}
+
+/* v68: selected filters use the same colour as the cards they show. */
+#grammarFilters button.filter.current,
+#etymologyFilters button.filter.current,
+#soundFilters button.filter.current,
+#grammarFilters button.filter.current:hover,
+#etymologyFilters button.filter.current:hover,
+#soundFilters button.filter.current:hover,
+#grammarFilters button.filter.current:active,
+#etymologyFilters button.filter.current:active,
+#soundFilters button.filter.current:active,
+#grammarFilters button.filter.current:focus,
+#etymologyFilters button.filter.current:focus,
+#soundFilters button.filter.current:focus {
+  color: #FFFFFF;
+  text-decoration: underline;
+  -webkit-tap-highlight-color: transparent;
+}
+#grammarFilters button.filter.deck-g1.current,
+#grammarFilters button.filter.deck-g1.current:hover,
+#grammarFilters button.filter.deck-g1.current:active,
+#grammarFilters button.filter.deck-g1.current:focus,
+#etymologyFilters button.filter.deck-g1.current,
+#etymologyFilters button.filter.deck-g1.current:hover,
+#etymologyFilters button.filter.deck-g1.current:active,
+#etymologyFilters button.filter.deck-g1.current:focus,
+#soundFilters button.filter.deck-g1.current,
+#soundFilters button.filter.deck-g1.current:hover,
+#soundFilters button.filter.deck-g1.current:active,
+#soundFilters button.filter.deck-g1.current:focus {
+  border-color: #FACC15;
+  background-color: rgba(250, 204, 21, 0.28);
+  -webkit-box-shadow: inset 0 0 0 2px #FACC15;
+  box-shadow: inset 0 0 0 2px #FACC15;
+  outline: none;
+ }
+#grammarFilters button.filter.deck-g2.current,
+#grammarFilters button.filter.deck-g2.current:hover,
+#grammarFilters button.filter.deck-g2.current:active,
+#grammarFilters button.filter.deck-g2.current:focus,
+#etymologyFilters button.filter.deck-g2.current,
+#etymologyFilters button.filter.deck-g2.current:hover,
+#etymologyFilters button.filter.deck-g2.current:active,
+#etymologyFilters button.filter.deck-g2.current:focus,
+#soundFilters button.filter.deck-g2.current,
+#soundFilters button.filter.deck-g2.current:hover,
+#soundFilters button.filter.deck-g2.current:active,
+#soundFilters button.filter.deck-g2.current:focus {
+  border-color: #6CC47E;
+  background-color: rgba(108, 196, 126, 0.28);
+  -webkit-box-shadow: inset 0 0 0 2px #6CC47E;
+  box-shadow: inset 0 0 0 2px #6CC47E;
+  outline: none;
+ }
+#grammarFilters button.filter.deck-g3.current,
+#grammarFilters button.filter.deck-g3.current:hover,
+#grammarFilters button.filter.deck-g3.current:active,
+#grammarFilters button.filter.deck-g3.current:focus,
+#etymologyFilters button.filter.deck-g3.current,
+#etymologyFilters button.filter.deck-g3.current:hover,
+#etymologyFilters button.filter.deck-g3.current:active,
+#etymologyFilters button.filter.deck-g3.current:focus,
+#soundFilters button.filter.deck-g3.current,
+#soundFilters button.filter.deck-g3.current:hover,
+#soundFilters button.filter.deck-g3.current:active,
+#soundFilters button.filter.deck-g3.current:focus {
+  border-color: #5BA4E5;
+  background-color: rgba(91, 164, 229, 0.28);
+  -webkit-box-shadow: inset 0 0 0 2px #5BA4E5;
+  box-shadow: inset 0 0 0 2px #5BA4E5;
+  outline: none;
+ }
+#grammarFilters button.filter.deck-g4.current,
+#grammarFilters button.filter.deck-g4.current:hover,
+#grammarFilters button.filter.deck-g4.current:active,
+#grammarFilters button.filter.deck-g4.current:focus,
+#etymologyFilters button.filter.deck-g4.current,
+#etymologyFilters button.filter.deck-g4.current:hover,
+#etymologyFilters button.filter.deck-g4.current:active,
+#etymologyFilters button.filter.deck-g4.current:focus,
+#soundFilters button.filter.deck-g4.current,
+#soundFilters button.filter.deck-g4.current:hover,
+#soundFilters button.filter.deck-g4.current:active,
+#soundFilters button.filter.deck-g4.current:focus {
+  border-color: #B58BE0;
+  background-color: rgba(181, 139, 224, 0.28);
+  -webkit-box-shadow: inset 0 0 0 2px #B58BE0;
+  box-shadow: inset 0 0 0 2px #B58BE0;
+  outline: none;
+ }
+#grammarFilters button.filter.deck-e1.current,
+#grammarFilters button.filter.deck-e1.current:hover,
+#grammarFilters button.filter.deck-e1.current:active,
+#grammarFilters button.filter.deck-e1.current:focus,
+#etymologyFilters button.filter.deck-e1.current,
+#etymologyFilters button.filter.deck-e1.current:hover,
+#etymologyFilters button.filter.deck-e1.current:active,
+#etymologyFilters button.filter.deck-e1.current:focus,
+#soundFilters button.filter.deck-e1.current,
+#soundFilters button.filter.deck-e1.current:hover,
+#soundFilters button.filter.deck-e1.current:active,
+#soundFilters button.filter.deck-e1.current:focus {
+  border-color: #B58BE0;
+  background-color: rgba(181, 139, 224, 0.28);
+  -webkit-box-shadow: inset 0 0 0 2px #B58BE0;
+  box-shadow: inset 0 0 0 2px #B58BE0;
+  outline: none;
+ }
+#grammarFilters button.filter.deck-e2.current,
+#grammarFilters button.filter.deck-e2.current:hover,
+#grammarFilters button.filter.deck-e2.current:active,
+#grammarFilters button.filter.deck-e2.current:focus,
+#etymologyFilters button.filter.deck-e2.current,
+#etymologyFilters button.filter.deck-e2.current:hover,
+#etymologyFilters button.filter.deck-e2.current:active,
+#etymologyFilters button.filter.deck-e2.current:focus,
+#soundFilters button.filter.deck-e2.current,
+#soundFilters button.filter.deck-e2.current:hover,
+#soundFilters button.filter.deck-e2.current:active,
+#soundFilters button.filter.deck-e2.current:focus {
+  border-color: #5BA4E5;
+  background-color: rgba(91, 164, 229, 0.28);
+  -webkit-box-shadow: inset 0 0 0 2px #5BA4E5;
+  box-shadow: inset 0 0 0 2px #5BA4E5;
+  outline: none;
+ }
+#grammarFilters button.filter.deck-grammar.current,
+#grammarFilters button.filter.deck-grammar.current:hover,
+#grammarFilters button.filter.deck-grammar.current:active,
+#grammarFilters button.filter.deck-grammar.current:focus,
+#etymologyFilters button.filter.deck-grammar.current,
+#etymologyFilters button.filter.deck-grammar.current:hover,
+#etymologyFilters button.filter.deck-grammar.current:active,
+#etymologyFilters button.filter.deck-grammar.current:focus,
+#soundFilters button.filter.deck-grammar.current,
+#soundFilters button.filter.deck-grammar.current:hover,
+#soundFilters button.filter.deck-grammar.current:active,
+#soundFilters button.filter.deck-grammar.current:focus {
+  border-color: #6CC47E;
+  background-color: rgba(108, 196, 126, 0.28);
+  -webkit-box-shadow: inset 0 0 0 2px #6CC47E;
+  box-shadow: inset 0 0 0 2px #6CC47E;
+  outline: none;
+ }
+#grammarFilters button.filter.deck-etymology.current,
+#grammarFilters button.filter.deck-etymology.current:hover,
+#grammarFilters button.filter.deck-etymology.current:active,
+#grammarFilters button.filter.deck-etymology.current:focus,
+#etymologyFilters button.filter.deck-etymology.current,
+#etymologyFilters button.filter.deck-etymology.current:hover,
+#etymologyFilters button.filter.deck-etymology.current:active,
+#etymologyFilters button.filter.deck-etymology.current:focus,
+#soundFilters button.filter.deck-etymology.current,
+#soundFilters button.filter.deck-etymology.current:hover,
+#soundFilters button.filter.deck-etymology.current:active,
+#soundFilters button.filter.deck-etymology.current:focus {
+  border-color: #B58BE0;
+  background-color: rgba(181, 139, 224, 0.28);
+  -webkit-box-shadow: inset 0 0 0 2px #B58BE0;
+  box-shadow: inset 0 0 0 2px #B58BE0;
+  outline: none;
+ }
+#grammarFilters button.filter.sound-short.current,
+#grammarFilters button.filter.sound-short.current:hover,
+#grammarFilters button.filter.sound-short.current:active,
+#grammarFilters button.filter.sound-short.current:focus,
+#etymologyFilters button.filter.sound-short.current,
+#etymologyFilters button.filter.sound-short.current:hover,
+#etymologyFilters button.filter.sound-short.current:active,
+#etymologyFilters button.filter.sound-short.current:focus,
+#soundFilters button.filter.sound-short.current,
+#soundFilters button.filter.sound-short.current:hover,
+#soundFilters button.filter.sound-short.current:active,
+#soundFilters button.filter.sound-short.current:focus {
+  border-color: #FACC15;
+  background-color: rgba(250, 204, 21, 0.28);
+  -webkit-box-shadow: inset 0 0 0 2px #FACC15;
+  box-shadow: inset 0 0 0 2px #FACC15;
+  outline: none;
+ }
+#grammarFilters button.filter.sound-long.current,
+#grammarFilters button.filter.sound-long.current:hover,
+#grammarFilters button.filter.sound-long.current:active,
+#grammarFilters button.filter.sound-long.current:focus,
+#etymologyFilters button.filter.sound-long.current,
+#etymologyFilters button.filter.sound-long.current:hover,
+#etymologyFilters button.filter.sound-long.current:active,
+#etymologyFilters button.filter.sound-long.current:focus,
+#soundFilters button.filter.sound-long.current,
+#soundFilters button.filter.sound-long.current:hover,
+#soundFilters button.filter.sound-long.current:active,
+#soundFilters button.filter.sound-long.current:focus {
+  border-color: #E06452;
+  background-color: rgba(224, 100, 82, 0.28);
+  -webkit-box-shadow: inset 0 0 0 2px #E06452;
+  box-shadow: inset 0 0 0 2px #E06452;
+  outline: none;
+ }
+#grammarFilters button.filter.sound-diph.current,
+#grammarFilters button.filter.sound-diph.current:hover,
+#grammarFilters button.filter.sound-diph.current:active,
+#grammarFilters button.filter.sound-diph.current:focus,
+#etymologyFilters button.filter.sound-diph.current,
+#etymologyFilters button.filter.sound-diph.current:hover,
+#etymologyFilters button.filter.sound-diph.current:active,
+#etymologyFilters button.filter.sound-diph.current:focus,
+#soundFilters button.filter.sound-diph.current,
+#soundFilters button.filter.sound-diph.current:hover,
+#soundFilters button.filter.sound-diph.current:active,
+#soundFilters button.filter.sound-diph.current:focus {
+  border-color: #B58BE0;
+  background-color: rgba(181, 139, 224, 0.28);
+  -webkit-box-shadow: inset 0 0 0 2px #B58BE0;
+  box-shadow: inset 0 0 0 2px #B58BE0;
+  outline: none;
+ }
+#grammarFilters button.filter.sound-pairs.current,
+#grammarFilters button.filter.sound-pairs.current:hover,
+#grammarFilters button.filter.sound-pairs.current:active,
+#grammarFilters button.filter.sound-pairs.current:focus,
+#etymologyFilters button.filter.sound-pairs.current,
+#etymologyFilters button.filter.sound-pairs.current:hover,
+#etymologyFilters button.filter.sound-pairs.current:active,
+#etymologyFilters button.filter.sound-pairs.current:focus,
+#soundFilters button.filter.sound-pairs.current,
+#soundFilters button.filter.sound-pairs.current:hover,
+#soundFilters button.filter.sound-pairs.current:active,
+#soundFilters button.filter.sound-pairs.current:focus {
+  border-color: #6CC47E;
+  background-color: rgba(108, 196, 126, 0.28);
+  -webkit-box-shadow: inset 0 0 0 2px #6CC47E;
+  box-shadow: inset 0 0 0 2px #6CC47E;
+  outline: none;
+ }
+#grammarFilters button.filter.sound-single.current,
+#grammarFilters button.filter.sound-single.current:hover,
+#grammarFilters button.filter.sound-single.current:active,
+#grammarFilters button.filter.sound-single.current:focus,
+#etymologyFilters button.filter.sound-single.current,
+#etymologyFilters button.filter.sound-single.current:hover,
+#etymologyFilters button.filter.sound-single.current:active,
+#etymologyFilters button.filter.sound-single.current:focus,
+#soundFilters button.filter.sound-single.current,
+#soundFilters button.filter.sound-single.current:hover,
+#soundFilters button.filter.sound-single.current:active,
+#soundFilters button.filter.sound-single.current:focus {
+  border-color: #5BA4E5;
+  background-color: rgba(91, 164, 229, 0.28);
+  -webkit-box-shadow: inset 0 0 0 2px #5BA4E5;
+  box-shadow: inset 0 0 0 2px #5BA4E5;
+  outline: none;
+ }
+/* The combined Consonant filter contains both consonant-pair and single-consonant cards. */
+#soundFilters button.filter.sound-consonant {
+  border-top-color: #6CC47E;
+  border-left-color: #6CC47E;
+  border-bottom: 5px solid #5BA4E5;
+  border-right-color: #5BA4E5;
+  color: #FFFFFF;
+}
+#soundFilters button.filter.sound-consonant.current,
+#soundFilters button.filter.sound-consonant.current:hover,
+#soundFilters button.filter.sound-consonant.current:active,
+#soundFilters button.filter.sound-consonant.current:focus {
+  border-top-color: #6CC47E;
+  border-left-color: #6CC47E;
+  border-bottom-color: #5BA4E5;
+  border-right-color: #5BA4E5;
+  background: linear-gradient(to right, rgba(108, 196, 126, 0.28) 50%, rgba(91, 164, 229, 0.28) 50%);
+  -webkit-box-shadow: inset 2px 2px 0 #6CC47E, inset -2px -2px 0 #5BA4E5;
+  box-shadow: inset 2px 2px 0 #6CC47E, inset -2px -2px 0 #5BA4E5;
+  outline: none;
+}
+#grammarFilters button.filter:first-child.current,
+#grammarFilters button.filter:first-child.current:hover,
+#grammarFilters button.filter:first-child.current:active,
+#grammarFilters button.filter:first-child.current:focus,
+#etymologyFilters button.filter:first-child.current,
+#etymologyFilters button.filter:first-child.current:hover,
+#etymologyFilters button.filter:first-child.current:active,
+#etymologyFilters button.filter:first-child.current:focus,
+#soundFilters button.filter:first-child.current,
+#soundFilters button.filter:first-child.current:hover,
+#soundFilters button.filter:first-child.current:active,
+#soundFilters button.filter:first-child.current:focus {
+  border-color: #FFFFFF;
+  color: #FFFFFF;
+  background-color: rgba(255, 255, 255, 0.14);
+  -webkit-box-shadow: inset 0 0 0 2px #FFFFFF;
+  box-shadow: inset 0 0 0 2px #FFFFFF;
+  outline: none;
 }

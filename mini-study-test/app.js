@@ -262,6 +262,7 @@
   /* ---------- tabs ---------- */
 
   function showTab(name, keepScroll) {
+    stopSoundAudio();
     if (typeof closeReaderMenu === 'function') { closeReaderMenu(); }
     var panels = {
       bible: 'panelBible',
@@ -544,6 +545,7 @@
     $(id).scrollTop = 0;
   }
   function closeOverlays() {
+    stopSoundAudio();
     $('booksOverlay').style.display = 'none';
     $('chaptersOverlay').style.display = 'none';
     $('cardOverlay').style.display = 'none';
@@ -1617,6 +1619,7 @@
   }
 
   function flipBigCard() {
+    stopSoundAudio();
     var overlay = $('cardOverlay');
     var y = overlay.scrollTop;
     var x = window.pageXOffset || 0;
@@ -1650,6 +1653,7 @@
       attachCardFlip(el, function () {
         var x = window.pageXOffset || 0;
         var y = scrollY();
+        stopSoundAudio();
         side = side === 'front' ? 'back' : 'front';
         draw(true);
         resetCardScroll(el);
@@ -1664,7 +1668,7 @@
       e = e || window.event;
       var n = e.target || e.srcElement;
       while (n && n !== el) {
-        if (n.nodeType === 1 && hasClass(n, 'card-top-flip')) { return; }
+        if (n.nodeType === 1 && (hasClass(n, 'card-top-flip') || hasClass(n, 'sound-play'))) { return; }
         n = n.parentNode;
       }
       open();
@@ -1852,6 +1856,122 @@
     return groups[card.subgroup] || '';
   }
 
+
+  /* ---------- v85.1: pronunciation recordings, played from the tap ---------- */
+  var soundPlayer = null;
+  var soundPlayerButton = null;
+  var soundPlaying = false;
+
+  function soundAudioSrc(card, side) {
+    if (!card || typeof card.slug !== 'string' || !card.slug) { return null; }
+    return 'audio/' + card.slug + '-' + (side === 'back' ? 'back' : 'front') + '.mp3';
+  }
+
+  function setSoundPlayLabel(btn, playing) {
+    if (!btn) { return; }
+    clearNode(btn);
+    btn.appendChild(textNode(playing ? 'Stop' : 'Play'));
+    btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+    btn.setAttribute('aria-label', playing ? 'Stop the recording' : 'Play the recording');
+    if (playing) { addClass(btn, 'playing'); }
+    else { removeClass(btn, 'playing'); }
+  }
+
+  function stopSoundAudio() {
+    var a = soundPlayer;
+    var btn = soundPlayerButton;
+    soundPlaying = false;
+    soundPlayerButton = null;
+    if (a) {
+      a.onended = null;
+      a.onerror = null;
+      try { a.pause(); } catch (e) {}
+    }
+    setSoundPlayLabel(btn, false);
+  }
+
+  function showSoundPlayError(note) {
+    if (!note) { return; }
+    clearNode(note);
+    note.appendChild(textNode('The recording could not be played. Tap Play to try again.'));
+    note.style.display = 'block';
+  }
+
+  function toggleSoundAudio(src, btn, note) {
+    var a, result;
+    if (!src) { return; }
+    if (soundPlaying && soundPlayerButton === btn) {
+      stopSoundAudio();
+      return;
+    }
+    stopSoundAudio();
+    if (note) {
+      clearNode(note);
+      note.style.display = 'none';
+    }
+    function fail() {
+      if (soundPlayerButton !== btn) { return; }
+      stopSoundAudio();
+      showSoundPlayError(note);
+    }
+    try {
+      /* One audio element, started inside the tap, so iOS 9 Safari allows it. */
+      if (!soundPlayer) {
+        soundPlayer = new window.Audio();
+        soundPlayer.preload = 'none';
+      }
+      a = soundPlayer;
+      a.onended = null;
+      a.onerror = null;
+      a.src = src;
+      soundPlayerButton = btn;
+      soundPlaying = true;
+      a.onended = function () {
+        if (soundPlayerButton === btn) { stopSoundAudio(); }
+      };
+      a.onerror = fail;
+      setSoundPlayLabel(btn, true);
+      result = a.play();
+      if (result && typeof result.then === 'function') {
+        result.then(null, function () {
+          if (soundPlayerButton === btn) { fail(); }
+        });
+      }
+    } catch (e) {
+      soundPlayerButton = btn;
+      fail();
+    }
+  }
+
+  function addSoundPlay(parent, card, side) {
+    var src = soundAudioSrc(card, side);
+    var row, btn, note;
+    if (!src) { return; }
+    row = document.createElement('div');
+    row.className = 'sound-play-row';
+    btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'sound-play';
+    btn.setAttribute('data-side', side);
+    btn.setAttribute('data-card', String(card.number));
+    btn.setAttribute('data-src', src);
+    setSoundPlayLabel(btn, false);
+    note = document.createElement('p');
+    note.className = 'sound-play-note';
+    note.setAttribute('role', 'status');
+    note.style.display = 'none';
+    on(btn, 'click', function (e) {
+      e = e || window.event;
+      if (e.stopPropagation) { e.stopPropagation(); }
+      e.cancelBubble = true;
+      if (e.preventDefault) { e.preventDefault(); }
+      toggleSoundAudio(src, btn, note);
+    });
+    row.appendChild(btn);
+    row.appendChild(note);
+    parent.appendChild(row);
+  }
+
   function fillFront(parent, card) {
     var p, i, fm = card.frontMarks || {};
     p = document.createElement('p');
@@ -1887,6 +2007,7 @@
       addMarked(p, card.everydayWords[i], fm.everyday ? fm.everyday[i] : null);
     }
     parent.appendChild(p);
+    addSoundPlay(parent, card, 'front');
   }
 
   function fillBack(parent, card) {
@@ -1916,6 +2037,7 @@
       p.appendChild(textNode(card.note));
       parent.appendChild(p);
     }
+    addSoundPlay(parent, card, 'back');
   }
 
   function openCard(index) {
@@ -3757,7 +3879,7 @@
   }
 
   /* ---------- Automatic offline saving (iOS 9 AppCache) ---------- */
-  var APP_VERSION = '84.1';
+  var APP_VERSION = '85.1';
   var ac = window.applicationCache || null;
   var offlineDetail = 'Offline cache: checking...';
   var hadOfflineCopy = false;

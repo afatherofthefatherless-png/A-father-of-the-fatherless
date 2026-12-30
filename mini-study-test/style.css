@@ -2532,3 +2532,26 @@ button.lib-tile.lib-sources {
   -webkit-flex: 0 0 48.5%;
   flex: 0 0 48.5%;
 }
+
+/* v85.1 pronunciation play button, sized to the card text */
+.sound-play-row { margin: 10px 0 2px; }
+button.sound-play {
+  display: inline-block;
+  height: auto;
+  min-height: 0;
+  line-height: 1.35;
+  padding: 8px 14px;
+  margin: 0;
+  font-size: 1em;
+  font-family: 'OpenDyslexic', sans-serif;
+  border: 2px solid #5BA4E5;
+  border-radius: 10px;
+  background: #111111;
+  color: #FFFFFF;
+  white-space: normal;
+  text-align: center;
+  -webkit-appearance: none;
+  appearance: none;
+}
+button.sound-play.playing { border-color: #FACC15; color: #FACC15; }
+.sound-play-note { color: #FFFFFF; margin: 6px 0 0; }

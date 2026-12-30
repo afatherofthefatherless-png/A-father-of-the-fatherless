@@ -2521,3 +2521,35 @@ button.vc-btn.vc-verse-choice.vc-verse-current.vc-verse-saved { box-shadow: inse
 .vc-verse-key { display: inline-block; border: 2px solid; border-radius: 6px; padding: 0 6px; line-height: 1.35; color: #FFFFFF; }
 .vc-verse-key-current { border-color: #FACC15; margin-left: 0; }
 .vc-verse-key-saved { border-color: #5BA4E5; margin-left: 10px; }
+
+/* v86.4: Memorise introduction drop-down. */
+.mem-intro { margin: 0 0 14px 0; }
+button.mem-intro-toggle {
+  display: inline-block;
+  height: auto;
+  min-height: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 8px 12px;
+  font-size: 1em;
+  line-height: 1.35;
+  text-align: left;
+  color: #FFFFFF;
+  background: #111111;
+  border: 2px solid #5BA4E5;
+  border-radius: 10px;
+  white-space: normal;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+}
+.mem-intro-body {
+  margin: 8px 0 0 0;
+  padding: 10px 12px;
+  border: 2px solid #3A3A3A;
+  border-radius: 10px;
+  background: #111111;
+  color: #FFFFFF;
+}
+.mem-intro-heading { color: #FFFFFF; font-size: 1em; line-height: 1.4; margin: 14px 0 6px 0; }
+.mem-intro-line { color: #FFFFFF; font-size: 1em; line-height: 1.55; margin: 0 0 10px 0; }
+.mem-intro .jesus-words { color: #EF4444; }

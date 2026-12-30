@@ -1,11 +1,11 @@
 CACHE MANIFEST
-# version 86.3
-# revision: align verse picker by units digit
+# version 86.4
+# revision: Memorise introduction drop-down
 
 CACHE:
 index.html
-style.css?v=86.3
-app.js?v=86.3
+style.css?v=86.4
+app.js?v=86.4
 apple-touch-icon-76x76.png
 fonts/OpenDyslexic-Regular.woff
 fonts/OpenDyslexic-Bold.woff
@@ -17,6 +17,7 @@ root-patterns.json
 the-singing-religion.md
 sources.json
 help.json
+memorise-intro.md
 ngoni-timer-minute.mp3
 version.json
 

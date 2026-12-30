@@ -262,6 +262,7 @@
   /* ---------- tabs ---------- */
 
   function showTab(name, keepScroll) {
+    if (chestView.mode === 'memorise' && !(name === 'library')) { markMemIntroRead(); }
     if (state.tab === 'bible' && name !== 'bible' && typeof rememberPickerVerse === 'function') {
       rememberPickerVerse();
     }
@@ -3697,6 +3698,7 @@
     });
     on(window, 'pageshow', function () { checkAlarmDeadline(); markStreakToday(); });
     on(window, 'pagehide', function () {
+      markMemIntroRead();
       if (alarmRinging) { stopRingingAlarm(); }
       else { stopAlarmSound(); }
     });
@@ -3911,7 +3913,7 @@
   }
 
   /* ---------- Automatic offline saving (iOS 9 AppCache) ---------- */
-  var APP_VERSION = '86.3';
+  var APP_VERSION = '86.4';
   var ac = window.applicationCache || null;
   var offlineDetail = 'Offline cache: checking...';
   var hadOfflineCopy = false;
@@ -5033,12 +5035,128 @@
     drawMemorise();
   }
 
+
+  /* ---------- v86.4: Memorise introduction drop-down ---------- */
+  var KEY_MEM_INTRO_READ = PREFIX + 'memoriseIntroRead';
+  var memIntroText = null;
+  var memIntroLoading = false;
+  var memIntroOpen = null;
+  var memIntroShown = false;
+
+  function memIntroIsRead() {
+    return lsGet(KEY_MEM_INTRO_READ) === '1';
+  }
+
+  function markMemIntroRead() {
+    if (!memIntroShown) { return; }
+    lsSet(KEY_MEM_INTRO_READ, '1');
+  }
+
+  function loadMemIntro(done) {
+    if (memIntroText !== null) { done(); return; }
+    if (memIntroLoading) { return; }
+    memIntroLoading = true;
+    xhrGet('memorise-intro.md', function (err, text) {
+      memIntroLoading = false;
+      if (!err && text) { memIntroText = text; }
+      if (done) { done(); }
+      if (chestView.mode === 'memorise' && memIntroText !== null) {
+        var host = $('memIntro');
+        if (host && !host.firstChild) { fillMemIntro(host); }
+      }
+    });
+  }
+
+  function appendIntroText(parent, text) {
+    var reds = [
+      'It is written, Man shall not live by bread alone, but by every word that proceedeth out of the mouth of God.',
+      'But the Comforter, which is the Holy Ghost, whom the Father will send in my name, he shall teach you all things, and bring all things to your remembrance, whatsoever I have said unto you.'
+    ];
+    var i, at, best = -1, which = -1, span;
+    while (text.length) {
+      best = -1;
+      which = -1;
+      for (i = 0; i < reds.length; i++) {
+        at = text.indexOf(reds[i]);
+        if (at !== -1 && (best === -1 || at < best)) { best = at; which = i; }
+      }
+      if (best === -1) {
+        parent.appendChild(textNode(text));
+        return;
+      }
+      if (best > 0) { parent.appendChild(textNode(text.substring(0, best))); }
+      span = document.createElement('span');
+      span.className = 'jesus-words';
+      span.appendChild(textNode(reds[which]));
+      parent.appendChild(span);
+      text = text.substring(best + reds[which].length);
+    }
+  }
+
+  function fillMemIntro(host) {
+    var lines, i, line, el, body, toggle, title = 'Why Learn Verses by Heart?';
+    clearNode(host);
+    if (memIntroText === null) {
+      loadMemIntro(function () {});
+      return;
+    }
+    if (memIntroOpen === null) { memIntroOpen = !memIntroIsRead(); }
+    lines = memIntroText.replace(/\r/g, '').split('\n');
+    toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'mem-intro-toggle';
+    toggle.id = 'memIntroToggle';
+    toggle.setAttribute('aria-controls', 'memIntroBody');
+    toggle.setAttribute('aria-expanded', memIntroOpen ? 'true' : 'false');
+    toggle.appendChild(textNode(title + (memIntroOpen ? ' \u25b4' : ' \u25be')));
+    on(toggle, 'click', function () {
+      memIntroOpen = !memIntroOpen;
+      if (!memIntroOpen) { lsSet(KEY_MEM_INTRO_READ, '1'); }
+      fillMemIntro(host);
+    });
+    host.appendChild(toggle);
+    body = document.createElement('div');
+    body.id = 'memIntroBody';
+    body.className = 'mem-intro-body';
+    if (!memIntroOpen) { body.style.display = 'none'; }
+    for (i = 0; i < lines.length; i++) {
+      line = lines[i];
+      if (!line.replace(/^\s+|\s+$/g, '')) { continue; }
+      if (line.indexOf('# ') === 0) {
+        continue;
+      }
+      if (line.indexOf('## ') === 0) {
+        el = document.createElement('h2');
+        el.className = 'mem-intro-heading';
+        appendIntroText(el, line.substring(3));
+        body.appendChild(el);
+        continue;
+      }
+      if (line.indexOf('> ') === 0) { line = line.substring(2); }
+      el = document.createElement('p');
+      el.className = 'mem-intro-line';
+      appendIntroText(el, line);
+      body.appendChild(el);
+    }
+    host.appendChild(body);
+    memIntroShown = true;
+  }
+
+  function addMemIntro(root) {
+    var host = document.createElement('div');
+    host.id = 'memIntro';
+    host.className = 'mem-intro';
+    root.appendChild(host);
+    fillMemIntro(host);
+  }
+
   function drawMemorise() {
     var root = chestRoot();
     var chest = findChest(mem.chestId);
     var row, i, verse, hiddenMap = {}, filledMap = {}, bank, progress;
     clearNode(root);
     root.appendChild(vcButton('\u2039 Back to ' + chest.name, 'vc-back', function () {
+      markMemIntroRead();
       chestView.mode = 'chest';
       chestView.chestId = chest.id;
       mem = null;
@@ -5046,6 +5164,7 @@
       setScroll(0);
     }));
     root.appendChild(vcEl('h1', 'chapter-title', 'Memorise'));
+    addMemIntro(root);
     root.appendChild(vcEl('p', 'vc-verse-ref', verseRefText(mem.item) + '  (verse ' + (mem.index + 1) + ' of ' + chest.verses.length + ')'));
     if (mem.error) {
       root.appendChild(vcEl('p', 'vc-intro', mem.error));

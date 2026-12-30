@@ -28,6 +28,7 @@
   }
   var PREFIX = 'biblia-storage-test-v1-';
   var MARKER = PREFIX + 'leftover';
+  var CHECKPOINT = PREFIX + 'checkpoint';
   var DB = 'biblia-storage-test-v1-indexeddb';
   var SQL = 'biblia-storage-test-v1-websql';
   var currentScript = document.getElementsByTagName('script');
@@ -97,6 +98,10 @@
       '.bst .bst-warning{border:3px solid #FACC15;border-radius:12px;padding:14px;font-size:30px;font-weight:bold;line-height:1.3;}' +
       '.bst .bst-result{color:#FACC15;font-size:34px;font-weight:bold;margin:20px 0 2px;}' +
       '.bst .bst-note,.bst .bst-small{font-size:21px;margin:2px 0 12px;}' +
+      '.bst .bst-recovery{border:3px solid #FACC15;border-radius:12px;padding:14px;margin:0 0 20px;}' +
+      '.bst .bst-recovery-text{border:0;padding:0;font-size:36px;color:#FACC15;}' +
+      '.bst .bst-final{text-align:center;margin:22px 0;}' +
+      '.bst .bst-final-number{color:#FACC15;font-size:72px;font-weight:bold;line-height:1.1;}' +
       '.bst .bst-frame{position:fixed;left:-10000px;top:0;width:320px;height:240px;border:0;}'
     ));
     (document.head || document.getElementsByTagName('head')[0]).appendChild(s);
@@ -136,9 +141,11 @@
     root.className += (root.className ? ' ' : '') + 'bst';
     root.innerHTML =
       (options.embedded ? '<h2>Storage test</h2>' : '<h1>Offline storage test</h1>') +
+      '<div class="bst-recovery" style="display:none;"><p class="bst-recovery-text bst-warning"></p><div class="bst-recovery-details"></div><button type="button" class="bst-again">Run again</button><button type="button" class="bst-recovery-clear">Clear</button></div>' +
       '<p class="bst-warning">If a box asks for more storage, tap Allow or Increase.</p>' +
       '<p class="bst-long-warning">The bigger steps can take many minutes on Wi-Fi. A full run downloads up to about 6.4 GB and may take one to two hours or more. Keep the iPad awake and plugged in, and leave this app open. Each offline step is saved separately, so the test files add up and cannot all be removed by this page. Stop the test if the iPad is getting low on space.</p>' +
       '<button type="button" class="bst-start">Start</button>' +
+      '<div class="bst-final" style="display:none;"><p class="bst-final-label"></p><p class="bst-final-number"></p></div>' +
       '<p class="bst-progress" role="status">Ready. The test stops increasing the offline size at the first failure.</p>' +
       '<div class="bst-results"></div>' +
       '<button type="button" class="bst-stop" style="display:none;">Stop test and keep results</button>' +
@@ -169,6 +176,69 @@
       var step = nextSize(doneMB,capMB);
       progressEl.textContent = label + ': ' + doneMB + ' MB done of up to ' + capMB + ' MB. Current step: up to ' + step + ' MB, about ' + duration((step-doneMB)/speed) + '. Up to ' + duration((capMB-doneMB)/speed) + ' to reach this method’s limit. Elapsed: ' + duration((new Date().getTime()-runStarted)/1000) + '.';
     }
+    var checkpointData = null;
+    function readCheckpoint() {
+      try {
+        var raw = window.localStorage.getItem(CHECKPOINT);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) { return null; }
+    }
+    function checkpoint(method, lastOK, step) {
+      if (!checkpointData) { checkpointData = {methods:{}}; }
+      checkpointData.method = method;
+      checkpointData.lastOKMB = lastOK;
+      checkpointData.step = step;
+      checkpointData.timestamp = new Date().getTime();
+      checkpointData.methods[method] = lastOK;
+      try { window.localStorage.setItem(CHECKPOINT, JSON.stringify(checkpointData)); }
+      catch (e) {
+        cleanupEl.textContent = 'The iPad could not save the recovery progress. ' + errorText(e);
+      }
+    }
+    function removeCheckpoint() {
+      try { window.localStorage.removeItem(CHECKPOINT); } catch (ignore) {}
+      checkpointData = null;
+    }
+    function hideRecovery() {
+      q('recovery').style.display = 'none';
+      startBtn.style.display = 'block';
+    }
+    function showRecovery(saved) {
+      var details = q('recovery-details'), names, i;
+      var value = saved.lastOKMB === null || saved.lastOKMB === undefined ? 0 : saved.lastOKMB;
+      q('recovery-text').textContent = 'Last run reached ' + value + ' MB before stopping';
+      details.innerHTML = '';
+      function line(text) {
+        var el = document.createElement('p');
+        el.textContent = text;
+        details.appendChild(el);
+      }
+      line('Method: ' + saved.method + '. Step in progress: ' + saved.step + '.');
+      if (saved.timestamp) {
+        var d = new Date(saved.timestamp);
+        line('Saved at ' + d.getDate() + '/' + (d.getMonth()+1) + '/' + d.getFullYear() + ' ' +
+          (d.getHours()<10?'0':'') + d.getHours() + ':' + (d.getMinutes()<10?'0':'') + d.getMinutes() + '.');
+      }
+      names = ['Application Cache','Local storage','IndexedDB','Web SQL'];
+      for (i = 0; i < names.length; i++) {
+        if (saved.methods && saved.methods.hasOwnProperty(names[i]) && saved.methods[names[i]] !== null) {
+          line(names[i] + ': ' + saved.methods[names[i]] + ' MB');
+        }
+      }
+      q('recovery').style.display = 'block';
+      startBtn.style.display = 'none';
+    }
+    function finalNumber(stopped) {
+      var order = ['appcache','idb','sql','local'], i, r, chosen = null;
+      for (i = 0; i < order.length; i++) {
+        r = results[order[i]];
+        if (r && r.bytes !== null && r.bytes !== undefined) { chosen = r; break; }
+      }
+      q('final-label').textContent = chosen ? chosen.label + (stopped ? ' (stopped early)' : '') : 'Storage test result';
+      q('final-number').textContent = chosen ? format(chosen.bytes) + ' MB' : '0 MB';
+      q('final').style.display = 'block';
+    }
+
     function show(key, label, bytes, note) {
       results[key] = {label:label, bytes:bytes, note:note || ''};
       var order = ['appcache','local','idb','sql'], i, r, p, n;
@@ -243,7 +313,7 @@
         var keys = [];
         for (i = 0; i < window.localStorage.length; i++) {
           key = window.localStorage.key(i);
-          if (key && key.indexOf(PREFIX) === 0 && key !== PREFIX + 'appcache-used' && key !== PREFIX + 'sql') { keys.push(key); }
+          if (key && key.indexOf(PREFIX) === 0 && key !== PREFIX + 'appcache-used' && key !== PREFIX + 'sql' && key !== CHECKPOINT) { keys.push(key); }
         }
         for (i = 0; i < keys.length; i++) { window.localStorage.removeItem(keys[i]); }
       } catch (e) { errors.push('Local storage: ' + errorText(e)); }
@@ -377,6 +447,7 @@
           return;
         }
         var size = tiers[index], last = new Date().getTime(), started = last, lastProgress = '', ended = false;
+        checkpoint('Application Cache',best / MB,'Saving ' + size + ' MB');
         removeFrame(false);
         progress('Offline test: 0 MB done of ' + size + ' MB. Tap Allow or Increase if asked.');
         usedAppCache = true;
@@ -416,6 +487,7 @@
               removeFrame(false);
               if (s.ok) {
                 best = size * MB;
+                checkpoint('Application Cache',size,'Finished ' + size + ' MB');
                 if (!s.cachedBefore) {
                   measuredMB += size;
                   measuredSeconds += Math.max(0.001,(new Date().getTime()-started)/1000);
@@ -482,9 +554,11 @@
         progress('Local storage: ' + format(bytes) + ' MB of text saved.');
         if (level < sizes.length) { later(step,10,token); return; }
         clearLocalChunks();
+        checkpoint('Local storage',Number(format(bytes)),'Finished local storage');
         show('local','Local storage',bytes,'Amount of text saved. Safari may count each character as 2 bytes.');
         done();
       }
+      checkpoint('Local storage',0,'Filling local storage');
       progress('Checking local storage…');
       later(step,10,token);
     }
@@ -539,6 +613,7 @@
             if (finished || token !== run) { return; }
             bytes += batch * MB;
             count += batch;
+            checkpoint('IndexedDB',count,'Writing toward ' + (count < idbCap ? nextSize(count,idbCap) : idbCap) + ' MB');
             measureProgress('IndexedDB',count,idbCap,started,5);
             later(write,0,token);
           };
@@ -551,6 +626,7 @@
           for (b = 0; b < batch; b++) { store.put(chunk,count+b); }
         } catch (e) { end('Stopped: ' + errorText(e)); }
       }
+      checkpoint('IndexedDB',0,'Writing toward ' + Math.min(5,idbCap) + ' MB');
       progress('Checking IndexedDB…');
       arm();
       try {
@@ -627,6 +703,7 @@
         arm();
         try {
           if (count >= requested && requested < sqlCap) {
+            checkpoint('Web SQL',count,'Asking for ' + nextSize(count,sqlCap) + ' MB');
             progress('Web SQL: ' + count + ' MB done. Asking for ' + nextSize(count,sqlCap) + ' MB. Tap Allow or Increase if asked.');
             open(nextSize(count,sqlCap));
           }
@@ -637,11 +714,13 @@
             if (finished || token !== run) { return; }
             count++;
             retried = false;
+            checkpoint('Web SQL',count,'Writing toward ' + (count < sqlCap ? nextSize(count,sqlCap) : sqlCap) + ' MB');
             measureProgress('Web SQL (tap Allow or Increase if asked)',count,sqlCap,started,3);
             later(write,0,token);
           });
         } catch (e) { failed(e); }
       }
+      checkpoint('Web SQL',0,'Asking for ' + requested + ' MB');
       progress('Checking Web SQL. Tap Allow or Increase if asked.');
       arm();
       try { open(requested); write(); }
@@ -654,6 +733,10 @@
       var token = run;
       runStarted = new Date().getTime();
       setBusy(true);
+      hideRecovery();
+      removeCheckpoint();
+      q('final').style.display = 'none';
+      checkpoint('Application Cache',0,'Preparing the test');
       results = {};
       resultsEl.innerHTML = '';
       cleanupEl.textContent = '';
@@ -673,12 +756,16 @@
           };
         }
         var finish = function () {
+          var saved = readCheckpoint();
+          if (saved) { checkpoint(saved.method,saved.lastOKMB,'Clearing test data'); }
           progress('Clearing test data…');
           cleanup(function (errors) {
             if (token !== run) { return; }
+            removeCheckpoint();
             chunk = null;
             var totalTime = duration((new Date().getTime()-runStarted)/1000);
             setBusy(false);
+            finalNumber(false);
             progress('Test finished in ' + totalTime + '. The 500 largest concordance pages need about 24 MB.');
             cleanupMessage(errors);
             setBusy(false);
@@ -691,7 +778,7 @@
       },hasSQLMarker());
     }
 
-    function clear(keepResults) {
+    function clear(keepResults, recovering) {
       run++;
       if (activeTx) {
         try { activeTx.abort(); } catch (ignore) {}
@@ -711,7 +798,17 @@
         clearRetiredAppCaches(function () {
           if (token !== run) { return; }
           setBusy(false);
-          progress(errors.length ? 'Clearing needs another try.' : (keepResults === true ? 'Test stopped. Your results are shown below.' : 'Test data clearing finished.'));
+          if (!errors.length && !recovering) { removeCheckpoint(); hideRecovery(); }
+          if (keepResults === true) { finalNumber(true); }
+          else if (!recovering && !errors.length) {
+            q('final').style.display = 'none';
+            results = {};
+            resultsEl.innerHTML = '';
+          }
+          if (errors.length) { progress('Clearing needs another try.'); }
+          else if (recovering) { progress('Previous test stopped unexpectedly. Leftover database test data was cleared.'); }
+          else if (keepResults === true) { progress('Test stopped. Your results are still on this screen.'); }
+          else { progress('Test data clearing finished.'); }
           cleanupMessage(errors);
           setBusy(false);
         });
@@ -719,13 +816,18 @@
     }
 
     startBtn.onclick = start;
+    q('again').onclick = start;
+    q('recovery-clear').onclick = function () { clear(false); };
     clearBtn.onclick = function () { clear(false); };
     q('stop').onclick = function () { if (busy) { clear(true); } };
     var api = {start:start,clear:clear,getResults:function () { return results; }};
     root.bibliaStorageTest = api;
 
     try {
-      if (window.localStorage.getItem(MARKER)) {
+      if (readCheckpoint()) {
+        showRecovery(readCheckpoint());
+        if (window.localStorage.getItem(MARKER)) { clear(false,true); }
+      } else if (window.localStorage.getItem(MARKER)) {
         clear();
       }
     } catch (ignore) {}

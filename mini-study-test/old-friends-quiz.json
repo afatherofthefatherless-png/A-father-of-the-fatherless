@@ -1,0 +1,838 @@
+{
+  "deck_id": "etymology-cards",
+  "title": "King James Bible Old Friends",
+  "status": "draft for Robin's review, 29 December 2026",
+  "questions_per_card": 3,
+  "quiz_flow": {
+    "start": "At the end of each section, a little quiz asks the questions for the cards in that section.",
+    "right": "A right answer moves on to the next question.",
+    "wrong": "A wrong answer brings that card back up, so the reader can look again.",
+    "input": "Tap an answer. No typing."
+  },
+  "question_colour_standard": "None found. No colour is set for the question text.",
+  "colours": {
+    "deck": "#B58BE0",
+    "by_group": {
+      "King James Bible Old Friends": "#B58BE0"
+    },
+    "source": "Biblia Study app style.css: deck-e1 #B58BE0."
+  },
+  "cards": {
+    "etym-01": {
+      "group": "King James Bible Old Friends",
+      "title": "Suffer",
+      "colour": "#B58BE0",
+      "questions": [
+        {
+          "q": "What does suffer mean in the King James Bible?",
+          "options": [
+            "To allow or permit.",
+            "To feel pain only.",
+            "To run away."
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "What does \"Suffer little children\" mean?",
+          "options": [
+            "Make the little children sad.",
+            "Let the little children come.",
+            "Send the little children away."
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "In Matthew 19:14, which words repeat the call to allow?",
+          "options": [
+            "Kingdom of heaven",
+            "But Jesus said",
+            "Forbid them not"
+          ],
+          "answer_index": 2
+        }
+      ]
+    },
+    "etym-02": {
+      "group": "King James Bible Old Friends",
+      "title": "Quick",
+      "colour": "#B58BE0",
+      "questions": [
+        {
+          "q": "What does quick mean in the King James Bible?",
+          "options": [
+            "Fast.",
+            "Alive.",
+            "Quiet."
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "What does \"the quick and the dead\" mean?",
+          "options": [
+            "The fast and the slow.",
+            "The young and the old.",
+            "The living and the dead."
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "In Hebrews 4:12, \"the word of God is quick, and powerful\", what does quick mean?",
+          "options": [
+            "Alive",
+            "Fast",
+            "Sharp"
+          ],
+          "answer_index": 0
+        }
+      ]
+    },
+    "etym-03": {
+      "group": "King James Bible Old Friends",
+      "title": "Conversation",
+      "colour": "#B58BE0",
+      "questions": [
+        {
+          "q": "What does conversation mean in the King James Bible?",
+          "options": [
+            "Talk between friends.",
+            "A letter.",
+            "A manner of life, or conduct."
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "What does \"holy in all manner of conversation\" mean?",
+          "options": [
+            "Holy in all your conduct.",
+            "Holy in all your talk.",
+            "Quiet in all your talk."
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "In 1 Peter 1:15, \"be ye holy in all manner of conversation\", what does Peter ask for?",
+          "options": [
+            "Holy talk alone",
+            "Holiness in every part of life",
+            "A new name"
+          ],
+          "answer_index": 1
+        }
+      ]
+    },
+    "etym-04": {
+      "group": "King James Bible Old Friends",
+      "title": "Let",
+      "colour": "#B58BE0",
+      "questions": [
+        {
+          "q": "What can let mean in places in the King James Bible?",
+          "options": [
+            "Hinder.",
+            "Allow only.",
+            "Forget."
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "What does \"he who now letteth will let\" mean?",
+          "options": [
+            "He who now allows will allow.",
+            "He who now hinders will hinder.",
+            "He who now speaks will speak."
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "In 2 Thessalonians 2:7, what does let mean?",
+          "options": [
+            "Allow",
+            "Leave",
+            "Hinder"
+          ],
+          "answer_index": 2
+        }
+      ]
+    },
+    "etym-05": {
+      "group": "King James Bible Old Friends",
+      "title": "Charity",
+      "colour": "#B58BE0",
+      "questions": [
+        {
+          "q": "What does charity mean in the King James Bible?",
+          "options": [
+            "A gift to people in need.",
+            "Love.",
+            "A building."
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "What does \"Charity envieth not\" mean?",
+          "options": [
+            "A gift does not envy.",
+            "Kindness costs money.",
+            "Love does not envy."
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "In 1 Corinthians 13:4, \"Charity suffereth long, and is kind\", what does charity mean?",
+          "options": [
+            "Love",
+            "Money",
+            "Patience alone"
+          ],
+          "answer_index": 0
+        }
+      ]
+    },
+    "etym-06": {
+      "group": "King James Bible Old Friends",
+      "title": "Bread",
+      "colour": "#B58BE0",
+      "questions": [
+        {
+          "q": "What does bread mean in the King James Bible?",
+          "options": [
+            "The baked loaf only.",
+            "A drink.",
+            "The loaf, daily food, and the support of life itself."
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "What does \"Give us this day our daily bread\" ask for?",
+          "options": [
+            "Food",
+            "Rest",
+            "Rain"
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "In John 6:35, who is the bread of life?",
+          "options": [
+            "Moses",
+            "Jesus",
+            "The disciples"
+          ],
+          "answer_index": 1
+        }
+      ]
+    },
+    "etym-07": {
+      "group": "King James Bible Old Friends",
+      "title": "Cattle",
+      "colour": "#B58BE0",
+      "questions": [
+        {
+          "q": "What does cattle mean in the King James Bible?",
+          "options": [
+            "Livestock in general.",
+            "Cows and bulls only.",
+            "Wild birds."
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "Which word, meaning goods, comes from the same root as cattle?",
+          "options": [
+            "Chapel",
+            "Chattels",
+            "Castle"
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "In Genesis 1:25, \"and cattle after their kind\", what does cattle cover?",
+          "options": [
+            "Cows alone",
+            "Fish alone",
+            "All the livestock God made"
+          ],
+          "answer_index": 2
+        }
+      ]
+    },
+    "etym-08": {
+      "group": "King James Bible Old Friends",
+      "title": "Chamber",
+      "colour": "#B58BE0",
+      "questions": [
+        {
+          "q": "What does chamber mean in the King James Bible?",
+          "options": [
+            "A field.",
+            "A room, often a private room.",
+            "A boat."
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "Which word comes from the same Latin root as chamber?",
+          "options": [
+            "Candle",
+            "Camel",
+            "Camera"
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "In Genesis 43:30, what did Joseph do in his chamber?",
+          "options": [
+            "He wept",
+            "He slept",
+            "He ate"
+          ],
+          "answer_index": 0
+        }
+      ]
+    },
+    "etym-09": {
+      "group": "King James Bible Old Friends",
+      "title": "Comfort",
+      "colour": "#B58BE0",
+      "questions": [
+        {
+          "q": "What old sense does comfort carry in the King James Bible?",
+          "options": [
+            "To ease alone.",
+            "To hide.",
+            "To strengthen."
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "Which words share the Latin fortis, strong?",
+          "options": [
+            "Fort, fortress and fortify",
+            "Fork, form and forty",
+            "Forest, forge and forget"
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "In Isaiah 40:1, \"Comfort ye, comfort ye my people\", what does comfort mean?",
+          "options": [
+            "Calm",
+            "Strengthen",
+            "Gather"
+          ],
+          "answer_index": 1
+        }
+      ]
+    },
+    "etym-10": {
+      "group": "King James Bible Old Friends",
+      "title": "Prevent",
+      "colour": "#B58BE0",
+      "questions": [
+        {
+          "q": "What does prevent mean in the King James Bible?",
+          "options": [
+            "Come or go before.",
+            "Stop or hinder.",
+            "Follow after."
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "What does \"I prevented the dawning\" mean?",
+          "options": [
+            "I stopped the dawn.",
+            "I rose before dawn.",
+            "I slept past dawn."
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "In 1 Thessalonians 4:15, \"shall not prevent them which are asleep\", what does prevent mean?",
+          "options": [
+            "Stop",
+            "Wake",
+            "Go before"
+          ],
+          "answer_index": 2
+        }
+      ]
+    },
+    "etym-11": {
+      "group": "King James Bible Old Friends",
+      "title": "Peculiar",
+      "colour": "#B58BE0",
+      "questions": [
+        {
+          "q": "What does peculiar mean in the King James Bible?",
+          "options": [
+            "Strange.",
+            "One's own, a treasured possession.",
+            "Lost."
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "What does \"a peculiar treasure\" mean?",
+          "options": [
+            "A strange treasure.",
+            "A hidden treasure.",
+            "A treasured possession."
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "In 1 Peter 2:9, \"a peculiar people\", what does the phrase mean?",
+          "options": [
+            "A people who belong to God",
+            "A strange people",
+            "A lost people"
+          ],
+          "answer_index": 0
+        }
+      ]
+    },
+    "etym-12": {
+      "group": "King James Bible Old Friends",
+      "title": "Communicate",
+      "colour": "#B58BE0",
+      "questions": [
+        {
+          "q": "What does communicate mean in the King James Bible?",
+          "options": [
+            "To pass on news by speech or writing.",
+            "To travel.",
+            "To share."
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "Which word shares the Latin communis with communicate?",
+          "options": [
+            "Common",
+            "Command",
+            "Comment"
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "In Hebrews 13:16, \"But to do good and to communicate forget not\", what does communicate mean?",
+          "options": [
+            "To talk with others",
+            "To share with others",
+            "To write letters"
+          ],
+          "answer_index": 1
+        }
+      ]
+    },
+    "etym-13": {
+      "group": "King James Bible Old Friends",
+      "title": "Ghost",
+      "colour": "#B58BE0",
+      "questions": [
+        {
+          "q": "What does ghost mean in the King James Bible?",
+          "options": [
+            "Spirit.",
+            "The spirit of a dead person.",
+            "A shadow."
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "What does \"he gave up the ghost\" mean?",
+          "options": [
+            "He gave a gift.",
+            "He died.",
+            "He ran away."
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "In Matthew 28:19, \"in the name of the Father, and of the Son, and of the Holy Ghost\", what does Holy Ghost mean?",
+          "options": [
+            "Holy angel",
+            "Holy place",
+            "Holy Spirit"
+          ],
+          "answer_index": 2
+        }
+      ]
+    },
+    "etym-14": {
+      "group": "King James Bible Old Friends",
+      "title": "Meat",
+      "colour": "#B58BE0",
+      "questions": [
+        {
+          "q": "What does meat mean in the King James Bible?",
+          "options": [
+            "The flesh of animals only.",
+            "Food of any kind.",
+            "Bread only."
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "What does \"Have ye any meat?\" mean?",
+          "options": [
+            "Have ye any fish?",
+            "Have ye any bread?",
+            "Have ye any food?"
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "In John 21:5, \"Children, have ye any meat?\", what does Jesus ask about?",
+          "options": [
+            "Food",
+            "Flesh",
+            "Fish only"
+          ],
+          "answer_index": 0
+        }
+      ]
+    },
+    "etym-15": {
+      "group": "King James Bible Old Friends",
+      "title": "Replenish",
+      "colour": "#B58BE0",
+      "questions": [
+        {
+          "q": "What does replenish mean in the King James Bible?",
+          "options": [
+            "Fill up again after something is used up.",
+            "Empty.",
+            "Fill, or make full."
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "Which word shares the Latin plenus, full?",
+          "options": [
+            "Plenty",
+            "Please",
+            "Plough"
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "In Genesis 1:28, \"Be fruitful, and multiply, and replenish the earth\", what does replenish mean?",
+          "options": [
+            "Fill again",
+            "Fill",
+            "Leave"
+          ],
+          "answer_index": 1
+        }
+      ]
+    },
+    "etym-16": {
+      "group": "King James Bible Old Friends",
+      "title": "Study",
+      "colour": "#B58BE0",
+      "questions": [
+        {
+          "q": "What does study mean in the King James Bible?",
+          "options": [
+            "To aim, to endeavour, to be diligent.",
+            "To learn from books.",
+            "To rest."
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "What does \"Study to be quiet\" mean?",
+          "options": [
+            "Read books in quiet.",
+            "Make it your aim to be quiet.",
+            "Stop talking for ever."
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "In 2 Timothy 2:15, \"Study to shew thyself approved unto God\", what does study mean?",
+          "options": [
+            "Read books",
+            "Wait",
+            "Be diligent"
+          ],
+          "answer_index": 2
+        }
+      ]
+    },
+    "etym-17": {
+      "group": "King James Bible Old Friends",
+      "title": "Worship",
+      "colour": "#B58BE0",
+      "questions": [
+        {
+          "q": "What root sense does worship keep in the King James Bible?",
+          "options": [
+            "A song.",
+            "Honour.",
+            "A building."
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "What does \"Thou shalt have worship\" mean?",
+          "options": [
+            "Thou shalt have a song.",
+            "Thou shalt have a house.",
+            "Thou shalt have honour."
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "In Luke 14:10, \"then shalt thou have worship in the presence of them that sit at meat with thee\", what does worship mean?",
+          "options": [
+            "Honour",
+            "Prayer",
+            "Food"
+          ],
+          "answer_index": 0
+        }
+      ]
+    },
+    "etym-18": {
+      "group": "King James Bible Old Friends",
+      "title": "Virtue",
+      "colour": "#B58BE0",
+      "questions": [
+        {
+          "q": "What does virtue mean in places in the King James Bible?",
+          "options": [
+            "Moral goodness only.",
+            "Beauty.",
+            "Power."
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "What does \"Virtue had gone out of him\" mean?",
+          "options": [
+            "Power had gone out of him.",
+            "Goodness had gone out of him.",
+            "He had left the room."
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "In Mark 5:30, \"that virtue had gone out of him\", what does virtue mean?",
+          "options": [
+            "Goodness",
+            "Power",
+            "Fear"
+          ],
+          "answer_index": 1
+        }
+      ]
+    },
+    "etym-19": {
+      "group": "King James Bible Old Friends",
+      "title": "Carriage",
+      "colour": "#B58BE0",
+      "questions": [
+        {
+          "q": "What does carriage mean in the King James Bible?",
+          "options": [
+            "Baggage, the things people carried.",
+            "A vehicle.",
+            "A road."
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "What does \"We took up our carriages\" mean?",
+          "options": [
+            "We climbed into our carriages.",
+            "We took up our baggage.",
+            "We bought horses."
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "In Acts 21:15, \"we took up our carriages, and went up to Jerusalem\", what does carriages mean?",
+          "options": [
+            "Vehicles",
+            "Companions",
+            "Baggage"
+          ],
+          "answer_index": 2
+        }
+      ]
+    },
+    "etym-20": {
+      "group": "King James Bible Old Friends",
+      "title": "Compass",
+      "colour": "#B58BE0",
+      "questions": [
+        {
+          "q": "What does compass mean in the King James Bible?",
+          "options": [
+            "A tool that shows direction.",
+            "Go around, or surround.",
+            "A map."
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "What does \"They compassed the city\" mean?",
+          "options": [
+            "They measured the city.",
+            "They left the city.",
+            "They went around the city."
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "In Matthew 23:15, \"ye compass sea and land to make one proselyte\", what does compass mean?",
+          "options": [
+            "Go around",
+            "Sail only",
+            "Draw a circle"
+          ],
+          "answer_index": 0
+        }
+      ]
+    },
+    "etym-21": {
+      "group": "King James Bible Old Friends",
+      "title": "Want",
+      "colour": "#B58BE0",
+      "questions": [
+        {
+          "q": "What does want mean in the King James Bible?",
+          "options": [
+            "Desire.",
+            "Hope.",
+            "Lack."
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "What does \"They wanted wine\" mean?",
+          "options": [
+            "They lacked wine.",
+            "They wished for wine.",
+            "They bought wine."
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "In Psalm 23:1, \"I shall not want\", what does want mean?",
+          "options": [
+            "Desire",
+            "Lack",
+            "Fear"
+          ],
+          "answer_index": 1
+        }
+      ]
+    },
+    "etym-22": {
+      "group": "King James Bible Old Friends",
+      "title": "Table",
+      "colour": "#B58BE0",
+      "questions": [
+        {
+          "q": "What can table mean in the King James Bible?",
+          "options": [
+            "A tablet, a flat slab for writing.",
+            "A piece of furniture only.",
+            "A meal."
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "What does \"tables of stone\" mean?",
+          "options": [
+            "Stone furniture for meals.",
+            "Slabs of stone.",
+            "Stone walls."
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "In Exodus 31:18, what were the two tables of testimony made of?",
+          "options": [
+            "Wood",
+            "Gold",
+            "Stone"
+          ],
+          "answer_index": 2
+        }
+      ]
+    },
+    "etym-23": {
+      "group": "King James Bible Old Friends",
+      "title": "Flesh",
+      "colour": "#B58BE0",
+      "questions": [
+        {
+          "q": "What can flesh mean in the King James Bible, beyond the body?",
+          "options": [
+            "The soft part of an animal only.",
+            "Mankind, and human nature apart from the Spirit.",
+            "Bread."
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "What does \"All flesh\" mean?",
+          "options": [
+            "All animals.",
+            "All food.",
+            "All mankind."
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "In Matthew 26:41, \"the spirit indeed is willing, but the flesh is weak\", what does flesh mean?",
+          "options": [
+            "Human nature",
+            "The body of an animal",
+            "Food"
+          ],
+          "answer_index": 0
+        }
+      ]
+    },
+    "etym-24": {
+      "group": "King James Bible Old Friends",
+      "title": "Grace",
+      "colour": "#B58BE0",
+      "questions": [
+        {
+          "q": "What is grace in the King James Bible?",
+          "options": [
+            "Elegance.",
+            "A prayer before a meal.",
+            "God's favour, given as a gift."
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "What does \"By grace are ye saved\" mean?",
+          "options": [
+            "God saves by his favour.",
+            "You save yourself by good manners.",
+            "You are saved by a prayer before a meal."
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "In Ephesians 2:8, \"For by grace are ye saved through faith\", what is grace?",
+          "options": [
+            "Our own work",
+            "God's gift",
+            "A reward we earn"
+          ],
+          "answer_index": 1
+        }
+      ]
+    }
+  }
+}

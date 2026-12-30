@@ -1739,6 +1739,7 @@
       group = state[name + 'Group'] || 'All';
       drawDeckFilters(name, data, cards);
       group = state[name + 'Group'] || 'All';
+      if (quizRun && quizRun.deck === name) { drawSectionQuiz(); return; }
       clearNode(grid);
       grid.style.minHeight = '';
       if (!cards.length) {
@@ -1763,6 +1764,14 @@
           grid.appendChild(listCard);
         })(i);
       }
+      (function () {
+        var shownCards = [], si;
+        for (si = 0; si < cards.length; si++) {
+          if (group !== 'All' && (!cards[si] || cards[si].group !== group)) { continue; }
+          shownCards.push(cards[si]);
+        }
+        addQuizEnds(grid, name, shownCards);
+      })();
       sizeGridCards(grid);
       if (group === 'All') {
         $(statusId).textContent = countLabel(cards.length, 'card', 'cards') + ', ' + (cards.length * 2) + ' card sides';
@@ -2375,6 +2384,7 @@
       var grid = $('soundGrid');
       var cards, i, shown = 0, card;
       drawFilters();
+      if (quizRun && quizRun.deck === 'pronunciation') { drawSectionQuiz(); return; }
       clearNode(grid);
       grid.style.minHeight = '';
       if (err) {
@@ -2398,10 +2408,276 @@
           grid.appendChild(listCard);
         })(i);
       }
+      (function () {
+        var shownCards = [], si;
+        for (si = 0; si < cards.length; si++) {
+          if (!cardMatches(cards[si], state.soundQuery, state.soundGroup)) { continue; }
+          shownCards.push(cards[si]);
+        }
+        addQuizEnds(grid, 'pronunciation', shownCards);
+      })();
       sizeGridCards(grid);
       $('soundStatus').style.display = 'block';
       $('soundStatus').textContent = shown + ' of ' + cards.length + ' sounds, ' + (cards.length * 2) + ' card sides';
     });
+  }
+
+  /* ---------- v86.5: section quizzes for the card decks ---------- */
+  var QUIZ_FILES = {
+    grammar: 'grammar-quiz.json',
+    etymology: 'old-friends-quiz.json',
+    'root-patterns': 'root-patterns-quiz.json',
+    pronunciation: 'pronunciation-quiz.json'
+  };
+  var quizData = {};
+  var quizLoading = {};
+  var quizRun = null;
+
+  function quizSectionName(deck, card) {
+    if (!card) { return ''; }
+    if (deck === 'pronunciation') { return card.subgroup || ''; }
+    return card.group || '';
+  }
+
+  function quizCardKey(deck, card) {
+    if (!card) { return ''; }
+    if (deck === 'pronunciation') { return card.slug || ''; }
+    return card.id || '';
+  }
+
+  function quizColourClass(deck, section) {
+    if (deck === 'grammar') {
+      if (section === 'Parts of Speech') { return 'quiz-g1'; }
+      if (section === 'Sentence Building') { return 'quiz-g2'; }
+      if (section === 'Punctuation') { return 'quiz-g3'; }
+      if (section === 'Tenses and Time') { return 'quiz-g4'; }
+      return 'quiz-grammar';
+    }
+    if (deck === 'etymology') { return 'quiz-e1'; }
+    if (deck === 'root-patterns') { return 'quiz-e2'; }
+    if (section === 'Short vowels') { return 'quiz-short'; }
+    if (section === 'Long vowels') { return 'quiz-long'; }
+    if (section === 'Diphthongs') { return 'quiz-diph'; }
+    if (section === 'Consonants \u2014 pairs') { return 'quiz-pairs'; }
+    if (section === 'Consonants \u2014 single sounds') { return 'quiz-single'; }
+    return 'quiz-pron';
+  }
+
+  function quizDeckCards(deck) {
+    if (deck === 'pronunciation') { return (state.sounds && state.sounds.cards) || []; }
+    return deckCards(state[deck]);
+  }
+
+  function quizGrid(deck) {
+    if (deck === 'pronunciation') { return $('soundGrid'); }
+    return $(deckElementPrefix(deck) + 'Grid');
+  }
+
+  function loadQuiz(deck, done) {
+    var file = QUIZ_FILES[deck];
+    if (quizData[deck]) { done(null, quizData[deck]); return; }
+    if (!file) { done('missing', null); return; }
+    if (quizLoading[deck]) { quizLoading[deck].push(done); return; }
+    quizLoading[deck] = [done];
+    xhrGet(file, function (err, text) {
+      var data = null, waiters = quizLoading[deck] || [], i;
+      quizLoading[deck] = null;
+      if (!err && text) { data = parseJSON(text); }
+      if (data && data.cards) { quizData[deck] = data; }
+      for (i = 0; i < waiters.length; i++) { waiters[i](data && data.cards ? null : 'load', quizData[deck] || null); }
+    });
+  }
+
+  function sectionCards(deck, section) {
+    var cards = quizDeckCards(deck), out = [], i;
+    for (i = 0; i < cards.length; i++) {
+      if (quizSectionName(deck, cards[i]) === section) { out.push(cards[i]); }
+    }
+    return out;
+  }
+
+  function addSectionQuiz(grid, deck, section) {
+    var box, button, note;
+    if (!grid || !section) { return; }
+    box = document.createElement('div');
+    box.className = 'deck-quiz-start ' + quizColourClass(deck, section);
+    button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'deck-quiz-button';
+    button.appendChild(textNode('Quiz: ' + section));
+    button.setAttribute('data-deck', deck);
+    button.setAttribute('data-section', section);
+    note = document.createElement('p');
+    note.className = 'deck-quiz-note';
+    note.appendChild(textNode('A short quiz on the cards in this section.'));
+    on(button, 'click', function () { startSectionQuiz(deck, section); });
+    box.appendChild(button);
+    box.appendChild(note);
+    grid.appendChild(box);
+  }
+
+  function addQuizEnds(grid, deck, shown) {
+    var i, section, next;
+    for (i = 0; i < shown.length; i++) {
+      section = quizSectionName(deck, shown[i]);
+      next = shown[i + 1] ? quizSectionName(deck, shown[i + 1]) : null;
+      if (section && next !== section) { addSectionQuiz(grid, deck, section); }
+    }
+  }
+
+  function startSectionQuiz(deck, section) {
+    loadQuiz(deck, function (err, data) {
+      var cards = sectionCards(deck, section);
+      var queue = [], i, j, key, entry, missing = [];
+      if (err || !data) {
+        quizRun = { deck: deck, section: section, error: 'The quiz could not be loaded. Go back and try again.' };
+        drawSectionQuiz();
+        return;
+      }
+      for (i = 0; i < cards.length; i++) {
+        key = quizCardKey(deck, cards[i]);
+        entry = data.cards[key];
+        if (!entry || !entry.questions || !entry.questions.length) { missing.push(key); continue; }
+        for (j = 0; j < entry.questions.length; j++) {
+          queue.push({ key: key, index: i, qi: j, q: entry.questions[j], title: entry.title || '' });
+        }
+      }
+      quizRun = {
+        deck: deck,
+        section: section,
+        queue: queue,
+        total: queue.length,
+        right: 0,
+        feedback: '',
+        wrong: false,
+        done: false,
+        missing: missing,
+        locked: false
+      };
+      drawSectionQuiz();
+      setScroll(0);
+    });
+  }
+
+  function leaveSectionQuiz() {
+    var deck = quizRun && quizRun.deck;
+    quizRun = null;
+    if (deck === 'pronunciation') { drawSounds(); }
+    else if (deck) { drawDeck(deck); }
+    setScroll(0);
+  }
+
+  function drawSectionQuiz() {
+    var grid, run = quizRun, box, head, progress, q, i, opts, item, feedback, look;
+    if (!run) { return; }
+    grid = quizGrid(run.deck);
+    if (!grid) { return; }
+    clearNode(grid);
+    box = document.createElement('div');
+    box.className = 'deck-quiz ' + quizColourClass(run.deck, run.section);
+    box.id = 'deckQuiz';
+
+    head = document.createElement('button');
+    head.type = 'button';
+    head.className = 'deck-quiz-leave';
+    head.id = 'deckQuizLeave';
+    head.appendChild(textNode('\u2039 Back to the cards'));
+    on(head, 'click', leaveSectionQuiz);
+    box.appendChild(head);
+
+    box.appendChild(vcEl('h2', 'deck-quiz-title', 'Quiz: ' + run.section));
+
+    if (run.error) {
+      box.appendChild(vcEl('p', 'deck-quiz-text', run.error));
+      grid.appendChild(box);
+      return;
+    }
+
+    progress = document.createElement('p');
+    progress.className = 'deck-quiz-progress';
+    progress.id = 'deckQuizProgress';
+    progress.appendChild(textNode(run.right + ' of ' + run.total + ' right'));
+    box.appendChild(progress);
+
+    if (run.done || !run.queue.length) {
+      box.appendChild(vcEl('p', 'deck-quiz-text', 'Well done. You answered every question in this section.'));
+      grid.appendChild(box);
+      return;
+    }
+
+    item = run.queue[0];
+    if (item.title) { box.appendChild(vcEl('p', 'deck-quiz-card', item.title)); }
+    q = document.createElement('p');
+    q.className = 'deck-quiz-question';
+    q.id = 'deckQuizQuestion';
+    q.appendChild(textNode(item.q.q));
+    box.appendChild(q);
+
+    opts = document.createElement('div');
+    opts.className = 'deck-quiz-options';
+    for (i = 0; i < item.q.options.length; i++) {
+      (function (choice) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'deck-quiz-option';
+        b.appendChild(textNode(item.q.options[choice]));
+        b.setAttribute('data-choice', String(choice));
+        on(b, 'click', function () { answerSectionQuiz(choice); });
+        opts.appendChild(b);
+      })(i);
+    }
+    box.appendChild(opts);
+
+    if (run.feedback) {
+      feedback = document.createElement('p');
+      feedback.className = 'deck-quiz-feedback';
+      feedback.id = 'deckQuizFeedback';
+      feedback.setAttribute('role', 'status');
+      feedback.appendChild(textNode(run.feedback));
+      box.appendChild(feedback);
+    }
+    if (run.wrong) {
+      look = document.createElement('button');
+      look.type = 'button';
+      look.className = 'deck-quiz-look';
+      look.id = 'deckQuizLook';
+      look.appendChild(textNode('Look at the card'));
+      on(look, 'click', function () { lookAtQuizCard(item); });
+      box.appendChild(look);
+    }
+    grid.appendChild(box);
+  }
+
+  function lookAtQuizCard(item) {
+    var cards = quizDeckCards(quizRun.deck), i, key = item.key;
+    for (i = 0; i < cards.length; i++) {
+      if (quizCardKey(quizRun.deck, cards[i]) === key) {
+        if (quizRun.deck === 'pronunciation') { openCard(i); }
+        else { openStudyCard(quizRun.deck, i); }
+        return;
+      }
+    }
+  }
+
+  function answerSectionQuiz(choice) {
+    var run = quizRun, item, later;
+    if (!run || run.done || run.locked || !run.queue.length) { return; }
+    item = run.queue[0];
+    if (choice === item.q.answer_index) {
+      run.queue.shift();
+      run.right += 1;
+      run.wrong = false;
+      run.feedback = 'Yes.';
+      if (!run.queue.length) { run.done = true; }
+      drawSectionQuiz();
+      return;
+    }
+    run.queue.shift();
+    run.queue.push(item);
+    run.wrong = true;
+    run.feedback = 'Not quite. This question will come back later.';
+    later = run.queue.length;
+    drawSectionQuiz();
   }
 
   /* ---------- Update ---------- */
@@ -3913,7 +4189,7 @@
   }
 
   /* ---------- Automatic offline saving (iOS 9 AppCache) ---------- */
-  var APP_VERSION = '86.4';
+  var APP_VERSION = '86.5';
   var ac = window.applicationCache || null;
   var offlineDetail = 'Offline cache: checking...';
   var hadOfflineCopy = false;

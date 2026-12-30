@@ -1,0 +1,430 @@
+{
+  "deck_id": "root-patterns-cards",
+  "title": "Core English Root Patterns",
+  "status": "draft for Robin's review, 29 December 2026",
+  "questions_per_card": 3,
+  "quiz_flow": {
+    "start": "At the end of each section, a little quiz asks the questions for the cards in that section.",
+    "right": "A right answer moves on to the next question.",
+    "wrong": "A wrong answer brings that card back up, so the reader can look again.",
+    "input": "Tap an answer. No typing."
+  },
+  "question_colour_standard": "None found. No colour is set for the question text.",
+  "colours": {
+    "deck": "#5BA4E5",
+    "by_group": {
+      "Core English Root Patterns": "#5BA4E5"
+    },
+    "source": "Biblia Study app style.css: deck-e2 #5BA4E5."
+  },
+  "cards": {
+    "root-01": {
+      "group": "Core English Root Patterns",
+      "title": "con- / com-",
+      "colour": "#5BA4E5",
+      "questions": [
+        {
+          "q": "What do con- and com- add to a word?",
+          "options": [
+            "The sense of together.",
+            "The sense of not.",
+            "The sense of under."
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "What does compassion mean?",
+          "options": [
+            "Suffering alone.",
+            "Suffering with another.",
+            "Joy with another."
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "In Isaiah 40:1, \"Comfort ye, comfort ye my people\", which prefix does comfort carry?",
+          "options": [
+            "Re-",
+            "Un-",
+            "Con-"
+          ],
+          "answer_index": 2
+        }
+      ]
+    },
+    "root-02": {
+      "group": "Core English Root Patterns",
+      "title": "re-",
+      "colour": "#5BA4E5",
+      "questions": [
+        {
+          "q": "What does re- mean?",
+          "options": [
+            "Not.",
+            "Back, or again.",
+            "Under."
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "What does renew mean?",
+          "options": [
+            "Make new once.",
+            "Make old.",
+            "Make new again."
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "In Psalm 51:10, \"and renew a right spirit within me\", what does renew mean?",
+          "options": [
+            "Make new again",
+            "Take away",
+            "Hide"
+          ],
+          "answer_index": 0
+        }
+      ]
+    },
+    "root-03": {
+      "group": "Core English Root Patterns",
+      "title": "un-",
+      "colour": "#5BA4E5",
+      "questions": [
+        {
+          "q": "What does un- mean?",
+          "options": [
+            "Again.",
+            "Across.",
+            "Not."
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "What does unkind mean?",
+          "options": [
+            "Not kind.",
+            "Very kind.",
+            "Kind again."
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "In Hebrews 3:19, \"they could not enter in because of unbelief\", what is unbelief?",
+          "options": [
+            "Un- plus believe again",
+            "Un- plus belief",
+            "Belief plus -ness"
+          ],
+          "answer_index": 1
+        }
+      ]
+    },
+    "root-04": {
+      "group": "Core English Root Patterns",
+      "title": "pre-",
+      "colour": "#5BA4E5",
+      "questions": [
+        {
+          "q": "What does pre- mean?",
+          "options": [
+            "Before.",
+            "After.",
+            "Without."
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "What does preview mean?",
+          "options": [
+            "A view after.",
+            "A view before.",
+            "A view under."
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "In John 14:2, \"I go to prepare a place for you\", what does prepare mean?",
+          "options": [
+            "Make ready after",
+            "Look back",
+            "Make ready before"
+          ],
+          "answer_index": 2
+        }
+      ]
+    },
+    "root-05": {
+      "group": "Core English Root Patterns",
+      "title": "sub-",
+      "colour": "#5BA4E5",
+      "questions": [
+        {
+          "q": "What does sub- mean?",
+          "options": [
+            "Over or above.",
+            "Under or below.",
+            "Together."
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "What does submarine mean?",
+          "options": [
+            "On the sea.",
+            "Across the sea.",
+            "Under the sea."
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "In Genesis 16:9, \"submit thyself under her hands\", what does submit mean?",
+          "options": [
+            "Place under",
+            "Place over",
+            "Run away"
+          ],
+          "answer_index": 0
+        }
+      ]
+    },
+    "root-06": {
+      "group": "Core English Root Patterns",
+      "title": "trans-",
+      "colour": "#5BA4E5",
+      "questions": [
+        {
+          "q": "What does trans- mean?",
+          "options": [
+            "Under.",
+            "Not.",
+            "Across or over."
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "What does transport mean?",
+          "options": [
+            "Carry across.",
+            "Carry under.",
+            "Carry back."
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "In Colossians 1:13, \"and hath translated us into the kingdom of his dear Son\", what does translated mean?",
+          "options": [
+            "Written down",
+            "Carried across",
+            "Left behind"
+          ],
+          "answer_index": 1
+        }
+      ]
+    },
+    "root-07": {
+      "group": "Core English Root Patterns",
+      "title": "-ful",
+      "colour": "#5BA4E5",
+      "questions": [
+        {
+          "q": "What does the suffix -ful mean?",
+          "options": [
+            "Full of.",
+            "Without.",
+            "Before."
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "What does joyful mean?",
+          "options": [
+            "Without joy.",
+            "Full of joy.",
+            "Joy again."
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "In Psalm 103:8, \"The LORD is merciful and gracious\", what does merciful mean?",
+          "options": [
+            "Without mercy",
+            "Slow to mercy",
+            "Full of mercy"
+          ],
+          "answer_index": 2
+        }
+      ]
+    },
+    "root-08": {
+      "group": "Core English Root Patterns",
+      "title": "-less",
+      "colour": "#5BA4E5",
+      "questions": [
+        {
+          "q": "What does the suffix -less mean?",
+          "options": [
+            "Full of.",
+            "Without.",
+            "Again."
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "What does hopeless mean?",
+          "options": [
+            "Full of hope.",
+            "Hope again.",
+            "Without hope."
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "In Exodus 22:22, \"Ye shall not afflict any widow, or fatherless child\", what does fatherless mean?",
+          "options": [
+            "Without a father",
+            "Full of fathers",
+            "Like a father"
+          ],
+          "answer_index": 0
+        }
+      ]
+    },
+    "root-09": {
+      "group": "Core English Root Patterns",
+      "title": "-ness",
+      "colour": "#5BA4E5",
+      "questions": [
+        {
+          "q": "What does the suffix -ness do?",
+          "options": [
+            "It turns a noun into a verb.",
+            "It means without.",
+            "It turns a describing word into a noun."
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "What is kindness?",
+          "options": [
+            "The state of being kind.",
+            "The state of being unkind.",
+            "A kind person."
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "In Psalm 33:5, \"the earth is full of the goodness of the LORD\", what is goodness?",
+          "options": [
+            "Good plus -less",
+            "Good plus -ness",
+            "Good plus -ful"
+          ],
+          "answer_index": 1
+        }
+      ]
+    },
+    "root-10": {
+      "group": "Core English Root Patterns",
+      "title": "scrib / script",
+      "colour": "#5BA4E5",
+      "questions": [
+        {
+          "q": "What does the root scrib / script mean?",
+          "options": [
+            "Write.",
+            "Hear.",
+            "See."
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "What does inscribe mean?",
+          "options": [
+            "Write again.",
+            "Write on.",
+            "Read aloud."
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "In 2 Timothy 3:16, \"All scripture is given by inspiration of God\", what does scripture mean?",
+          "options": [
+            "Hearing",
+            "Speaking",
+            "Writing"
+          ],
+          "answer_index": 2
+        }
+      ]
+    },
+    "root-11": {
+      "group": "Core English Root Patterns",
+      "title": "aud",
+      "colour": "#5BA4E5",
+      "questions": [
+        {
+          "q": "What does the root aud mean?",
+          "options": [
+            "See.",
+            "Hear.",
+            "Write."
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "What does audible mean?",
+          "options": [
+            "Able to be seen.",
+            "Able to be written.",
+            "Able to be heard."
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "In Exodus 24:7, \"and read in the audience of the people\", what does \"in the audience of the people\" mean?",
+          "options": [
+            "Within their hearing",
+            "Within their sight",
+            "In their houses"
+          ],
+          "answer_index": 0
+        }
+      ]
+    },
+    "root-12": {
+      "group": "Core English Root Patterns",
+      "title": "vid / vis",
+      "colour": "#5BA4E5",
+      "questions": [
+        {
+          "q": "What does the root vid / vis mean?",
+          "options": [
+            "Hear.",
+            "Write.",
+            "See."
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "What does visible mean?",
+          "options": [
+            "Able to be seen.",
+            "Able to be heard.",
+            "Not able to be seen."
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "In Colossians 1:15, \"Who is the image of the invisible God\", what does invisible mean?",
+          "options": [
+            "Able to be seen",
+            "Not able to be seen",
+            "Not able to be heard"
+          ],
+          "answer_index": 1
+        }
+      ]
+    }
+  }
+}

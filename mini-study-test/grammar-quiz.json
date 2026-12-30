@@ -1,0 +1,1247 @@
+{
+  "deck_id": "grammar-cards",
+  "title": "Grammar Cards",
+  "status": "draft for Robin's review, 29 December 2026",
+  "questions_per_card": 3,
+  "quiz_flow": {
+    "start": "At the end of each section, a little quiz asks the questions for the cards in that section.",
+    "right": "A right answer moves on to the next question.",
+    "wrong": "A wrong answer brings that card back up, so the reader can look again.",
+    "input": "Tap an answer. No typing."
+  },
+  "question_colour_standard": "None found. No colour is set for the question text.",
+  "colours": {
+    "deck": "#6CC47E",
+    "by_group": {
+      "Parts of Speech": "#FACC15",
+      "Sentence Building": "#6CC47E",
+      "Punctuation": "#5BA4E5",
+      "Tenses and Time": "#B58BE0"
+    },
+    "source": "Biblia Study app style.css: Parts of Speech deck-g1 #FACC15, Sentence Building deck-g2 #6CC47E, Punctuation deck-g3 #5BA4E5, Tenses and Time deck-g4 #B58BE0; Grammar tile #6CC47E."
+  },
+  "cards": {
+    "gram-01": {
+      "group": "Parts of Speech",
+      "title": "Noun",
+      "colour": "#FACC15",
+      "questions": [
+        {
+          "q": "What does a noun do?",
+          "options": [
+            "It names a person, a place, a thing or an idea.",
+            "It joins two sentences.",
+            "It tells how something happens."
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "Which word names a place?",
+          "options": [
+            "Faith",
+            "Bethlehem",
+            "Ark"
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "In Psalm 23:1, \"The LORD is my shepherd\", which words are nouns?",
+          "options": [
+            "is and my",
+            "shall and not",
+            "LORD and shepherd"
+          ],
+          "answer_index": 2
+        }
+      ]
+    },
+    "gram-02": {
+      "group": "Parts of Speech",
+      "title": "Proper Noun",
+      "colour": "#FACC15",
+      "questions": [
+        {
+          "q": "What is a proper noun?",
+          "options": [
+            "A word that names any member of a group.",
+            "The name of one person, one place or one thing.",
+            "A word that stands in for a noun."
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "Which word is a proper noun?",
+          "options": [
+            "city",
+            "king",
+            "Jerusalem"
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "In Matthew 2:1, which word is a common noun?",
+          "options": [
+            "king",
+            "Herod",
+            "Bethlehem"
+          ],
+          "answer_index": 0
+        }
+      ]
+    },
+    "gram-03": {
+      "group": "Parts of Speech",
+      "title": "Pronoun",
+      "colour": "#FACC15",
+      "questions": [
+        {
+          "q": "What does a pronoun do?",
+          "options": [
+            "It describes a noun.",
+            "It joins two clauses.",
+            "It stands in for a noun."
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "Which word stands in for a group?",
+          "options": [
+            "We",
+            "She",
+            "Me"
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "In Matthew 6:11, \"Give us this day our daily bread\", which words are pronouns?",
+          "options": [
+            "Give and day",
+            "Us and our",
+            "Daily and bread"
+          ],
+          "answer_index": 1
+        }
+      ]
+    },
+    "gram-04": {
+      "group": "Parts of Speech",
+      "title": "Verb",
+      "colour": "#FACC15",
+      "questions": [
+        {
+          "q": "What is a verb?",
+          "options": [
+            "A doing word or a being word.",
+            "A word that names a thing.",
+            "A word that describes a noun."
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "Which word is a being word?",
+          "options": [
+            "Run",
+            "Is",
+            "Built"
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "In John 11:35, \"Jesus wept\", which word is the verb?",
+          "options": [
+            "Jesus",
+            "Neither word",
+            "Wept"
+          ],
+          "answer_index": 2
+        }
+      ]
+    },
+    "gram-05": {
+      "group": "Parts of Speech",
+      "title": "Adjective",
+      "colour": "#FACC15",
+      "questions": [
+        {
+          "q": "What does an adjective do?",
+          "options": [
+            "It describes a verb.",
+            "It describes a noun.",
+            "It stands in for a noun."
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "In \"a merry heart\", which word is the adjective?",
+          "options": [
+            "Heart",
+            "A",
+            "Merry"
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "In Galatians 5:9, \"A little leaven leaveneth the whole lump\", which word describes lump?",
+          "options": [
+            "Whole",
+            "Little",
+            "Leaveneth"
+          ],
+          "answer_index": 0
+        }
+      ]
+    },
+    "gram-06": {
+      "group": "Parts of Speech",
+      "title": "Adverb",
+      "colour": "#FACC15",
+      "questions": [
+        {
+          "q": "What does an adverb tell?",
+          "options": [
+            "Who or what.",
+            "Which one.",
+            "How, when or where."
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "Which word ends in -ly but is an adjective?",
+          "options": [
+            "Friendly",
+            "Softly",
+            "Slowly"
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "In Luke 22:62, \"And Peter went out, and wept bitterly\", which word tells how Peter wept?",
+          "options": [
+            "Out",
+            "Bitterly",
+            "Went"
+          ],
+          "answer_index": 1
+        }
+      ]
+    },
+    "gram-07": {
+      "group": "Parts of Speech",
+      "title": "Preposition",
+      "colour": "#FACC15",
+      "questions": [
+        {
+          "q": "What does a preposition show?",
+          "options": [
+            "Where, which way, or how one thing links to another.",
+            "A burst of feeling.",
+            "How many there are."
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "Which phrase holds a preposition?",
+          "options": [
+            "Bread and water",
+            "Under the shadow",
+            "Small but strong"
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "In John 1:2, \"The same was in the beginning with God\", which words are prepositions?",
+          "options": [
+            "Same and was",
+            "Beginning and God",
+            "In and with"
+          ],
+          "answer_index": 2
+        }
+      ]
+    },
+    "gram-08": {
+      "group": "Parts of Speech",
+      "title": "Conjunction",
+      "colour": "#FACC15",
+      "questions": [
+        {
+          "q": "What does a conjunction do?",
+          "options": [
+            "It names a person.",
+            "It joins words or parts of a sentence.",
+            "It ends a question."
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "Which conjunction offers a choice?",
+          "options": [
+            "And",
+            "But",
+            "Or"
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "In John 3:30, \"He must increase, but I must decrease\", which word is the conjunction?",
+          "options": [
+            "But",
+            "Must",
+            "Increase"
+          ],
+          "answer_index": 0
+        }
+      ]
+    },
+    "gram-09": {
+      "group": "Parts of Speech",
+      "title": "Interjection",
+      "colour": "#FACC15",
+      "questions": [
+        {
+          "q": "What does an interjection do?",
+          "options": [
+            "It links a noun to the sentence.",
+            "It tells how many.",
+            "It bursts out with feeling."
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "Which word is an interjection?",
+          "options": [
+            "Behold",
+            "Under",
+            "Their"
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "In Psalm 30:2, \"O LORD my God, I cried unto thee\", which word is the interjection?",
+          "options": [
+            "My",
+            "O",
+            "Unto"
+          ],
+          "answer_index": 1
+        }
+      ]
+    },
+    "gram-10": {
+      "group": "Sentence Building",
+      "title": "Subject",
+      "colour": "#6CC47E",
+      "questions": [
+        {
+          "q": "What is the subject of a sentence?",
+          "options": [
+            "Who or what the sentence is about.",
+            "What the sentence says about the subject.",
+            "The last word in the sentence."
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "In \"Birds sing\", which word is the subject?",
+          "options": [
+            "Sing",
+            "Birds",
+            "Neither word"
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "In Exodus 15:18, \"The LORD shall reign for ever and ever\", who is the subject?",
+          "options": [
+            "Reign",
+            "Ever",
+            "The LORD"
+          ],
+          "answer_index": 2
+        }
+      ]
+    },
+    "gram-11": {
+      "group": "Sentence Building",
+      "title": "Predicate",
+      "colour": "#6CC47E",
+      "questions": [
+        {
+          "q": "What does the predicate tell?",
+          "options": [
+            "Who the sentence is about.",
+            "What the subject does or is.",
+            "Where the sentence ends."
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "In \"The ark floated\", which word is the predicate?",
+          "options": [
+            "The",
+            "Ark",
+            "Floated"
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "In Mark 4:14, \"The sower soweth the word\", what is the predicate?",
+          "options": [
+            "Soweth the word",
+            "The sower",
+            "The word"
+          ],
+          "answer_index": 0
+        }
+      ]
+    },
+    "gram-12": {
+      "group": "Sentence Building",
+      "title": "Clause",
+      "colour": "#6CC47E",
+      "questions": [
+        {
+          "q": "What does a clause have?",
+          "options": [
+            "No subject and verb pair.",
+            "Only a preposition.",
+            "A subject and a verb."
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "Which group of words is a dependent clause?",
+          "options": [
+            "Because he loved.",
+            "David sang a psalm.",
+            "Jesus wept."
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "In John 14:14, \"If ye shall ask any thing in my name, I will do it\", which part is the main clause?",
+          "options": [
+            "If ye shall ask any thing in my name",
+            "I will do it",
+            "In my name"
+          ],
+          "answer_index": 1
+        }
+      ]
+    },
+    "gram-13": {
+      "group": "Sentence Building",
+      "title": "Phrase",
+      "colour": "#6CC47E",
+      "questions": [
+        {
+          "q": "What is a phrase?",
+          "options": [
+            "A group of words that works as one unit, with no subject and verb pair of its own.",
+            "A group of words with its own subject and verb.",
+            "A single letter."
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "Which group of words is a phrase?",
+          "options": [
+            "Jesus wept",
+            "The bread of life",
+            "David sang a psalm"
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "In Luke 4:44, \"And he preached in the synagogues of Galilee\", what does \"in the synagogues of Galilee\" tell?",
+          "options": [
+            "Who preached",
+            "When Jesus preached",
+            "Where Jesus preached"
+          ],
+          "answer_index": 2
+        }
+      ]
+    },
+    "gram-14": {
+      "group": "Sentence Building",
+      "title": "Simple Sentence",
+      "colour": "#6CC47E",
+      "questions": [
+        {
+          "q": "What does a simple sentence hold?",
+          "options": [
+            "Two main clauses.",
+            "One main clause.",
+            "A main clause and a dependent clause."
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "True or false: a long sentence with one main clause is simple.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "In Luke 19:1, \"And Jesus entered and passed through Jericho\", what do the two verbs share?",
+          "options": [
+            "The subject Jesus",
+            "The place Jericho",
+            "Nothing"
+          ],
+          "answer_index": 0
+        }
+      ]
+    },
+    "gram-15": {
+      "group": "Sentence Building",
+      "title": "Compound Sentence",
+      "colour": "#6CC47E",
+      "questions": [
+        {
+          "q": "What does a compound sentence join?",
+          "options": [
+            "Two phrases.",
+            "A main clause and a dependent clause.",
+            "Two main clauses."
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "Which sentence is compound?",
+          "options": [
+            "I called, but no one answered.",
+            "Jesus wept.",
+            "When the rain stopped, we walked home."
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "In Matthew 22:14, \"For many are called, but few are chosen\", which word joins the two main clauses?",
+          "options": [
+            "For",
+            "But",
+            "Are"
+          ],
+          "answer_index": 1
+        }
+      ]
+    },
+    "gram-16": {
+      "group": "Sentence Building",
+      "title": "Complex Sentence",
+      "colour": "#6CC47E",
+      "questions": [
+        {
+          "q": "What does a complex sentence hold?",
+          "options": [
+            "A main clause and a dependent clause.",
+            "Two main clauses only.",
+            "One main clause only."
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "Which word can open a dependent clause?",
+          "options": [
+            "And",
+            "Because",
+            "Or"
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "In 1 John 4:19, \"We love him, because he first loved us\", which part gives the reason?",
+          "options": [
+            "We love him",
+            "Him",
+            "Because he first loved us"
+          ],
+          "answer_index": 2
+        }
+      ]
+    },
+    "gram-17": {
+      "group": "Sentence Building",
+      "title": "Active Voice",
+      "colour": "#6CC47E",
+      "questions": [
+        {
+          "q": "In the active voice, what does the subject do?",
+          "options": [
+            "It receives the action.",
+            "It does the action.",
+            "It asks a question."
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "Which sentence is passive?",
+          "options": [
+            "Jesus healed the man.",
+            "The shepherd leads the sheep.",
+            "The man was healed by Jesus."
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "In Genesis 1:1, \"In the beginning God created the heaven and the earth\", is \"created\" active or passive?",
+          "options": [
+            "Active",
+            "Passive",
+            "Neither"
+          ],
+          "answer_index": 0
+        }
+      ]
+    },
+    "gram-18": {
+      "group": "Sentence Building",
+      "title": "Questions and Commands",
+      "colour": "#6CC47E",
+      "questions": [
+        {
+          "q": "What does a question do?",
+          "options": [
+            "It tells someone to do something.",
+            "It names a place.",
+            "It asks."
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "Which sentence is a command?",
+          "options": [
+            "Follow me.",
+            "Have ye any meat?",
+            "Where is thy brother?"
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "In 1 Thessalonians 5:17, \"Pray without ceasing\", what kind of sentence is this?",
+          "options": [
+            "A question",
+            "A command",
+            "A statement about Paul"
+          ],
+          "answer_index": 1
+        }
+      ]
+    },
+    "gram-19": {
+      "group": "Punctuation",
+      "title": "Full Stop",
+      "colour": "#5BA4E5",
+      "questions": [
+        {
+          "q": "What does a full stop end?",
+          "options": [
+            "A statement.",
+            "A question.",
+            "A list."
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "What is the full stop called in American writing?",
+          "options": [
+            "A comma",
+            "A period",
+            "A colon"
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "In John 10:30, \"I and my Father are one\", which mark ends the statement?",
+          "options": [
+            "A question mark",
+            "A comma",
+            "A full stop"
+          ],
+          "answer_index": 2
+        }
+      ]
+    },
+    "gram-20": {
+      "group": "Punctuation",
+      "title": "Comma",
+      "colour": "#5BA4E5",
+      "questions": [
+        {
+          "q": "What does a comma mark?",
+          "options": [
+            "The end of a sentence.",
+            "A short pause.",
+            "A cry of feeling."
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "In \"Peter, feed my sheep\", why does the comma follow Peter?",
+          "options": [
+            "It ends the sentence.",
+            "It starts a list.",
+            "It sets off a name when we speak to someone."
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "In Genesis 6:10, \"And Noah begat three sons, Shem, Ham, and Japheth\", what do the commas separate?",
+          "options": [
+            "The names in a list",
+            "Two questions",
+            "Two verses"
+          ],
+          "answer_index": 0
+        }
+      ]
+    },
+    "gram-21": {
+      "group": "Punctuation",
+      "title": "Question Mark",
+      "colour": "#5BA4E5",
+      "questions": [
+        {
+          "q": "What does a question mark end?",
+          "options": [
+            "A statement.",
+            "A list.",
+            "A question."
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "Which sentence ends with a question mark?",
+          "options": [
+            "Where is he?",
+            "Jesus wept.",
+            "Follow me."
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "How many questions does Psalm 27:1 hold?",
+          "options": [
+            "One",
+            "Two",
+            "Three"
+          ],
+          "answer_index": 1
+        }
+      ]
+    },
+    "gram-22": {
+      "group": "Punctuation",
+      "title": "Exclamation Mark",
+      "colour": "#5BA4E5",
+      "questions": [
+        {
+          "q": "What does an exclamation mark end?",
+          "options": [
+            "A cry, a strong feeling, or a strong command.",
+            "A plain statement.",
+            "A quiet question."
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "Which of these ends with an exclamation mark?",
+          "options": [
+            "God is love.",
+            "Hosanna!",
+            "Where is he?"
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "In Psalm 36:7, which words does the exclamation mark follow?",
+          "options": [
+            "How excellent",
+            "Thy wings",
+            "O God"
+          ],
+          "answer_index": 2
+        }
+      ]
+    },
+    "gram-23": {
+      "group": "Punctuation",
+      "title": "Colon",
+      "colour": "#5BA4E5",
+      "questions": [
+        {
+          "q": "What does a colon do?",
+          "options": [
+            "It ends a question.",
+            "It points forward.",
+            "It joins two equal thoughts."
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "Which sentence uses a colon?",
+          "options": [
+            "The LORD is my shepherd; I shall not want.",
+            "Jesus wept.",
+            "Remember this: God is faithful."
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "In Genesis 36:8, \"Thus dwelt Esau in mount Seir: Esau is Edom\", which word does the colon follow?",
+          "options": [
+            "Seir",
+            "Esau",
+            "Edom"
+          ],
+          "answer_index": 0
+        }
+      ]
+    },
+    "gram-24": {
+      "group": "Punctuation",
+      "title": "Semicolon",
+      "colour": "#5BA4E5",
+      "questions": [
+        {
+          "q": "What does a semicolon join?",
+          "options": [
+            "Two parts of one word.",
+            "A name and a list.",
+            "Two main clauses that belong as one."
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "What does a semicolon look like?",
+          "options": [
+            "A dot above a comma.",
+            "Two dots, one above the other.",
+            "A small raised mark."
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "In Psalm 23:1, \"The LORD is my shepherd; I shall not want\", which mark joins the two parts?",
+          "options": [
+            "A colon",
+            "A semicolon",
+            "A question mark"
+          ],
+          "answer_index": 1
+        }
+      ]
+    },
+    "gram-25": {
+      "group": "Punctuation",
+      "title": "Apostrophe",
+      "colour": "#5BA4E5",
+      "questions": [
+        {
+          "q": "What does an apostrophe show?",
+          "options": [
+            "Ownership, or missing letters in a contraction.",
+            "The end of a statement.",
+            "A short pause in a list."
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "What does \"it's\" mean?",
+          "options": [
+            "Belonging to it",
+            "It is",
+            "It was"
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "In Genesis 9:6, \"Whoso sheddeth man's blood\", what does the apostrophe in \"man's\" show?",
+          "options": [
+            "A missing letter",
+            "A question",
+            "Ownership"
+          ],
+          "answer_index": 2
+        }
+      ]
+    },
+    "gram-26": {
+      "group": "Punctuation",
+      "title": "Speech Marks",
+      "colour": "#5BA4E5",
+      "questions": [
+        {
+          "q": "What do speech marks enclose?",
+          "options": [
+            "A list of names.",
+            "The words someone spoke.",
+            "The end of a verse."
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "What are speech marks called in British writing?",
+          "options": [
+            "Brackets",
+            "Hyphens",
+            "Inverted commas"
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "True or false: the King James Bible reports speech without speech marks.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer_index": 0
+        }
+      ]
+    },
+    "gram-27": {
+      "group": "Punctuation",
+      "title": "Hyphen and Brackets",
+      "colour": "#5BA4E5",
+      "questions": [
+        {
+          "q": "What does a hyphen do?",
+          "options": [
+            "It ends a sentence.",
+            "It encloses extra words.",
+            "It joins parts of a word."
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "What do brackets enclose?",
+          "options": [
+            "Extra words that sit inside a sentence.",
+            "The words someone spoke.",
+            "Two parts of a word."
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "In Genesis 35:18, which words do the brackets enclose?",
+          "options": [
+            "Ben-oni",
+            "for she died",
+            "Benjamin"
+          ],
+          "answer_index": 1
+        }
+      ]
+    },
+    "gram-28": {
+      "group": "Tenses and Time",
+      "title": "Present Simple",
+      "colour": "#B58BE0",
+      "questions": [
+        {
+          "q": "What does the present simple tell?",
+          "options": [
+            "What happens as a rule, or what is true.",
+            "What happened before this time.",
+            "What is to come."
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "Which form is present?",
+          "options": [
+            "Walked",
+            "Walketh",
+            "Will walk"
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "In Proverbs 17:17, \"A friend loveth at all times\", which word is present simple?",
+          "options": [
+            "Friend",
+            "Times",
+            "Loveth"
+          ],
+          "answer_index": 2
+        }
+      ]
+    },
+    "gram-29": {
+      "group": "Tenses and Time",
+      "title": "Past Simple",
+      "colour": "#B58BE0",
+      "questions": [
+        {
+          "q": "What does the past simple tell?",
+          "options": [
+            "What happens as a rule.",
+            "What happened before this time.",
+            "What is happening now."
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "What is the past form of weep?",
+          "options": [
+            "Weeped",
+            "Weepeth",
+            "Wept"
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "In Luke 2:19, \"But Mary kept all these things, and pondered them in her heart\", which words are past simple?",
+          "options": [
+            "Kept and pondered",
+            "Mary and heart",
+            "All and these"
+          ],
+          "answer_index": 0
+        }
+      ]
+    },
+    "gram-30": {
+      "group": "Tenses and Time",
+      "title": "Future",
+      "colour": "#B58BE0",
+      "questions": [
+        {
+          "q": "What does the future tell?",
+          "options": [
+            "What happened before.",
+            "What happens as a rule.",
+            "What is to come."
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "Which words come before the verb to show the future?",
+          "options": [
+            "Shall or will",
+            "Was or were",
+            "Have or hath"
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "In Matthew 24:35, \"Heaven and earth shall pass away\", which words show the future?",
+          "options": [
+            "Heaven and earth",
+            "Shall pass",
+            "Away"
+          ],
+          "answer_index": 1
+        }
+      ]
+    },
+    "gram-31": {
+      "group": "Tenses and Time",
+      "title": "Present Continuous",
+      "colour": "#B58BE0",
+      "questions": [
+        {
+          "q": "What does the present continuous tell?",
+          "options": [
+            "What is happening at this time.",
+            "What happened before another past event.",
+            "What is to come."
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "Which phrase is present continuous?",
+          "options": [
+            "She walks.",
+            "She is walking.",
+            "She walked."
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "In Psalm 37:13, \"for he seeth that his day is coming\", which words are present continuous?",
+          "options": [
+            "Seeth",
+            "His day",
+            "Is coming"
+          ],
+          "answer_index": 2
+        }
+      ]
+    },
+    "gram-32": {
+      "group": "Tenses and Time",
+      "title": "Past Continuous",
+      "colour": "#B58BE0",
+      "questions": [
+        {
+          "q": "What does the past continuous tell?",
+          "options": [
+            "What happens as a rule.",
+            "What was going on at a time in the past.",
+            "What is to come."
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "Which phrase is past continuous?",
+          "options": [
+            "He taught.",
+            "He teaches.",
+            "He was teaching."
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "In Mark 9:4, \"and they were talking with Jesus\", which words are past continuous?",
+          "options": [
+            "Were talking",
+            "Appeared",
+            "With Jesus"
+          ],
+          "answer_index": 0
+        }
+      ]
+    },
+    "gram-33": {
+      "group": "Tenses and Time",
+      "title": "Present Perfect",
+      "colour": "#B58BE0",
+      "questions": [
+        {
+          "q": "What does the present perfect link?",
+          "options": [
+            "Two future events.",
+            "A question to an answer.",
+            "The past to the present."
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "Which phrase is present perfect?",
+          "options": [
+            "I have finished.",
+            "I finished.",
+            "I am finishing."
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "In 2 Timothy 4:7, \"I have fought a good fight\", which words are present perfect?",
+          "options": [
+            "Good fight",
+            "Have fought",
+            "I"
+          ],
+          "answer_index": 1
+        }
+      ]
+    },
+    "gram-34": {
+      "group": "Tenses and Time",
+      "title": "Past Perfect",
+      "colour": "#B58BE0",
+      "questions": [
+        {
+          "q": "What does the past perfect tell?",
+          "options": [
+            "What happened before another past event.",
+            "What is happening now.",
+            "What happens as a rule."
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "Which phrase is past perfect?",
+          "options": [
+            "They went.",
+            "They had gone.",
+            "They go."
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "In Genesis 2:3, which came first?",
+          "options": [
+            "The blessing",
+            "They came together",
+            "The rest"
+          ],
+          "answer_index": 2
+        }
+      ]
+    },
+    "gram-35": {
+      "group": "Tenses and Time",
+      "title": "Helping Verbs",
+      "colour": "#B58BE0",
+      "questions": [
+        {
+          "q": "Where does a helping verb stand?",
+          "options": [
+            "After the full stop.",
+            "Before the main verb.",
+            "In place of the subject."
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "Which word is a helping verb?",
+          "options": [
+            "Work",
+            "Give",
+            "Must"
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "In Philippians 4:13, \"I can do all things through Christ which strengtheneth me\", which word is the helping verb?",
+          "options": [
+            "Can",
+            "Do",
+            "Things"
+          ],
+          "answer_index": 0
+        }
+      ]
+    },
+    "gram-36": {
+      "group": "Tenses and Time",
+      "title": "Singular and Plural Agreement",
+      "colour": "#B58BE0",
+      "questions": [
+        {
+          "q": "Which verb does a plural subject take?",
+          "options": [
+            "A singular verb.",
+            "No verb.",
+            "A plural verb."
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "Which sentence shows agreement?",
+          "options": [
+            "The birds sing.",
+            "The birds sings.",
+            "The bird sing."
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "In Psalm 19:1, \"the firmament sheweth his handywork\", why is the verb \"sheweth\"?",
+          "options": [
+            "Firmament is plural.",
+            "Firmament is singular.",
+            "Sheweth is future."
+          ],
+          "answer_index": 1
+        }
+      ]
+    }
+  }
+}

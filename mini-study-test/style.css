@@ -2553,3 +2553,56 @@ button.mem-intro-toggle {
 .mem-intro-heading { color: #FFFFFF; font-size: 1em; line-height: 1.4; margin: 14px 0 6px 0; }
 .mem-intro-line { color: #FFFFFF; font-size: 1em; line-height: 1.55; margin: 0 0 10px 0; }
 .mem-intro .jesus-words { color: #EF4444; }
+
+/* v86.5: section quizzes. Colour stays on borders and stripes. */
+.deck-quiz-start {
+  clear: both;
+  margin: 8px 0 18px 0;
+  padding: 12px;
+  border: 2px solid #5BA4E5;
+  border-top-width: 8px;
+  border-radius: 12px;
+  background: #111111;
+}
+button.deck-quiz-button, button.deck-quiz-leave, button.deck-quiz-look, button.deck-quiz-option {
+  display: inline-block;
+  height: auto;
+  min-height: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 8px 12px;
+  font-size: 1em;
+  line-height: 1.35;
+  text-align: left;
+  color: #FFFFFF;
+  background: #111111;
+  border: 2px solid #5BA4E5;
+  border-radius: 10px;
+  white-space: normal;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+}
+button.deck-quiz-option { display: block; width: 100%; margin: 0 0 10px 0; }
+.deck-quiz-note, .deck-quiz-text, .deck-quiz-question, .deck-quiz-progress, .deck-quiz-card, .deck-quiz-feedback {
+  color: #FFFFFF;
+  margin: 8px 0 0 0;
+  line-height: 1.5;
+}
+.deck-quiz {
+  margin: 8px 0 18px 0;
+  padding: 12px;
+  border: 2px solid #5BA4E5;
+  border-top-width: 8px;
+  border-radius: 12px;
+  background: #0a0a0a;
+  color: #FFFFFF;
+}
+.deck-quiz-title { color: #FFFFFF; font-size: 1.1em; margin: 12px 0 8px 0; }
+.deck-quiz-question { font-size: 1.05em; margin: 8px 0 12px 0; }
+.deck-quiz-feedback { margin: 8px 0; }
+.quiz-g1, .quiz-short { border-color: #FACC15; }
+.quiz-g2, .quiz-pairs, .quiz-grammar { border-color: #6CC47E; }
+.quiz-g3, .quiz-e2, .quiz-single { border-color: #5BA4E5; }
+.quiz-g4, .quiz-e1, .quiz-diph { border-color: #B58BE0; }
+.quiz-long { border-color: #E06452; }
+.quiz-pron { border-color: #FACC15; }

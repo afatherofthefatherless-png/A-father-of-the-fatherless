@@ -1,0 +1,1522 @@
+{
+  "deck_id": "pronunciation-cards",
+  "title": "Pronunciation Cards",
+  "status": "draft for Robin's review, 29 December 2026",
+  "questions_per_card": 3,
+  "quiz_flow": {
+    "start": "At the end of each section, a little quiz asks the questions for the cards in that section.",
+    "right": "A right answer moves on to the next question.",
+    "wrong": "A wrong answer brings that card back up, so the reader can look again.",
+    "input": "Tap an answer. No typing."
+  },
+  "question_colour_standard": "None found. No colour is set for the question text.",
+  "colours": {
+    "deck": "#FACC15",
+    "by_group": {
+      "Short vowels": "#FACC15",
+      "Long vowels": "#E06452",
+      "Diphthongs": "#B58BE0",
+      "Consonants — pairs": "#6CC47E",
+      "Consonants — single sounds": "#5BA4E5"
+    },
+    "source": "Biblia Study app style.css: sound-short #FACC15, sound-long #E06452, sound-diph #B58BE0, sound-pairs #6CC47E, sound-single #5BA4E5; Pronunciation tile #FACC15."
+  },
+  "cards": {
+    "01-short-vowel-sit": {
+      "group": "Short vowels",
+      "title": "i as in sit",
+      "colour": "#FACC15",
+      "questions": [
+        {
+          "q": "Which kind of sound is the i in sit?",
+          "options": [
+            "A short vowel.",
+            "A long vowel.",
+            "A diphthong."
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "Which word has the i sound as in sit?",
+          "options": [
+            "Bed",
+            "Hymn",
+            "Cup"
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "Which word in Luke 14:30, \"This man began to build\", has the i sound as in sit?",
+          "options": [
+            "Man",
+            "Able",
+            "Build"
+          ],
+          "answer_index": 2
+        }
+      ]
+    },
+    "02-short-vowel-bed": {
+      "group": "Short vowels",
+      "title": "e as in bed",
+      "colour": "#FACC15",
+      "questions": [
+        {
+          "q": "Which kind of sound is the e in bed?",
+          "options": [
+            "A long vowel.",
+            "A short vowel.",
+            "A consonant."
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "Which word has the e sound as in bed?",
+          "options": [
+            "Sit",
+            "See",
+            "Said"
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "Which word in Job 34:15, \"and man shall turn again unto dust\", has the e sound as in bed?",
+          "options": [
+            "Again",
+            "Turn",
+            "Dust"
+          ],
+          "answer_index": 0
+        }
+      ]
+    },
+    "03-short-vowel-cat": {
+      "group": "Short vowels",
+      "title": "a as in cat",
+      "colour": "#FACC15",
+      "questions": [
+        {
+          "q": "Which kind of sound is the a in cat?",
+          "options": [
+            "A long vowel.",
+            "A diphthong.",
+            "A short vowel."
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "Which spelling does the card give for the a sound as in cat?",
+          "options": [
+            "a",
+            "e",
+            "o"
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "Which word in Psalm 34:8, \"blessed is the man\", has the a sound as in cat?",
+          "options": [
+            "Blessed",
+            "Man",
+            "Is"
+          ],
+          "answer_index": 1
+        }
+      ]
+    },
+    "04-short-vowel-cup": {
+      "group": "Short vowels",
+      "title": "u as in cup",
+      "colour": "#FACC15",
+      "questions": [
+        {
+          "q": "Which kind of sound is the u in cup?",
+          "options": [
+            "A short vowel.",
+            "A long vowel.",
+            "A consonant."
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "Which word has the u sound as in cup?",
+          "options": [
+            "Book",
+            "Love",
+            "Food"
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "Which word in 1 John 4:8, \"for God is love\", has the u sound as in cup?",
+          "options": [
+            "God",
+            "Is",
+            "Love"
+          ],
+          "answer_index": 2
+        }
+      ]
+    },
+    "05-short-vowel-hot": {
+      "group": "Short vowels",
+      "title": "o as in hot",
+      "colour": "#FACC15",
+      "questions": [
+        {
+          "q": "Which kind of sound is the o in hot?",
+          "options": [
+            "A long vowel.",
+            "A short vowel.",
+            "A diphthong."
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "Which word has the o sound as in hot?",
+          "options": [
+            "Go",
+            "Cup",
+            "What"
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "Which word in Exodus 2:4, \"to wit what would be done to him\", has the o sound as in hot?",
+          "options": [
+            "What",
+            "Wit",
+            "Him"
+          ],
+          "answer_index": 0
+        }
+      ]
+    },
+    "06-short-vowel-book": {
+      "group": "Short vowels",
+      "title": "oo as in book",
+      "colour": "#FACC15",
+      "questions": [
+        {
+          "q": "Which kind of sound is the oo in book?",
+          "options": [
+            "A long vowel.",
+            "A diphthong.",
+            "A short vowel."
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "Which word has the oo sound as in book?",
+          "options": [
+            "Could",
+            "Food",
+            "Cup"
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "Which word in Job 14:1, \"and full of trouble\", has the oo sound as in book?",
+          "options": [
+            "Born",
+            "Full",
+            "Days"
+          ],
+          "answer_index": 1
+        }
+      ]
+    },
+    "07-short-vowel-about": {
+      "group": "Short vowels",
+      "title": "a as in about (schwa)",
+      "colour": "#FACC15",
+      "questions": [
+        {
+          "q": "What is the a sound in about called?",
+          "options": [
+            "The schwa.",
+            "A long vowel.",
+            "A diphthong."
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "Which word has the schwa sound?",
+          "options": [
+            "Cake",
+            "Taken",
+            "Cat"
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "Which word in Psalm 127:2, \"his beloved sleep\", has the schwa sound?",
+          "options": [
+            "Sleep",
+            "His",
+            "Beloved"
+          ],
+          "answer_index": 2
+        }
+      ]
+    },
+    "08-long-vowel-see": {
+      "group": "Long vowels",
+      "title": "ee as in see",
+      "colour": "#E06452",
+      "questions": [
+        {
+          "q": "Which kind of sound is the ee in see?",
+          "options": [
+            "A short vowel.",
+            "A long vowel.",
+            "A consonant."
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "Which word has the ee sound as in see?",
+          "options": [
+            "Sit",
+            "Bed",
+            "Key"
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "Which word in Revelation 20:1, \"having the key of the bottomless pit\", has the ee sound as in see?",
+          "options": [
+            "Key",
+            "Pit",
+            "Angel"
+          ],
+          "answer_index": 0
+        }
+      ]
+    },
+    "09-long-vowel-father": {
+      "group": "Long vowels",
+      "title": "ar as in father",
+      "colour": "#E06452",
+      "questions": [
+        {
+          "q": "Which kind of sound is the ar in father?",
+          "options": [
+            "A short vowel.",
+            "A consonant.",
+            "A long vowel."
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "Which word has the ar sound as in father?",
+          "options": [
+            "Calm",
+            "Cat",
+            "Cup"
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "Which word in Job 11:13, \"If thou prepare thine heart\", has the ar sound as in father?",
+          "options": [
+            "Thou",
+            "Heart",
+            "Prepare"
+          ],
+          "answer_index": 1
+        }
+      ]
+    },
+    "10-long-vowel-saw": {
+      "group": "Long vowels",
+      "title": "or as in saw",
+      "colour": "#E06452",
+      "questions": [
+        {
+          "q": "Which kind of sound is the or in saw?",
+          "options": [
+            "A long vowel.",
+            "A short vowel.",
+            "A diphthong."
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "Which word has the or sound as in saw?",
+          "options": [
+            "Hot",
+            "Walk",
+            "Go"
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "Which word in Isaiah 12:3, \"Therefore with joy shall ye draw water\", has the or sound as in saw?",
+          "options": [
+            "Joy",
+            "Water",
+            "Draw"
+          ],
+          "answer_index": 2
+        }
+      ]
+    },
+    "11-long-vowel-food": {
+      "group": "Long vowels",
+      "title": "oo as in food",
+      "colour": "#E06452",
+      "questions": [
+        {
+          "q": "Which kind of sound is the oo in food?",
+          "options": [
+            "A short vowel.",
+            "A long vowel.",
+            "A consonant."
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "Which word has the oo sound as in food?",
+          "options": [
+            "Book",
+            "Cup",
+            "Blue"
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "Which word in Psalms 105:21, \"and ruler of all his substance\", has the oo sound as in food?",
+          "options": [
+            "Ruler",
+            "Lord",
+            "House"
+          ],
+          "answer_index": 0
+        }
+      ]
+    },
+    "12-long-vowel-bird": {
+      "group": "Long vowels",
+      "title": "ir as in bird",
+      "colour": "#E06452",
+      "questions": [
+        {
+          "q": "Which kind of sound is the ir in bird?",
+          "options": [
+            "A short vowel.",
+            "A diphthong.",
+            "A long vowel."
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "Which word has the ir sound as in bird?",
+          "options": [
+            "Learn",
+            "Bed",
+            "See"
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "Which word in Genesis 11:1, \"And the whole earth was of one language\", has the ir sound as in bird?",
+          "options": [
+            "Whole",
+            "Earth",
+            "One"
+          ],
+          "answer_index": 1
+        }
+      ]
+    },
+    "13-diphthong-day": {
+      "group": "Diphthongs",
+      "title": "ay as in day",
+      "colour": "#B58BE0",
+      "questions": [
+        {
+          "q": "Which kind of sound is the ay in day?",
+          "options": [
+            "A diphthong.",
+            "A short vowel.",
+            "A consonant."
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "Which word has the ay sound as in day?",
+          "options": [
+            "Bed",
+            "Eight",
+            "Sit"
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "Which word in Revelation 20:1, \"having the key of the bottomless pit and a great chain\", has the ay sound as in day?",
+          "options": [
+            "Key",
+            "Pit",
+            "Great"
+          ],
+          "answer_index": 2
+        }
+      ]
+    },
+    "14-diphthong-light": {
+      "group": "Diphthongs",
+      "title": "igh as in light",
+      "colour": "#B58BE0",
+      "questions": [
+        {
+          "q": "Which kind of sound is the igh in light?",
+          "options": [
+            "A short vowel.",
+            "A diphthong.",
+            "A long vowel."
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "Which word has the igh sound as in light?",
+          "options": [
+            "Sit",
+            "See",
+            "Pie"
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "Which word in 1 Corinthians 8:11, \"for whom Christ died\", has the igh sound as in light?",
+          "options": [
+            "Died",
+            "Weak",
+            "Christ"
+          ],
+          "answer_index": 0
+        }
+      ]
+    },
+    "15-diphthong-boy": {
+      "group": "Diphthongs",
+      "title": "oy as in boy",
+      "colour": "#B58BE0",
+      "questions": [
+        {
+          "q": "Which kind of sound is the oy in boy?",
+          "options": [
+            "A short vowel.",
+            "A consonant.",
+            "A diphthong."
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "Which word has the oy sound as in boy?",
+          "options": [
+            "Coin",
+            "Go",
+            "Book"
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "Which word in Isaiah 12:3, \"Therefore with joy shall ye draw water\", has the oy sound as in boy?",
+          "options": [
+            "Draw",
+            "Joy",
+            "Water"
+          ],
+          "answer_index": 1
+        }
+      ]
+    },
+    "16-diphthong-house": {
+      "group": "Diphthongs",
+      "title": "ou as in house",
+      "colour": "#B58BE0",
+      "questions": [
+        {
+          "q": "Which kind of sound is the ou in house?",
+          "options": [
+            "A diphthong.",
+            "A short vowel.",
+            "A long vowel."
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "Which word has the ou sound as in house?",
+          "options": [
+            "Go",
+            "Cow",
+            "Cup"
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "Which word in Leviticus 11:17, \"And the little owl, and the cormorant\", has the ou sound as in house?",
+          "options": [
+            "Little",
+            "Cormorant",
+            "Owl"
+          ],
+          "answer_index": 2
+        }
+      ]
+    },
+    "17-diphthong-go": {
+      "group": "Diphthongs",
+      "title": "o as in go",
+      "colour": "#B58BE0",
+      "questions": [
+        {
+          "q": "Which kind of sound is the o in go?",
+          "options": [
+            "A short vowel.",
+            "A diphthong.",
+            "A consonant."
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "Which word has the o sound as in go?",
+          "options": [
+            "Hot",
+            "Book",
+            "Snow"
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "Which word in Isaiah 5:21, \"Woe unto them that are wise in their own eyes\", has the o sound as in go?",
+          "options": [
+            "Woe",
+            "Wise",
+            "Eyes"
+          ],
+          "answer_index": 0
+        }
+      ]
+    },
+    "18-diphthong-near": {
+      "group": "Diphthongs",
+      "title": "ear as in near",
+      "colour": "#B58BE0",
+      "questions": [
+        {
+          "q": "Which kind of sound is the ear in near?",
+          "options": [
+            "A short vowel.",
+            "A consonant.",
+            "A diphthong."
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "Which word has the ear sound as in near?",
+          "options": [
+            "Deer",
+            "Bed",
+            "See"
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "Which word in Psalms 132:14, \"here will I dwell\", has the ear sound as in near?",
+          "options": [
+            "Will",
+            "Here",
+            "Dwell"
+          ],
+          "answer_index": 1
+        }
+      ]
+    },
+    "19-diphthong-care": {
+      "group": "Diphthongs",
+      "title": "air as in care",
+      "colour": "#B58BE0",
+      "questions": [
+        {
+          "q": "Which kind of sound is the air in care?",
+          "options": [
+            "A diphthong.",
+            "A short vowel.",
+            "A long vowel."
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "Which word has the air sound as in care?",
+          "options": [
+            "Bed",
+            "Bear",
+            "Bird"
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "Which word in Job 4:15, \"the hair of my flesh stood up\", has the air sound as in care?",
+          "options": [
+            "Flesh",
+            "Stood",
+            "Hair"
+          ],
+          "answer_index": 2
+        }
+      ]
+    },
+    "20-diphthong-pure": {
+      "group": "Diphthongs",
+      "title": "ure as in pure",
+      "colour": "#B58BE0",
+      "questions": [
+        {
+          "q": "Which kind of sound is the ure in pure?",
+          "options": [
+            "A short vowel.",
+            "A diphthong.",
+            "A consonant."
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "Which word has the ure sound as in pure?",
+          "options": [
+            "Book",
+            "Food",
+            "Tour"
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "Which word in 1 Corinthians 3:21, \"For all things are yours\", has the ure sound as in pure?",
+          "options": [
+            "Yours",
+            "All",
+            "Things"
+          ],
+          "answer_index": 0
+        }
+      ]
+    },
+    "21-consonant-pen": {
+      "group": "Consonants — pairs",
+      "title": "p as in pen",
+      "colour": "#6CC47E",
+      "questions": [
+        {
+          "q": "Is the p in pen a quiet sound or a voiced sound?",
+          "options": [
+            "Voiced. Use your voice.",
+            "It is a vowel.",
+            "Quiet. Keep your voice off."
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "Which word has the p sound as in pen?",
+          "options": [
+            "Happy",
+            "Rabbit",
+            "Bed"
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "Which word in Psalms 17:8, \"Keep me as the apple of the eye\", has the p sound as in pen?",
+          "options": [
+            "Eye",
+            "Apple",
+            "Keep"
+          ],
+          "answer_index": 1
+        }
+      ]
+    },
+    "22-consonant-bed": {
+      "group": "Consonants — pairs",
+      "title": "b as in bed",
+      "colour": "#6CC47E",
+      "questions": [
+        {
+          "q": "Is the b in bed a quiet sound or a voiced sound?",
+          "options": [
+            "Voiced. Use your voice.",
+            "Quiet. Keep your voice off.",
+            "It is a vowel."
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "Which word has the b sound as in bed?",
+          "options": [
+            "Happy",
+            "Rabbit",
+            "Pen"
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "Which word in Luke 14:30, \"This man began to build\", has the b sound as in bed?",
+          "options": [
+            "Man",
+            "Able",
+            "Build"
+          ],
+          "answer_index": 2
+        }
+      ]
+    },
+    "23-consonant-top": {
+      "group": "Consonants — pairs",
+      "title": "t as in top",
+      "colour": "#6CC47E",
+      "questions": [
+        {
+          "q": "Is the t in top a quiet sound or a voiced sound?",
+          "options": [
+            "Voiced. Use your voice.",
+            "Quiet. Keep your voice off.",
+            "It is a vowel."
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "Which word has the t sound as in top?",
+          "options": [
+            "Dog",
+            "Called",
+            "Walked"
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "Which word in Leviticus 11:17, \"And the little owl, and the cormorant\", has the t sound as in top?",
+          "options": [
+            "Little",
+            "Owl",
+            "And"
+          ],
+          "answer_index": 0
+        }
+      ]
+    },
+    "24-consonant-dog": {
+      "group": "Consonants — pairs",
+      "title": "d as in dog",
+      "colour": "#6CC47E",
+      "questions": [
+        {
+          "q": "Is the d in dog a quiet sound or a voiced sound?",
+          "options": [
+            "Quiet. Keep your voice off.",
+            "It is a vowel.",
+            "Voiced. Use your voice."
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "Which word has the d sound as in dog?",
+          "options": [
+            "Called",
+            "Walked",
+            "Top"
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "Which word in 1 Corinthians 8:11, \"for whom Christ died\", has the d sound as in dog?",
+          "options": [
+            "Weak",
+            "Died",
+            "Christ"
+          ],
+          "answer_index": 1
+        }
+      ]
+    },
+    "25-consonant-key": {
+      "group": "Consonants — pairs",
+      "title": "k as in key",
+      "colour": "#6CC47E",
+      "questions": [
+        {
+          "q": "Is the k in key a quiet sound or a voiced sound?",
+          "options": [
+            "Quiet. Keep your voice off.",
+            "Voiced. Use your voice.",
+            "It is a vowel."
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "Which word has the k sound as in key?",
+          "options": [
+            "Go",
+            "School",
+            "Gate"
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "Which word in 1 Corinthians 8:11, \"And through thy knowledge\", has the k sound as in key?",
+          "options": [
+            "Thy",
+            "Weak",
+            "Knowledge"
+          ],
+          "answer_index": 2
+        }
+      ]
+    },
+    "26-consonant-go": {
+      "group": "Consonants — pairs",
+      "title": "g as in go",
+      "colour": "#6CC47E",
+      "questions": [
+        {
+          "q": "Is the g in go a quiet sound or a voiced sound?",
+          "options": [
+            "Quiet. Keep your voice off.",
+            "Voiced. Use your voice.",
+            "It is a vowel."
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "Which word has the g sound as in go?",
+          "options": [
+            "Key",
+            "Back",
+            "Egg"
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "Which word in Luke 11:12, \"Or if he shall ask an egg\", has the g sound as in go?",
+          "options": [
+            "Egg",
+            "Ask",
+            "Shall"
+          ],
+          "answer_index": 0
+        }
+      ]
+    },
+    "27-consonant-fish": {
+      "group": "Consonants — pairs",
+      "title": "f as in fish",
+      "colour": "#6CC47E",
+      "questions": [
+        {
+          "q": "Is the f in fish a quiet sound or a voiced sound?",
+          "options": [
+            "Voiced. Use your voice.",
+            "It is a vowel.",
+            "Quiet. Keep your voice off."
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "Which word has the f sound as in fish?",
+          "options": [
+            "Phone",
+            "Van",
+            "Love"
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "Which word in Job 9:23, \"If the scourge slay suddenly, he will laugh\", has the f sound as in fish?",
+          "options": [
+            "Slay",
+            "Laugh",
+            "Will"
+          ],
+          "answer_index": 1
+        }
+      ]
+    },
+    "28-consonant-van": {
+      "group": "Consonants — pairs",
+      "title": "v as in van",
+      "colour": "#6CC47E",
+      "questions": [
+        {
+          "q": "Is the v in van a quiet sound or a voiced sound?",
+          "options": [
+            "Voiced. Use your voice.",
+            "Quiet. Keep your voice off.",
+            "It is a vowel."
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "Which word has the v sound as in van?",
+          "options": [
+            "Fish",
+            "Of",
+            "Phone"
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "Which word in Psalms 60:11, \"for vain is the help of man\", has the v sound as in van?",
+          "options": [
+            "Help",
+            "Man",
+            "Vain"
+          ],
+          "answer_index": 2
+        }
+      ]
+    },
+    "29-consonant-think": {
+      "group": "Consonants — pairs",
+      "title": "th as in think (quiet)",
+      "colour": "#6CC47E",
+      "questions": [
+        {
+          "q": "Is the th in think a quiet sound or a buzzing sound?",
+          "options": [
+            "Buzzing. Use your voice.",
+            "Quiet. Keep your voice off.",
+            "It is a vowel."
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "Which word has the quiet th sound as in think?",
+          "options": [
+            "This",
+            "Mother",
+            "Three"
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "Which word in 1 Timothy 3:9, \"Holding the mystery of the faith\", has the quiet th sound as in think?",
+          "options": [
+            "Faith",
+            "Mystery",
+            "Pure"
+          ],
+          "answer_index": 0
+        }
+      ]
+    },
+    "30-consonant-this": {
+      "group": "Consonants — pairs",
+      "title": "th as in this (buzz)",
+      "colour": "#6CC47E",
+      "questions": [
+        {
+          "q": "Is the th in this a quiet sound or a buzzing sound?",
+          "options": [
+            "Quiet. Keep your voice off.",
+            "It is a vowel.",
+            "Buzzing. Use your voice."
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "Which word has the buzzing th sound as in this?",
+          "options": [
+            "Mother",
+            "Think",
+            "Thumb"
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "Which word in Proverbs 7:3, \"Bind them upon thy fingers\", has the buzzing th sound as in this?",
+          "options": [
+            "Bind",
+            "Them",
+            "Fingers"
+          ],
+          "answer_index": 1
+        }
+      ]
+    },
+    "31-consonant-sun": {
+      "group": "Consonants — pairs",
+      "title": "s as in sun",
+      "colour": "#6CC47E",
+      "questions": [
+        {
+          "q": "Is the s in sun a quiet sound or a voiced sound?",
+          "options": [
+            "Quiet. Keep your voice off.",
+            "Voiced. Use your voice.",
+            "It is a vowel."
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "Which word has the s sound as in sun?",
+          "options": [
+            "Zoo",
+            "City",
+            "Buzz"
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "Which word in Job 4:15, \"Then a spirit passed before my face\", has the s sound as in sun?",
+          "options": [
+            "Spirit",
+            "Before",
+            "Face"
+          ],
+          "answer_index": 2
+        }
+      ]
+    },
+    "32-consonant-zoo": {
+      "group": "Consonants — pairs",
+      "title": "z as in zoo",
+      "colour": "#6CC47E",
+      "questions": [
+        {
+          "q": "Is the z in zoo a quiet sound or a voiced sound?",
+          "options": [
+            "Quiet. Keep your voice off.",
+            "Voiced. Use your voice.",
+            "It is a vowel."
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "Which word has the z sound as in zoo?",
+          "options": [
+            "Sun",
+            "Kiss",
+            "Nose"
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "Which word in Romans 10:2, \"that they have a zeal of God\", has the z sound as in zoo?",
+          "options": [
+            "Zeal",
+            "God",
+            "Record"
+          ],
+          "answer_index": 0
+        }
+      ]
+    },
+    "33-consonant-ship": {
+      "group": "Consonants — pairs",
+      "title": "sh as in ship",
+      "colour": "#6CC47E",
+      "questions": [
+        {
+          "q": "Is the sh in ship a quiet sound or a voiced sound?",
+          "options": [
+            "Voiced. Use your voice.",
+            "It is a vowel.",
+            "Quiet. Keep your voice off."
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "Which word has the sh sound as in ship?",
+          "options": [
+            "Nation",
+            "Measure",
+            "Vision"
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "Which word in Mark 5:25, \"which had an issue of blood twelve years\", has the sh sound as in ship?",
+          "options": [
+            "Blood",
+            "Issue",
+            "Years"
+          ],
+          "answer_index": 1
+        }
+      ]
+    },
+    "34-consonant-measure": {
+      "group": "Consonants — pairs",
+      "title": "s as in measure (buzz)",
+      "colour": "#6CC47E",
+      "questions": [
+        {
+          "q": "Is the s sound in measure a quiet sound or a buzzing sound?",
+          "options": [
+            "Buzzing. Use your voice.",
+            "Quiet. Keep your voice off.",
+            "It is a vowel."
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "Which word has the buzzing s sound as in measure?",
+          "options": [
+            "Ship",
+            "Vision",
+            "Nation"
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "Which word in John 7:43, \"So there was a division among the people\", has the buzzing s sound as in measure?",
+          "options": [
+            "People",
+            "Among",
+            "Division"
+          ],
+          "answer_index": 2
+        }
+      ]
+    },
+    "35-consonant-church": {
+      "group": "Consonants — pairs",
+      "title": "ch as in church",
+      "colour": "#6CC47E",
+      "questions": [
+        {
+          "q": "Which kind of sound is the ch in church?",
+          "options": [
+            "A single consonant.",
+            "A consonant pair.",
+            "A vowel."
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "Which word has the ch sound as in church?",
+          "options": [
+            "Ship",
+            "Judge",
+            "Watch"
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "Which word in Job 11:13, \"and stretch out thine hands toward him\", has the ch sound as in church?",
+          "options": [
+            "Stretch",
+            "Hands",
+            "Toward"
+          ],
+          "answer_index": 0
+        }
+      ]
+    },
+    "36-consonant-judge": {
+      "group": "Consonants — pairs",
+      "title": "j as in judge",
+      "colour": "#6CC47E",
+      "questions": [
+        {
+          "q": "Which kind of sound is the j in judge?",
+          "options": [
+            "A single consonant.",
+            "A vowel.",
+            "A consonant pair."
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "Which word has the j sound as in judge?",
+          "options": [
+            "Bridge",
+            "Church",
+            "Watch"
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "Which word in Isaiah 12:3, \"Therefore with joy shall ye draw water\", has the j sound as in judge?",
+          "options": [
+            "Draw",
+            "Joy",
+            "Water"
+          ],
+          "answer_index": 1
+        }
+      ]
+    },
+    "37-consonant-hat": {
+      "group": "Consonants — single sounds",
+      "title": "h as in hat",
+      "colour": "#5BA4E5",
+      "questions": [
+        {
+          "q": "Which kind of sound is the h in hat?",
+          "options": [
+            "A single consonant.",
+            "A consonant pair.",
+            "A vowel."
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "Which word has the h sound as in hat?",
+          "options": [
+            "Cat",
+            "Who",
+            "Dog"
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "Which word in Psalms 105:21, \"He made him lord of his house\", has the h sound as in hat?",
+          "options": [
+            "Lord",
+            "Made",
+            "House"
+          ],
+          "answer_index": 2
+        }
+      ]
+    },
+    "38-consonant-man": {
+      "group": "Consonants — single sounds",
+      "title": "m as in man",
+      "colour": "#5BA4E5",
+      "questions": [
+        {
+          "q": "Where does the m sound go out?",
+          "options": [
+            "Through your teeth.",
+            "Through your nose.",
+            "Past the sides of your tongue."
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "Which word has the m sound as in man?",
+          "options": [
+            "No",
+            "Sing",
+            "Lamb"
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "Which word in Job 21:32, \"and shall remain in the tomb\", has the m sound as in man?",
+          "options": [
+            "Tomb",
+            "Grave",
+            "Shall"
+          ],
+          "answer_index": 0
+        }
+      ]
+    },
+    "39-consonant-no": {
+      "group": "Consonants — single sounds",
+      "title": "n as in no",
+      "colour": "#5BA4E5",
+      "questions": [
+        {
+          "q": "Where does the n sound go out?",
+          "options": [
+            "Through your lips.",
+            "Past the sides of your tongue.",
+            "Through your nose."
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "Which word has the n sound as in no?",
+          "options": [
+            "Know",
+            "Man",
+            "Lamb"
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "Which word in Proverbs 23:2, \"And put a knife to thy throat\", has the n sound as in no?",
+          "options": [
+            "Put",
+            "Knife",
+            "Throat"
+          ],
+          "answer_index": 1
+        }
+      ]
+    },
+    "40-consonant-sing": {
+      "group": "Consonants — single sounds",
+      "title": "ng as in sing",
+      "colour": "#5BA4E5",
+      "questions": [
+        {
+          "q": "Where does the ng sound go out?",
+          "options": [
+            "Through your nose.",
+            "Through your teeth.",
+            "Past the sides of your tongue."
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "Which word has the ng sound as in sing?",
+          "options": [
+            "Sun",
+            "Drink",
+            "Man"
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "Which word in Psalms 94:3, \"LORD, how long shall the wicked\", has the ng sound as in sing?",
+          "options": [
+            "Wicked",
+            "Shall",
+            "Long"
+          ],
+          "answer_index": 2
+        }
+      ]
+    },
+    "41-consonant-light": {
+      "group": "Consonants — single sounds",
+      "title": "l as in light",
+      "colour": "#5BA4E5",
+      "questions": [
+        {
+          "q": "How does the air flow for the l sound?",
+          "options": [
+            "Through your nose.",
+            "Past the sides of your tongue.",
+            "Out in a pop."
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "Which word has the l sound as in light?",
+          "options": [
+            "Red",
+            "Ring",
+            "Ball"
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "Which word in Job 9:23, \"he will laugh at the trial of the innocent\", has the l sound as in light?",
+          "options": [
+            "Laugh",
+            "Trial",
+            "At"
+          ],
+          "answer_index": 0
+        }
+      ]
+    },
+    "42-consonant-red": {
+      "group": "Consonants — single sounds",
+      "title": "r as in red",
+      "colour": "#5BA4E5",
+      "questions": [
+        {
+          "q": "Which kind of sound is the r in red?",
+          "options": [
+            "A consonant pair.",
+            "A vowel.",
+            "A single consonant."
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "Which word has the r sound as in red?",
+          "options": [
+            "Write",
+            "Light",
+            "Way"
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "Which word in Proverbs 7:3, \"write them upon the table of thine heart\", has the r sound as in red?",
+          "options": [
+            "Them",
+            "Write",
+            "Table"
+          ],
+          "answer_index": 1
+        }
+      ]
+    },
+    "43-consonant-way": {
+      "group": "Consonants — single sounds",
+      "title": "w as in way",
+      "colour": "#5BA4E5",
+      "questions": [
+        {
+          "q": "Which kind of sound is the w in way?",
+          "options": [
+            "A single consonant.",
+            "A consonant pair.",
+            "A vowel."
+          ],
+          "answer_index": 0
+        },
+        {
+          "q": "Which word has the w sound as in way?",
+          "options": [
+            "Yes",
+            "Quick",
+            "Red"
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "Which word in Genesis 11:1, \"And the whole earth was of one language\", has the w sound as in way?",
+          "options": [
+            "Earth",
+            "Language",
+            "Whole"
+          ],
+          "answer_index": 2
+        }
+      ]
+    },
+    "44-consonant-yes": {
+      "group": "Consonants — single sounds",
+      "title": "y as in yes",
+      "colour": "#5BA4E5",
+      "questions": [
+        {
+          "q": "Which kind of sound is the y in yes?",
+          "options": [
+            "A consonant pair.",
+            "A single consonant.",
+            "A vowel."
+          ],
+          "answer_index": 1
+        },
+        {
+          "q": "Which word has the y sound as in yes?",
+          "options": [
+            "Way",
+            "Red",
+            "Union"
+          ],
+          "answer_index": 2
+        },
+        {
+          "q": "Which word in 1 Corinthians 3:21, \"For all things are yours\", has the y sound as in yes?",
+          "options": [
+            "Yours",
+            "All",
+            "Things"
+          ],
+          "answer_index": 0
+        }
+      ]
+    }
+  }
+}

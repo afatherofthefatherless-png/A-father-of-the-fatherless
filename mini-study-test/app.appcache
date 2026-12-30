@@ -1,6 +1,6 @@
 CACHE MANIFEST
-# version 83.6
-# revision: remove storage test and clean retired data
+# version 83.7
+# revision: turn off pinch and double-tap zoom
 
 CACHE:
 index.html

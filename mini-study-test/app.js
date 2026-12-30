@@ -3698,7 +3698,7 @@
   }
 
   /* ---------- Automatic offline saving (iOS 9 AppCache) ---------- */
-  var APP_VERSION = '83.6';
+  var APP_VERSION = '83.7';
   var ac = window.applicationCache || null;
   var offlineDetail = 'Offline cache: checking...';
   var hadOfflineCopy = false;
@@ -4428,4 +4428,11 @@
   } else {
     on(document, 'DOMContentLoaded', start);
   }
+})();
+
+// v83.7: stop pinch zoom (iOS 9 gesture events); the viewport tag stops double-tap zoom.
+(function () {
+  function stop(e) { e.preventDefault(); }
+  document.addEventListener('gesturestart', stop, false);
+  document.addEventListener('gesturechange', stop, false);
 })();

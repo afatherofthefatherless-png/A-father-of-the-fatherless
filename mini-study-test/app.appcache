@@ -1,15 +1,16 @@
 CACHE MANIFEST
-# version 86.5
+# version 86.6
 # revision: section quizzes placed at the end of each section
 
 CACHE:
 index.html
-style.css?v=86.5
-app.js?v=86.5
+style.css?v=86.6
+app.js?v=86.6
 apple-touch-icon-76x76.png
 fonts/OpenDyslexic-Regular.woff
 fonts/OpenDyslexic-Bold.woff
 library.json
+library-shelves.jpg
 sounds.json
 grammar.json
 etymology.json

@@ -733,6 +733,7 @@
           lsSet(KEY_LIB_BOOK, book.id);
           lsSet(KEY_LIB_SCROLL, 0);
           drawLibraryBook(book, false);
+          placeLibraryBack('reading');
         });
         grid.appendChild(btn);
       })(books[i]);
@@ -805,6 +806,7 @@
       } else {
         drawLibraryList();
       }
+      placeLibraryBack('reading');
     });
   }
 
@@ -844,7 +846,9 @@
     'root-patterns': 'libraryRootPatterns',
     research: 'libraryResearch',
     sources: 'librarySources',
-    chests: 'libraryChests'
+    chests: 'libraryChests',
+    english: 'libraryEnglish',
+    'research-shelf': 'libraryResearchShelf'
   };
 
   function isArray(value) {
@@ -886,7 +890,10 @@
     if (section === 'etymology') { drawDeck('etymology'); }
     if (section === 'root-patterns') { drawDeck('root-patterns'); }
     if (section === 'chests') { drawChests(); }
+    if (section === 'english') { drawEnglishShelf(); }
+    if (section === 'research-shelf') { drawResearchShelf(); }
     if (section === 'home') { drawLibraryHome(); }
+    placeLibraryBack(section);
     setScroll(0);
   }
 
@@ -947,45 +954,118 @@
   }
 
   function drawLibraryHome() {
-    var grid = $('libraryGrid');
-    var readingCount = state.library && state.library.books ? state.library.books.length : null;
-    var soundCount = state.sounds && state.sounds.cards ? state.sounds.cards.length : null;
-    var grammarCount = state.grammar ? deckCards(state.grammar).length : null;
-    var etymCount = state.etymology ? deckCards(state.etymology).length : null;
-    function deckMeta(n) {
-      if (n === null) { return '\u00a0'; }
-      return n > 0 ? countLabel(n, 'card', 'cards') : 'Coming soon';
-    }
-    clearNode(grid);
-    grid.appendChild(tileButton('reading', 'lib-reading', 'Recommended Reading',
-      readingCount === null ? '\u00a0' : countLabel(readingCount, 'item', 'items'),
-      'Books and guides to read'));
-    grid.appendChild(tileButton('pronunciation', 'lib-pronunciation', 'Pronunciation Cards',
-      soundCount === null ? '\u00a0' : countLabel(soundCount, 'card', 'cards'),
-      'English sounds, front and back'));
-    grid.appendChild(tileButton('grammar', 'lib-grammar', 'Grammar Cards',
-      deckMeta(grammarCount),
-      'How sentences are built'));
-    var rootData = state['root-patterns'];
-    grid.appendChild(tileButton('root-patterns', 'lib-root-patterns', studyDeckTitle('root-patterns'),
-      deckMeta(rootData ? deckCards(rootData).length : null),
-      'Roots, prefixes and suffixes'));
-    grid.appendChild(tileButton('etymology', 'lib-etymology', studyDeckTitle('etymology'),
-      deckMeta(etymCount),
-      'Where words come from'));
-    grid.appendChild(tileButton('chests', 'lib-chests', 'Verse Chests',
-      chestData ? countLabel(chestData.chests.length, 'chest', 'chests') : '\u00a0',
-      'Keep verses together, organise them by themes, and memorise them.'));
-    equaliseLibraryTiles();
+    bindShelfHits();
   }
 
-  /* v84.1: Library home boxes all take the height of the tallest content. */
-  function equaliseLibraryTiles() {
-    var grid = $('libraryGrid'), boxes = [], i, h, tallest = 0;
+  var shelfHitsBound = false;
+  function bindShelfHits() {
+    if (shelfHitsBound) { return; }
+    shelfHitsBound = true;
+    on($('shelfVerseChests'), 'click', function () { openLibrarySection('chests'); });
+    on($('shelfOldFriends'), 'click', function () { openLibrarySection('etymology'); });
+    on($('shelfEnglish'), 'click', function () { openLibrarySection('english'); });
+    on($('shelfResearch'), 'click', function () { openLibrarySection('research-shelf'); });
+  }
+
+  function libraryBackTarget(section) {
+    if (section === 'pronunciation' || section === 'grammar' || section === 'root-patterns') { return 'english'; }
+    if (section === 'reading' || section === 'sources' || section === 'research') { return 'research-shelf'; }
+    if (section === 'english' || section === 'research-shelf' || section === 'etymology' || section === 'chests') { return 'home'; }
+    return null;
+  }
+
+  function libraryBackLabel(section) {
+    var target = libraryBackTarget(section);
+    if (target === 'english') { return '\u2039 Back to English Language Study'; }
+    if (target === 'research-shelf') { return '\u2039 Back to Research and Further Reading'; }
+    return '\u2039 Back to Library';
+  }
+
+  function placeLibraryBack(section) {
+    var target = libraryBackTarget(section);
+    var host, btn, id = 'librarySectionBack';
+    var old = $(id);
+    if (old && old.parentNode) { old.parentNode.removeChild(old); }
+    if (!target) { return; }
+    if (section === 'english' || section === 'research-shelf') {
+      btn = section === 'english' ? $('englishBack') : $('researchShelfBack');
+      if (btn && !btn.getAttribute('data-bound')) {
+        btn.setAttribute('data-bound', '1');
+        on(btn, 'click', function () { openLibrarySection('home'); });
+      }
+      return;
+    }
+    if (section === 'chests') { return; }
+    if (section === 'pronunciation') { host = $('libraryPronunciation').querySelector('.lib-back-row'); }
+    else if (section === 'grammar') { host = $('libraryGrammar').querySelector('.lib-back-row'); }
+    else if (section === 'root-patterns') { host = $('libraryRootPatterns').querySelector('.lib-back-row'); }
+    else if (section === 'etymology') { host = $('libraryEtymology').querySelector('.lib-back-row'); }
+    if (section === 'reading') {
+      host = ($('libraryBook') && $('libraryBook').style.display !== 'none') ? $('libraryBook') : $('libraryList');
+    }
+    else if (section === 'sources') { host = $('sourcesContent'); }
+    else if (section === 'research') { host = $('researchArticle'); }
+    if (!host) { return; }
+    btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = id;
+    btn.className = 'vc-btn vc-back library-section-back';
+    if (section === 'reading' && $('libraryBook') && $('libraryBook').style.display !== 'none') {
+      btn.appendChild(textNode('‹ Back to Recommended Reading'));
+    } else {
+      btn.appendChild(textNode(libraryBackLabel(section)));
+    }
+    on(btn, 'click', function () {
+      if (section === 'reading' && $('libraryBook') && $('libraryBook').style.display !== 'none') {
+        state.libOpen = null;
+        lsSet(KEY_LIB_BOOK, '');
+        drawLibraryList();
+        placeLibraryBack('reading');
+        setScroll(0);
+        return;
+      }
+      openLibrarySection(target);
+    });
+    host.insertBefore(btn, host.firstChild);
+  }
+
+  function drawEnglishShelf() {
+    var grid = $('englishGrid');
+    clearNode(grid);
+    grid.appendChild(tileButton('pronunciation', 'lib-pronunciation', 'Pronunciation Cards', 'English sounds, front and back', ''));
+    grid.appendChild(tileButton('grammar', 'lib-grammar', 'Grammar Cards', 'How sentences are built', ''));
+    grid.appendChild(tileButton('root-patterns', 'lib-root-patterns', 'Core English Root Patterns', 'Roots, prefixes and suffixes', ''));
+    equaliseSectionTiles(grid);
+  }
+
+  function drawResearchShelf() {
+    var grid = $('researchShelfGrid');
+    var research, sources;
+    clearNode(grid);
+    grid.appendChild(tileButton('reading', 'lib-reading', 'Recommended Reading', 'Books and guides to read', ''));
+    research = document.createElement('button');
+    research.type = 'button';
+    research.id = 'researchItem';
+    research.className = 'lib-tile lib-research';
+    research.appendChild(vcEl('span', 'lib-tile-title', 'The Singing Religion'));
+    research.appendChild(vcEl('span', 'lib-tile-desc', 'A Short History of Singing in Christianity'));
+    on(research, 'click', function () { openLibrarySection('research'); });
+    grid.appendChild(research);
+    sources = document.createElement('button');
+    sources.type = 'button';
+    sources.id = 'libSourcesTile';
+    sources.className = 'lib-tile lib-sources';
+    sources.appendChild(vcEl('span', 'lib-tile-title', 'Sources'));
+    sources.appendChild(vcEl('span', 'lib-tile-desc', 'Where the articles come from'));
+    on(sources, 'click', function () { openLibrarySection('sources'); });
+    grid.appendChild(sources);
+    equaliseSectionTiles(grid);
+  }
+
+  function equaliseSectionTiles(grid) {
+    var boxes = [], i, h, tallest = 0;
     if (!grid || !grid.getClientRects().length) { return; }
     for (i = 0; i < grid.children.length; i++) { boxes.push(grid.children[i]); }
-    if ($('researchItem')) { boxes.push($('researchItem')); }
-    if ($('libSourcesTile')) { boxes.push($('libSourcesTile')); }
     for (i = 0; i < boxes.length; i++) { boxes[i].style.minHeight = '0px'; }
     for (i = 0; i < boxes.length; i++) {
       h = boxes[i].getBoundingClientRect().height;
@@ -995,19 +1075,15 @@
     for (i = 0; i < boxes.length; i++) { boxes[i].style.minHeight = tallest + 'px'; }
   }
 
-  function refreshLibraryHomeCounts() {
-    if (state.libSection !== 'home') { return; }
-    drawLibraryHome();
+  /* v86.6: section pages keep their tiles the same size as the tallest tile. */
+  function equaliseLibraryTiles() {
+    if (state.libSection === 'english') { equaliseSectionTiles($('englishGrid')); }
+    if (state.libSection === 'research-shelf') { equaliseSectionTiles($('researchShelfGrid')); }
   }
 
   function loadLibraryHome() {
     showLibrarySection('home');
     drawLibraryHome();
-    loadLibrary(function () { refreshLibraryHomeCounts(); });
-    loadSounds(function () { refreshLibraryHomeCounts(); });
-    loadDeck('grammar', function (data) { state.grammar = data; refreshLibraryHomeCounts(); });
-    loadDeck('etymology', function (data) { state.etymology = data; refreshLibraryHomeCounts(); });
-    loadDeck('root-patterns', function (data) { state['root-patterns'] = data; refreshLibraryHomeCounts(); });
   }
 
   function linesOf(value) {
@@ -1726,6 +1802,75 @@
     }
   }
 
+
+  /* v86.6: long card lists are drawn in batches of 20, so a deck of about 150
+     cards does not lay out every card at once on the iPad mini 1. */
+  var DECK_BATCH = 20;
+  var deckBatch = {};
+
+  function batchRange(key, total) {
+    var pages = Math.ceil(total / DECK_BATCH) || 1;
+    var page = deckBatch[key] || 0;
+    var start, end;
+    if (page < 0) { page = 0; }
+    if (page > pages - 1) { page = pages - 1; }
+    deckBatch[key] = page;
+    start = page * DECK_BATCH;
+    end = start + DECK_BATCH;
+    if (end > total) { end = total; }
+    return { start: start, end: end, page: page, pages: pages, total: total };
+  }
+
+  function addBatchPager(grid, key, range, redraw) {
+    var row, prev, next, label;
+    if (!grid || range.pages <= 1) { return; }
+    row = document.createElement('div');
+    row.className = 'deck-batch-pager';
+    prev = document.createElement('button');
+    prev.type = 'button';
+    prev.className = 'vc-btn deck-batch-btn';
+    prev.appendChild(textNode('Previous cards'));
+    if (range.page === 0) { prev.disabled = true; }
+    on(prev, 'click', function () {
+      if (range.page === 0) { return; }
+      deckBatch[key] = range.page - 1;
+      redraw();
+      setScroll(0);
+    });
+    next = document.createElement('button');
+    next.type = 'button';
+    next.className = 'vc-btn deck-batch-btn';
+    next.appendChild(textNode('Next cards'));
+    if (range.page >= range.pages - 1) { next.disabled = true; }
+    on(next, 'click', function () {
+      if (range.page >= range.pages - 1) { return; }
+      deckBatch[key] = range.page + 1;
+      redraw();
+      setScroll(0);
+    });
+    label = document.createElement('p');
+    label.className = 'deck-batch-label';
+    label.appendChild(textNode('Cards ' + (range.start + 1) + '\u2013' + range.end + ' of ' + range.total));
+    row.appendChild(prev);
+    row.appendChild(label);
+    row.appendChild(next);
+    grid.appendChild(row);
+  }
+
+  function addBatchQuizzes(grid, deck, filtered, range, nodes) {
+    var i, section, nextSection, pos;
+    for (i = range.start; i < range.end; i++) {
+      section = quizSectionName(deck, filtered[i]);
+      nextSection = filtered[i + 1] ? quizSectionName(deck, filtered[i + 1]) : null;
+      if (section && nextSection !== section) {
+        pos = i - range.start;
+        addSectionQuiz(grid, deck, section, nodes[pos] || null);
+      }
+    }
+  }
+
+  function deckNameForQuiz(name) { return name; }
+
   function drawDeck(name) {
     var gridId = deckElementPrefix(name) + 'Grid';
     var emptyId = deckElementPrefix(name) + 'Empty';
@@ -1749,28 +1894,38 @@
       }
       $(emptyId).style.display = 'none';
       $(statusId).style.display = 'block';
-      for (i = 0; i < cards.length; i++) {
-        if (group !== 'All' && (!cards[i] || cards[i].group !== group)) { continue; }
-        shown += 1;
-        (function (index) {
-          var listCard = document.createElement('div');
-          listCard.className = 'sound-card study-card ' + deckGroupClass(name, cards[index]);
-          if (shown === 1 || !cards[index - 1] || cards[index - 1].group !== cards[index].group) {
-            addGroupIntro(grid, data, cards[index], name);
-          }
-          bindListCard(listCard, function (side, target) {
-            fillStudySide(target || listCard, cards[index], side, name, index, cards.length);
-          }, function () { openStudyCard(name, index); });
-          grid.appendChild(listCard);
-        })(i);
-      }
       (function () {
-        var shownCards = [], si;
-        for (si = 0; si < cards.length; si++) {
-          if (group !== 'All' && (!cards[si] || cards[si].group !== group)) { continue; }
-          shownCards.push(cards[si]);
+        var filtered = [], fi, range, nodes = [], batchKey;
+        for (fi = 0; fi < cards.length; fi++) {
+          if (group !== 'All' && (!cards[fi] || cards[fi].group !== group)) { continue; }
+          filtered.push(fi);
         }
-        addQuizEnds(grid, name, shownCards);
+        shown = filtered.length;
+        batchKey = name + '|' + group;
+        range = batchRange(batchKey, filtered.length);
+        addBatchPager(grid, batchKey, range, function () { drawDeck(name); });
+        for (fi = range.start; fi < range.end; fi++) {
+          (function (index, pos) {
+            var listCard = document.createElement('div');
+            var prevIndex = pos > 0 ? filtered[pos - 1] : -1;
+            listCard.className = 'sound-card study-card ' + deckGroupClass(name, cards[index]);
+            if (pos === 0 || !cards[prevIndex] || cards[prevIndex].group !== cards[index].group) {
+              addGroupIntro(grid, data, cards[index], name);
+            }
+            bindListCard(listCard, function (side, target) {
+              fillStudySide(target || listCard, cards[index], side, name, index, cards.length);
+            }, function () { openStudyCard(name, index); });
+            grid.appendChild(listCard);
+            nodes.push(listCard);
+          })(filtered[fi], fi);
+        }
+        (function () {
+          var shownCards = [], si;
+          for (si = 0; si < filtered.length; si++) { shownCards.push(cards[filtered[si]]); }
+          if (range.pages <= 1) { addQuizEnds(grid, name, shownCards); }
+          else { addBatchQuizzes(grid, deckNameForQuiz(name), shownCards, range, nodes); }
+        })();
+        addBatchPager(grid, batchKey, range, function () { drawDeck(name); });
       })();
       sizeGridCards(grid);
       if (group === 'All') {
@@ -2393,28 +2548,33 @@
         return;
       }
       cards = data.cards || [];
-      for (i = 0; i < cards.length; i++) {
-        card = cards[i];
-        if (!cardMatches(card, state.soundQuery, state.soundGroup)) { continue; }
-        shown += 1;
-        (function (index) {
-          var listCard = document.createElement('div');
-          listCard.className = 'sound-card ' + soundGroupClass(cards[i]);
-          bindListCard(listCard, function (side, target) {
-            target = target || listCard;
-            if (side === 'back') { fillBack(target, cards[index]); }
-            else { fillFront(target, cards[index]); }
-          }, function () { openCard(index); }, true);
-          grid.appendChild(listCard);
-        })(i);
-      }
       (function () {
-        var shownCards = [], si;
-        for (si = 0; si < cards.length; si++) {
-          if (!cardMatches(cards[si], state.soundQuery, state.soundGroup)) { continue; }
-          shownCards.push(cards[si]);
+        var filtered = [], fi, range, nodes = [], batchKey, shownCards = [];
+        for (fi = 0; fi < cards.length; fi++) {
+          if (!cardMatches(cards[fi], state.soundQuery, state.soundGroup)) { continue; }
+          filtered.push(fi);
+          shownCards.push(cards[fi]);
         }
-        addQuizEnds(grid, 'pronunciation', shownCards);
+        shown = filtered.length;
+        batchKey = 'pronunciation|' + (state.soundGroup || 'All') + '|' + (state.soundQuery || '');
+        range = batchRange(batchKey, filtered.length);
+        addBatchPager(grid, batchKey, range, drawSounds);
+        for (fi = range.start; fi < range.end; fi++) {
+          (function (index) {
+            var listCard = document.createElement('div');
+            listCard.className = 'sound-card ' + soundGroupClass(cards[index]);
+            bindListCard(listCard, function (side, target) {
+              target = target || listCard;
+              if (side === 'back') { fillBack(target, cards[index]); }
+              else { fillFront(target, cards[index]); }
+            }, function () { openCard(index); }, true);
+            grid.appendChild(listCard);
+            nodes.push(listCard);
+          })(filtered[fi]);
+        }
+        if (range.pages <= 1) { addQuizEnds(grid, 'pronunciation', shownCards); }
+        else { addBatchQuizzes(grid, 'pronunciation', shownCards, range, nodes); }
+        addBatchPager(grid, batchKey, range, drawSounds);
       })();
       sizeGridCards(grid);
       $('soundStatus').style.display = 'block';
@@ -2924,6 +3084,7 @@
     el.id = 'researchSourcesNote';
     el.appendChild(textNode('Sources are in the Library under Sources.'));
     box.appendChild(el);
+    if (state.libSection === 'research') { placeLibraryBack('research'); }
   }
 
   /* ---------- Sources ---------- */
@@ -2974,6 +3135,7 @@
         researchInline(p, String(list[j]));
       }
     }
+    if (state.libSection === 'sources') { placeLibraryBack('sources'); }
   }
 
   function loadSources(url, done) {
@@ -2988,7 +3150,7 @@
           sourcesData = data;
         }
         if (!sourcesData) { sourcesData = savedSources(); }
-        if (state.tab === 'library' && state.libSection === 'sources') { renderSources(false); }
+        if (state.tab === 'library' && state.libSection === 'sources') { renderSources(false); placeLibraryBack('sources'); }
       }
       if (done) { done(); }
     }
@@ -2999,6 +3161,7 @@
     if (!sourcesData) { sourcesData = savedSources(); }
     renderSources(!sourcesData);
     if (!sourcesData) { loadSources('sources.json', null); }
+    placeLibraryBack('sources');
   }
 
   function loadResearch(url, updating, done) {
@@ -4200,7 +4363,7 @@
   }
 
   /* ---------- Automatic offline saving (iOS 9 AppCache) ---------- */
-  var APP_VERSION = '86.5';
+  var APP_VERSION = '86.6';
   var ac = window.applicationCache || null;
   var offlineDetail = 'Offline cache: checking...';
   var hadOfflineCopy = false;
@@ -4690,10 +4853,6 @@
     on($('tabHelp'), 'click', function () { showTab('help'); });
     on($('updateHelp'), 'click', function () { showTab('help'); });
     loadHelp('help.json', null);
-    on($('researchItem'), 'click', function () { openLibrarySection('research'); });
-    loadResearch(RESEARCH_FILE, false, null);
-    on($('libSourcesTile'), 'click', function () { openLibrarySection('sources'); });
-    loadSources('sources.json', null);
     bindPlanner();
 
     on($('bookBtn'), 'click', openBookPicker);
@@ -4920,7 +5079,7 @@
     var root = chestRoot();
     var i;
     clearNode(root);
-    root.appendChild(vcButton('\u2039 Library', 'vc-back', function () {
+    root.appendChild(vcButton('\u2039 Back to Library', 'vc-back', function () {
       backToLibraryHome();
     }));
     root.appendChild(vcEl('h1', 'chapter-title', 'Verse Chests'));

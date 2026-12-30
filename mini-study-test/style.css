@@ -2606,3 +2606,41 @@ button.deck-quiz-option { display: block; width: 100%; margin: 0 0 10px 0; }
 .quiz-g4, .quiz-e1, .quiz-diph { border-color: #B58BE0; }
 .quiz-long { border-color: #E06452; }
 .quiz-pron { border-color: #FACC15; }
+
+/* v86.6: chalk bookshelf Library home. Tap areas are percentages of the cropped artwork. */
+.library-shelves-page { padding-left: 0; padding-right: 0; }
+.library-shelves {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  background: #000;
+}
+.library-shelves img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.shelf-hit {
+  position: absolute;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: transparent;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+.shelf-hit:focus {
+  outline: 3px solid #FACC15;
+  outline-offset: -3px;
+}
+.shelf-chests { left: 3.125%; top: 1.0274%; width: 46.875%; height: 26.1416%; }
+.shelf-friends { left: 50%; top: 1.0274%; width: 46.875%; height: 26.1416%; }
+.shelf-english { left: 3.125%; top: 27.1690%; width: 93.75%; height: 37.2146%; }
+.shelf-research { left: 3.125%; top: 64.3836%; width: 93.75%; height: 35.1598%; }
+.library-section-back { margin: 0 0 12px 0; }
+.deck-batch-pager { clear: both; margin: 12px 0; }
+.deck-batch-btn { margin: 4px 8px 4px 0; }
+.deck-batch-btn[disabled] { opacity: 0.45; }
+.deck-batch-label { display: inline-block; margin: 4px 8px 4px 0; color: #fff; }

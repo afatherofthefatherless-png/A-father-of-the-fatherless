@@ -822,12 +822,6 @@
     return name === 'grammar' ? 'grammar' : 'etymology';
   }
 
-  function studyDeckTitle(name) {
-    var data = state[name];
-    if (data && typeof data.title === 'string' && data.title) { return data.title; }
-    return name === 'root-patterns' ? 'Core English Root Patterns' : 'King James Bible Old Friends';
-  }
-
   function updateStudyDeckTitle(name, data) {
     if ((name === 'etymology' || name === 'root-patterns') && data && typeof data.title === 'string' && data.title) {
       var prefix = deckElementPrefix(name);
@@ -1312,13 +1306,11 @@
   }
 
   function fillStudySideContent(parent, card, side, deckName, index, total) {
-    var p, title, prompt, lines, examples, i, v, label, back, group, verses;
+    var p, title, prompt, lines, examples, i, v, back, verses;
     var front, frontExamples, backExamples, frontExplanationMarked = false;
-    label = (deckName === 'etymology' || deckName === 'root-patterns') ? studyDeckTitle(deckName) : 'Grammar';
-    group = card && typeof card === 'object' && card.group ? String(card.group) : label;
     p = document.createElement('p');
     p.className = 'sound-top';
-    p.appendChild(textNode('Card ' + (index + 1) + ' of ' + total + ' \u00b7 ' + group + ' \u00b7 ' + (side === 'back' ? 'Back' : 'Front')));
+    p.appendChild(textNode(fileCardNumber(index + 1)));
     parent.appendChild(p);
     if (typeof card !== 'object' || card === null) {
       if (hasStudyValue(card)) { addStudyPara(parent, 'study-text', String(card)); }
@@ -1515,6 +1507,12 @@
     cue.style.display = 'none';
   }
 
+  function fileCardNumber(n) {
+    var value = parseInt(n, 10);
+    if (isNaN(value)) { return 'Card ' + n; }
+    return 'Card ' + (value < 10 ? '0' + value : String(value));
+  }
+
   function attachCardFlip(parent, handler) {
     var meta = parent.firstChild;
     var row = document.createElement('div');
@@ -1522,6 +1520,8 @@
     var scroll = document.createElement('div');
     var cue = document.createElement('div');
     var label = document.createElement('span');
+    var footer = document.createElement('div');
+    footer.className = 'file-card-footer';
     row.className = 'card-header';
     flip.type = 'button';
     flip.className = 'card-top-flip';
@@ -1530,6 +1530,7 @@
     parent.insertBefore(row, meta);
     row.appendChild(meta);
     addClass(parent, 'fixed-card');
+    addClass(parent, 'file-card');
     scroll.className = 'card-scroll';
     scroll.setAttribute('role', 'region');
     scroll.setAttribute('aria-label', 'Card text');
@@ -1546,7 +1547,8 @@
     label.appendChild(textNode('More below'));
     cue.appendChild(label);
     parent.appendChild(cue);
-    parent.appendChild(flip);
+    footer.appendChild(flip);
+    parent.appendChild(footer);
     scroll.scrollTop = 0;
     on(scroll, 'scroll', function () { updateCardCue(parent); });
     on(flip, 'click', function (e) {
@@ -1955,7 +1957,6 @@
     var inner;
     if (card === undefined) { return; }
     clearNode(box);
-    $('cardOverlayTitle').firstChild.nodeValue = 'Card ' + (state.cardIndex + 1);
     inner = document.createElement('div');
     inner.className = 'big-card study-big ' + deckGroupClass(name, card);
     fillStudySide(inner, card, state.cardSide === 'back' ? 'back' : 'front', name, state.cardIndex, cards.length);
@@ -2414,7 +2415,7 @@
     var p, i, fm = card.frontMarks || {};
     p = document.createElement('p');
     p.className = 'sound-top';
-    p.appendChild(textNode('Card ' + card.number + ' of 44 · ' + card.subgroup + ' · Front'));
+    p.appendChild(textNode(fileCardNumber(card.number)));
     parent.appendChild(p);
     p = document.createElement('p');
     p.className = 'sound-cue';
@@ -2452,7 +2453,11 @@
     var p, i, v;
     p = document.createElement('p');
     p.className = 'sound-top';
-    p.appendChild(textNode('Card ' + card.number + ' of 44 · ' + card.plainCue + ' · Back'));
+    p.appendChild(textNode(fileCardNumber(card.number)));
+    parent.appendChild(p);
+    p = document.createElement('p');
+    p.className = 'sound-cue';
+    p.appendChild(textNode(card.plainCue));
     parent.appendChild(p);
     for (i = 0; i < card.backVerses.length; i++) {
       v = card.backVerses[i];
@@ -2500,7 +2505,6 @@
     var box = $('cardBig');
     var inner;
     clearNode(box);
-    $('cardOverlayTitle').firstChild.nodeValue = 'Card ' + card.number;
     inner = document.createElement('div');
     inner.className = 'big-card ' + soundGroupClass(card);
     if (state.cardSide === 'back') { fillBack(inner, card); }
@@ -4363,7 +4367,7 @@
   }
 
   /* ---------- Automatic offline saving (iOS 9 AppCache) ---------- */
-  var APP_VERSION = '86.6';
+  var APP_VERSION = '86.7';
   var ac = window.applicationCache || null;
   var offlineDetail = 'Offline cache: checking...';
   var hadOfflineCopy = false;
@@ -4867,7 +4871,6 @@
     on($('chaptersClose'), 'click', closeOverlays);
     on($('chaptersBack'), 'click', openBookPicker);
     on($('cardClose'), 'click', closeOverlays);
-    on($('cardFlip'), 'click', flipBigCard);
     on($('soundSearch'), 'input', function () {
       state.soundQuery = $('soundSearch').value || '';
       drawSounds();

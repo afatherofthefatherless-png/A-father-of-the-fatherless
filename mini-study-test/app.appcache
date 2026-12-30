@@ -1,11 +1,11 @@
 CACHE MANIFEST
-# version 86.6
-# revision: section quizzes placed at the end of each section
+# version 86.7
+# revision: tabbed file cards for every flip card
 
 CACHE:
 index.html
-style.css?v=86.6
-app.js?v=86.6
+style.css?v=86.7
+app.js?v=86.7
 apple-touch-icon-76x76.png
 fonts/OpenDyslexic-Regular.woff
 fonts/OpenDyslexic-Bold.woff

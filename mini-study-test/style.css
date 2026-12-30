@@ -2644,3 +2644,181 @@ button.deck-quiz-option { display: block; width: 100%; margin: 0 0 10px 0; }
 .deck-batch-btn { margin: 4px 8px 4px 0; }
 .deck-batch-btn[disabled] { opacity: 0.45; }
 .deck-batch-label { display: inline-block; margin: 4px 8px 4px 0; color: #fff; }
+
+/* v86.7: tabbed file cards for every flip card, in the list and in the enlarged view. */
+html body div.fixed-card.file-card {
+  position: relative;
+  display: block;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  padding: 0;
+  margin-top: 16px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #FFFFFF;
+  -webkit-box-shadow: none;
+  box-shadow: none;
+  overflow: visible;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+}
+html body div.file-card > .card-header {
+  display: block;
+  position: relative;
+  margin: 0;
+  padding: 0 0 0 12px;
+  border: 0;
+  border-bottom: 2px solid #FFFFFF;
+  background: transparent;
+  line-height: 0;
+  z-index: 1;
+}
+html body div.file-card > .card-header > p.sound-top {
+  display: inline-block;
+  position: relative;
+  margin: 0 0 -2px 0;
+  padding: 0.15em 0.65em;
+  border: 2px solid #FFFFFF;
+  border-bottom: 2px solid #000000;
+  border-radius: 5px 5px 0 0;
+  background: #000000;
+  color: #FFFFFF;
+  font-size: 16px;
+  line-height: 1.3;
+  text-align: left;
+  white-space: nowrap;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+}
+html body div.file-card > .card-scroll {
+  position: static;
+  margin: 0;
+  padding: 12px 14px 4px 14px;
+  border: 0;
+  border-left: 2px solid #FFFFFF;
+  border-right: 2px solid #FFFFFF;
+  background: #000000;
+  color: #FFFFFF;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  overflow: visible;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+}
+html body div.file-card > .file-card-footer {
+  display: block;
+  margin: 0;
+  padding: 4px 14px 10px 14px;
+  border: 0;
+  border-left: 2px solid #FFFFFF;
+  border-right: 2px solid #FFFFFF;
+  border-bottom: 2px solid #FFFFFF;
+  border-radius: 0 0 4px 4px;
+  background: #000000;
+  text-align: right;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+}
+html body div.file-card .file-card-footer > button.card-top-flip,
+html body div.file-card .file-card-footer > button.card-top-flip:hover,
+html body div.file-card .file-card-footer > button.card-top-flip:active,
+html body div.file-card .file-card-footer > button.card-top-flip:focus {
+  position: static;
+  display: inline-block;
+  float: none;
+  width: auto;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0.1em 0.15em;
+  border: 0;
+  background: transparent;
+  color: #FFFFFF;
+  font-size: 18px;
+  line-height: 1.4;
+  text-align: right;
+  outline: none;
+}
+html body div.file-card .file-card-footer > button.card-top-flip:focus {
+  outline: 2px solid #FACC15;
+  outline-offset: 2px;
+}
+html body div.file-card .card-scroll,
+html body div.file-card .card-scroll *,
+html body div.file-card .card-scroll .study-front-body p.study-label,
+html body div.file-card .card-scroll .study-back-body p {
+  color: #FFFFFF;
+}
+html body div.file-card .card-scroll div,
+html body div.file-card .card-scroll p {
+  background-color: transparent;
+}
+html body div.file-card .card-scroll p.study-title,
+html body div.file-card .card-scroll p.sound-cue,
+html body div.file-card .card-scroll p.sound-cue .hl {
+  color: #FFFFFF;
+  font-weight: bold;
+}
+/* Teaching marks inside the body remain yellow and underlined. */
+html body div.file-card .card-scroll .hl {
+  color: #FACC15;
+}
+html body div.file-card .card-scroll p.sound-cue .hl,
+html body div.file-card .card-scroll p.study-title .hl {
+  color: #FFFFFF;
+  text-decoration: underline;
+}
+html body div.file-card .red {
+  color: #FF3333;
+}
+html body div.file-card .jesus-words {
+  color: #EF4444;
+}
+html body div.file-card .card-scroll button.sound-play {
+  background: #000000;
+  color: #FFFFFF;
+}
+html body div.file-card.sound-short > .card-header, html body div.file-card.sound-short > .card-header > p.sound-top,
+html body div.file-card.sound-short > .card-scroll, html body div.file-card.sound-short > .file-card-footer { border-color: #FACC15; }
+html body div.file-card.sound-long > .card-header, html body div.file-card.sound-long > .card-header > p.sound-top,
+html body div.file-card.sound-long > .card-scroll, html body div.file-card.sound-long > .file-card-footer { border-color: #E06452; }
+html body div.file-card.sound-diph > .card-header, html body div.file-card.sound-diph > .card-header > p.sound-top,
+html body div.file-card.sound-diph > .card-scroll, html body div.file-card.sound-diph > .file-card-footer { border-color: #B58BE0; }
+html body div.file-card.sound-pairs > .card-header, html body div.file-card.sound-pairs > .card-header > p.sound-top,
+html body div.file-card.sound-pairs > .card-scroll, html body div.file-card.sound-pairs > .file-card-footer { border-color: #6CC47E; }
+html body div.file-card.sound-single > .card-header, html body div.file-card.sound-single > .card-header > p.sound-top,
+html body div.file-card.sound-single > .card-scroll, html body div.file-card.sound-single > .file-card-footer { border-color: #5BA4E5; }
+html body div.file-card.deck-g1 > .card-header, html body div.file-card.deck-g1 > .card-header > p.sound-top,
+html body div.file-card.deck-g1 > .card-scroll, html body div.file-card.deck-g1 > .file-card-footer { border-color: #FACC15; }
+html body div.file-card.deck-g2 > .card-header, html body div.file-card.deck-g2 > .card-header > p.sound-top,
+html body div.file-card.deck-g2 > .card-scroll, html body div.file-card.deck-g2 > .file-card-footer { border-color: #6CC47E; }
+html body div.file-card.deck-g3 > .card-header, html body div.file-card.deck-g3 > .card-header > p.sound-top,
+html body div.file-card.deck-g3 > .card-scroll, html body div.file-card.deck-g3 > .file-card-footer { border-color: #5BA4E5; }
+html body div.file-card.deck-g4 > .card-header, html body div.file-card.deck-g4 > .card-header > p.sound-top,
+html body div.file-card.deck-g4 > .card-scroll, html body div.file-card.deck-g4 > .file-card-footer { border-color: #B58BE0; }
+html body div.file-card.deck-e1 > .card-header, html body div.file-card.deck-e1 > .card-header > p.sound-top,
+html body div.file-card.deck-e1 > .card-scroll, html body div.file-card.deck-e1 > .file-card-footer { border-color: #B58BE0; }
+html body div.file-card.deck-e2 > .card-header, html body div.file-card.deck-e2 > .card-header > p.sound-top,
+html body div.file-card.deck-e2 > .card-scroll, html body div.file-card.deck-e2 > .file-card-footer { border-color: #5BA4E5; }
+html body div.file-card.deck-grammar > .card-header, html body div.file-card.deck-grammar > .card-header > p.sound-top,
+html body div.file-card.deck-grammar > .card-scroll, html body div.file-card.deck-grammar > .file-card-footer { border-color: #6CC47E; }
+html body div.file-card.deck-etymology > .card-header, html body div.file-card.deck-etymology > .card-header > p.sound-top,
+html body div.file-card.deck-etymology > .card-scroll, html body div.file-card.deck-etymology > .file-card-footer { border-color: #B58BE0; }
+html body div.file-card > .card-header > p.sound-top {
+  border-bottom-color: #000000 !important;
+}
+html body div.fixed-card.file-card .card-scroll p.study-quote {
+  background: #000000;
+  border-left: 0;
+  padding: 0;
+}
+html body div.fixed-card.file-card .card-scroll .red {
+  color: #FF3333;
+}
+html body div.fixed-card.file-card .card-scroll .jesus-words {
+  color: #EF4444;
+}

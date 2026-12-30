@@ -1,11 +1,11 @@
 CACHE MANIFEST
-# version 84
-# revision: Verse Chests, Memorise, and Notes folders
+# version 84.1
+# revision: Bible reader verse menu
 
 CACHE:
 index.html
-style.css?v=84
-app.js?v=84
+style.css?v=84.1
+app.js?v=84.1
 apple-touch-icon-76x76.png
 fonts/OpenDyslexic-Regular.woff
 fonts/OpenDyslexic-Bold.woff

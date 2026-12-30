@@ -262,6 +262,7 @@
   /* ---------- tabs ---------- */
 
   function showTab(name, keepScroll) {
+    if (typeof closeReaderMenu === 'function') { closeReaderMenu(); }
     var panels = {
       bible: 'panelBible',
       library: 'panelLibrary',
@@ -307,6 +308,7 @@
     if (name === 'calendar') { drawCalendar(); }
     if (name === 'clock') { drawClock(); drawTimer(); }
     fitTabs();
+    if (name === 'library') { equaliseLibraryTiles(); }
     if (!keepScroll) { setScroll(0); }
   }
 
@@ -451,6 +453,9 @@
       }
       p = document.createElement('p');
       p.className = 'verse';
+      p.setAttribute('data-book', BOOKS[state.book][0]);
+      p.setAttribute('data-chapter', String(state.chapter));
+      p.setAttribute('data-verse', String(i + 1));
       num = document.createElement('span');
       num.className = 'verse-number';
       num.appendChild(textNode(String(i + 1)));
@@ -489,6 +494,10 @@
 
   function showChapter(book, chapter, keepScroll) {
     var token = ++loadToken;
+    if (typeof closeReaderMenu === 'function') { closeReaderMenu(); }
+    if (typeof pendingReaderVerse !== 'undefined' && pendingReaderVerse) {
+      if (pendingReaderVerse.b !== BOOKS[book][0] || pendingReaderVerse.c !== chapter) { pendingReaderVerse = null; }
+    }
     state.book = book;
     state.chapter = chapter;
     updateChrome();
@@ -514,6 +523,7 @@
         setScroll(0);
         lsSet(KEY_SCROLL, 0);
       }
+      if (typeof finishReaderJump === 'function') { finishReaderJump(); }
     });
   }
 
@@ -857,6 +867,7 @@
       }
     }
     lsSet(KEY_LIB_SECTION, section);
+    if (section === 'home') { equaliseLibraryTiles(); }
   }
 
   function openLibrarySection(section) {
@@ -958,7 +969,24 @@
       'Where words come from'));
     grid.appendChild(tileButton('chests', 'lib-chests', 'Verse Chests',
       chestData ? countLabel(chestData.chests.length, 'chest', 'chests') : '\u00a0',
-      'Keep verses together and memorise them'));
+      'Keep verses together, organise them by themes, and memorise them.'));
+    equaliseLibraryTiles();
+  }
+
+  /* v84.1: Library home boxes all take the height of the tallest content. */
+  function equaliseLibraryTiles() {
+    var grid = $('libraryGrid'), boxes = [], i, h, tallest = 0;
+    if (!grid || !grid.getClientRects().length) { return; }
+    for (i = 0; i < grid.children.length; i++) { boxes.push(grid.children[i]); }
+    if ($('researchItem')) { boxes.push($('researchItem')); }
+    if ($('libSourcesTile')) { boxes.push($('libSourcesTile')); }
+    for (i = 0; i < boxes.length; i++) { boxes[i].style.minHeight = '0px'; }
+    for (i = 0; i < boxes.length; i++) {
+      h = boxes[i].getBoundingClientRect().height;
+      if (h > tallest) { tallest = h; }
+    }
+    tallest = Math.ceil(tallest);
+    for (i = 0; i < boxes.length; i++) { boxes[i].style.minHeight = tallest + 'px'; }
   }
 
   function refreshLibraryHomeCounts() {
@@ -1565,6 +1593,7 @@
     cardSizeTimer = setTimeout(function () {
       cardSizeTimer = null;
       sizeAllCards();
+      equaliseLibraryTiles();
     }, delay || 100);
   }
 
@@ -2539,6 +2568,7 @@
         btn.appendChild(when);
         on(btn, 'click', function () { openNote(n.id); });
         box.appendChild(btn);
+        if (typeof validNoteVerse === 'function' && validNoteVerse(n.verse)) { box.appendChild(noteVerseButton(n)); }
         if (noteFolders.length) {
           (function (note) {
             var move = vcButton('Move to folder', 'vc-move-open', function () {
@@ -2616,6 +2646,7 @@
     $('notesListView').style.display = 'none';
     $('noteEditor').style.display = 'block';
     drawNoteFolderPick();
+    drawNoteVerseLink();
     fitTextarea($('noteBody'));
     setScroll(0);
   }
@@ -3726,7 +3757,7 @@
   }
 
   /* ---------- Automatic offline saving (iOS 9 AppCache) ---------- */
-  var APP_VERSION = '84';
+  var APP_VERSION = '84.1';
   var ac = window.applicationCache || null;
   var offlineDetail = 'Offline cache: checking...';
   var hadOfflineCopy = false;
@@ -5035,6 +5066,309 @@
         box.appendChild(b);
       })(ids[i]);
     }
+  }
+
+  /* ---------- v84.1: menu for a verse in the Bible reader ---------- */
+  var readerMenu = null;
+  var readerMenuVerse = null;
+  var readerMenuItem = null;
+
+  function readerAncestor(el, id, cls, until) {
+    while (el && el !== until) {
+      if (el.nodeType === 1) {
+        if (id && el.id === id) { return el; }
+        if (cls && hasClass(el, cls)) { return el; }
+      }
+      el = el.parentNode;
+    }
+    return null;
+  }
+
+  function clearReaderJumpHighlight() {
+    var marked = document.querySelectorAll('#verses .reader-verse-marked');
+    var i;
+    for (i = 0; i < marked.length; i++) {
+      removeClass(marked[i], 'reader-verse-marked');
+      marked[i].style.outline = '';
+    }
+  }
+
+  function markReaderVerse(el) {
+    clearReaderJumpHighlight();
+    if (el) {
+      addClass(el, 'reader-verse-marked');
+      el.style.outline = '2px solid #FACC15';
+    }
+  }
+
+  function closeReaderMenu() {
+    if (readerMenu && readerMenu.parentNode) { readerMenu.parentNode.removeChild(readerMenu); }
+    readerMenu = null;
+    readerMenuVerse = null;
+    readerMenuItem = null;
+    clearReaderJumpHighlight();
+  }
+
+  function readerMenuButton(label, fn, cls) {
+    return vcButton(label, 'reader-menu-btn' + (cls ? ' ' + cls : ''), fn);
+  }
+
+  function readerMenuHeader(title) {
+    clearNode(readerMenu);
+    readerMenu.appendChild(vcEl('p', 'reader-menu-title', title || verseRefText(readerMenuItem)));
+  }
+
+  function readerMenuCloseButton(label) {
+    readerMenu.appendChild(readerMenuButton(label || 'Close', closeReaderMenu, 'reader-menu-close'));
+  }
+
+  function readerMenuBack(label, fn) {
+    var row = vcEl('div', 'reader-menu-row');
+    row.appendChild(readerMenuButton(label || '\u2039 Back', fn || drawReaderMenu));
+    row.appendChild(readerMenuButton('Close', closeReaderMenu, 'reader-menu-close'));
+    readerMenu.appendChild(row);
+  }
+
+  function openReaderMenu(verse) {
+    var item = { b: verse.getAttribute('data-book'), c: parseInt(verse.getAttribute('data-chapter'), 10), v: parseInt(verse.getAttribute('data-verse'), 10) };
+    closeReaderMenu();
+    readerMenuItem = item;
+    readerMenuVerse = verse;
+    readerMenu = vcEl('div', 'reader-verse-menu');
+    readerMenu.id = 'readerVerseMenu';
+    readerMenu.setAttribute('role', 'dialog');
+    readerMenu.setAttribute('aria-label', verseRefText(item));
+    verse.parentNode.insertBefore(readerMenu, verse.nextSibling);
+    markReaderVerse(verse);
+    drawReaderMenu();
+    keepReaderMenuVisible();
+  }
+
+  function keepReaderMenuVisible() {
+    var rect, bottom, tabs, top;
+    if (!readerMenu) { return; }
+    rect = readerMenu.getBoundingClientRect();
+    bottom = (window.innerHeight || document.documentElement.clientHeight) - 50;
+    tabs = $('tabs');
+    top = tabs ? tabs.getBoundingClientRect().bottom + 8 : 8;
+    if (rect.bottom > bottom) {
+      setScroll(scrollY() + Math.min(rect.bottom - bottom, Math.max(0, rect.top - top)));
+    }
+  }
+
+  function drawReaderMenu() {
+    var row;
+    readerMenuHeader();
+    row = vcEl('div', 'reader-menu-row');
+    row.appendChild(readerMenuButton('Add to chest', drawReaderChests, 'vc-primary'));
+    row.appendChild(readerMenuButton('Make a note', function () {
+      if (noteFolders.length) { drawReaderNoteFolders(); }
+      else { createReaderNote(''); }
+    }));
+    row.appendChild(readerMenuButton('Close', closeReaderMenu, 'reader-menu-close'));
+    readerMenu.appendChild(row);
+  }
+
+  function readerChestResult(chest, message, problem) {
+    var status = vcEl('p', 'reader-menu-status', message);
+    status.id = 'readerVerseMenuStatus';
+    status.setAttribute('role', 'status');
+    readerMenuHeader();
+    readerMenu.appendChild(status);
+    if (problem) { readerMenuBack('\u2039 Choose another chest', drawReaderChests); }
+    else { readerMenuCloseButton('Close'); }
+    keepReaderMenuVisible();
+  }
+
+  function readerAddToChest(chest) {
+    var item = { b: readerMenuItem.b, c: readerMenuItem.c, v: readerMenuItem.v };
+    if (chestHasVerse(chest, item)) {
+      readerChestResult(chest, verseRefText(item) + ' is already in ' + chest.name + '.', false);
+      return;
+    }
+    chest.verses.push(item);
+    if (!saveChests()) {
+      chest.verses.pop();
+      readerChestResult(chest, 'Could not save. Storage on this iPad is full.', true);
+      return;
+    }
+    readerChestResult(chest, 'Added to ' + chest.name, false);
+  }
+
+  function drawReaderChests() {
+    var list, i;
+    if (!chestData) { loadChests(); }
+    readerMenuHeader('Add ' + verseRefText(readerMenuItem) + ' to chest');
+    list = vcEl('div', 'reader-menu-list');
+    for (i = 0; i < chestData.chests.length; i++) {
+      (function (chest) {
+        var label = chest.name;
+        if (chest.id === 'memorise') { label += ' (memorise chest)'; }
+        list.appendChild(readerMenuButton(label, function () { readerAddToChest(chest); }, 'reader-menu-choice'));
+      })(chestData.chests[i]);
+    }
+    list.appendChild(readerMenuButton('+ New chest', drawReaderNewChest, 'reader-menu-choice vc-primary'));
+    readerMenu.appendChild(list);
+    readerMenuBack();
+    keepReaderMenuVisible();
+  }
+
+  function drawReaderNewChest() {
+    var input, error, row;
+    readerMenuHeader('New chest for ' + verseRefText(readerMenuItem));
+    input = vcInput('readerNewChestName', 'Name for the new chest');
+    input.setAttribute('aria-label', 'Name for the new chest');
+    readerMenu.appendChild(input);
+    error = vcEl('p', 'reader-menu-status');
+    error.style.display = 'none';
+    readerMenu.appendChild(error);
+    row = vcEl('div', 'reader-menu-row');
+    row.appendChild(readerMenuButton('Save chest and add verse', function () {
+      var name = trimText(input.value), chest;
+      if (!name) {
+        clearNode(error);
+        error.appendChild(textNode('Please type a name for the chest.'));
+        error.style.display = 'block';
+        return;
+      }
+      chest = { id: newId(), name: name, verses: [{ b: readerMenuItem.b, c: readerMenuItem.c, v: readerMenuItem.v }] };
+      chestData.chests.push(chest);
+      if (!saveChests()) {
+        chestData.chests.pop();
+        clearNode(error);
+        error.appendChild(textNode('Could not save. Storage on this iPad is full.'));
+        error.style.display = 'block';
+        return;
+      }
+      readerChestResult(chest, 'Added to ' + chest.name, false);
+    }, 'vc-primary'));
+    readerMenu.appendChild(row);
+    readerMenuBack('\u2039 Back', drawReaderChests);
+    try { input.focus(); } catch (e) {}
+    keepReaderMenuVisible();
+  }
+
+  function drawReaderNoteFolders() {
+    var list, i;
+    readerMenuHeader('Make a note for ' + verseRefText(readerMenuItem));
+    readerMenu.appendChild(vcEl('p', 'reader-menu-status', 'Choose a folder for this note.'));
+    list = vcEl('div', 'reader-menu-list');
+    list.appendChild(readerMenuButton('Unfiled', function () { createReaderNote(''); }, 'reader-menu-choice vc-primary'));
+    for (i = 0; i < noteFolders.length; i++) {
+      (function (folder) {
+        list.appendChild(readerMenuButton(folder.name, function () { createReaderNote(folder.id); }, 'reader-menu-choice'));
+      })(noteFolders[i]);
+    }
+    readerMenu.appendChild(list);
+    readerMenuBack();
+    keepReaderMenuVisible();
+  }
+
+  function createReaderNote(folder) {
+    var item = { b: readerMenuItem.b, c: readerMenuItem.c, v: readerMenuItem.v };
+    var ref = verseRefText(item);
+    var now = new Date().getTime();
+    var n = { id: newId(), title: ref, tag: ref, body: '', created: now, updated: now, folder: folder || '', verse: item };
+    flushNoteSave();
+    notes.push(n);
+    if (!saveNotes()) {
+      notes.pop();
+      readerChestResult(null, 'Could not save the note. Storage on this iPad is full.', true);
+      return;
+    }
+    closeReaderMenu();
+    notesFolderView = folder || '';
+    showTab('notes');
+    $('noteBackupBox').style.display = 'none';
+    openNote(n.id);
+    try { $('noteBody').focus(); } catch (e) {}
+  }
+
+  function validNoteVerse(item) {
+    var bi;
+    if (!item) { return false; }
+    bi = findBook(item.b);
+    return bi >= 0 && item.c >= 1 && item.c <= BOOKS[bi][2] && item.v >= 1;
+  }
+
+  function noteVerseButton(n) {
+    var item = n.verse;
+    return vcButton('Go to ' + verseRefText(item) + ' in the Bible', 'note-verse-link', function () {
+      jumpToNoteVerse(item, n);
+    });
+  }
+
+  function drawNoteVerseLink() {
+    var box = $('noteVerseLink');
+    var n = openNoteId ? findNote(openNoteId) : null;
+    if (!box) { return; }
+    clearNode(box);
+    if (n && validNoteVerse(n.verse)) {
+      box.appendChild(vcEl('span', 'note-verse-ref', verseRefText(n.verse)));
+      box.appendChild(noteVerseButton(n));
+    }
+  }
+
+  function jumpToNoteVerse(item, n) {
+    if (!validNoteVerse(item)) { return; }
+    flushNoteSave();
+    if (n && openNoteId === n.id) { saveOpenNote(); }
+    closeReaderMenu();
+    showTab('bible', true);
+    pendingReaderVerse = { b: item.b, c: item.c, v: item.v };
+    showChapter(findBook(item.b), item.c, false);
+  }
+
+  var pendingReaderVerse = null;
+  function finishReaderJump() {
+    var item = pendingReaderVerse, verses, i, el, top;
+    pendingReaderVerse = null;
+    if (!item || state.tab !== 'bible') { return; }
+    if (BOOKS[state.book][0] !== item.b || state.chapter !== item.c) { return; }
+    verses = $('verses').querySelectorAll('p.verse');
+    for (i = 0; i < verses.length; i++) {
+      if (parseInt(verses[i].getAttribute('data-verse'), 10) === item.v) {
+        el = verses[i];
+        break;
+      }
+    }
+    if (!el) { return; }
+    markReaderVerse(el);
+    top = $('tabs') ? $('tabs').getBoundingClientRect().bottom + 16 : 100;
+    setScroll(Math.max(0, scrollY() + el.getBoundingClientRect().top - top));
+    lsSet(KEY_SCROLL, scrollY());
+  }
+
+  var readerMenuClickInside = false;
+  /* Remember menu clicks before a menu button redraws and removes itself. */
+  document.addEventListener('click', function (e) {
+    var target = e.target || e.srcElement;
+    readerMenuClickInside = !!(readerMenu && readerAncestor(target, 'readerVerseMenu', null, null));
+  }, true);
+  on(document, 'click', function (e) {
+    var target = e.target || e.srcElement;
+    var verse, selected;
+    if (!target) { return; }
+    if (readerMenuClickInside) { readerMenuClickInside = false; return; }
+    verse = readerAncestor(target, null, 'verse', $('verses'));
+    if (verse && $('verses') && readerAncestor(verse.parentNode, 'verses', null, null)) {
+      selected = window.getSelection ? String(window.getSelection()) : '';
+      if (selected) { return; }
+      if (readerMenu && readerMenuVerse === verse) { closeReaderMenu(); return; }
+      openReaderMenu(verse);
+      return;
+    }
+    if (readerMenu) { closeReaderMenu(); }
+  });
+  on(document, 'keydown', function (e) {
+    if (readerMenu && (e.keyCode === 27 || e.which === 27)) { closeReaderMenu(); }
+  });
+
+  on(window, 'resize', function () { equaliseLibraryTiles(); });
+  on(window, 'orientationchange', function () { setTimeout(equaliseLibraryTiles, 300); });
+  on(window, 'load', function () { equaliseLibraryTiles(); });
+  if (document.fonts && document.fonts.addEventListener) {
+    document.fonts.addEventListener('loadingdone', equaliseLibraryTiles);
   }
 
   /* One-time cleanup of the retired storage test. Only its own data is removed. */

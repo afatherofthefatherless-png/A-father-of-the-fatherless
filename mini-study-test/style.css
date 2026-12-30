@@ -2483,3 +2483,52 @@ button.vc-folder { border-left-color: #5BA4E5; }
 .vc-move-open { font-size: 16px; margin: -6px 0 12px 0; }
 .vc-move-label { display: inline-block; margin: 4px 8px 4px 0; color: #FFFFFF; }
 .vc-note-folder { margin: 8px 0; }
+
+/* v84.1: small menu below the verse tapped in the Bible reader. */
+.reader-verse-menu {
+  display: inline-block;
+  vertical-align: top;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  margin: 0 0 14px 0;
+  padding: 8px 10px;
+  border: 2px solid #5BA4E5;
+  border-radius: 12px;
+  background: #000000;
+  color: #FFFFFF;
+  font-size: 18px;
+  line-height: 1.4;
+  word-wrap: break-word;
+}
+.reader-menu-title { margin: 2px 0 4px 0; color: #FACC15; font-size: 1em; font-weight: bold; }
+.reader-menu-status { margin: 4px 0 6px 0; color: #FFFFFF; font-size: 1em; }
+.reader-menu-row { margin: 0; }
+.reader-verse-menu .reader-menu-btn { font-size: 1em; max-width: 100%; -webkit-box-sizing: border-box; box-sizing: border-box; }
+.reader-menu-list { margin: 2px 0 4px 0; }
+.reader-verse-menu .reader-menu-choice { display: table; text-align: left; }
+.reader-verse-menu .vc-input { font-size: 1em; min-width: 240px; max-width: 100%; }
+.note-verse-link-box { margin: 8px 0 0 0; }
+.note-verse-ref { display: inline-block; color: #FACC15; font-size: 20px; font-weight: bold; margin: 4px 10px 4px 0; }
+.vc-btn.note-verse-link { font-size: 1em; border-color: #5BA4E5; color: #FACC15; text-decoration: underline; max-width: 100%; -webkit-box-sizing: border-box; box-sizing: border-box; text-align: left; }
+#notesList .note-verse-link { font-size: 17px; margin: -6px 6px 12px 0; }
+
+/* v84.1: all Library home tiles share the size of the largest content. */
+#libraryGrid > button.lib-tile,
+button.library-card.research-item,
+button.lib-tile.lib-sources {
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  width: 48.5%;
+  height: auto;
+  max-height: none;
+  overflow: visible;
+}
+#libraryGrid > button.lib-tile {
+  -webkit-align-self: flex-start;
+  align-self: flex-start;
+  -webkit-flex: 0 0 48.5%;
+  flex: 0 0 48.5%;
+}

@@ -10,7 +10,7 @@
   var DEFAULT_TIERS = [10, 25, 50, 100, 200, 300, 500, 750, 1000, 1500, 2000];
   var FINE_TIERS = [125, 150, 175];
   var TIERS = [10, 25, 50, 100, 125, 150, 175, 200, 300, 500, 750, 1000, 1500, 2000];
-  var DB_STEPS = [5, 10, 25, 50, 100, 200, 300, 500, 750, 1000, 1500, 2000];
+  var DB_STEPS = [5, 10, 25, 50, 100, 200, 300, 500, 750, 1000, 1500, 2000, 2500, 3000];
 
   function duration(seconds) {
     var m;
@@ -32,6 +32,7 @@
   var MARKER = PREFIX + 'leftover';
   var CHECKPOINT = PREFIX + 'checkpoint';
   var HISTORY = PREFIX + 'appcache-history';
+  var IDB_MARKER = PREFIX + 'idb';
   var DB = 'biblia-storage-test-v1-indexeddb';
   var SQL = 'biblia-storage-test-v1-websql';
   var currentScript = document.getElementsByTagName('script');
@@ -144,7 +145,7 @@
     var base = absolute(window.location.href, options.baseUrl || defaultBase);
     if (base.charAt(base.length - 1) !== '/') { base += '/'; }
     var idbCap = options.indexedDBCapMB || 2000;
-    var sqlCap = options.webSQLCapMB || 1000;
+    var sqlCap = options.webSQLCapMB || 3000;
     var tiers = options.tiers || DEFAULT_TIERS;
     var mode = 'full', lastDraw = 0;
     var waitLimit = options.timeoutMS || 180000;
@@ -178,7 +179,7 @@
       (options.embedded ? '<h2>Storage test</h2>' : '<h1>Offline storage test</h1>') +
       '<div class="bst-recovery" style="display:none;"><p class="bst-recovery-text bst-warning"></p><div class="bst-recovery-details"></div><button type="button" class="bst-again">Run again</button><button type="button" class="bst-recovery-clear">Clear</button></div>' +
       '<p class="bst-warning">If a box asks for more storage, tap Allow or Increase.</p>' +
-      '<p class="bst-long-warning">Keep the iPad awake and plugged in, and leave this app open. Database tests only does not download offline files. Offline tests use Wi-Fi, and their offline files cannot all be removed by this page. Larger offline tests can take many minutes.</p>' +
+      '<p class="bst-long-warning">Keep the iPad awake and plugged in, and leave this app open. Database tests only tests Web SQL up to 3000 MB (about 9 minutes or more) and does not download offline files. Make sure the iPad has enough free space, and stop the test if it gets low. Offline tests use Wi-Fi, and their offline files cannot all be removed by this page. Larger offline tests can take many minutes.</p>' +
       '<p class="bst-history" style="display:none;"></p>' +
       '<button type="button" class="bst-db-only">Database tests only</button>' +
       '<button type="button" class="bst-fine">Offline test: 125, 150 and 175 MB</button>' +
@@ -355,7 +356,7 @@
         }
         done(errors);
       }
-      var timeout = setTimeout(end, 120000);
+      var timeout = setTimeout(end, 300000);
       var originalEnd = end;
       end = function () { clearTimeout(timeout); originalEnd(); };
 
@@ -363,7 +364,7 @@
         var keys = [];
         for (i = 0; i < window.localStorage.length; i++) {
           key = window.localStorage.key(i);
-          if (key && key.indexOf(PREFIX) === 0 && key !== PREFIX + 'appcache-used' && key !== PREFIX + 'sql' && key !== CHECKPOINT && key !== HISTORY) { keys.push(key); }
+          if (key && key.indexOf(PREFIX) === 0 && key !== PREFIX + 'appcache-used' && key !== PREFIX + 'sql' && key !== CHECKPOINT && key !== HISTORY && key !== IDB_MARKER) { keys.push(key); }
         }
         for (i = 0; i < keys.length; i++) { window.localStorage.removeItem(keys[i]); }
       } catch (e) { errors.push('Local storage: ' + errorText(e)); }
@@ -371,12 +372,14 @@
 
       closeIDB();
       var factory = getIDB();
-      if (!factory || !factory.deleteDatabase) { part(); }
+      var skipIDB = false;
+      if (skipIndexedDB && !hasIDBMarker()) { skipIDB = true; }
+      if (skipIDB || !factory || !factory.deleteDatabase) { part(); }
       else {
         try {
           var req = factory.deleteDatabase(DB), sent = false;
           var idbDone = function () { if (!sent) { sent = true; part(); } };
-          req.onsuccess = idbDone;
+          req.onsuccess = function () { setIDBMarker(false); idbDone(); };
           req.onerror = function () { errors.push('IndexedDB: ' + errorText(req.error)); idbDone(); };
           req.onblocked = function () { errors.push('IndexedDB is open in another window.'); idbDone(); };
         } catch (e2) { errors.push('IndexedDB: ' + errorText(e2)); part(); }
@@ -399,6 +402,17 @@
           });
         } catch (e3) { errors.push('Web SQL: ' + errorText(e3)); part(); }
       }
+    }
+    var skipIndexedDB = false;
+    function hasIDBMarker() {
+      try { return window.localStorage.getItem(IDB_MARKER) === '1'; }
+      catch (e) { return true; }
+    }
+    function setIDBMarker(on) {
+      try {
+        if (on) { window.localStorage.setItem(IDB_MARKER,'1'); }
+        else { window.localStorage.removeItem(IDB_MARKER); }
+      } catch (ignore) {}
     }
     function hasSQLMarker() {
       try { return window.localStorage.getItem(PREFIX + 'sql') === '1'; }
@@ -643,11 +657,11 @@
       if (!factory) { end(); return; }
       try {
         var req = factory.deleteDatabase(DB);
-        req.onsuccess = end;
-        req.onerror = end;
+        req.onsuccess = function () { setIDBMarker(false); end(); };
+          req.onerror = end;
         req.onblocked = end;
       } catch (e) { end(); }
-      later(end,120000);
+      later(end,300000);
     }
 
     function testIDB(token, done) {
@@ -707,6 +721,7 @@
           }
         } catch (e) { end('Last successful IndexedDB size: ' + count + ' MB. Error: ' + errorText(e)); }
       }
+      setIDBMarker(true);
       checkpoint('IndexedDB',0,'Writing toward ' + Math.min(5,idbCap) + ' MB');
       progress('Checking IndexedDB…');
       arm();
@@ -740,7 +755,7 @@
           end();
         });
       } catch (e) { end(); }
-      later(end,120000);
+      later(end,300000);
     }
 
     function testSQL(token,done) {
@@ -818,6 +833,7 @@
     function start(selectedMode) {
       if (busy) { return; }
       mode = selectedMode === 'database' || selectedMode === 'fine' ? selectedMode : 'full';
+      skipIndexedDB = mode === 'database';
       tiers = mode === 'fine' ? FINE_TIERS : (options.tiers || DEFAULT_TIERS);
       run++;
       var token = run;
@@ -826,7 +842,7 @@
       hideRecovery();
       removeCheckpoint();
       q('final').style.display = 'none';
-      checkpoint(mode === 'database' ? 'IndexedDB' : 'Application Cache',0,'Preparing the test');
+      checkpoint(mode === 'database' ? 'Web SQL' : 'Application Cache',0,'Preparing the test');
       results = {};
       resultsEl.innerHTML = '';
       cleanupEl.textContent = '';
@@ -864,7 +880,10 @@
         var sqlStep = guarded('sql',testSQL,finish);
         var idbStep = guarded('idb',testIDB,sqlStep);
         var localStep = guarded('local',testLocal,idbStep);
-        if (mode === 'database') { guarded('idb',testIDB,sqlStep)(); }
+        if (mode === 'database') {
+          show('idb','IndexedDB',null,'IndexedDB was skipped. Database tests only goes straight to Web SQL.');
+          sqlStep();
+        }
         else if (mode === 'fine') { guarded('appcache',testAppCache,finish)(); }
         else { guarded('appcache',testAppCache,localStep)(); }
       },hasSQLMarker());
@@ -872,6 +891,8 @@
 
     function clear(keepResults, recovering) {
       run++;
+      var savedRun = readCheckpoint();
+      skipIndexedDB = mode === 'database' || (!!savedRun && savedRun.method === 'Web SQL');
       if (activeTx) {
         try { activeTx.abort(); } catch (ignore) {}
         activeTx = null;

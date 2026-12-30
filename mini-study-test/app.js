@@ -2496,7 +2496,7 @@
     return out;
   }
 
-  function addSectionQuiz(grid, deck, section) {
+  function addSectionQuiz(grid, deck, section, after) {
     var box, button, note;
     if (!grid || !section) { return; }
     box = document.createElement('div');
@@ -2513,15 +2513,26 @@
     on(button, 'click', function () { startSectionQuiz(deck, section); });
     box.appendChild(button);
     box.appendChild(note);
-    grid.appendChild(box);
+    if (after && after.parentNode === grid && after.nextSibling) {
+      grid.insertBefore(box, after.nextSibling);
+    } else {
+      grid.appendChild(box);
+    }
   }
 
   function addQuizEnds(grid, deck, shown) {
-    var i, section, next;
+    var i, section, next, kids, c, nodes = [];
+    if (!grid) { return; }
+    kids = grid.children;
+    for (c = 0; c < kids.length; c++) {
+      if (kids[c].className && (' ' + kids[c].className + ' ').indexOf(' sound-card ') !== -1) {
+        nodes.push(kids[c]);
+      }
+    }
     for (i = 0; i < shown.length; i++) {
       section = quizSectionName(deck, shown[i]);
       next = shown[i + 1] ? quizSectionName(deck, shown[i + 1]) : null;
-      if (section && next !== section) { addSectionQuiz(grid, deck, section); }
+      if (section && next !== section) { addSectionQuiz(grid, deck, section, nodes[i] || null); }
     }
   }
 

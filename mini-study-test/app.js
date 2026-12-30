@@ -828,7 +828,8 @@
     etymology: 'libraryEtymology',
     'root-patterns': 'libraryRootPatterns',
     research: 'libraryResearch',
-    sources: 'librarySources'
+    sources: 'librarySources',
+    chests: 'libraryChests'
   };
 
   function isArray(value) {
@@ -867,6 +868,7 @@
     if (section === 'grammar') { drawDeck('grammar'); }
     if (section === 'etymology') { drawDeck('etymology'); }
     if (section === 'root-patterns') { drawDeck('root-patterns'); }
+    if (section === 'chests') { drawChests(); }
     if (section === 'home') { drawLibraryHome(); }
     setScroll(0);
   }
@@ -954,6 +956,9 @@
     grid.appendChild(tileButton('etymology', 'lib-etymology', studyDeckTitle('etymology'),
       deckMeta(etymCount),
       'Where words come from'));
+    grid.appendChild(tileButton('chests', 'lib-chests', 'Verse Chests',
+      chestData ? countLabel(chestData.chests.length, 'chest', 'chests') : '\u00a0',
+      'Keep verses together and memorise them'));
   }
 
   function refreshLibraryHomeCounts() {
@@ -2492,9 +2497,18 @@
     var q = trimText($('noteSearch').value).toLowerCase();
     var list = sortedNotes();
     var shown = 0;
+    var inFolder = 0;
     var i;
+    if (notesFolderView && !findFolder(notesFolderView)) { notesFolderView = null; }
+    drawNoteFolders();
     clearNode(box);
+    if (notesFolderView === null) {
+      setText($('notesCount'), 'Tap a folder to see its notes.');
+      return;
+    }
     for (i = 0; i < list.length; i++) {
+      if (noteFolderId(list[i]) !== notesFolderView) { continue; }
+      if (!noteIsEmpty(list[i])) { inFolder += 1; }
       if (!noteMatches(list[i], q)) { continue; }
       shown += 1;
       (function (n) {
@@ -2525,16 +2539,26 @@
         btn.appendChild(when);
         on(btn, 'click', function () { openNote(n.id); });
         box.appendChild(btn);
+        if (noteFolders.length) {
+          (function (note) {
+            var move = vcButton('Move to folder', 'vc-move-open', function () {
+              var next = move.nextSibling;
+              if (next && next.className.indexOf('vc-move') !== -1) { box.removeChild(next); return; }
+              box.insertBefore(drawMoveRow(note), move.nextSibling);
+            });
+            box.appendChild(move);
+          })(list[i]);
+        }
       })(list[i]);
     }
-    if (!notes.length) {
-      setText($('notesCount'), 'No notes yet. Tap + New note to begin.');
+    if (!inFolder) {
+      setText($('notesCount'), 'No notes in ' + folderName(notesFolderView) + ' yet. Tap + New note to begin.');
     } else if (q && !shown) {
       setText($('notesCount'), 'No notes match your search.');
     } else if (q) {
       setText($('notesCount'), shown + (shown === 1 ? ' note matches' : ' notes match'));
     } else {
-      setText($('notesCount'), notes.length + (notes.length === 1 ? ' note' : ' notes') + ' saved on this iPad');
+      setText($('notesCount'), inFolder + (inFolder === 1 ? ' note' : ' notes') + ' in ' + folderName(notesFolderView));
     }
   }
 
@@ -2591,13 +2615,14 @@
     hideDeleteConfirm();
     $('notesListView').style.display = 'none';
     $('noteEditor').style.display = 'block';
+    drawNoteFolderPick();
     fitTextarea($('noteBody'));
     setScroll(0);
   }
 
   function createNote() {
     var now = new Date().getTime();
-    var n = { id: newId(), title: '', tag: '', body: '', created: now, updated: now };
+    var n = { id: newId(), title: '', tag: '', body: '', created: now, updated: now, folder: notesFolderView || '' };
     notes.push(n);
     saveNotes();
     $('noteBackupBox').style.display = 'none';
@@ -2661,6 +2686,7 @@
       if (noteIsEmpty(n)) { continue; }
       lines.push('--------------------');
       lines.push('Title: ' + noteTitleText(n));
+      lines.push('Folder: ' + folderName(noteFolderId(n)));
       if (trimText(n.tag)) { lines.push('Bible link / tag: ' + n.tag); }
       lines.push('Last edited: ' + shortWhen(n.updated));
       lines.push('');
@@ -3589,6 +3615,8 @@
     var ids = ['noteTitle', 'noteTag', 'noteBody'];
     var i;
     loadNotes();
+    loadNoteFolders();
+    loadChests();
     loadDays();
     loadClockPrefs();
 
@@ -3698,7 +3726,7 @@
   }
 
   /* ---------- Automatic offline saving (iOS 9 AppCache) ---------- */
-  var APP_VERSION = '83.7';
+  var APP_VERSION = '84';
   var ac = window.applicationCache || null;
   var offlineDetail = 'Offline cache: checking...';
   var hadOfflineCopy = false;
@@ -4194,6 +4222,7 @@
     loadSources('sources.json', null);
     bindPlanner();
 
+    on($('bibleChestsOpen'), 'click', function () { chestView.from = 'bible'; openChests('bible'); });
     on($('bookBtn'), 'click', openBookPicker);
     on($('chapterBtn'), 'click', function () { state.pickBook = state.book; openChapterPicker(); });
     on($('smaller'), 'click', function () { changeSize(-1); });
@@ -4232,6 +4261,780 @@
       showTab('library');
     } else if (tab && tab !== 'bible') { showTab(tab); }
     else { showTab('bible', true); }
+  }
+
+
+  /* ---------- v84: Verse Chests, Memorise, Notes folders (test only) ---------- */
+
+  var KEY_CHESTS = 'bd_mini_chests_v1';
+  var KEY_NOTE_FOLDERS = 'bd_mini_note_folders_v1';
+  var MEM_LEVELS = 5;
+  var chestData = null;
+  var chestView = { mode: 'list', chestId: null, from: 'library' };
+  var chestEdit = null;
+  var pick = { book: 0, chapter: 1, step: 'book' };
+  var mem = null;
+  var chestBookCache = {};
+  var noteFolders = [];
+  var notesFolderView = null;
+  var folderEdit = null;
+
+  function vcButton(label, cls, fn) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'vc-btn' + (cls ? ' ' + cls : '');
+    b.appendChild(textNode(label));
+    if (fn) { on(b, 'click', fn); }
+    return b;
+  }
+  function vcEl(tag, cls, text) {
+    var el = document.createElement(tag);
+    if (cls) { el.className = cls; }
+    if (text !== undefined && text !== null) { el.appendChild(textNode(text)); }
+    return el;
+  }
+  function vcInput(id, placeholder) {
+    var inp = document.createElement('input');
+    inp.type = 'text';
+    inp.className = 'field vc-input';
+    inp.id = id;
+    inp.setAttribute('autocomplete', 'off');
+    if (placeholder) { inp.setAttribute('placeholder', placeholder); }
+    return inp;
+  }
+  function bookIndexByCode(code) {
+    return findBook(code);
+  }
+  function verseRefText(item) {
+    var bi = bookIndexByCode(item.b);
+    return (bi >= 0 ? BOOKS[bi][1] : item.b) + ' ' + item.c + ':' + item.v;
+  }
+  function verseKey(item) { return item.b + '.' + item.c + '.' + item.v; }
+
+  function loadChestBook(code, done) {
+    var bi = bookIndexByCode(code);
+    if (bi < 0) { done('Unknown book', null); return; }
+    if (chestBookCache[code]) { done(null, chestBookCache[code]); return; }
+    xhrGet('offline-books/' + code + '.txt', function (err, text) {
+      var data = null;
+      if (!err && text) {
+        data = parseJSON(decodeBook(text));
+      }
+      if (!data || !data.chapters) {
+        data = parseJSON(lsGet(BOOK_PREFIX + code) || '');
+      }
+      if (data && data.chapters) {
+        chestBookCache[code] = data;
+        done(null, data);
+        return;
+      }
+      done('Could not open ' + BOOKS[bi][1] + ' from the Bible saved on this iPad.', null);
+    });
+  }
+
+  /* Same text the reader shows: a Psalm heading is not part of the verse. */
+  function verseParts(entry) {
+    var text, spans, title, shifted = null, cut, k;
+    if (typeof entry === 'string') { return { text: entry, spans: null }; }
+    if (!entry) { return { text: '', spans: null }; }
+    text = entry.t || '';
+    spans = entry.r || null;
+    title = entry.h || null;
+    if (title && text.substring(0, title.length) === title) {
+      cut = text.length;
+      text = text.substring(title.length).replace(/^\s+/, '');
+      cut = cut - text.length;
+      if (spans) {
+        shifted = [];
+        for (k = 0; k < spans.length; k++) {
+          shifted.push([spans[k][0] - cut, spans[k][1] - cut]);
+        }
+        spans = shifted;
+      }
+    }
+    return { text: text, spans: spans };
+  }
+
+  function loadVerse(item, done) {
+    loadChestBook(item.b, function (err, data) {
+      var chapter, entry;
+      if (err) { done(err, null); return; }
+      chapter = data.chapters[item.c - 1];
+      entry = chapter ? chapter[item.v - 1] : null;
+      if (entry === undefined || entry === null) { done('This verse is not in the Bible saved on this iPad.', null); return; }
+      done(null, verseParts(entry));
+    });
+  }
+
+  function saveChests() {
+    return lsSet(KEY_CHESTS, JSON.stringify(chestData));
+  }
+
+  function loadChests() {
+    var raw = lsGet(KEY_CHESTS);
+    var data = raw ? parseJSON(raw) : null;
+    if (data && data.chests && typeof data.chests.length === 'number') {
+      chestData = data;
+      if (!chestData.levels) { chestData.levels = {}; }
+      return;
+    }
+    chestData = {
+      chests: [{
+        id: 'memorise',
+        name: 'Verses to Memorise',
+        verses: [{ b: 'GEN', c: 1, v: 1 }, { b: 'REV', c: 22, v: 21 }]
+      }],
+      levels: {}
+    };
+    saveChests();
+  }
+
+  function findChest(id) {
+    var i;
+    for (i = 0; i < chestData.chests.length; i++) {
+      if (chestData.chests[i].id === id) { return chestData.chests[i]; }
+    }
+    return null;
+  }
+
+  function chestRoot() { return $('chestContent'); }
+
+  function openChests(from) {
+    chestView.from = from || 'library';
+    chestView.mode = 'list';
+    chestView.chestId = null;
+    chestEdit = null;
+    if (state.tab !== 'library') { showTab('library'); }
+    openLibrarySection('chests');
+  }
+
+  function drawChests() {
+    if (!chestData) { loadChests(); }
+    if (chestView.mode === 'chest' && findChest(chestView.chestId)) { drawChest(); }
+    else if (chestView.mode === 'pick' && findChest(chestView.chestId)) { drawPicker(); }
+    else if (chestView.mode === 'memorise' && mem && findChest(mem.chestId)) { drawMemorise(); }
+    else { chestView.mode = 'list'; drawChestList(); }
+  }
+
+  function chestMessage(text, problem) {
+    var el = $('chestStatus');
+    if (!el) { return; }
+    setText(el, text || '');
+    el.style.display = text ? 'block' : 'none';
+    if (problem) { addClass(el, 'save-problem'); } else { removeClass(el, 'save-problem'); }
+  }
+
+  function nameForm(label, value, saveLabel, onSave, onCancel) {
+    var box = vcEl('div', 'vc-form');
+    var inp = vcInput('vcNameInput', label);
+    var row = vcEl('div', 'vc-row');
+    box.appendChild(vcEl('label', 'field-label', label)).setAttribute('for', 'vcNameInput');
+    inp.value = value || '';
+    box.appendChild(inp);
+    row.appendChild(vcButton(saveLabel, 'vc-primary', function () { onSave(trimText(inp.value)); }));
+    row.appendChild(vcButton('Cancel', '', onCancel));
+    box.appendChild(row);
+    setTimeout(function () { try { inp.focus(); } catch (e) {} }, 50);
+    return box;
+  }
+
+  function confirmRow(question, onYes) {
+    var row = vcEl('div', 'vc-row vc-confirm');
+    row.appendChild(vcEl('span', 'vc-question', question));
+    row.appendChild(vcButton('Yes, delete', 'vc-danger', onYes));
+    row.appendChild(vcButton('Cancel', '', function () { chestEdit = null; drawChests(); }));
+    return row;
+  }
+
+  function moveItem(list, index, dir) {
+    var j = index + dir, t;
+    if (j < 0 || j >= list.length) { return false; }
+    t = list[index];
+    list[index] = list[j];
+    list[j] = t;
+    return true;
+  }
+
+  function drawChestList() {
+    var root = chestRoot();
+    var i;
+    clearNode(root);
+    root.appendChild(vcButton(chestView.from === 'bible' ? '\u2039 Back to Bible' : '\u2039 Library', 'vc-back', function () {
+      if (chestView.from === 'bible') { showTab('bible'); }
+      else { backToLibraryHome(); }
+    }));
+    root.appendChild(vcEl('h1', 'chapter-title', 'Verse Chests'));
+    root.appendChild(vcEl('p', 'vc-intro', 'Keep verses together in chests, then tap Memorise to learn them.'));
+    root.appendChild(vcEl('p', 'status vc-status', '')).id = 'chestStatus';
+
+    if (chestEdit && chestEdit.kind === 'new') {
+      root.appendChild(nameForm('Name for the new chest', '', 'Save chest', function (name) {
+        if (!name) { chestMessage('Please type a name for the chest.', true); return; }
+        chestData.chests.push({ id: newId(), name: name, verses: [] });
+        saveChests();
+        chestEdit = null;
+        drawChestList();
+      }, function () { chestEdit = null; drawChestList(); }));
+    } else {
+      root.appendChild(vcButton('+ New chest', 'vc-primary', function () {
+        chestEdit = { kind: 'new' };
+        drawChestList();
+      }));
+    }
+
+    for (i = 0; i < chestData.chests.length; i++) {
+      (function (chest, index) {
+        var card = vcEl('div', 'vc-chest');
+        var open = vcButton('', 'vc-chest-open', function () {
+          chestView.mode = 'chest';
+          chestView.chestId = chest.id;
+          chestEdit = null;
+          drawChest();
+          setScroll(0);
+        });
+        var tools = vcEl('div', 'vc-row');
+        open.appendChild(vcEl('span', 'vc-chest-name', chest.name));
+        open.appendChild(vcEl('span', 'vc-chest-count', countLabel(chest.verses.length, 'verse', 'verses')));
+        card.appendChild(open);
+        if (chestEdit && chestEdit.id === chest.id && chestEdit.kind === 'rename') {
+          card.appendChild(nameForm('New name for this chest', chest.name, 'Save name', function (name) {
+            if (!name) { chestMessage('Please type a name for the chest.', true); return; }
+            chest.name = name;
+            saveChests();
+            chestEdit = null;
+            drawChestList();
+          }, function () { chestEdit = null; drawChestList(); }));
+        } else if (chestEdit && chestEdit.id === chest.id && chestEdit.kind === 'delete') {
+          card.appendChild(confirmRow('Delete the chest "' + chest.name + '"? The Bible verses themselves stay in the Bible.', function () {
+            chestData.chests.splice(index, 1);
+            saveChests();
+            chestEdit = null;
+            drawChestList();
+          }));
+        } else {
+          tools.appendChild(vcButton('Rename', '', function () { chestEdit = { kind: 'rename', id: chest.id }; drawChestList(); }));
+          var up = vcButton('Move up', '', function () { if (moveItem(chestData.chests, index, -1)) { saveChests(); drawChestList(); } });
+          var down = vcButton('Move down', '', function () { if (moveItem(chestData.chests, index, 1)) { saveChests(); drawChestList(); } });
+          up.disabled = index === 0;
+          down.disabled = index === chestData.chests.length - 1;
+          tools.appendChild(up);
+          tools.appendChild(down);
+          tools.appendChild(vcButton('Delete', 'vc-danger', function () { chestEdit = { kind: 'delete', id: chest.id }; drawChestList(); }));
+          card.appendChild(tools);
+        }
+        root.appendChild(card);
+      })(chestData.chests[i], i);
+    }
+    if (!chestData.chests.length) {
+      root.appendChild(vcEl('p', 'vc-intro', 'No chests yet. Tap + New chest to make one.'));
+    }
+  }
+
+  function drawChest() {
+    var root = chestRoot();
+    var chest = findChest(chestView.chestId);
+    var i;
+    clearNode(root);
+    root.appendChild(vcButton('\u2039 All chests', 'vc-back', function () {
+      chestView.mode = 'list';
+      chestEdit = null;
+      drawChestList();
+      setScroll(0);
+    }));
+    root.appendChild(vcEl('h1', 'chapter-title', chest.name));
+    root.appendChild(vcEl('p', 'status vc-status', '')).id = 'chestStatus';
+    root.appendChild(vcButton('+ Add a verse', 'vc-primary', function () {
+      pick = { book: state.book, chapter: state.chapter, step: 'book' };
+      chestView.mode = 'pick';
+      drawPicker();
+      setScroll(0);
+    }));
+    if (!chest.verses.length) {
+      root.appendChild(vcEl('p', 'vc-intro', 'This chest is empty. Tap + Add a verse.'));
+    }
+    for (i = 0; i < chest.verses.length; i++) {
+      (function (item, index) {
+        var card = vcEl('div', 'vc-verse');
+        var body = vcEl('p', 'vc-verse-text', 'Loading\u2026');
+        var tools = vcEl('div', 'vc-row');
+        var level = chestData.levels[verseKey(item)] || 1;
+        card.appendChild(vcEl('p', 'vc-verse-ref', verseRefText(item)));
+        card.appendChild(body);
+        card.appendChild(vcEl('p', 'vc-verse-level', 'Memorise level ' + level + ' of ' + MEM_LEVELS));
+        tools.appendChild(vcButton('Memorise', 'vc-primary', function () { startMemorise(chest.id, index); }));
+        var up = vcButton('Move up', '', function () { if (moveItem(chest.verses, index, -1)) { saveChests(); drawChest(); } });
+        var down = vcButton('Move down', '', function () { if (moveItem(chest.verses, index, 1)) { saveChests(); drawChest(); } });
+        up.disabled = index === 0;
+        down.disabled = index === chest.verses.length - 1;
+        tools.appendChild(up);
+        tools.appendChild(down);
+        tools.appendChild(vcButton('Remove', 'vc-danger', function () {
+          chest.verses.splice(index, 1);
+          saveChests();
+          drawChest();
+        }));
+        card.appendChild(tools);
+        root.appendChild(card);
+        loadVerse(item, function (err, parts) {
+          if (err) { setText(body, err); return; }
+          clearNode(body);
+          addVerseText(body, parts.text, parts.spans);
+        });
+      })(chest.verses[i], i);
+    }
+  }
+
+  function drawPicker() {
+    var root = chestRoot();
+    var chest = findChest(chestView.chestId);
+    clearNode(root);
+    root.appendChild(vcButton('\u2039 Back to ' + chest.name, 'vc-back', function () {
+      chestView.mode = 'chest';
+      drawChest();
+    }));
+    root.appendChild(vcEl('h1', 'chapter-title', 'Add a verse'));
+    root.appendChild(vcEl('p', 'status vc-status', '')).id = 'chestStatus';
+    if (pick.step === 'book') { drawPickBooks(root); }
+    else if (pick.step === 'chapter') { drawPickChapters(root); }
+    else { drawPickVerses(root, chest); }
+  }
+
+  function pickGrid(root, count, labelFn, currentFn, fn) {
+    var grid = vcEl('div', 'vc-grid');
+    var i;
+    for (i = 1; i <= count; i++) {
+      (function (n) {
+        var b = vcButton(labelFn(n), 'vc-choice', function () { fn(n); });
+        if (currentFn && currentFn(n)) { addClass(b, 'vc-current'); }
+        grid.appendChild(b);
+      })(i);
+    }
+    root.appendChild(grid);
+  }
+
+  function drawPickBooks(root) {
+    var grid, i;
+    root.appendChild(vcEl('p', 'vc-intro', 'Choose a book.'));
+    function group(title, start, end) {
+      root.appendChild(vcEl('h2', 'group-title', title));
+      grid = vcEl('div', 'vc-grid');
+      for (i = start; i < end; i++) {
+        (function (bi) {
+          grid.appendChild(vcButton(BOOKS[bi][1], 'vc-choice', function () {
+            pick.book = bi;
+            pick.step = 'chapter';
+            drawPicker();
+            setScroll(0);
+          }));
+        })(i);
+      }
+      root.appendChild(grid);
+    }
+    group('Old Testament', 0, 39);
+    group('New Testament', 39, BOOKS.length);
+  }
+
+  function drawPickChapters(root) {
+    root.appendChild(vcButton('\u2039 Choose another book', 'vc-back', function () { pick.step = 'book'; drawPicker(); }));
+    root.appendChild(vcEl('p', 'vc-intro', BOOKS[pick.book][1] + ': choose a chapter.'));
+    pickGrid(root, BOOKS[pick.book][2], function (n) { return String(n); }, null, function (n) {
+      pick.chapter = n;
+      pick.step = 'verse';
+      drawPicker();
+      setScroll(0);
+    });
+  }
+
+  function drawPickVerses(root, chest) {
+    var holder = vcEl('div', '');
+    root.appendChild(vcButton('\u2039 Choose another chapter', 'vc-back', function () { pick.step = 'chapter'; drawPicker(); }));
+    root.appendChild(vcEl('p', 'vc-intro', BOOKS[pick.book][1] + ' ' + pick.chapter + ': tap a verse to add it.'));
+    root.appendChild(holder);
+    loadChestBook(BOOKS[pick.book][0], function (err, data) {
+      var chapter, list = vcEl('div', 'vc-pick-list'), i;
+      if (chestView.mode !== 'pick') { return; }
+      if (err) { holder.appendChild(vcEl('p', 'vc-intro', err)); return; }
+      chapter = data.chapters[pick.chapter - 1] || [];
+      pickGrid(holder, chapter.length, function (n) { return String(n); }, function (n) {
+        return chestHasVerse(chest, { b: BOOKS[pick.book][0], c: pick.chapter, v: n });
+      }, function (n) {
+        addVerseToChest(chest, { b: BOOKS[pick.book][0], c: pick.chapter, v: n });
+      });
+      for (i = 0; i < chapter.length; i++) {
+        (function (n) {
+          var parts = verseParts(chapter[n - 1]);
+          var row = vcButton('', 'vc-pick-verse', function () {
+            addVerseToChest(chest, { b: BOOKS[pick.book][0], c: pick.chapter, v: n });
+          });
+          var body = vcEl('span', 'vc-verse-text');
+          row.appendChild(vcEl('span', 'vc-verse-ref', String(n)));
+          addVerseText(body, parts.text, parts.spans);
+          row.appendChild(body);
+          list.appendChild(row);
+        })(i + 1);
+      }
+      holder.appendChild(list);
+    });
+  }
+
+  function chestHasVerse(chest, item) {
+    var i;
+    for (i = 0; i < chest.verses.length; i++) {
+      if (verseKey(chest.verses[i]) === verseKey(item)) { return true; }
+    }
+    return false;
+  }
+
+  function addVerseToChest(chest, item) {
+    if (chestHasVerse(chest, item)) {
+      chestMessage(verseRefText(item) + ' is already in this chest.', false);
+      return;
+    }
+    chest.verses.push(item);
+    if (!saveChests()) {
+      chest.verses.pop();
+      chestMessage('Could not save. Storage on this iPad is full.', true);
+      return;
+    }
+    chestView.mode = 'chest';
+    drawChest();
+    chestMessage('Added ' + verseRefText(item) + '.', false);
+    setScroll(0);
+  }
+
+  /* ----- Memorise (word bank only) ----- */
+
+  function splitWords(parts) {
+    var re = /\S+/g, m, words = [], spans = parts.spans || [], k, red;
+    while ((m = re.exec(parts.text))) {
+      red = false;
+      for (k = 0; k < spans.length; k++) {
+        if (m.index < spans[k][1] && m.index + m[0].length > spans[k][0]) { red = true; }
+      }
+      words.push({ text: m[0], red: red });
+    }
+    return words;
+  }
+
+  function hiddenForLevel(n, level) {
+    var count, i, idx, used = {}, out = [];
+    if (level <= 1 || n === 0) { return out; }
+    count = level >= MEM_LEVELS ? n : Math.round(n * (level - 1) / (MEM_LEVELS - 1));
+    if (count < 1) { count = 1; }
+    if (count > n) { count = n; }
+    for (i = 0; i < count; i++) {
+      idx = Math.floor((i + 0.5) * n / count);
+      if (idx >= n) { idx = n - 1; }
+      while (used[idx]) { idx = (idx + 1) % n; }
+      used[idx] = true;
+      out.push(idx);
+    }
+    out.sort(function (a, b) { return a - b; });
+    return out;
+  }
+
+  function shuffledBank(words, hidden, seedText) {
+    var bank = [], i, j, t, seed = 7;
+    for (i = 0; i < seedText.length; i++) { seed = (seed * 31 + seedText.charCodeAt(i)) % 233280; }
+    for (i = 0; i < hidden.length; i++) { bank.push({ text: words[hidden[i]].text, used: false }); }
+    for (i = bank.length - 1; i > 0; i--) {
+      seed = (seed * 9301 + 49297) % 233280;
+      j = seed % (i + 1);
+      t = bank[i]; bank[i] = bank[j]; bank[j] = t;
+    }
+    if (bank.length > 1) {
+      var same = true;
+      for (i = 0; i < bank.length; i++) { if (bank[i].text !== words[hidden[i]].text) { same = false; } }
+      if (same && bank[0].text !== bank[bank.length - 1].text) { t = bank[0]; bank[0] = bank[bank.length - 1]; bank[bank.length - 1] = t; }
+    }
+    return bank;
+  }
+
+  function startMemorise(chestId, index) {
+    var chest = findChest(chestId);
+    var item = chest.verses[index];
+    mem = { chestId: chestId, index: index, item: item, words: null, level: chestData.levels[verseKey(item)] || 1, filled: 0, hidden: [], bank: [], error: null };
+    chestView.mode = 'memorise';
+    loadVerse(item, function (err, parts) {
+      if (!mem || mem.item !== item) { return; }
+      if (err) { mem.error = err; }
+      else { mem.words = splitWords(parts); }
+      setupMemLevel();
+      if (chestView.mode === 'memorise') { drawMemorise(); }
+    });
+    drawMemorise();
+    setScroll(0);
+  }
+
+  function setupMemLevel() {
+    if (!mem || !mem.words) { return; }
+    if (mem.level < 1) { mem.level = 1; }
+    if (mem.level > MEM_LEVELS) { mem.level = MEM_LEVELS; }
+    mem.hidden = hiddenForLevel(mem.words.length, mem.level);
+    mem.bank = shuffledBank(mem.words, mem.hidden, verseKey(mem.item) + ':' + mem.level);
+    mem.filled = 0;
+  }
+
+  function setMemLevel(level) {
+    if (!mem) { return; }
+    mem.level = level;
+    setupMemLevel();
+    if (mem.words) {
+      chestData.levels[verseKey(mem.item)] = mem.level;
+      saveChests();
+    }
+    drawMemorise();
+  }
+
+  function drawMemorise() {
+    var root = chestRoot();
+    var chest = findChest(mem.chestId);
+    var row, i, verse, hiddenMap = {}, filledMap = {}, bank, progress;
+    clearNode(root);
+    root.appendChild(vcButton('\u2039 Back to ' + chest.name, 'vc-back', function () {
+      chestView.mode = 'chest';
+      chestView.chestId = chest.id;
+      mem = null;
+      drawChest();
+      setScroll(0);
+    }));
+    root.appendChild(vcEl('h1', 'chapter-title', 'Memorise'));
+    root.appendChild(vcEl('p', 'vc-verse-ref', verseRefText(mem.item) + '  (verse ' + (mem.index + 1) + ' of ' + chest.verses.length + ')'));
+    if (mem.error) {
+      root.appendChild(vcEl('p', 'vc-intro', mem.error));
+      return;
+    }
+    if (!mem.words) {
+      root.appendChild(vcEl('p', 'vc-intro', 'Loading\u2026'));
+      return;
+    }
+
+    row = vcEl('div', 'vc-row vc-levels');
+    var down = vcButton('Level \u2212', '', function () { setMemLevel(mem.level - 1); });
+    var up = vcButton('Level +', '', function () { setMemLevel(mem.level + 1); });
+    down.disabled = mem.level <= 1;
+    up.disabled = mem.level >= MEM_LEVELS;
+    row.appendChild(down);
+    row.appendChild(vcEl('span', 'vc-level-label', 'Level ' + mem.level + ' of ' + MEM_LEVELS));
+    row.appendChild(up);
+    root.appendChild(row);
+
+    for (i = 0; i < mem.hidden.length; i++) {
+      hiddenMap[mem.hidden[i]] = true;
+      if (i < mem.filled) { filledMap[mem.hidden[i]] = true; }
+    }
+    verse = vcEl('p', 'vc-mem-verse');
+    verse.id = 'memVerse';
+    for (i = 0; i < mem.words.length; i++) {
+      var w = mem.words[i], span;
+      if (hiddenMap[i] && !filledMap[i]) {
+        span = vcEl('span', 'vc-blank', '\u00a0');
+        span.setAttribute('aria-label', 'missing word');
+      } else if (hiddenMap[i]) {
+        span = vcEl('span', 'vc-filled', w.text);
+      } else {
+        span = vcEl('span', 'vc-word', w.text);
+      }
+      if (w.red) { addClass(span, 'red'); }
+      verse.appendChild(span);
+      verse.appendChild(textNode(' '));
+    }
+    root.appendChild(verse);
+
+    progress = vcEl('p', 'vc-progress');
+    progress.id = 'memProgress';
+    root.appendChild(progress);
+
+    if (mem.hidden.length) {
+      bank = vcEl('div', 'vc-bank');
+      bank.id = 'memBank';
+      for (i = 0; i < mem.bank.length; i++) {
+        (function (chip) {
+          var b = vcButton(chip.text, 'vc-chip', function () { tapChip(chip, b); });
+          if (chip.used) { b.style.display = 'none'; }
+          bank.appendChild(b);
+        })(mem.bank[i]);
+      }
+      root.appendChild(bank);
+      root.appendChild(vcButton('Restart level', '', function () { setupMemLevel(); drawMemorise(); }));
+    }
+    updateMemProgress();
+
+    row = vcEl('div', 'vc-row vc-nav');
+    var prev = vcButton('\u2039 Previous verse', '', function () { startMemorise(chest.id, mem.index - 1); });
+    var next = vcButton('Next verse \u203a', '', function () { startMemorise(chest.id, mem.index + 1); });
+    prev.disabled = mem.index <= 0;
+    next.disabled = mem.index >= chest.verses.length - 1;
+    row.appendChild(prev);
+    row.appendChild(next);
+    root.appendChild(row);
+  }
+
+  function updateMemProgress() {
+    var el = $('memProgress');
+    if (!el || !mem) { return; }
+    if (!mem.hidden.length) {
+      setText(el, 'Level 1 shows the whole verse. Tap Level + to hide some words.');
+    } else if (mem.filled >= mem.hidden.length) {
+      setText(el, 'Well done! All ' + mem.hidden.length + ' missing words are filled in.');
+    } else {
+      setText(el, mem.filled + ' of ' + mem.hidden.length + ' missing words filled in');
+    }
+  }
+
+  function tapChip(chip, button) {
+    var want;
+    if (!mem || chip.used || mem.filled >= mem.hidden.length) { return; }
+    want = mem.words[mem.hidden[mem.filled]].text;
+    if (chip.text === want) {
+      chip.used = true;
+      mem.filled += 1;
+      drawMemorise();
+      return;
+    }
+    removeClass(button, 'vc-shake');
+    void button.offsetWidth;
+    addClass(button, 'vc-shake');
+  }
+
+  /* ----- Notes folders ----- */
+
+  function loadNoteFolders() {
+    var data = parseJSON(lsGet(KEY_NOTE_FOLDERS) || '');
+    noteFolders = data && typeof data.length === 'number' ? data : [];
+  }
+  function saveNoteFolders() { return lsSet(KEY_NOTE_FOLDERS, JSON.stringify(noteFolders)); }
+  function findFolder(id) {
+    var i;
+    for (i = 0; i < noteFolders.length; i++) { if (noteFolders[i].id === id) { return noteFolders[i]; } }
+    return null;
+  }
+  function noteFolderId(n) {
+    return n.folder && findFolder(n.folder) ? n.folder : '';
+  }
+  function folderName(id) {
+    var f = id ? findFolder(id) : null;
+    return f ? f.name : 'Unfiled';
+  }
+
+  function drawNoteFolders() {
+    var box = $('noteFolders');
+    var i;
+    if (!box) { return; }
+    clearNode(box);
+    if (notesFolderView === null) {
+      box.appendChild(folderTile('', 'Unfiled'));
+      for (i = 0; i < noteFolders.length; i++) { box.appendChild(folderTile(noteFolders[i].id, noteFolders[i].name)); }
+      if (folderEdit && folderEdit.kind === 'new') {
+        box.appendChild(folderForm('Name for the new folder', '', function (name) {
+          noteFolders.push({ id: newId(), name: name });
+          saveNoteFolders();
+          folderEdit = null;
+          drawNoteFolders();
+        }));
+      } else {
+        box.appendChild(vcButton('+ New folder', 'vc-primary', function () { folderEdit = { kind: 'new' }; drawNoteFolders(); }));
+      }
+      return;
+    }
+    box.appendChild(vcButton('\u2039 All folders', 'vc-back', function () { notesFolderView = null; folderEdit = null; drawNotesList(); }));
+    box.appendChild(vcEl('h2', 'vc-folder-title', folderName(notesFolderView)));
+    if (notesFolderView) {
+      if (folderEdit && folderEdit.kind === 'rename') {
+        box.appendChild(folderForm('New name for this folder', folderName(notesFolderView), function (name) {
+          findFolder(notesFolderView).name = name;
+          saveNoteFolders();
+          folderEdit = null;
+          drawNotesList();
+        }));
+      } else if (folderEdit && folderEdit.kind === 'delete') {
+        var row = vcEl('div', 'vc-row vc-confirm');
+        row.appendChild(vcEl('span', 'vc-question', 'Delete this folder? Its notes move to Unfiled.'));
+        row.appendChild(vcButton('Yes, delete', 'vc-danger', function () {
+          var j;
+          for (j = 0; j < notes.length; j++) { if (notes[j].folder === notesFolderView) { notes[j].folder = ''; } }
+          for (j = 0; j < noteFolders.length; j++) { if (noteFolders[j].id === notesFolderView) { noteFolders.splice(j, 1); break; } }
+          saveNotes();
+          saveNoteFolders();
+          notesFolderView = null;
+          folderEdit = null;
+          drawNotesList();
+        }));
+        row.appendChild(vcButton('Cancel', '', function () { folderEdit = null; drawNoteFolders(); }));
+        box.appendChild(row);
+      } else {
+        var tools = vcEl('div', 'vc-row');
+        tools.appendChild(vcButton('Rename folder', '', function () { folderEdit = { kind: 'rename' }; drawNoteFolders(); }));
+        tools.appendChild(vcButton('Delete folder', 'vc-danger', function () { folderEdit = { kind: 'delete' }; drawNoteFolders(); }));
+        box.appendChild(tools);
+      }
+    }
+  }
+
+  function folderTile(id, name) {
+    var count = 0, i;
+    for (i = 0; i < notes.length; i++) {
+      if (!noteIsEmpty(notes[i]) && noteFolderId(notes[i]) === id) { count += 1; }
+    }
+    var b = vcButton('', 'vc-folder', function () {
+      notesFolderView = id;
+      folderEdit = null;
+      drawNotesList();
+      setScroll(0);
+    });
+    b.setAttribute('data-folder', id || 'unfiled');
+    b.appendChild(vcEl('span', 'vc-folder-name', name));
+    b.appendChild(vcEl('span', 'vc-folder-count', countLabel(count, 'note', 'notes')));
+    return b;
+  }
+
+  function folderForm(label, value, onSave) {
+    return nameForm(label, value, 'Save folder', function (name) {
+      if (!name) { return; }
+      onSave(name);
+    }, function () { folderEdit = null; drawNoteFolders(); });
+  }
+
+  function drawMoveRow(n) {
+    var row = vcEl('div', 'vc-row vc-move');
+    var i, ids = [''];
+    row.appendChild(vcEl('span', 'vc-move-label', 'Move to folder:'));
+    for (i = 0; i < noteFolders.length; i++) { ids.push(noteFolders[i].id); }
+    for (i = 0; i < ids.length; i++) {
+      (function (id) {
+        var b = vcButton(folderName(id), 'vc-move-choice', function () {
+          n.folder = id;
+          saveNotes();
+          drawNotesList();
+        });
+        if (noteFolderId(n) === id) { b.disabled = true; addClass(b, 'vc-current'); }
+        row.appendChild(b);
+      })(ids[i]);
+    }
+    return row;
+  }
+
+
+  function drawNoteFolderPick() {
+    var box = $('noteFolderPick');
+    var n = openNoteId ? findNote(openNoteId) : null;
+    var ids = [''], i;
+    if (!box) { return; }
+    clearNode(box);
+    if (!n) { return; }
+    box.appendChild(vcEl('span', 'vc-move-label', 'Folder:'));
+    for (i = 0; i < noteFolders.length; i++) { ids.push(noteFolders[i].id); }
+    for (i = 0; i < ids.length; i++) {
+      (function (id) {
+        var b = vcButton(folderName(id), 'vc-move-choice', function () {
+          n.folder = id;
+          saveNotes();
+          drawNoteFolderPick();
+        });
+        if (noteFolderId(n) === id) { b.disabled = true; addClass(b, 'vc-current'); }
+        box.appendChild(b);
+      })(ids[i]);
+    }
   }
 
   /* One-time cleanup of the retired storage test. Only its own data is removed. */

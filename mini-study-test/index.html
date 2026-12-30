@@ -11,7 +11,7 @@
 <title>Biblia Study | King James Bible</title>
 <link rel="apple-touch-icon" href="apple-touch-icon-76x76.png">
 <link rel="icon" href="apple-touch-icon-76x76.png">
-<link rel="stylesheet" href="style.css?v=85.1">
+<link rel="stylesheet" href="style.css?v=85.2">
 <style>
 /* Disclaimer email button */
 .credits-email-group{white-space:nowrap}
@@ -27,7 +27,6 @@ p.disclaimer-line{line-height:1.8;margin-bottom:12px}
 <div id="tabs" class="tabs">
   <button type="button" id="tabBible" class="tab current">Bible</button>
   <button type="button" id="tabLibrary" class="tab">Library</button>
-  <button type="button" id="tabNotes" class="tab">Notes</button>
   <button type="button" id="tabCalendar" class="tab">Calendar</button>
   <button type="button" id="tabClock" class="tab">Clock</button>
   <button type="button" id="tabUpdate" class="tab tab-update">Update</button>
@@ -150,10 +149,10 @@ p.disclaimer-line{line-height:1.8;margin-bottom:12px}
 <div id="panelUpdate" class="panel" style="display:none">
   <div class="reading">
     <h1 class="chapter-title">Updates</h1>
-    <p id="versionLine" class="update-line">Content version 85.1 · 2026-12-30</p>
+    <p id="versionLine" class="update-line">Content version 85.2 · 2026-12-30</p>
     <p id="offlineDiagnostic" class="update-line" role="status">Offline status: checking&#8230;</p>
     <p id="cacheLine" class="update-line" role="status">Offline cache: checking&#8230;</p>
-    <p id="offlineNoteAll" class="update-line">Once saved, the entire Biblia Study app (Bible, Library and its cards, Notes, Calendar, and Clock) works 100% offline.</p>
+    <p id="offlineNoteAll" class="update-line">Once saved, the entire Biblia Study app (Bible, Library and its cards, Calendar, and Clock) works 100% offline.</p>
     <p class="update-actions"><button type="button" id="downloadAll" class="tool tool-check">Download all for offline</button> <button type="button" id="checkUpdates" class="tool tool-check">Check for updates</button></p>
     <p id="updateStatus" class="update-status" role="status">The app, Library, and all 66 Bible books save automatically when you open Biblia Study on Wi-Fi.</p>
     <p class="footer-note">Keep this page open until it says saved for offline reading. Then you can turn Wi-Fi off and keep reading.</p>
@@ -166,59 +165,11 @@ p.disclaimer-line{line-height:1.8;margin-bottom:12px}
 </div>
 
 
-<div id="panelNotes" class="panel" style="display:none">
-  <div id="notesListView" class="reading notes-page">
-    <h1 class="chapter-title">Notes</h1>
-    <div class="notes-bar">
-      <button type="button" id="noteNew" class="tool btn-primary">+ New note</button>
-      <button type="button" id="noteBackupOpen" class="tool">Backup / Copy all notes and calendar</button>
-    </div>
-    <div class="notes-bar">
-      <label class="search-label" for="noteSearch">Search</label>
-      <input id="noteSearch" class="search note-search" type="search" autocomplete="off" spellcheck="false" placeholder="Title, tag, or words">
-    </div>
-    <div id="noteBackupBox" class="card-panel" style="display:none">
-      <p class="hint">Backup / Copy all notes and calendar. This is a plain-text copy of every note and calendar entry saved on this iPad. Tap Select all, then Copy, and paste it somewhere safe.</p>
-      <textarea id="noteBackupText" class="backup-text" readonly="readonly" spellcheck="false"></textarea>
-      <div class="notes-bar">
-        <button type="button" id="noteBackupSelect" class="tool">Select all</button>
-        <button type="button" id="noteBackupClose" class="tool">Close</button>
-      </div>
-    </div>
-    <div id="noteFolders" class="note-folders"></div>
-    <p id="notesCount" class="status"></p>
-    <div id="notesList"></div>
-  </div>
-
-  <div id="noteEditor" class="reading notes-page" style="display:none">
-    <div class="editor-bar">
-      <span id="noteSaveStatus" class="save-status" role="status">Saved on iPad</span>
-    </div>
-    <label class="field-label" for="noteTitle">Title</label>
-    <input id="noteTitle" class="field" type="text" autocomplete="off" placeholder="Title">
-    <label class="field-label" for="noteTag">Bible link / tag</label>
-    <input id="noteTag" class="field" type="text" autocomplete="off" placeholder="e.g. Psalm 23:1 or John 17">
-    <p class="field-help"><button type="button" id="noteUseChapter" class="tool">Use current Bible chapter</button></p>
-    <div id="noteFolderPick" class="vc-row vc-note-folder"></div>
-    <div id="noteVerseLink" class="note-verse-link-box"></div>
-    <label class="field-label" for="noteBody">Note</label>
-    <textarea id="noteBody" class="field note-body" placeholder="Write your note here"></textarea>
-    <p class="hint">Saved automatically on this iPad as you type. No Wi-Fi needed.</p>
-    <div class="delete-row">
-      <button type="button" id="noteDelete" class="tool btn-danger">Delete note</button>
-      <span id="noteDeleteConfirm" class="confirm-inline" style="display:none">Delete this note?
-        <button type="button" id="noteDeleteYes" class="tool btn-danger">Yes, delete</button>
-        <button type="button" id="noteDeleteNo" class="tool">Cancel</button>
-      </span>
-    </div>
-  </div>
-</div>
-
 <div id="panelCalendar" class="panel" style="display:none">
   <div class="reading cal-page">
     <div class="cal-head">
     <h1 id="calTitle" class="chapter-title">Calendar</h1>
-    <div class="notes-bar">
+    <div class="planner-bar">
       <button type="button" id="calPrev" class="tool">&#8249; Prev</button>
       <button type="button" id="calToday" class="tool">Today</button>
       <button type="button" id="calNext" class="tool">Next &#8250;</button>
@@ -240,6 +191,17 @@ p.disclaimer-line{line-height:1.8;margin-bottom:12px}
     </div>
     <p id="dayAddStatus" class="day-add-status" role="status" aria-live="polite"></p>
     <div id="dayItems"></div>
+    <div class="cal-backup">
+      <button type="button" id="calBackupOpen" class="vc-btn">Backup / Copy all calendar entries</button>
+      <div id="calBackupBox" class="card-panel" style="display:none">
+        <p class="hint">This is a plain-text copy of every calendar entry saved on this iPad. Tap Select all, then Copy, and paste it somewhere safe.</p>
+        <textarea id="calBackupText" class="backup-text" aria-label="Calendar backup" readonly="readonly" spellcheck="false"></textarea>
+        <div class="planner-bar">
+          <button type="button" id="calBackupSelect" class="vc-btn">Select all</button>
+          <button type="button" id="calBackupClose" class="vc-btn">Close</button>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -247,7 +209,7 @@ p.disclaimer-line{line-height:1.8;margin-bottom:12px}
   <div class="reading clock-page">
     <p id="clockTime" class="clock-time">--:--</p>
     <p id="clockDate" class="clock-date"></p>
-    <div class="notes-bar">
+    <div class="planner-bar">
       <button type="button" id="clockHour" class="tool">12-hour</button>
       <button type="button" id="clockSeconds" class="tool">Hide seconds</button>
     </div>
@@ -255,12 +217,12 @@ p.disclaimer-line{line-height:1.8;margin-bottom:12px}
     <div class="card-panel">
       <h2 class="day-title">Study timer</h2>
       <p id="timerDisplay" class="timer-display">10:00</p>
-      <div class="notes-bar">
+      <div class="planner-bar">
         <button type="button" id="timer10" class="tool timer-preset current-choice" data-min="10">10 min</button>
         <button type="button" id="timer20" class="tool timer-preset" data-min="20">20 min</button>
         <button type="button" id="timer30" class="tool timer-preset" data-min="30">30 min</button>
       </div>
-      <div class="notes-bar">
+      <div class="planner-bar">
         <button type="button" id="timerStart" class="tool btn-primary">Start</button>
         <button type="button" id="timerReset" class="tool">Reset</button>
       </div>
@@ -311,6 +273,6 @@ p.disclaimer-line{line-height:1.8;margin-bottom:12px}
 </div>
 
 <audio id="alarmAudio" preload="auto" src="ngoni-timer-minute.mp3"></audio>
-<script src="app.js?v=85.1"></script>
+<script src="app.js?v=85.2"></script>
 </body>
 </html>

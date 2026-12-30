@@ -350,7 +350,7 @@ button[disabled] {
 #soundFilters .filter.sound-single { border-color: #5BA4E5; border-bottom: 5px solid #5BA4E5; color: #FFFFFF; }
 .sound-card .sound-top, .big-card .sound-top, .big-card .sound-note, .big-card { color: #FFFFFF; }
 
-/* ---------- Notes, Calendar, Clock (self-built, offline) ---------- */
+/* ---------- Calendar, Clock (self-built, offline) ---------- */
 .tabs { white-space: normal; padding: 6px 4px; }
 .tabs .tab {
   min-width: 0;
@@ -369,29 +369,9 @@ button[disabled] {
 .panel { padding-top: 62px; }
 body.tabs-two-rows .panel { padding-top: 112px; }
 
-.notes-bar { text-align: center; margin: 0 0 12px 0; }
+.planner-bar { text-align: center; margin: 0 0 12px 0; }
 .btn-primary { border-color: #FACC15; color: #FACC15; }
 .btn-danger { border-color: #E06452; }
-
-.note-search { width: 70%; }
-
-.note-card {
-  display: block;
-  width: 100%;
-  text-align: left;
-  background: #111111;
-  border: 2px solid #3A3A3A;
-  border-left: 8px solid #FACC15;
-  border-radius: 12px;
-  padding: 12px 14px;
-  margin: 0 0 12px 0;
-  color: #FFFFFF;
-  min-height: 48px;
-}
-.note-card-title { font-size: 22px; font-weight: bold; margin: 0 0 4px 0; }
-.note-card-tag { color: #FACC15; font-size: 17px; margin: 0 0 4px 0; }
-.note-card-preview { color: #DDDDDD; font-size: 18px; line-height: 1.45; margin: 0 0 4px 0; }
-.note-card-when { color: #999999; font-size: 15px; margin: 0; }
 
 .card-panel {
   background: #111111;
@@ -418,16 +398,6 @@ body.tabs-two-rows .panel { padding-top: 112px; }
   margin: 0 0 10px 0;
 }
 
-.editor-bar { overflow: hidden; margin: 0 0 14px 0; }
-.editor-bar .tool { float: left; }
-.save-status {
-  float: right;
-  line-height: 46px;
-  color: #6CC47E;
-  font-size: 17px;
-}
-.save-status.save-problem { color: #E06452; }
-
 .field-label {
   display: block;
   color: #BBBBBB;
@@ -450,15 +420,6 @@ body.tabs-two-rows .panel { padding-top: 112px; }
   appearance: none;
 }
 .field:focus { outline: none; border-color: #FACC15; }
-.note-body {
-  min-height: 320px;
-  line-height: 1.6;
-  font-size: 22px;
-}
-.field-help { margin: 10px 0 6px 0; }
-.delete-row { margin: 22px 0 8px 0; clear: both; }
-.confirm-inline { font-size: 18px; }
-.confirm-inline .tool { margin: 4px 3px; }
 
 .cal-table {
   width: 100%;
@@ -591,7 +552,6 @@ body.tabs-two-rows .panel { padding-top: 112px; }
   .day-input { width: 62%; }
 }
 
-.clock-page .field-help { text-align: center; }
 
 /* Portrait iPad mini: keep all six tabs on one calm row. */
 @media (max-width: 820px) {
@@ -1868,7 +1828,7 @@ div.fixed-card .card-scroll .study-front-body p.study-label {
 /* v75: streak counter on Calendar, matching approved mockup A2. */
 .cal-head { position: relative; height: 112px; margin: 0 0 10px 0; }
 .cal-head h1 { position: absolute; left: 4px; top: 20px; margin: 0; text-align: left; line-height: 1.25; }
-.cal-head .notes-bar { position: absolute; left: 1px; right: 4px; top: 66px; bottom: auto; margin: 0; text-align: left; }
+.cal-head .planner-bar { position: absolute; left: 1px; right: 4px; top: 66px; bottom: auto; margin: 0; text-align: left; }
 .cal-streak {
   position: absolute; right: 4px; top: 0;
   -webkit-box-sizing: border-box; box-sizing: border-box;
@@ -1927,7 +1887,7 @@ body #panelCalendar .cal-page .cal-day.cal-today .cal-num {
   body #panelCalendar .cal-page { padding-top: 10px; }
   .cal-head { height: 114px; margin-bottom: 10px; }
   .cal-head h1 { top: 5px; }
-  .cal-head .notes-bar { top: 68px; }
+  .cal-head .planner-bar { top: 68px; }
   .cal-page .cal-table { border-spacing: 4px 3px; margin: 2px 0 6px 0; }
   .cal-page .cal-table th { padding: 2px 0; line-height: 24px; }
   .cal-page .cal-day { height: 55px; }
@@ -1939,7 +1899,7 @@ body #panelCalendar .cal-page .cal-day.cal-today .cal-num {
 @media (orientation: portrait) {
   .cal-page { padding-top: 20px; }
   .cal-head { height: 116px; margin-bottom: 18px; }
-  .cal-head .notes-bar { top: 70px; }
+  .cal-head .planner-bar { top: 70px; }
   .cal-page .cal-day { height: 76px; }
 }
 
@@ -2261,8 +2221,6 @@ button.library-card {
   max-height: none;
   overflow: visible;
 }
-.note-card,
-button.note-card,
 .card-panel,
 .help-section,
 .sources-group,
@@ -2275,7 +2233,6 @@ button.note-card,
   overflow: visible;
   word-wrap: break-word;
 }
-textarea.field.note-body,
 textarea.backup-text {
   height: auto;
   min-height: 0;
@@ -2317,7 +2274,7 @@ textarea.backup-text {
   max-height: none;
   margin: 0 4px 0 0;
 }
-.cal-page .cal-head .notes-bar {
+.cal-page .cal-head .planner-bar {
   position: static;
   -webkit-order: 2;
   order: 2;
@@ -2380,7 +2337,7 @@ body #panelCalendar .cal-page table .cal-day.cal-today.cal-selected .cal-num {
   margin: 0; padding: 0; line-height: 24px;
 }
 
-/* v84: Verse Chests, Memorise, Notes folders. Boxes fit their text. */
+/* v84: Verse Chests and Memorise. Boxes fit their text. */
 .vc-btn {
   display: inline-block;
   vertical-align: middle;
@@ -2406,7 +2363,7 @@ body #panelCalendar .cal-page table .cal-day.cal-today.cal-selected .cal-num {
 .vc-form { margin: 8px 0 14px 0; }
 .vc-input { margin: 0 0 6px 0; }
 .vc-question { display: inline-block; margin: 4px 8px 4px 0; color: #FFFFFF; }
-.vc-chest, .vc-verse, button.vc-folder {
+.vc-chest, .vc-verse {
   display: block;
   width: 100%;
   -webkit-box-sizing: border-box;
@@ -2434,7 +2391,7 @@ button.vc-chest-open {
   color: #FFFFFF;
 }
 .vc-chest-name { display: block; font-size: 24px; font-weight: bold; line-height: 1.35; }
-.vc-chest-count, .vc-folder-count { display: block; font-size: 17px; color: #FFFFFF; margin-top: 2px; }
+.vc-chest-count { display: block; font-size: 17px; color: #FFFFFF; margin-top: 2px; }
 .vc-verse-ref { color: #FACC15; font-size: 20px; font-weight: bold; margin: 0 0 6px 0; }
 .vc-verse-text { display: block; color: #FFFFFF; font-size: 20px; line-height: 1.55; margin: 0 0 6px 0; }
 .vc-verse-level { color: #FFFFFF; font-size: 16px; margin: 0 0 4px 0; }
@@ -2476,13 +2433,6 @@ button.vc-pick-verse {
 .vc-shake { -webkit-animation: vcShake 0.35s ease; }
 .bible-chests-row { text-align: center; padding: 6px 6px 0 6px; }
 .lib-tile.lib-chests { border-top-color: #E06452; border-color: #E06452; }
-.note-folders { margin: 4px 0 10px 0; }
-button.vc-folder { border-left-color: #5BA4E5; }
-.vc-folder-name { display: block; font-size: 22px; font-weight: bold; line-height: 1.35; }
-.vc-folder-title { color: #FFFFFF; font-size: 24px; margin: 8px 0; }
-.vc-move-open { font-size: 16px; margin: -6px 0 12px 0; }
-.vc-move-label { display: inline-block; margin: 4px 8px 4px 0; color: #FFFFFF; }
-.vc-note-folder { margin: 8px 0; }
 
 /* v84.1: small menu below the verse tapped in the Bible reader. */
 .reader-verse-menu {
@@ -2510,10 +2460,6 @@ button.vc-folder { border-left-color: #5BA4E5; }
 .reader-menu-list { margin: 2px 0 4px 0; }
 .reader-verse-menu .reader-menu-choice { display: table; text-align: left; }
 .reader-verse-menu .vc-input { font-size: 1em; min-width: 240px; max-width: 100%; }
-.note-verse-link-box { margin: 8px 0 0 0; }
-.note-verse-ref { display: inline-block; color: #FACC15; font-size: 20px; font-weight: bold; margin: 4px 10px 4px 0; }
-.vc-btn.note-verse-link { font-size: 1em; border-color: #5BA4E5; color: #FACC15; text-decoration: underline; max-width: 100%; -webkit-box-sizing: border-box; box-sizing: border-box; text-align: left; }
-#notesList .note-verse-link { font-size: 17px; margin: -6px 6px 12px 0; }
 
 /* v84.1: all Library home tiles share the size of the largest content. */
 #libraryGrid > button.lib-tile,
@@ -2555,3 +2501,8 @@ button.sound-play {
 }
 button.sound-play.playing { border-color: #FACC15; color: #FACC15; }
 .sound-play-note { color: #FFFFFF; margin: 6px 0 0; }
+
+/* v85.2 Calendar backup */
+.cal-backup { margin: 20px 0 0; }
+.cal-backup #calBackupBox { margin-top: 10px; }
+.cal-backup .vc-btn { font-size: 1em; max-width: 100%; -webkit-box-sizing: border-box; box-sizing: border-box; }

@@ -1,11 +1,11 @@
 CACHE MANIFEST
-# version 85.1
-# revision: offline pronunciation audio
+# version 85.2
+# revision: remove Notes and add Calendar backup
 
 CACHE:
 index.html
-style.css?v=85.1
-app.js?v=85.1
+style.css?v=85.2
+app.js?v=85.2
 apple-touch-icon-76x76.png
 fonts/OpenDyslexic-Regular.woff
 fonts/OpenDyslexic-Bold.woff

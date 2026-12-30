@@ -23,22 +23,14 @@
       ]
     },
     {
-      "tab": "Notes",
-      "heading": "Notes",
-      "lines": [
-        "Tap New note to start a note.",
-        "You can link a note to the Bible chapter you are reading.",
-        "Tap Backup / Copy all notes and calendar to copy all your notes and your calendar. Keep the copy safe."
-      ]
-    },
-    {
       "tab": "Calendar",
       "heading": "Calendar",
       "lines": [
         "Each day you open the app turns green.",
         "The flame counts the days you've studied.",
         "Tap a day, type an item, then tap + to add it.",
-        "The calendar does not send alerts."
+        "The calendar does not send alerts.",
+        "Tap Backup / Copy all calendar entries to copy all your calendar entries. Keep the copy safe."
       ]
     },
     {

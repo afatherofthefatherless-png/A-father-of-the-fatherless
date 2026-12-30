@@ -267,7 +267,6 @@
     var panels = {
       bible: 'panelBible',
       library: 'panelLibrary',
-      notes: 'panelNotes',
       calendar: 'panelCalendar',
       clock: 'panelClock',
       update: 'panelUpdate',
@@ -276,7 +275,6 @@
     var tabs = {
       bible: 'tabBible',
       library: 'tabLibrary',
-      notes: 'tabNotes',
       calendar: 'tabCalendar',
       clock: 'tabClock',
       update: 'tabUpdate',
@@ -289,7 +287,6 @@
       state.libSection = 'pronunciation';
     }
     if (!panels[name]) { name = 'bible'; }
-    if (state.tab === 'notes' && name !== 'notes') { flushNoteSave(); }
     state.tab = name;
     for (key in panels) {
       if (panels.hasOwnProperty(key)) {
@@ -305,7 +302,6 @@
       if (state.libSection && state.libSection !== 'home') { openLibrarySection(state.libSection); }
       else { loadLibraryHome(); }
     }
-    if (name === 'notes') { showNotesList(); }
     if (name === 'calendar') { drawCalendar(); }
     if (name === 'clock') { drawClock(); drawTimer(); }
     fitTabs();
@@ -496,9 +492,6 @@
   function showChapter(book, chapter, keepScroll) {
     var token = ++loadToken;
     if (typeof closeReaderMenu === 'function') { closeReaderMenu(); }
-    if (typeof pendingReaderVerse !== 'undefined' && pendingReaderVerse) {
-      if (pendingReaderVerse.b !== BOOKS[book][0] || pendingReaderVerse.c !== chapter) { pendingReaderVerse = null; }
-    }
     state.book = book;
     state.chapter = chapter;
     updateChrome();
@@ -524,7 +517,6 @@
         setScroll(0);
         lsSet(KEY_SCROLL, 0);
       }
-      if (typeof finishReaderJump === 'function') { finishReaderJump(); }
     });
   }
 
@@ -2194,6 +2186,7 @@
     add(box, 'p', 'help-intro', data.intro);
     for (i = 0; i < data.sections.length; i++) {
       section = data.sections[i];
+      if (section && section.tab === 'Notes') { continue; }
       card = document.createElement('div');
       card.className = 'help-section';
       card.setAttribute('data-tab', section.tab || '');
@@ -2559,18 +2552,13 @@
   }
 
 
-  /* ---------- Notes, Calendar, Clock ---------- */
+  /* ---------- Calendar, Clock ---------- */
 
-  var KEY_NOTES = 'bd_mini_notes_v1';
   var KEY_DAYS = 'bd_mini_reminders_v1';
   var KEY_CLOCK = 'bd_mini_clock_v1';
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   var WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-  var SHORT_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-  var notes = [];
-  var openNoteId = null;
-  var noteSaveTimer = null;
   var dayItems = [];
   var calYear = 0;
   var calMonth = 0;
@@ -2587,11 +2575,6 @@
   function longDate(d) {
     return WEEKDAYS[d.getDay()] + ' ' + d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear();
   }
-  function shortWhen(ms) {
-    var d = new Date(ms);
-    if (isNaN(d.getTime())) { return ''; }
-    return d.getDate() + ' ' + SHORT_MONTHS[d.getMonth()] + ' ' + d.getFullYear() + ', ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
-  }
   function newId() {
     return String(new Date().getTime()) + '-' + String(Math.floor(Math.random() * 100000));
   }
@@ -2604,138 +2587,9 @@
     return list;
   }
 
-  /* ----- Notes ----- */
+  /* ----- Calendar backup ----- */
 
-  function loadNotes() { notes = loadList(KEY_NOTES); }
-  function saveNotes() { return lsSet(KEY_NOTES, JSON.stringify(notes)); }
-
-  function findNote(id) {
-    var i;
-    for (i = 0; i < notes.length; i++) {
-      if (notes[i].id === id) { return notes[i]; }
-    }
-    return null;
-  }
-
-  function noteIsEmpty(n) {
-    return !trimText(n.title) && !trimText(n.tag) && !trimText(n.body);
-  }
-
-  function sortedNotes() {
-    var list = notes.slice(0);
-    list.sort(function (a, b) { return (b.updated || 0) - (a.updated || 0); });
-    return list;
-  }
-
-  function noteTitleText(n) {
-    var t = trimText(n.title);
-    var body;
-    if (t) { return t; }
-    body = trimText(n.body).split('\n')[0];
-    if (body) { return body.length > 40 ? body.substring(0, 40) + '\u2026' : body; }
-    return 'Untitled note';
-  }
-
-  function noteMatches(n, q) {
-    var hay;
-    if (!q) { return true; }
-    hay = (n.title || '') + ' ' + (n.tag || '') + ' ' + (n.body || '');
-    return hay.toLowerCase().indexOf(q) !== -1;
-  }
-
-  function drawNotesList() {
-    var box = $('notesList');
-    var q = trimText($('noteSearch').value).toLowerCase();
-    var list = sortedNotes();
-    var shown = 0;
-    var inFolder = 0;
-    var i;
-    if (notesFolderView && !findFolder(notesFolderView)) { notesFolderView = null; }
-    drawNoteFolders();
-    clearNode(box);
-    if (notesFolderView === null) {
-      setText($('notesCount'), 'Tap a folder to see its notes.');
-      return;
-    }
-    for (i = 0; i < list.length; i++) {
-      if (noteFolderId(list[i]) !== notesFolderView) { continue; }
-      if (!noteIsEmpty(list[i])) { inFolder += 1; }
-      if (!noteMatches(list[i], q)) { continue; }
-      shown += 1;
-      (function (n) {
-        var btn = document.createElement('button');
-        var t = document.createElement('div');
-        var preview = trimText(n.body).replace(/\s+/g, ' ');
-        var p, tag, when;
-        btn.type = 'button';
-        btn.className = 'note-card';
-        t.className = 'note-card-title';
-        t.appendChild(textNode(noteTitleText(n)));
-        btn.appendChild(t);
-        if (trimText(n.tag)) {
-          tag = document.createElement('p');
-          tag.className = 'note-card-tag';
-          tag.appendChild(textNode(n.tag));
-          btn.appendChild(tag);
-        }
-        if (preview && trimText(n.title)) {
-          p = document.createElement('p');
-          p.className = 'note-card-preview';
-          p.appendChild(textNode(preview.length > 110 ? preview.substring(0, 110) + '\u2026' : preview));
-          btn.appendChild(p);
-        }
-        when = document.createElement('p');
-        when.className = 'note-card-when';
-        when.appendChild(textNode(shortWhen(n.updated)));
-        btn.appendChild(when);
-        on(btn, 'click', function () { openNote(n.id); });
-        box.appendChild(btn);
-        if (typeof validNoteVerse === 'function' && validNoteVerse(n.verse)) { box.appendChild(noteVerseButton(n)); }
-        if (noteFolders.length) {
-          (function (note) {
-            var move = vcButton('Move to folder', 'vc-move-open', function () {
-              var next = move.nextSibling;
-              if (next && next.className.indexOf('vc-move') !== -1) { box.removeChild(next); return; }
-              box.insertBefore(drawMoveRow(note), move.nextSibling);
-            });
-            box.appendChild(move);
-          })(list[i]);
-        }
-      })(list[i]);
-    }
-    if (!inFolder) {
-      setText($('notesCount'), 'No notes in ' + folderName(notesFolderView) + ' yet. Tap + New note to begin.');
-    } else if (q && !shown) {
-      setText($('notesCount'), 'No notes match your search.');
-    } else if (q) {
-      setText($('notesCount'), shown + (shown === 1 ? ' note matches' : ' notes match'));
-    } else {
-      setText($('notesCount'), inFolder + (inFolder === 1 ? ' note' : ' notes') + ' in ' + folderName(notesFolderView));
-    }
-  }
-
-  function showNotesList() {
-    flushNoteSave();
-    dropEmptyOpenNote();
-    openNoteId = null;
-    $('noteEditor').style.display = 'none';
-    $('notesListView').style.display = 'block';
-    hideDeleteConfirm();
-    drawNotesList();
-    setScroll(0);
-  }
-
-  function dropEmptyOpenNote() {
-    var n = openNoteId ? findNote(openNoteId) : null;
-    var i;
-    if (!n || !noteIsEmpty(n)) { return; }
-    for (i = 0; i < notes.length; i++) {
-      if (notes[i].id === n.id) { notes.splice(i, 1); break; }
-    }
-    saveNotes();
-  }
-
-  /* Notes and backup boxes grow and shrink with their text, including on iOS 9. */
+  /* The backup box grows and shrinks with its text, including on iOS 9. */
   function fitTextarea(ta) {
     var cs, borders, x, y, overlay, overlayY;
     if (!ta || !ta.getClientRects().length) { return; }
@@ -2751,103 +2605,16 @@
     if (overlay && overlay.scrollTop !== overlayY) { overlay.scrollTop = overlayY; }
   }
 
-  function fitNoteTextareas() {
-    fitTextarea($('noteBody'));
-    fitTextarea($('noteBackupText'));
+  function fitCalendarBackup() {
+    fitTextarea($('calBackupText'));
   }
 
-  function openNote(id) {
-    var n = findNote(id);
-    if (!n) { return; }
-    openNoteId = id;
-    $('noteTitle').value = n.title || '';
-    $('noteTag').value = n.tag || '';
-    $('noteBody').value = n.body || '';
-    setSaveStatus('Saved on iPad', false);
-    hideDeleteConfirm();
-    $('notesListView').style.display = 'none';
-    $('noteEditor').style.display = 'block';
-    drawNoteFolderPick();
-    drawNoteVerseLink();
-    fitTextarea($('noteBody'));
-    setScroll(0);
-  }
-
-  function createNote() {
-    var now = new Date().getTime();
-    var n = { id: newId(), title: '', tag: '', body: '', created: now, updated: now, folder: notesFolderView || '' };
-    notes.push(n);
-    saveNotes();
-    $('noteBackupBox').style.display = 'none';
-    openNote(n.id);
-    try { $('noteTitle').focus(); } catch (e) {}
-  }
-
-  function setSaveStatus(text, problem) {
-    var el = $('noteSaveStatus');
-    el.firstChild.nodeValue = text;
-    if (problem) { addClass(el, 'save-problem'); } else { removeClass(el, 'save-problem'); }
-  }
-
-  function saveOpenNote() {
-    var n = openNoteId ? findNote(openNoteId) : null;
-    var ok;
-    if (noteSaveTimer) { clearTimeout(noteSaveTimer); noteSaveTimer = null; }
-    if (!n) { return; }
-    if (n.title === $('noteTitle').value && n.tag === $('noteTag').value && n.body === $('noteBody').value) { return; }
-    n.title = $('noteTitle').value;
-    n.tag = $('noteTag').value;
-    n.body = $('noteBody').value;
-    n.updated = new Date().getTime();
-    ok = saveNotes();
-    setSaveStatus(ok ? 'Saved on iPad' : 'Could not save \u2014 storage is full', !ok);
-  }
-
-  function flushNoteSave() {
-    if (noteSaveTimer) { saveOpenNote(); }
-  }
-
-  function noteTyped() {
-    fitTextarea($('noteBody'));
-    setSaveStatus('Saving\u2026', false);
-    if (noteSaveTimer) { clearTimeout(noteSaveTimer); }
-    noteSaveTimer = setTimeout(saveOpenNote, 400);
-  }
-
-  function hideDeleteConfirm() {
-    $('noteDeleteConfirm').style.display = 'none';
-    $('noteDelete').style.display = 'inline-block';
-  }
-
-  function deleteOpenNote() {
-    var i;
-    if (noteSaveTimer) { clearTimeout(noteSaveTimer); noteSaveTimer = null; }
-    for (i = 0; i < notes.length; i++) {
-      if (notes[i].id === openNoteId) { notes.splice(i, 1); break; }
-    }
-    saveNotes();
-    openNoteId = null;
-    showNotesList();
-  }
-
-  function backupText() {
-    var list = sortedNotes();
-    var lines = ['Biblia Study notes', 'Saved on this iPad: ' + list.length + (list.length === 1 ? ' note' : ' notes'), ''];
-    var i, n;
-    for (i = 0; i < list.length; i++) {
-      n = list[i];
-      if (noteIsEmpty(n)) { continue; }
-      lines.push('--------------------');
-      lines.push('Title: ' + noteTitleText(n));
-      lines.push('Folder: ' + folderName(noteFolderId(n)));
-      if (trimText(n.tag)) { lines.push('Bible link / tag: ' + n.tag); }
-      lines.push('Last edited: ' + shortWhen(n.updated));
-      lines.push('');
-      lines.push(n.body || '');
-      lines.push('');
-    }
-    lines.push.apply(lines, calendarBackupLines());
-    return lines.join('\n');
+  function updateCalendarBackup() {
+    var box = $('calBackupBox');
+    if (!box || box.style.display === 'none') { return; }
+    loadDays();
+    $('calBackupText').value = calendarBackupLines().join('\n');
+    fitCalendarBackup();
   }
 
   function calendarBackupLines() {
@@ -2887,7 +2654,7 @@
   }
 
   function selectBackup() {
-    var ta = $('noteBackupText');
+    var ta = $('calBackupText');
     try {
       ta.focus();
       ta.select();
@@ -3032,6 +2799,7 @@
       }
     }
     drawDayItems();
+    updateCalendarBackup();
   }
 
   function makeDayButton(day, todayKey) {
@@ -3765,45 +3533,19 @@
   }
 
   function bindPlanner() {
-    var ids = ['noteTitle', 'noteTag', 'noteBody'];
-    var i;
-    loadNotes();
-    loadNoteFolders();
     loadChests();
     loadDays();
     loadClockPrefs();
 
-    on($('tabNotes'), 'click', function () { showTab('notes'); });
     on($('tabCalendar'), 'click', function () { showTab('calendar'); });
     on($('tabClock'), 'click', function () { showTab('clock'); });
 
-    on($('noteNew'), 'click', createNote);
-    on($('noteSearch'), 'input', drawNotesList);
-    on($('noteSearch'), 'keyup', drawNotesList);
-    for (i = 0; i < ids.length; i++) {
-      on($(ids[i]), 'input', noteTyped);
-      on($(ids[i]), 'keyup', noteTyped);
-      on($(ids[i]), 'change', saveOpenNote);
-      on($(ids[i]), 'blur', saveOpenNote);
-    }
-    on($('noteUseChapter'), 'click', function () {
-      $('noteTag').value = BOOKS[state.book][1] + ' ' + state.chapter;
-      saveOpenNote();
-      setSaveStatus('Saved on iPad', false);
+    on($('calBackupOpen'), 'click', function () {
+      $('calBackupBox').style.display = 'block';
+      updateCalendarBackup();
     });
-    on($('noteDelete'), 'click', function () {
-      $('noteDelete').style.display = 'none';
-      $('noteDeleteConfirm').style.display = 'inline';
-    });
-    on($('noteDeleteNo'), 'click', hideDeleteConfirm);
-    on($('noteDeleteYes'), 'click', deleteOpenNote);
-    on($('noteBackupOpen'), 'click', function () {
-      $('noteBackupText').value = backupText();
-      $('noteBackupBox').style.display = 'block';
-      fitTextarea($('noteBackupText'));
-    });
-    on($('noteBackupSelect'), 'click', selectBackup);
-    on($('noteBackupClose'), 'click', function () { $('noteBackupBox').style.display = 'none'; });
+    on($('calBackupSelect'), 'click', selectBackup);
+    on($('calBackupClose'), 'click', function () { $('calBackupBox').style.display = 'none'; });
 
     on($('calPrev'), 'click', function () { goMonth(-1); });
     on($('calNext'), 'click', function () { goMonth(1); });
@@ -3831,10 +3573,9 @@
     on($('timerStart'), 'click', toggleTimer);
     on($('timerReset'), 'click', resetTimer);
 
-    on(window, 'pagehide', flushNoteSave);
     on(window, 'resize', fitTabs);
     on(window, 'orientationchange', function () { setTimeout(fitTabs, 300); });
-    on(window, 'resize', function () { scheduleCardSizing(150); fitNoteTextareas(); });
+    on(window, 'resize', function () { scheduleCardSizing(150); fitCalendarBackup(); });
     on(window, 'orientationchange', function () { scheduleCardSizing(400); });
     on(window, 'load', function () {
       scheduleCardSizing(100);
@@ -3879,7 +3620,7 @@
   }
 
   /* ---------- Automatic offline saving (iOS 9 AppCache) ---------- */
-  var APP_VERSION = '85.1';
+  var APP_VERSION = '85.2';
   var ac = window.applicationCache || null;
   var offlineDetail = 'Offline cache: checking...';
   var hadOfflineCopy = false;
@@ -4417,10 +4158,9 @@
   }
 
 
-  /* ---------- v84: Verse Chests, Memorise, Notes folders (test only) ---------- */
+  /* ---------- v84: Verse Chests and Memorise ---------- */
 
   var KEY_CHESTS = 'bd_mini_chests_v1';
-  var KEY_NOTE_FOLDERS = 'bd_mini_note_folders_v1';
   var MEM_LEVELS = 5;
   var chestData = null;
   var chestView = { mode: 'list', chestId: null, from: 'library' };
@@ -4428,9 +4168,6 @@
   var pick = { book: 0, chapter: 1, step: 'book' };
   var mem = null;
   var chestBookCache = {};
-  var noteFolders = [];
-  var notesFolderView = null;
-  var folderEdit = null;
 
   function vcButton(label, cls, fn) {
     var b = document.createElement('button');
@@ -5050,146 +4787,6 @@
     addClass(button, 'vc-shake');
   }
 
-  /* ----- Notes folders ----- */
-
-  function loadNoteFolders() {
-    var data = parseJSON(lsGet(KEY_NOTE_FOLDERS) || '');
-    noteFolders = data && typeof data.length === 'number' ? data : [];
-  }
-  function saveNoteFolders() { return lsSet(KEY_NOTE_FOLDERS, JSON.stringify(noteFolders)); }
-  function findFolder(id) {
-    var i;
-    for (i = 0; i < noteFolders.length; i++) { if (noteFolders[i].id === id) { return noteFolders[i]; } }
-    return null;
-  }
-  function noteFolderId(n) {
-    return n.folder && findFolder(n.folder) ? n.folder : '';
-  }
-  function folderName(id) {
-    var f = id ? findFolder(id) : null;
-    return f ? f.name : 'Unfiled';
-  }
-
-  function drawNoteFolders() {
-    var box = $('noteFolders');
-    var i;
-    if (!box) { return; }
-    clearNode(box);
-    if (notesFolderView === null) {
-      box.appendChild(folderTile('', 'Unfiled'));
-      for (i = 0; i < noteFolders.length; i++) { box.appendChild(folderTile(noteFolders[i].id, noteFolders[i].name)); }
-      if (folderEdit && folderEdit.kind === 'new') {
-        box.appendChild(folderForm('Name for the new folder', '', function (name) {
-          noteFolders.push({ id: newId(), name: name });
-          saveNoteFolders();
-          folderEdit = null;
-          drawNoteFolders();
-        }));
-      } else {
-        box.appendChild(vcButton('+ New folder', 'vc-primary', function () { folderEdit = { kind: 'new' }; drawNoteFolders(); }));
-      }
-      return;
-    }
-    box.appendChild(vcButton('\u2039 All folders', 'vc-back', function () { notesFolderView = null; folderEdit = null; drawNotesList(); }));
-    box.appendChild(vcEl('h2', 'vc-folder-title', folderName(notesFolderView)));
-    if (notesFolderView) {
-      if (folderEdit && folderEdit.kind === 'rename') {
-        box.appendChild(folderForm('New name for this folder', folderName(notesFolderView), function (name) {
-          findFolder(notesFolderView).name = name;
-          saveNoteFolders();
-          folderEdit = null;
-          drawNotesList();
-        }));
-      } else if (folderEdit && folderEdit.kind === 'delete') {
-        var row = vcEl('div', 'vc-row vc-confirm');
-        row.appendChild(vcEl('span', 'vc-question', 'Delete this folder? Its notes move to Unfiled.'));
-        row.appendChild(vcButton('Yes, delete', 'vc-danger', function () {
-          var j;
-          for (j = 0; j < notes.length; j++) { if (notes[j].folder === notesFolderView) { notes[j].folder = ''; } }
-          for (j = 0; j < noteFolders.length; j++) { if (noteFolders[j].id === notesFolderView) { noteFolders.splice(j, 1); break; } }
-          saveNotes();
-          saveNoteFolders();
-          notesFolderView = null;
-          folderEdit = null;
-          drawNotesList();
-        }));
-        row.appendChild(vcButton('Cancel', '', function () { folderEdit = null; drawNoteFolders(); }));
-        box.appendChild(row);
-      } else {
-        var tools = vcEl('div', 'vc-row');
-        tools.appendChild(vcButton('Rename folder', '', function () { folderEdit = { kind: 'rename' }; drawNoteFolders(); }));
-        tools.appendChild(vcButton('Delete folder', 'vc-danger', function () { folderEdit = { kind: 'delete' }; drawNoteFolders(); }));
-        box.appendChild(tools);
-      }
-    }
-  }
-
-  function folderTile(id, name) {
-    var count = 0, i;
-    for (i = 0; i < notes.length; i++) {
-      if (!noteIsEmpty(notes[i]) && noteFolderId(notes[i]) === id) { count += 1; }
-    }
-    var b = vcButton('', 'vc-folder', function () {
-      notesFolderView = id;
-      folderEdit = null;
-      drawNotesList();
-      setScroll(0);
-    });
-    b.setAttribute('data-folder', id || 'unfiled');
-    b.appendChild(vcEl('span', 'vc-folder-name', name));
-    b.appendChild(vcEl('span', 'vc-folder-count', countLabel(count, 'note', 'notes')));
-    return b;
-  }
-
-  function folderForm(label, value, onSave) {
-    return nameForm(label, value, 'Save folder', function (name) {
-      if (!name) { return; }
-      onSave(name);
-    }, function () { folderEdit = null; drawNoteFolders(); });
-  }
-
-  function drawMoveRow(n) {
-    var row = vcEl('div', 'vc-row vc-move');
-    var i, ids = [''];
-    row.appendChild(vcEl('span', 'vc-move-label', 'Move to folder:'));
-    for (i = 0; i < noteFolders.length; i++) { ids.push(noteFolders[i].id); }
-    for (i = 0; i < ids.length; i++) {
-      (function (id) {
-        var b = vcButton(folderName(id), 'vc-move-choice', function () {
-          n.folder = id;
-          saveNotes();
-          drawNotesList();
-        });
-        if (noteFolderId(n) === id) { b.disabled = true; addClass(b, 'vc-current'); }
-        row.appendChild(b);
-      })(ids[i]);
-    }
-    return row;
-  }
-
-
-  function drawNoteFolderPick() {
-    var box = $('noteFolderPick');
-    var n = openNoteId ? findNote(openNoteId) : null;
-    var ids = [''], i;
-    if (!box) { return; }
-    clearNode(box);
-    if (!n) { return; }
-    box.appendChild(vcEl('span', 'vc-move-label', 'Folder:'));
-    for (i = 0; i < noteFolders.length; i++) { ids.push(noteFolders[i].id); }
-    for (i = 0; i < ids.length; i++) {
-      (function (id) {
-        var b = vcButton(folderName(id), 'vc-move-choice', function () {
-          n.folder = id;
-          saveNotes();
-          drawNoteFolderPick();
-        });
-        if (noteFolderId(n) === id) { b.disabled = true; addClass(b, 'vc-current'); }
-        box.appendChild(b);
-      })(ids[i]);
-    }
-  }
-
   /* ---------- v84.1: menu for a verse in the Bible reader ---------- */
   var readerMenu = null;
   var readerMenuVerse = null;
@@ -5283,11 +4880,7 @@
     readerMenuHeader();
     row = vcEl('div', 'reader-menu-row');
     row.appendChild(readerMenuButton('Add to chest', drawReaderChests, 'vc-primary'));
-    row.appendChild(readerMenuButton('Make a note', function () {
-      if (noteFolders.length) { drawReaderNoteFolders(); }
-      else { createReaderNote(''); }
-    }));
-    row.appendChild(readerMenuButton('Close', closeReaderMenu, 'reader-menu-close'));
+    row.appendChild(readerMenuButton('Cancel', closeReaderMenu, 'reader-menu-close'));
     readerMenu.appendChild(row);
   }
 
@@ -5368,97 +4961,6 @@
     readerMenuBack('\u2039 Back', drawReaderChests);
     try { input.focus(); } catch (e) {}
     keepReaderMenuVisible();
-  }
-
-  function drawReaderNoteFolders() {
-    var list, i;
-    readerMenuHeader('Make a note for ' + verseRefText(readerMenuItem));
-    readerMenu.appendChild(vcEl('p', 'reader-menu-status', 'Choose a folder for this note.'));
-    list = vcEl('div', 'reader-menu-list');
-    list.appendChild(readerMenuButton('Unfiled', function () { createReaderNote(''); }, 'reader-menu-choice vc-primary'));
-    for (i = 0; i < noteFolders.length; i++) {
-      (function (folder) {
-        list.appendChild(readerMenuButton(folder.name, function () { createReaderNote(folder.id); }, 'reader-menu-choice'));
-      })(noteFolders[i]);
-    }
-    readerMenu.appendChild(list);
-    readerMenuBack();
-    keepReaderMenuVisible();
-  }
-
-  function createReaderNote(folder) {
-    var item = { b: readerMenuItem.b, c: readerMenuItem.c, v: readerMenuItem.v };
-    var ref = verseRefText(item);
-    var now = new Date().getTime();
-    var n = { id: newId(), title: ref, tag: ref, body: '', created: now, updated: now, folder: folder || '', verse: item };
-    flushNoteSave();
-    notes.push(n);
-    if (!saveNotes()) {
-      notes.pop();
-      readerChestResult(null, 'Could not save the note. Storage on this iPad is full.', true);
-      return;
-    }
-    closeReaderMenu();
-    notesFolderView = folder || '';
-    showTab('notes');
-    $('noteBackupBox').style.display = 'none';
-    openNote(n.id);
-    try { $('noteBody').focus(); } catch (e) {}
-  }
-
-  function validNoteVerse(item) {
-    var bi;
-    if (!item) { return false; }
-    bi = findBook(item.b);
-    return bi >= 0 && item.c >= 1 && item.c <= BOOKS[bi][2] && item.v >= 1;
-  }
-
-  function noteVerseButton(n) {
-    var item = n.verse;
-    return vcButton('Go to ' + verseRefText(item) + ' in the Bible', 'note-verse-link', function () {
-      jumpToNoteVerse(item, n);
-    });
-  }
-
-  function drawNoteVerseLink() {
-    var box = $('noteVerseLink');
-    var n = openNoteId ? findNote(openNoteId) : null;
-    if (!box) { return; }
-    clearNode(box);
-    if (n && validNoteVerse(n.verse)) {
-      box.appendChild(vcEl('span', 'note-verse-ref', verseRefText(n.verse)));
-      box.appendChild(noteVerseButton(n));
-    }
-  }
-
-  function jumpToNoteVerse(item, n) {
-    if (!validNoteVerse(item)) { return; }
-    flushNoteSave();
-    if (n && openNoteId === n.id) { saveOpenNote(); }
-    closeReaderMenu();
-    showTab('bible', true);
-    pendingReaderVerse = { b: item.b, c: item.c, v: item.v };
-    showChapter(findBook(item.b), item.c, false);
-  }
-
-  var pendingReaderVerse = null;
-  function finishReaderJump() {
-    var item = pendingReaderVerse, verses, i, el, top;
-    pendingReaderVerse = null;
-    if (!item || state.tab !== 'bible') { return; }
-    if (BOOKS[state.book][0] !== item.b || state.chapter !== item.c) { return; }
-    verses = $('verses').querySelectorAll('p.verse');
-    for (i = 0; i < verses.length; i++) {
-      if (parseInt(verses[i].getAttribute('data-verse'), 10) === item.v) {
-        el = verses[i];
-        break;
-      }
-    }
-    if (!el) { return; }
-    markReaderVerse(el);
-    top = $('tabs') ? $('tabs').getBoundingClientRect().bottom + 16 : 100;
-    setScroll(Math.max(0, scrollY() + el.getBoundingClientRect().top - top));
-    lsSet(KEY_SCROLL, scrollY());
   }
 
   var readerMenuClickInside = false;

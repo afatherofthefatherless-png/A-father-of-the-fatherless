@@ -381,23 +381,6 @@ body.tabs-two-rows .panel { padding-top: 112px; }
   margin: 0 0 16px 0;
 }
 .hint { color: #BBBBBB; font-size: 17px; line-height: 1.5; margin: 0 0 10px 0; }
-.backup-text {
-  display: block;
-  width: 100%;
-  height: 220px;
-  box-sizing: border-box;
-  -webkit-box-sizing: border-box;
-  background: #000000;
-  color: #FFFFFF;
-  border: 2px solid #3A3A3A;
-  border-radius: 10px;
-  font-family: 'OpenDyslexic', sans-serif;
-  font-size: 17px;
-  line-height: 1.5;
-  padding: 10px;
-  margin: 0 0 10px 0;
-}
-
 .field-label {
   display: block;
   color: #BBBBBB;
@@ -2233,14 +2216,6 @@ button.library-card {
   overflow: visible;
   word-wrap: break-word;
 }
-textarea.backup-text {
-  height: auto;
-  min-height: 0;
-  max-height: none;
-  overflow: hidden;
-  resize: none;
-}
-
 /* Calendar header and day cells follow their content. */
 .cal-page .cal-head {
   display: -webkit-flex;
@@ -2433,32 +2408,33 @@ button.vc-pick-verse {
 .vc-shake { -webkit-animation: vcShake 0.35s ease; }
 .lib-tile.lib-chests { border-top-color: #E06452; border-color: #E06452; }
 
-/* v84.1: small menu below the verse tapped in the Bible reader. */
-.reader-verse-menu {
-  display: inline-block;
-  vertical-align: top;
-  width: auto;
+/* v86.1: add a verse to a chest from its number. */
+.verse-number { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.verse-number[aria-expanded="true"] { text-decoration: underline; }
+.verse-number-action { display: block; margin: 8px 0; line-height: 1.4; }
+button.verse-number-add {
+  font-size: 0.75em;
   max-width: 100%;
-  height: auto;
   -webkit-box-sizing: border-box;
   box-sizing: border-box;
-  margin: 0 0 14px 0;
-  padding: 8px 10px;
-  border: 2px solid #5BA4E5;
-  border-radius: 12px;
-  background: #000000;
-  color: #FFFFFF;
-  font-size: 18px;
-  line-height: 1.4;
+  margin: 2px 0;
+  text-align: left;
+}
+.vc-btn.reader-choice-back { display: inline-block; font-size: 20px; margin: 0 0 12px 0; max-width: 100%; -webkit-box-sizing: border-box; box-sizing: border-box; }
+.reader-choice-preview { margin: 8px 0 16px 0; }
+.reader-choice-status { margin: 0 0 16px 0; color: #FACC15; font-size: 22px; line-height: 1.4; font-weight: bold; word-wrap: break-word; }
+.reader-choice-list button {
+  display: block;
+  max-width: 100%;
+  width: 100%;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  margin: 0 0 10px 0;
+  font-size: 20px;
+  text-align: left;
   word-wrap: break-word;
 }
-.reader-menu-title { margin: 2px 0 4px 0; color: #FACC15; font-size: 1em; font-weight: bold; }
-.reader-menu-status { margin: 4px 0 6px 0; color: #FFFFFF; font-size: 1em; }
-.reader-menu-row { margin: 0; }
-.reader-verse-menu .reader-menu-btn { font-size: 1em; max-width: 100%; -webkit-box-sizing: border-box; box-sizing: border-box; }
-.reader-menu-list { margin: 2px 0 4px 0; }
-.reader-verse-menu .reader-menu-choice { display: table; text-align: left; }
-.reader-verse-menu .vc-input { font-size: 1em; min-width: 240px; max-width: 100%; }
+.reader-choice-list .reader-choice-new { border-color: #FACC15; }
 
 /* v84.1: all Library home tiles share the size of the largest content. */
 #libraryGrid > button.lib-tile,
@@ -2501,7 +2477,6 @@ button.sound-play {
 button.sound-play.playing { border-color: #FACC15; color: #FACC15; }
 .sound-play-note { color: #FFFFFF; margin: 6px 0 0; }
 
-/* v85.2 Calendar backup */
-.cal-backup { margin: 20px 0 0; }
-.cal-backup #calBackupBox { margin-top: 10px; }
-.cal-backup .vc-btn { font-size: 1em; max-width: 100%; -webkit-box-sizing: border-box; box-sizing: border-box; }
+
+/* v86.1 Calendar */
+.cal-no-backup { margin: 20px 0 0; color: #FFFFFF; }

@@ -1,11 +1,11 @@
 CACHE MANIFEST
-# version 85.3
-# revision: remove Verse Chests button from Bible page
+# version 86.1
+# revision: verse number to chest flow and remove Calendar backup
 
 CACHE:
 index.html
-style.css?v=85.3
-app.js?v=85.3
+style.css?v=86.1
+app.js?v=86.1
 apple-touch-icon-76x76.png
 fonts/OpenDyslexic-Regular.woff
 fonts/OpenDyslexic-Bold.woff

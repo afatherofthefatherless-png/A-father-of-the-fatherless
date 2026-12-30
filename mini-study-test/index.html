@@ -11,7 +11,7 @@
 <title>Biblia Study | King James Bible</title>
 <link rel="apple-touch-icon" href="apple-touch-icon-76x76.png">
 <link rel="icon" href="apple-touch-icon-76x76.png">
-<link rel="stylesheet" href="style.css?v=85.3">
+<link rel="stylesheet" href="style.css?v=86.1">
 <style>
 /* Disclaimer email button */
 .credits-email-group{white-space:nowrap}
@@ -148,7 +148,7 @@ p.disclaimer-line{line-height:1.8;margin-bottom:12px}
 <div id="panelUpdate" class="panel" style="display:none">
   <div class="reading">
     <h1 class="chapter-title">Updates</h1>
-    <p id="versionLine" class="update-line">Content version 85.3 · 2026-12-30</p>
+    <p id="versionLine" class="update-line">Content version 86.1 · 2026-12-30</p>
     <p id="offlineDiagnostic" class="update-line" role="status">Offline status: checking&#8230;</p>
     <p id="cacheLine" class="update-line" role="status">Offline cache: checking&#8230;</p>
     <p id="offlineNoteAll" class="update-line">Once saved, the entire Biblia Study app (Bible, Library and its cards, Calendar, and Clock) works 100% offline.</p>
@@ -190,17 +190,7 @@ p.disclaimer-line{line-height:1.8;margin-bottom:12px}
     </div>
     <p id="dayAddStatus" class="day-add-status" role="status" aria-live="polite"></p>
     <div id="dayItems"></div>
-    <div class="cal-backup">
-      <button type="button" id="calBackupOpen" class="vc-btn">Backup / Copy all calendar entries</button>
-      <div id="calBackupBox" class="card-panel" style="display:none">
-        <p class="hint">This is a plain-text copy of every calendar entry saved on this iPad. Tap Select all, then Copy, and paste it somewhere safe.</p>
-        <textarea id="calBackupText" class="backup-text" aria-label="Calendar backup" readonly="readonly" spellcheck="false"></textarea>
-        <div class="planner-bar">
-          <button type="button" id="calBackupSelect" class="vc-btn">Select all</button>
-          <button type="button" id="calBackupClose" class="vc-btn">Close</button>
-        </div>
-      </div>
-    </div>
+    <p class="cal-no-backup">These calendar entries are not backed up.</p>
   </div>
 </div>
 
@@ -272,6 +262,6 @@ p.disclaimer-line{line-height:1.8;margin-bottom:12px}
 </div>
 
 <audio id="alarmAudio" preload="auto" src="ngoni-timer-minute.mp3"></audio>
-<script src="app.js?v=85.3"></script>
+<script src="app.js?v=86.1"></script>
 </body>
 </html>

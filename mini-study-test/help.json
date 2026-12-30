@@ -8,6 +8,7 @@
       "lines": [
         "Tap the book name to pick a book and chapter.",
         "Tap Previous or Next to turn the chapter.",
+        "Tap a verse number to add that verse to a chest.",
         "Tap the text size button to make the words bigger or smaller."
       ]
     },
@@ -30,7 +31,7 @@
         "The flame counts the days you've studied.",
         "Tap a day, type an item, then tap + to add it.",
         "The calendar does not send alerts.",
-        "Tap Backup / Copy all calendar entries to copy all your calendar entries. Keep the copy safe."
+        "These calendar entries are not backed up."
       ]
     },
     {

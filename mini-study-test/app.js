@@ -262,6 +262,9 @@
   /* ---------- tabs ---------- */
 
   function showTab(name, keepScroll) {
+    if (state.tab === 'bible' && name !== 'bible' && typeof rememberPickerVerse === 'function') {
+      rememberPickerVerse();
+    }
     stopSoundAudio();
     if (typeof closeReaderMenu === 'function') { closeReaderMenu(); }
     var panels = {
@@ -3908,7 +3911,7 @@
   }
 
   /* ---------- Automatic offline saving (iOS 9 AppCache) ---------- */
-  var APP_VERSION = '86.2';
+  var APP_VERSION = '86.3';
   var ac = window.applicationCache || null;
   var offlineDetail = 'Offline cache: checking...';
   var hadOfflineCopy = false;
@@ -4813,6 +4816,86 @@
     });
   }
 
+  var pickerReaderVerse = null;
+
+  function rememberPickerVerse() {
+    var chosen = typeof readerMenuVerse !== 'undefined' ? readerMenuVerse : null;
+    var verses, i, rect;
+    var top = $('tabs') ? $('tabs').getBoundingClientRect().bottom : 0;
+    if (!chosen) { chosen = document.querySelector('#verses .reader-verse-marked'); }
+    if (!chosen && $('verses')) {
+      verses = $('verses').querySelectorAll('p.verse');
+      for (i = 0; i < verses.length; i++) {
+        rect = verses[i].getBoundingClientRect();
+        if (rect.bottom > top + 8) { chosen = verses[i]; break; }
+      }
+    }
+    if (chosen) {
+      pickerReaderVerse = {
+        b: chosen.getAttribute('data-book'),
+        c: parseInt(chosen.getAttribute('data-chapter'), 10),
+        v: parseInt(chosen.getAttribute('data-verse'), 10)
+      };
+    }
+  }
+
+  /* Each column is a units digit: 1 and 11 share a column; 10, 20 and 30 start the next rows. */
+  function pickVerseGrid(holder, count, chest) {
+    var grid = vcEl('div', 'vc-verse-grid');
+    var row = null, cell, i, book = BOOKS[pick.book][0], chapter = pick.chapter;
+    var hasCurrent = false, hasSaved = false, legend;
+    for (i = 0; i <= count || (row && i % 10 !== 0); i++) {
+      if (i % 10 === 0) {
+        if (i > count) { break; }
+        row = vcEl('div', 'vc-verse-grid-row');
+        grid.appendChild(row);
+      }
+      cell = vcEl('span', 'vc-verse-cell');
+      row.appendChild(cell);
+      if (i === 0 || i > count) {
+        cell.setAttribute('aria-hidden', 'true');
+        continue;
+      }
+      (function (n, parent) {
+        var item = { b: book, c: chapter, v: n };
+        var saved = chestHasVerse(chest, item);
+        var current = !!(pickerReaderVerse && pickerReaderVerse.b === book &&
+          pickerReaderVerse.c === chapter && pickerReaderVerse.v === n);
+        var b = vcButton(String(n), 'vc-verse-choice', function () {
+          addVerseToChest(chest, item);
+        });
+        var label = 'Verse ' + n;
+        if (saved) {
+          addClass(b, 'vc-verse-saved');
+          label += ', already in this chest';
+          hasSaved = true;
+        }
+        if (current) {
+          addClass(b, 'vc-verse-current');
+          b.setAttribute('aria-current', 'true');
+          label += ', current verse';
+          hasCurrent = true;
+        }
+        b.setAttribute('aria-label', label);
+        parent.appendChild(b);
+      })(i, cell);
+    }
+    if (hasCurrent || hasSaved) {
+      legend = vcEl('p', 'vc-intro vc-verse-legend');
+      if (hasCurrent) {
+        legend.appendChild(vcEl('span', 'vc-verse-key vc-verse-key-current', 'Yellow box'));
+        legend.appendChild(textNode(' Current verse'));
+      }
+      if (hasCurrent && hasSaved) { legend.appendChild(textNode('    ')); }
+      if (hasSaved) {
+        legend.appendChild(vcEl('span', 'vc-verse-key vc-verse-key-saved', 'Blue box'));
+        legend.appendChild(textNode(' In this chest'));
+      }
+      holder.appendChild(legend);
+    }
+    holder.appendChild(grid);
+  }
+
   function drawPickVerses(root, chest) {
     var holder = vcEl('div', '');
     root.appendChild(vcButton('\u2039 Choose another chapter', 'vc-back', function () { pick.step = 'chapter'; drawPicker(); }));
@@ -4823,11 +4906,7 @@
       if (chestView.mode !== 'pick') { return; }
       if (err) { holder.appendChild(vcEl('p', 'vc-intro', err)); return; }
       chapter = data.chapters[pick.chapter - 1] || [];
-      pickGrid(holder, chapter.length, function (n) { return String(n); }, function (n) {
-        return chestHasVerse(chest, { b: BOOKS[pick.book][0], c: pick.chapter, v: n });
-      }, function (n) {
-        addVerseToChest(chest, { b: BOOKS[pick.book][0], c: pick.chapter, v: n });
-      });
+      pickVerseGrid(holder, chapter.length, chest);
       for (i = 0; i < chapter.length; i++) {
         (function (n) {
           var parts = verseParts(chapter[n - 1]);

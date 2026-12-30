@@ -1,12 +1,11 @@
 CACHE MANIFEST
-# version 83.5
-# revision: Web SQL test up to 3000 MB
+# version 83.6
+# revision: remove storage test and clean retired data
 
 CACHE:
 index.html
-style.css?v=83.5
-storage-test/storage-test.js?v=83.5
-app.js?v=83.5
+style.css?v=83.6
+app.js?v=83.6
 apple-touch-icon-76x76.png
 fonts/OpenDyslexic-Regular.woff
 fonts/OpenDyslexic-Bold.woff

@@ -3698,7 +3698,7 @@
   }
 
   /* ---------- Automatic offline saving (iOS 9 AppCache) ---------- */
-  var APP_VERSION = '83.5';
+  var APP_VERSION = '83.6';
   var ac = window.applicationCache || null;
   var offlineDetail = 'Offline cache: checking...';
   var hadOfflineCopy = false;
@@ -4186,26 +4186,6 @@
     });
     on($('tabUpdate'), 'click', function () { showTab('update'); });
     on($('tabHelp'), 'click', function () { showTab('help'); });
-    on($('helpStorageOpen'), 'click', function () {
-      var panel = $('helpStoragePanel');
-      var button = $('helpStorageOpen');
-      if (panel.style.display !== 'none') {
-        panel.style.display = 'none';
-        button.setAttribute('aria-expanded', 'false');
-        button.textContent = 'Storage test';
-        return;
-      }
-      panel.style.display = 'block';
-      button.setAttribute('aria-expanded', 'true');
-      button.textContent = 'Close storage test';
-      if (window.BibliaStorageTest) {
-        var path = window.location.pathname.replace(/[^/]*$/, '');
-        window.BibliaStorageTest.mount(panel, {embedded: true, baseUrl: path + 'storage-test/'});
-      } else {
-        panel.textContent = 'The storage test could not be opened. Update Biblia Study on Wi-Fi.';
-      }
-      panel.scrollIntoView();
-    });
     on($('updateHelp'), 'click', function () { showTab('help'); });
     loadHelp('help.json', null);
     on($('researchItem'), 'click', function () { openLibrarySection('research'); });
@@ -4252,6 +4232,195 @@
       showTab('library');
     } else if (tab && tab !== 'bible') { showTab(tab); }
     else { showTab('bible', true); }
+  }
+
+  /* One-time cleanup of the retired storage test. Only its own data is removed. */
+  function cleanRetiredStorageTest() {
+    var prefix = 'biblia-storage-test-v1-';
+    var doneKey = 'miniStudy.retiredStorageCleanup';
+    var store, i, keys = [];
+    try {
+      store = window.localStorage;
+      if (store.getItem(doneKey) === '1') { return; }
+    } catch (ignore) { return; }
+    if (window !== window.top || navigator.onLine === false) { return; }
+
+    var path = window.location.pathname.replace(/[^/]*$/, '');
+    var bases = [path + 'storage-test/'];
+    if (/\/mini-study-test\/$/.test(path)) {
+      bases.push(path.replace(/mini-study-test\/$/, '') + 'storage-test/');
+    }
+    var tiers = [10, 25, 50, 100, 125, 150, 175, 200, 300, 500, 750, 1000, 1500, 2000];
+    var jobs = [], b, failed = false;
+
+    function requestManifest(url, done) {
+      var x, timer, ended = false;
+      function end(status) {
+        if (ended) { return; }
+        ended = true;
+        clearTimeout(timer);
+        done(status);
+      }
+      try {
+        x = new XMLHttpRequest();
+        timer = setTimeout(function () {
+          end(0);
+          try { x.abort(); } catch (ignore) {}
+        }, 8000);
+        x.open('GET', url + '?retired=' + new Date().getTime(), true);
+        x.onreadystatechange = function () {
+          if (x.readyState === 4) { end(x.status); }
+        };
+        x.send(null);
+      } catch (ignore) { end(0); }
+    }
+
+    function clearDatabaseSQL(done) {
+      if (typeof window.openDatabase !== 'function') { done(true); return; }
+      var ended = false, timer;
+      function end(ok) {
+        if (ended) { return; }
+        ended = true;
+        clearTimeout(timer);
+        done(ok);
+      }
+      try {
+        timer = setTimeout(function () { end(false); }, 120000);
+        var db = window.openDatabase('biblia-storage-test-v1-websql', '1.0', 'Biblia storage test', 1);
+        db.transaction(function (tx) {
+          tx.executeSql('DROP TABLE IF EXISTS filler');
+        }, function () { end(false); }, function () { db = null; end(true); });
+      } catch (ignore) { end(false); }
+    }
+
+    function clearDatabaseIDB(done) {
+      var factory = null, ended = false, timer;
+      function end(ok) {
+        if (ended) { return; }
+        ended = true;
+        clearTimeout(timer);
+        done(ok);
+      }
+      try {
+        factory = window.indexedDB || window.webkitIndexedDB || null;
+        if (!factory || !factory.deleteDatabase) { done(true); return; }
+        timer = setTimeout(function () { end(false); }, 5000);
+        var req = factory.deleteDatabase('biblia-storage-test-v1-indexeddb');
+        req.onsuccess = function () { end(true); };
+        req.onerror = function () { end(false); };
+        req.onblocked = function () { end(false); };
+      } catch (ignore) { end(false); }
+    }
+
+    function cleanFrame(job, done) {
+      var f = null, timer = null, ended = false, started = new Date().getTime();
+      function end(ok) {
+        if (ended) { return; }
+        ended = true;
+        clearTimeout(timer);
+        if (f && f.parentNode) { f.parentNode.removeChild(f); }
+        done(ok);
+      }
+      function check() {
+        if (ended) { return; }
+        try {
+          var w = f.contentWindow;
+          var d = w && w.document;
+          if (d && d.URL && d.URL.split('#')[0] === job.page) {
+            var cache = w.applicationCache;
+            var manifest = d.documentElement && d.documentElement.getAttribute('manifest');
+            if (cache && cache.status === 5) { end(true); return; }
+            if (!manifest && (!cache || cache.status === 0) && d.readyState === 'complete') {
+              /* The server's 404 page means there was no cached copy to reopen. */
+              end(true);
+              return;
+            }
+          }
+        } catch (ignore) {}
+        if (new Date().getTime() - started > 10000 || navigator.onLine === false) {
+          end(false);
+          return;
+        }
+        timer = setTimeout(check, 250);
+      }
+      requestManifest(job.manifest, function (status) {
+        if (status !== 404 && status !== 410) { end(false); return; }
+        if (navigator.onLine === false) { end(false); return; }
+        try {
+          f = document.createElement('iframe');
+          f.setAttribute('aria-hidden', 'true');
+          f.setAttribute('tabindex', '-1');
+          f.setAttribute('data-retired-storage-cleanup', '1');
+          f.style.cssText = 'position:absolute;left:-10000px;top:0;width:1px;height:1px;border:0;visibility:hidden;';
+          f.src = job.page;
+          started = new Date().getTime();
+          document.body.appendChild(f);
+          check();
+        } catch (ignore) { end(false); }
+      });
+    }
+
+    requestManifest(bases[0] + '10.appcache', function (status) {
+      if (status !== 404 && status !== 410) { return; }
+      if (navigator.onLine === false) { return; }
+
+      var remaining = 3;
+      function part(ok) {
+        if (!ok) { failed = true; }
+        remaining--;
+        if (remaining !== 0) { return; }
+        if (failed || navigator.onLine === false) { return; }
+        try {
+          keys = [];
+          for (i = 0; i < store.length; i++) {
+            var key = store.key(i);
+            if (key && key.indexOf(prefix) === 0) { keys.push(key); }
+          }
+          for (i = 0; i < keys.length; i++) { store.removeItem(keys[i]); }
+          store.setItem(doneKey, '1');
+        } catch (ignore) {}
+      }
+
+      clearDatabaseSQL(part);
+      clearDatabaseIDB(part);
+
+      if (!window.applicationCache) { part(true); return; }
+      for (b = 0; b < bases.length; b++) {
+        for (i = 0; i < tiers.length; i++) {
+          var base = bases[b];
+          var absoluteBase = window.location.protocol + '//' + window.location.host + base;
+          jobs.push({
+            page: absoluteBase + tiers[i] + '.html',
+            manifest: base + tiers[i] + '.appcache'
+          });
+        }
+      }
+      var next = 0, active = 0, completed = 0, cachesOK = true;
+      function launch() {
+        while (active < 4 && next < jobs.length) {
+          active++;
+          cleanFrame(jobs[next++], function (ok) {
+            active--;
+            completed++;
+            if (!ok) { cachesOK = false; }
+            if (completed === jobs.length) { part(cachesOK); }
+            else { launch(); }
+          });
+        }
+      }
+      launch();
+    });
+  }
+
+  function scheduleRetiredStorageCleanup() {
+    setTimeout(function () {
+      try { cleanRetiredStorageTest(); } catch (ignore) {}
+    }, 1500);
+  }
+  if (document.readyState === 'complete') {
+    scheduleRetiredStorageCleanup();
+  } else {
+    window.addEventListener('load', scheduleRetiredStorageCleanup, false);
   }
 
   if (document.readyState === 'complete' || document.readyState === 'interactive') {

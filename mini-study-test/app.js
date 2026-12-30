@@ -298,6 +298,7 @@
     }
     lsSet(KEY_TAB, name);
     if (name === 'update') { drawUpdate(); }
+    if (name === 'clock' && webAudioAvailable() && alarmUnlocked) { prefetchAlarm(); }
     if (name === 'help') { drawHelp(); }
     if (name === 'library') {
       if (state.libSection && state.libSection !== 'home') { openLibrarySection(state.libSection); }
@@ -1655,6 +1656,22 @@
         stopSoundAudio();
         side = side === 'front' ? 'back' : 'front';
         draw(true);
+        if (pronunciation) {
+          var buttons = el.getElementsByTagName('button');
+          var bi, listSrc;
+          for (bi = 0; bi < buttons.length; bi++) {
+            listSrc = buttons[bi].getAttribute('data-src');
+            if (listSrc) {
+              if (webAudioAvailable()) {
+                loadSoundBuffer(listSrc, null, false);
+                loadSoundBuffer(listSrc.replace(/-(front|back)[.]mp3$/, function (all, which) {
+                  return which === 'front' ? '-back.mp3' : '-front.mp3';
+                }), null, false);
+              }
+              break;
+            }
+          }
+        }
         resetCardScroll(el);
         restoreCardPageScroll(x, y);
       });
@@ -1856,7 +1873,7 @@
   }
 
 
-  /* ---------- v85.1: pronunciation recordings, played from the tap ---------- */
+  /* ---------- Pronunciation recordings: Web Audio, with an audio element only if Web Audio is unavailable ---------- */
   var soundPlayer = null;
   var soundPlayerButton = null;
   var soundPlaying = false;
@@ -1864,6 +1881,192 @@
   function soundAudioSrc(card, side) {
     if (!card || typeof card.slug !== 'string' || !card.slug) { return null; }
     return 'audio/' + card.slug + '-' + (side === 'back' ? 'back' : 'front') + '.mp3';
+  }
+
+  var soundCache = [];
+  var SOUND_CACHE_LIMIT = 6;
+  var soundQueue = [];
+  var soundBusy = false;
+  var soundSource = null;
+  var soundGeneration = 0;
+
+  function compactAudioBuffer(ctx, buffer, done, cancelled) {
+    var rate = 22050, out, input, target, ratio, i = 0, end, j, k, sum;
+    if (!buffer || buffer.sampleRate <= rate || buffer.numberOfChannels !== 1) {
+      done(buffer);
+      return;
+    }
+    try {
+      ratio = buffer.sampleRate / rate;
+      out = ctx.createBuffer(1, Math.max(1, Math.floor(buffer.length / ratio)), rate);
+      input = buffer.getChannelData(0);
+      target = out.getChannelData(0);
+    } catch (e) {
+      done(buffer);
+      return;
+    }
+    function step() {
+      if (cancelled && cancelled()) {
+        input = null; target = null; buffer = null;
+        done(null);
+        return;
+      }
+      end = Math.min(target.length, i + 60000);
+      for (; i < end; i++) {
+        j = Math.floor(i * ratio);
+        k = Math.floor((i + 1) * ratio);
+        if (k > input.length) { k = input.length; }
+        sum = 0;
+        if (k <= j) { target[i] = input[j] || 0; continue; }
+        for (var n = j; n < k; n++) { sum += input[n]; }
+        target[i] = sum / (k - j);
+      }
+      if (i < target.length) {
+        window.setTimeout(step, 0);
+      } else {
+        input = null; target = null; buffer = null;
+        done(out);
+      }
+    }
+    step();
+  }
+
+  function webAudioAvailable() {
+    return !!(window.AudioContext || window.webkitAudioContext);
+  }
+
+  function soundCacheIndex(src) {
+    var i;
+    for (i = 0; i < soundCache.length; i++) {
+      if (soundCache[i].src === src) { return i; }
+    }
+    return -1;
+  }
+
+  function notifySoundEntry(entry, buffer) {
+    var callbacks = entry.callbacks, i;
+    entry.callbacks = [];
+    for (i = 0; i < callbacks.length; i++) { callbacks[i](buffer); }
+  }
+
+  function evictSoundEntry(index) {
+    var entry = soundCache.splice(index, 1)[0];
+    var q = soundQueue.indexOf(entry);
+    entry.evicted = true;
+    entry.buffer = null;
+    if (q !== -1) { soundQueue.splice(q, 1); }
+    if (entry.xhr) {
+      try { entry.xhr.abort(); } catch (e) {}
+    }
+    notifySoundEntry(entry, null);
+  }
+
+  function finishSoundLoad(entry, buffer) {
+    var index;
+    if (entry.finished) { return; }
+    entry.finished = true;
+    entry.xhr = null;
+    if (!entry.evicted) {
+      if (buffer) { entry.buffer = buffer; }
+      else {
+        index = soundCache.indexOf(entry);
+        if (index !== -1) { soundCache.splice(index, 1); }
+      }
+    }
+    soundBusy = false;
+    try {
+      notifySoundEntry(entry, entry.evicted ? null : (buffer || null));
+    } finally {
+      runSoundQueue();
+    }
+  }
+
+  function runSoundQueue() {
+    var entry, xhr, ctx;
+    if (soundBusy || !soundQueue.length) { return; }
+    entry = soundQueue.shift();
+    soundBusy = true;
+    ctx = getAlarmContext();
+    if (!ctx) { finishSoundLoad(entry, null); return; }
+    try {
+      xhr = new XMLHttpRequest();
+      entry.xhr = xhr;
+      xhr.open('GET', entry.src, true);
+      xhr.responseType = 'arraybuffer';
+      xhr.onreadystatechange = function () {
+        var data;
+        if (xhr.readyState !== 4 || entry.finished || entry.decoding) { return; }
+        entry.xhr = null;
+        data = null;
+        try { data = xhr.response; } catch (e) {}
+        if (entry.evicted || !(xhr.status >= 200 && xhr.status < 300) || !data) {
+          finishSoundLoad(entry, null);
+          return;
+        }
+        entry.decoding = true;
+        try {
+          ctx.decodeAudioData(data, function (buffer) {
+            if (entry.evicted || !buffer) {
+              finishSoundLoad(entry, null);
+              return;
+            }
+            compactAudioBuffer(ctx, buffer, function (compact) {
+              finishSoundLoad(entry, compact || null);
+            }, function () { return entry.evicted; });
+          }, function () {
+            finishSoundLoad(entry, null);
+          });
+        } catch (e2) {
+          finishSoundLoad(entry, null);
+        }
+      };
+      xhr.send(null);
+    } catch (e3) {
+      finishSoundLoad(entry, null);
+    }
+  }
+
+  function loadSoundBuffer(src, done, priority) {
+    var index = soundCacheIndex(src), entry, q;
+    if (index !== -1) {
+      entry = soundCache.splice(index, 1)[0];
+      soundCache.push(entry);
+      if (entry.buffer) {
+        if (done) { done(entry.buffer); }
+        return;
+      }
+      if (done) { entry.callbacks.push(done); }
+    } else {
+      while (soundCache.length >= SOUND_CACHE_LIMIT) { evictSoundEntry(0); }
+      entry = { src: src, buffer: null, callbacks: done ? [done] : [], xhr: null, evicted: false, finished: false, decoding: false };
+      soundCache.push(entry);
+      soundQueue.push(entry);
+    }
+    if (priority) {
+      q = soundQueue.indexOf(entry);
+      if (q > 0) {
+        soundQueue.splice(q, 1);
+        soundQueue.unshift(entry);
+      }
+    }
+    runSoundQueue();
+  }
+
+  function prefetchSoundCard(card) {
+    var front = soundAudioSrc(card, 'front');
+    var back = soundAudioSrc(card, 'back');
+    if (!front || !webAudioAvailable()) { return; }
+    loadSoundBuffer(front, null, false);
+    loadSoundBuffer(back, null, false);
+  }
+
+  function stopSoundSource() {
+    var source = soundSource;
+    soundSource = null;
+    if (!source) { return; }
+    try { source.onended = null; } catch (e) {}
+    try { stopAlarmNode(source); } catch (e2) {}
+    try { source.disconnect(); } catch (e3) {}
   }
 
   function setSoundPlayLabel(btn, playing) {
@@ -1879,8 +2082,10 @@
   function stopSoundAudio() {
     var a = soundPlayer;
     var btn = soundPlayerButton;
+    soundGeneration += 1;
     soundPlaying = false;
     soundPlayerButton = null;
+    stopSoundSource();
     if (a) {
       a.onended = null;
       a.onerror = null;
@@ -1897,6 +2102,68 @@
   }
 
   function toggleSoundAudio(src, btn, note) {
+    var index, ready, generation, ctx;
+    if (!src) { return; }
+    if (soundPlaying && soundPlayerButton === btn) {
+      stopSoundAudio();
+      return;
+    }
+    ctx = webAudioAvailable() ? getAlarmContext() : null;
+    if (!ctx) {
+      toggleSoundAudioElement(src, btn, note);
+      return;
+    }
+    stopSoundAudio();
+    if (note) {
+      clearNode(note);
+      note.style.display = 'none';
+    }
+    if (!alarmUnlocked || (ctx.state && ctx.state !== 'running')) {
+      unlockWebAlarmAudio();
+    }
+    generation = soundGeneration;
+    soundPlayerButton = btn;
+    soundPlaying = true;
+    index = soundCacheIndex(src);
+    ready = index !== -1 && !!soundCache[index].buffer;
+    if (ready) {
+      setSoundPlayLabel(btn, true);
+    } else {
+      clearNode(btn);
+      btn.appendChild(textNode('Loading…'));
+      btn.setAttribute('aria-pressed', 'true');
+      btn.setAttribute('aria-label', 'Loading the recording. Tap to stop.');
+    }
+    loadSoundBuffer(src, function (buffer) {
+      var source;
+      if (generation !== soundGeneration || soundPlayerButton !== btn) { return; }
+      if (!buffer) {
+        stopSoundAudio();
+        showSoundPlayError(note);
+        return;
+      }
+      try {
+        ctx = getAlarmContext();
+        if (typeof ctx.resume === 'function' && ctx.state !== 'running') {
+          catchAlarmPromise(ctx.resume(), function () {});
+        }
+        source = ctx.createBufferSource();
+        source.buffer = buffer;
+        source.connect(ctx.destination);
+        soundSource = source;
+        source.onended = function () {
+          if (generation === soundGeneration && soundSource === source) { stopSoundAudio(); }
+        };
+        startAlarmNode(source, 0);
+        setSoundPlayLabel(btn, true);
+      } catch (e) {
+        stopSoundAudio();
+        showSoundPlayError(note);
+      }
+    }, true);
+  }
+
+  function toggleSoundAudioElement(src, btn, note) {
     var a, result;
     if (!src) { return; }
     if (soundPlaying && soundPlayerButton === btn) {
@@ -1964,7 +2231,11 @@
       if (e.stopPropagation) { e.stopPropagation(); }
       e.cancelBubble = true;
       if (e.preventDefault) { e.preventDefault(); }
+      var starting = !(soundPlaying && soundPlayerButton === btn);
       toggleSoundAudio(src, btn, note);
+      if (starting && webAudioAvailable()) {
+        loadSoundBuffer(soundAudioSrc(card, side === 'back' ? 'front' : 'back'), null, false);
+      }
     });
     row.appendChild(btn);
     row.appendChild(note);
@@ -2048,6 +2319,7 @@
     drawBigCard();
     openOverlay('cardOverlay');
     if (bigCardSize) { sizeCards([bigCardSize]); }
+    prefetchSoundCard(state.sounds.cards[index]);
   }
 
   function drawBigCard() {
@@ -2944,6 +3216,9 @@
     try {
       if (!Context) { return null; }
       if (!alarmContext || alarmContext.state === 'closed') {
+        if (alarmContext) {
+          while (soundCache.length) { evictSoundEntry(0); }
+        }
         alarmContext = new Context();
         alarmBuffer = null;
         alarmUnlocked = false;
@@ -3019,11 +3294,37 @@
     return ok;
   }
 
-  function unlockAlarmAudio() {
-    var media = primeAlarmMedia();
-    var web = unlockWebAlarmAudio();
-    return media || web;
+  function prefetchAlarm() {
+    var ctx = getAlarmContext();
+    if (ctx) { loadAlarmBuffer(ctx, null); }
   }
+
+  function unlockAlarmAudio() {
+    if (webAudioAvailable() && getAlarmContext()) {
+      var unlocked = unlockWebAlarmAudio();
+      prefetchAlarm();
+      return unlocked;
+    }
+    return primeAlarmMedia();
+  }
+
+  var audioUnlockNeeded = true;
+  function unlockAudioOnFirstTap() {
+    var ctx;
+    if (!webAudioAvailable()) { return; }
+    ctx = getAlarmContext();
+    if (!ctx) { return; }
+    if (audioUnlockNeeded || !alarmUnlocked || (ctx.state && ctx.state !== 'running')) {
+      if (unlockWebAlarmAudio()) {
+        audioUnlockNeeded = false;
+      }
+    }
+    if (state.tab === 'clock' && !alarmBuffer && !alarmBufferLoading && !alarmClockPrefetched) {
+      alarmClockPrefetched = true;
+      prefetchAlarm();
+    }
+  }
+  var alarmClockPrefetched = false;
 
   function unlockWebAlarmAudio() {
     var ctx = getAlarmContext();
@@ -3079,7 +3380,9 @@
           return;
         }
         try {
-          ctx.decodeAudioData(xhr.response, function (buffer) { finish(buffer); }, function () { finish(null); });
+          ctx.decodeAudioData(xhr.response, function (buffer) {
+            compactAudioBuffer(ctx, buffer, finish);
+          }, function () { finish(null); });
         } catch (e) { finish(null); }
       };
       xhr.onerror = function () { finish(null); };
@@ -3099,6 +3402,10 @@
     clearAlarmPreview();
     alarmMediaGeneration += 1;
     alarmMediaActive = false;
+    if (alarmPending) {
+      alarmPending = false;
+      setTimerSoundStatus('');
+    }
     if (audio && typeof audio.pause === 'function') {
       try { audio.loop = false; } catch (e5) {}
       try { audio.pause(); } catch (e3) {}
@@ -3160,15 +3467,38 @@
         return startRecordedAlarm(ctx);
       }
       clearAlarmPreview();
+      alarmPending = true;
+      if (!alarmRinging) { setTimerSoundStatus('Loading…'); }
       loadAlarmBuffer(ctx, function (ok) {
-        if (ok && generation === alarmMediaGeneration && ctx === alarmContext && !checkAlarmDeadline()) {
-          scheduleAlarmPreview(generation);
-          startRecordedAlarm(ctx);
+        if (generation !== alarmMediaGeneration || ctx !== alarmContext) { return; }
+        alarmPending = false;
+        setTimerSoundStatus('');
+        if (checkAlarmDeadline()) { return; }
+        if (!ok || !startTimerAfterLoad(ctx)) {
+          showTimerSoundError();
         }
       });
       return true;
     } catch (e) {
       return false;
+    }
+  }
+
+  var alarmPending = false;
+  function startTimerAfterLoad(ctx) {
+    scheduleAlarmPreview(alarmMediaGeneration);
+    return startRecordedAlarm(ctx);
+  }
+
+  function showTimerSoundError() {
+    var text = 'The ngoni could not be played. Tap Test sound to try again.';
+    setTimerSoundStatus(text);
+    if (alarmRinging) {
+      var banner = $('alarmBannerText');
+      var line = document.createElement('span');
+      line.className = 'alarm-banner-line';
+      line.appendChild(textNode(text));
+      banner.appendChild(line);
     }
   }
 
@@ -3184,10 +3514,29 @@
     playWebAlarmChime();
   }
 
+  function setTimerSoundStatus(text) {
+    var button = $('timerTestSound'), note = $('timerSoundStatus');
+    if (!button) { return; }
+    button.textContent = text === 'Loading…' ? 'Loading…' : 'Test sound';
+    if (!note) {
+      note = document.createElement('p');
+      note.id = 'timerSoundStatus';
+      note.className = 'sound-play-note';
+      note.setAttribute('role', 'status');
+      button.parentNode.appendChild(note);
+    }
+    note.textContent = text && text !== 'Loading…' ? text : '';
+    note.style.display = note.textContent ? 'block' : 'none';
+  }
+
   function playAlarmChime() {
-    var audio = getAlarmMedia();
-    var result, generation;
+    var audio, result, generation;
     stopAlarmSound();
+    setTimerSoundStatus('');
+    if (webAudioAvailable() && getAlarmContext()) {
+      return playWebAlarmChime();
+    }
+    audio = getAlarmMedia();
     syncTimerSoundSource(audio);
     generation = alarmMediaGeneration;
     if (audio && !audio.error) {
@@ -3302,6 +3651,13 @@
 
   function bindAlarm() {
     on($('alarmAudio'), 'timeupdate', checkAlarmPreview);
+    document.addEventListener('touchend', unlockAudioOnFirstTap, true);
+    document.addEventListener('click', unlockAudioOnFirstTap, true);
+    document.addEventListener('keydown', unlockAudioOnFirstTap, true);
+    on(document, 'visibilitychange', function () {
+      if (document.hidden) { audioUnlockNeeded = true; }
+    });
+    on(window, 'pageshow', function () { audioUnlockNeeded = true; });
     on($('alarmStop'), 'click', stopRingingAlarm);
 
     timerSound();
@@ -3315,13 +3671,13 @@
       var needed = timer.running;
       if (target === $('alarmStop')) { return; }
       if (!needed) { return; }
-      if ((alarmMediaUnlocked || !getAlarmMedia()) &&
+      if ((alarmMediaUnlocked || webAudioAvailable() || !getAlarmMedia()) &&
           (alarmUnlocked || !(window.AudioContext || window.webkitAudioContext)) &&
           (!alarmContext || !alarmContext.state || alarmContext.state === 'running')) { return; }
       if (unlockAlarmAudio() && alarmRinging) {
         var audio = getAlarmMedia();
         if (!alarmMediaActive || !audio || audio.paused) {
-          if (!alarmSources.length) { playAlarmChime(); }
+          if (!alarmSources.length && !alarmPending) { playAlarmChime(); }
         }
       }
     }
@@ -3552,7 +3908,7 @@
   }
 
   /* ---------- Automatic offline saving (iOS 9 AppCache) ---------- */
-  var APP_VERSION = '86.1';
+  var APP_VERSION = '86.2';
   var ac = window.applicationCache || null;
   var offlineDetail = 'Offline cache: checking...';
   var hadOfflineCopy = false;

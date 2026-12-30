@@ -3620,7 +3620,7 @@
   }
 
   /* ---------- Automatic offline saving (iOS 9 AppCache) ---------- */
-  var APP_VERSION = '85.2';
+  var APP_VERSION = '85.3';
   var ac = window.applicationCache || null;
   var offlineDetail = 'Offline cache: checking...';
   var hadOfflineCopy = false;
@@ -4116,7 +4116,6 @@
     loadSources('sources.json', null);
     bindPlanner();
 
-    on($('bibleChestsOpen'), 'click', function () { chestView.from = 'bible'; openChests('bible'); });
     on($('bookBtn'), 'click', openBookPicker);
     on($('chapterBtn'), 'click', function () { state.pickBook = state.book; openChapterPicker(); });
     on($('smaller'), 'click', function () { changeSize(-1); });
@@ -4163,7 +4162,7 @@
   var KEY_CHESTS = 'bd_mini_chests_v1';
   var MEM_LEVELS = 5;
   var chestData = null;
-  var chestView = { mode: 'list', chestId: null, from: 'library' };
+  var chestView = { mode: 'list', chestId: null };
   var chestEdit = null;
   var pick = { book: 0, chapter: 1, step: 'book' };
   var mem = null;
@@ -4289,15 +4288,6 @@
 
   function chestRoot() { return $('chestContent'); }
 
-  function openChests(from) {
-    chestView.from = from || 'library';
-    chestView.mode = 'list';
-    chestView.chestId = null;
-    chestEdit = null;
-    if (state.tab !== 'library') { showTab('library'); }
-    openLibrarySection('chests');
-  }
-
   function drawChests() {
     if (!chestData) { loadChests(); }
     if (chestView.mode === 'chest' && findChest(chestView.chestId)) { drawChest(); }
@@ -4349,9 +4339,8 @@
     var root = chestRoot();
     var i;
     clearNode(root);
-    root.appendChild(vcButton(chestView.from === 'bible' ? '\u2039 Back to Bible' : '\u2039 Library', 'vc-back', function () {
-      if (chestView.from === 'bible') { showTab('bible'); }
-      else { backToLibraryHome(); }
+    root.appendChild(vcButton('\u2039 Library', 'vc-back', function () {
+      backToLibraryHome();
     }));
     root.appendChild(vcEl('h1', 'chapter-title', 'Verse Chests'));
     root.appendChild(vcEl('p', 'vc-intro', 'Keep verses together in chests, then tap Memorise to learn them.'));

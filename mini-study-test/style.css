@@ -2431,7 +2431,6 @@ button.vc-pick-verse {
   80% { -webkit-transform: translateX(5px); }
 }
 .vc-shake { -webkit-animation: vcShake 0.35s ease; }
-.bible-chests-row { text-align: center; padding: 6px 6px 0 6px; }
 .lib-tile.lib-chests { border-top-color: #E06452; border-color: #E06452; }
 
 /* v84.1: small menu below the verse tapped in the Bible reader. */

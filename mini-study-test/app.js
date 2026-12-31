@@ -2867,7 +2867,7 @@
       state.version = v;
     }
     /* Show the version of the code actually running, not a newer version file. */
-    setText($('versionLine'), 'Content version ' + APP_VERSION + ' · 2026-12-30');
+    setText($('versionLine'), 'Content version ' + APP_VERSION + ' · 2026-12-31');
     setText($('cacheLine'), offlineDetail);
     renderDiagnostic();
   }
@@ -4367,7 +4367,7 @@
   }
 
   /* ---------- Automatic offline saving (iOS 9 AppCache) ---------- */
-  var APP_VERSION = '86.7';
+  var APP_VERSION = '86.8';
   var ac = window.applicationCache || null;
   var offlineDetail = 'Offline cache: checking...';
   var hadOfflineCopy = false;
@@ -4902,7 +4902,7 @@
   /* ---------- v84: Verse Chests and Memorise ---------- */
 
   var KEY_CHESTS = 'bd_mini_chests_v1';
-  var MEM_LEVELS = 5;
+  var MEM_LEVELS = 6;
   var chestData = null;
   var chestView = { mode: 'list', chestId: null };
   var chestEdit = null;
@@ -5007,6 +5007,18 @@
     if (data && data.chests && typeof data.chests.length === 'number') {
       chestData = data;
       if (!chestData.levels) { chestData.levels = {}; }
+      var levelChanged = false;
+      for (var levelKey in chestData.levels) {
+        if (chestData.levels.hasOwnProperty(levelKey)) {
+          var savedLevel = chestData.levels[levelKey];
+          var clampedLevel = clampMemLevel(savedLevel);
+          if (savedLevel !== clampedLevel) {
+            chestData.levels[levelKey] = clampedLevel;
+            levelChanged = true;
+          }
+        }
+      }
+      if (levelChanged) { saveChests(); }
       return;
     }
     chestData = {
@@ -5179,7 +5191,8 @@
         var card = vcEl('div', 'vc-verse');
         var body = vcEl('p', 'vc-verse-text', 'Loading\u2026');
         var tools = vcEl('div', 'vc-row');
-        var level = chestData.levels[verseKey(item)] || 1;
+        var savedChestLevel = chestData.levels[verseKey(item)];
+        var level = savedChestLevel === undefined ? 1 : clampMemLevel(savedChestLevel);
         card.appendChild(vcEl('p', 'vc-verse-ref', verseRefText(item)));
         card.appendChild(body);
         card.appendChild(vcEl('p', 'vc-verse-level', 'Memorise level ' + level + ' of ' + MEM_LEVELS));
@@ -5414,20 +5427,103 @@
     return words;
   }
 
-  function hiddenForLevel(n, level) {
-    var count, i, idx, used = {}, out = [];
-    if (level <= 1 || n === 0) { return out; }
-    count = level >= MEM_LEVELS ? n : Math.round(n * (level - 1) / (MEM_LEVELS - 1));
-    if (count < 1) { count = 1; }
-    if (count > n) { count = n; }
-    for (i = 0; i < count; i++) {
-      idx = Math.floor((i + 0.5) * n / count);
-      if (idx >= n) { idx = n - 1; }
-      while (used[idx]) { idx = (idx + 1) % n; }
-      used[idx] = true;
-      out.push(idx);
+  var MEM_PERCENT = [2.5, 5, 10, 20, 50, 75];
+  var MEM_SMALL_WORDS = {};
+  (function () {
+    var list = ('a an the and or nor but if of to in on at by for from unto into upon with as is are am art was were be been being ' +
+      'it its he she they we ye you i me my mine thy thine thee him his her hers them their us our this that these those which who whom ' +
+      'there then also so than shall will wilt shalt hath had has have hast do did doth does lo o yea which when while').split(/ +/);
+    var i;
+    for (i = 0; i < list.length; i++) { MEM_SMALL_WORDS[list[i]] = true; }
+  })();
+
+  function clampMemLevel(level) {
+    var value = Number(level);
+    if (!isFinite(value) || value < 1) { return 1; }
+    value = Math.floor(value);
+    if (value > MEM_LEVELS) { return MEM_LEVELS; }
+    return value;
+  }
+
+  function memHiddenCount(n, level) {
+    var l, count = 0, wanted;
+    if (n <= 1) { return 0; }
+    level = clampMemLevel(level);
+    for (l = 1; l <= level; l++) {
+      /* Percentages in tenths avoid floating-point errors at whole numbers. */
+      wanted = Math.ceil(n * Math.round(MEM_PERCENT[l - 1] * 10) / 1000);
+      if (wanted < 1) { wanted = 1; }
+      if (l > 1 && wanted <= count) { wanted = count + 1; }
+      if (wanted > n - 1) { wanted = n - 1; }
+      count = wanted;
     }
-    out.sort(function (a, b) { return a - b; });
+    return count;
+  }
+
+  function memSmallWord(word) {
+    var clean = String(word.text).toLowerCase().replace(/[^a-z]/g, '');
+    return clean.length <= 3 || MEM_SMALL_WORDS[clean] === true;
+  }
+
+  function hiddenForLevel(words, level) {
+    var n = words.length;
+    var count = memHiddenCount(n, level);
+    var chooseVisible = count * 2 > n;
+    var parts = chooseVisible ? n - count : count;
+    var picked = [], out = [];
+    var k, i, start, end, centre, best, bestScore, score, left, right;
+    if (n <= 1 || count < 1) { return out; }
+    level = clampMemLevel(level);
+    /* Divide the verse into equal stretches. At high levels, spread out the
+       words that remain visible instead. */
+    for (k = 0; k < parts; k++) {
+      start = Math.floor(k * n / parts);
+      end = Math.floor((k + 1) * n / parts);
+      centre = (start + end - 1) / 2;
+      best = start;
+      bestScore = Infinity;
+      for (i = start; i < end; i++) {
+        score = Math.abs(i - centre) / Math.max(1, end - start);
+        if (!chooseVisible && memSmallWord(words[i])) {
+          if (level <= 3) { score += 2; }
+          else { score += 0.75; }
+        } else if (chooseVisible && !memSmallWord(words[i])) {
+          score += 0.1;
+        }
+        if (k > 0 && i === picked[k - 1] + 1 && parts * 2 <= n) {
+          score += 3;
+        }
+        if (score < bestScore) {
+          bestScore = score;
+          best = i;
+        }
+      }
+      picked.push(best);
+    }
+    if (!chooseVisible) {
+      /* If a low-level stretch contained only tiny words, move that blank to
+         a nearby content word when this keeps the blanks apart. */
+      if (level <= 4) {
+        for (k = 0; k < picked.length; k++) {
+          if (!memSmallWord(words[picked[k]])) { continue; }
+          left = k > 0 ? picked[k - 1] + 2 : 0;
+          right = k < picked.length - 1 ? picked[k + 1] - 2 : n - 1;
+          best = -1;
+          for (i = Math.max(left, picked[k] - 2); i <= Math.min(right, picked[k] + 2); i++) {
+            if (!memSmallWord(words[i]) && (best < 0 || Math.abs(i - picked[k]) < Math.abs(best - picked[k]))) {
+              best = i;
+            }
+          }
+          if (best >= 0) { picked[k] = best; }
+        }
+      }
+      return picked;
+    }
+    k = 0;
+    for (i = 0; i < n; i++) {
+      if (k < picked.length && picked[k] === i) { k++; }
+      else { out.push(i); }
+    }
     return out;
   }
 
@@ -5451,7 +5547,7 @@
   function startMemorise(chestId, index) {
     var chest = findChest(chestId);
     var item = chest.verses[index];
-    mem = { chestId: chestId, index: index, item: item, words: null, level: chestData.levels[verseKey(item)] || 1, filled: 0, hidden: [], bank: [], error: null };
+    mem = { chestId: chestId, index: index, item: item, words: null, level: chestData.levels[verseKey(item)] === undefined ? 1 : clampMemLevel(chestData.levels[verseKey(item)]), filled: 0, hidden: [], bank: [], error: null };
     chestView.mode = 'memorise';
     loadVerse(item, function (err, parts) {
       if (!mem || mem.item !== item) { return; }
@@ -5466,9 +5562,8 @@
 
   function setupMemLevel() {
     if (!mem || !mem.words) { return; }
-    if (mem.level < 1) { mem.level = 1; }
-    if (mem.level > MEM_LEVELS) { mem.level = MEM_LEVELS; }
-    mem.hidden = hiddenForLevel(mem.words.length, mem.level);
+    mem.level = clampMemLevel(mem.level);
+    mem.hidden = hiddenForLevel(mem.words, mem.level);
     mem.bank = shuffledBank(mem.words, mem.hidden, verseKey(mem.item) + ':' + mem.level);
     mem.filled = 0;
   }
@@ -5689,9 +5784,9 @@
     var el = $('memProgress');
     if (!el || !mem) { return; }
     if (!mem.hidden.length) {
-      setText(el, 'Level 1 shows the whole verse. Tap Level + to hide some words.');
+      setText(el, 'This verse is too short to hide any words.');
     } else if (mem.filled >= mem.hidden.length) {
-      setText(el, 'Well done! All ' + mem.hidden.length + ' missing words are filled in.');
+      setText(el, mem.hidden.length === 1 ? 'Well done! The missing word is filled in.' : 'Well done! All ' + mem.hidden.length + ' missing words are filled in.');
     } else {
       setText(el, mem.filled + ' of ' + mem.hidden.length + ' missing words filled in');
     }

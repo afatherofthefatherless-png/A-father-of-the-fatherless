@@ -1,11 +1,11 @@
 CACHE MANIFEST
-# version 86.7
-# revision: tabbed file cards for every flip card
+# version 86.8
+# revision: six gradual memorise levels
 
 CACHE:
 index.html
-style.css?v=86.7
-app.js?v=86.7
+style.css?v=86.8
+app.js?v=86.8
 apple-touch-icon-76x76.png
 fonts/OpenDyslexic-Regular.woff
 fonts/OpenDyslexic-Bold.woff

@@ -29,18 +29,14 @@
       });
     });
 
-    var form = document.getElementById('searchForm');
+    var form = document.getElementById('library-top-search-form');
     if (!form) return;
-    var input = document.getElementById('library-search');
-    var toggle = document.getElementById('librarySearchBtn');
-    var topInput = document.getElementById('library-top-search');
-    var topForm = document.getElementById('library-top-search-form');
+    var input = document.getElementById('library-top-search');
     var deepStarted = false;
     var deepPending = 0;
     var shelves = list(document.querySelectorAll('.shelf'));
     var empty = document.getElementById('emptyState');
     var status = document.getElementById('searchStatus');
-    var isOpen = false;
 
     shelves.forEach(function (shelf) {
       list(shelf.querySelectorAll('.card')).forEach(function (card) {
@@ -100,7 +96,7 @@
         return;
       }
       status.textContent = total === 0
-        ? 'We found nothing for that search. Try another word or close Search.'
+        ? 'We found nothing for that search. Try another word or clear the search.'
         : total + (total === 1 ? ' item found.' : ' items found.');
     }
 
@@ -176,7 +172,7 @@
           all.push(get(url).then(function (text) {
             return Promise.all(mainText(text, url, card));
           }).catch(function () {
-            card._deepFailed = true;
+            return null;
           }));
         });
       });
@@ -187,68 +183,32 @@
       });
     }
 
-    function setSearchOpen(value, restoreFocus) {
-      isOpen = value;
-      form.hidden = !value;
-      toggle.setAttribute('aria-expanded', String(value));
-      if (value) {
-        input.focus();
-      } else {
-        input.value = '';
-        if (topInput) topInput.value = '';
-        apply();
-        if (restoreFocus) toggle.focus();
-      }
-    }
-
-    toggle.addEventListener('click', function () { setSearchOpen(!isOpen, false); });
-    function syncFrom(source) {
-      if (source === topInput) input.value = topInput.value;
-      else if (topInput) topInput.value = input.value;
+    function update() {
       if (input.value.trim()) loadDeepSearch();
       apply();
     }
-    input.addEventListener('input', function () { syncFrom(input); });
-    input.addEventListener('search', function () { syncFrom(input); });
-    input.addEventListener('focus', loadDeepSearch);
-    if (topInput && topForm) {
-      ['input', 'search'].forEach(function (type) {
-        topInput.addEventListener(type, function () { syncFrom(topInput); });
-      });
-      topInput.addEventListener('focus', loadDeepSearch);
-      topForm.addEventListener('submit', function (event) {
-        event.preventDefault();
-        syncFrom(topInput);
-      });
-      topInput.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape' || event.key === 'Esc') {
-          topInput.value = '';
-          syncFrom(topInput);
-          setSearchOpen(false, false);
-        }
-      });
+    function clearSearch() {
+      input.value = '';
+      apply();
     }
+    input.addEventListener('input', update);
+    input.addEventListener('search', update);
+    input.addEventListener('focus', loadDeepSearch);
     form.addEventListener('submit', function (event) {
       event.preventDefault();
-      apply();
+      update();
     });
-    document.addEventListener('keydown', function (event) {
-      var key = event.key || event.keyCode;
-      if ((key === 'Escape' || key === 'Esc' || key === 27) && isOpen) {
-        var tools = document.getElementById('bdToolsMenu');
-        if (tools && !tools.hidden) return;
-        event.preventDefault();
-        setSearchOpen(false, true);
-      }
+    input.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' || event.key === 'Esc') clearSearch();
     });
     window.addEventListener('pageshow', function (event) {
-      if (event.persisted) setSearchOpen(false, false);
+      if (event.persisted) clearSearch();
       else apply();
     });
     list(document.querySelectorAll('.jump a')).forEach(function (link) {
       link.addEventListener('click', function () {
         var shelf = document.getElementById(link.getAttribute('href').slice(1));
-        if (shelf && shelf.hidden) setSearchOpen(false, false);
+        if (shelf && shelf.hidden) clearSearch();
       });
     });
     apply();

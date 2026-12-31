@@ -87,10 +87,7 @@
           if (visible) count++;
           card._fields.forEach(function (field) { highlight(field, query); });
         });
-        list(shelf.querySelectorAll('.tree-group')).forEach(function (group) {
-          group.hidden = !list(group.querySelectorAll('.tree-item')).some(function (item) { return !item.hidden; });
-        });
-        var rows = list(shelf.querySelectorAll('.tree-group>.tree-group-inner,.tree-item'));
+        var rows = list(shelf.querySelectorAll('.tree-item'));
         rows.forEach(function (row) { row.classList.remove('tree-last'); });
         var shown = rows.filter(function (row) { return !row.hidden; });
         if (shown.length) shown[shown.length - 1].classList.add('tree-last');

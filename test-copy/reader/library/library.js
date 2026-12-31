@@ -33,6 +33,10 @@
     if (!form) return;
     var input = document.getElementById('library-search');
     var toggle = document.getElementById('librarySearchBtn');
+    var topInput = document.getElementById('library-top-search');
+    var topForm = document.getElementById('library-top-search-form');
+    var deepStarted = false;
+    var deepPending = 0;
     var shelves = list(document.querySelectorAll('.shelf'));
     var empty = document.getElementById('emptyState');
     var status = document.getElementById('searchStatus');
@@ -79,7 +83,7 @@
       shelves.forEach(function (shelf) {
         var count = 0;
         list(shelf.querySelectorAll('.card')).forEach(function (card) {
-          var visible = !query || card._fields.some(function (field) {
+          var visible = !query || (!!card._deep && card._deep.indexOf(query) !== -1) || card._fields.some(function (field) {
             return normalise(field.text).indexOf(query) !== -1;
           });
           card.hidden = !visible;
@@ -90,9 +94,97 @@
         total += count;
       });
       empty.hidden = total !== 0;
+      if (deepPending && total === 0 && query) {
+        empty.hidden = true;
+        status.textContent = 'Searching…';
+        return;
+      }
       status.textContent = total === 0
         ? 'We found nothing for that search. Try another word or close Search.'
         : total + (total === 1 ? ' item found.' : ' items found.');
+    }
+
+    function loadDeepSearch() {
+      if (deepStarted || !window.fetch || !window.DOMParser) return;
+      deepStarted = true;
+      var cache = {};
+      function get(url) {
+        var href = new URL(url, window.location.href).href;
+        if (!cache[href]) {
+          cache[href] = window.fetch(href).then(function (response) {
+            if (!response.ok) throw new Error('Could not load ' + href);
+            return response.text();
+          });
+        }
+        return cache[href];
+      }
+      function mainText(text, url, card) {
+        var doc = new DOMParser().parseFromString(text, 'text/html');
+        var main = doc.querySelector('main');
+        if (!main) return [];
+        list(main.querySelectorAll('script,style,.mini-back,.back')).forEach(function (node) {
+          if (node.parentNode) node.parentNode.removeChild(node);
+        });
+        card._deep += ' ' + normalise(main.textContent || '');
+        var tasks = [];
+        var decks = {
+          'grammar': 'mini/grammar.json?v=82',
+          'root-patterns': 'mini/root-patterns.json?v=82',
+          'etymology': 'mini/etymology.json?v=82',
+          'research': 'mini/the-singing-religion.md',
+          'sources': 'mini/sources.json?v=9'
+        };
+        var kind = doc.body.getAttribute('data-mini-page');
+        if (kind && decks[kind]) {
+          tasks.push(get(decks[kind]).then(function (data) {
+            var words = [];
+            function collect(value, key) {
+              if (typeof value === 'string') {
+                if (!/^(id|deck_id|url|source|file|src|image|audio)$/.test(key || '')) words.push(value);
+              } else if (Array.isArray(value)) {
+                value.forEach(function (item) { collect(item, key); });
+              } else if (value && typeof value === 'object') {
+                Object.keys(value).forEach(function (k) {
+                  if (k !== 'sources' && k !== 'disclaimer') collect(value[k], k);
+                });
+              }
+            }
+            if (/\.md$/.test(decks[kind])) card._deep += ' ' + normalise(data);
+            else {
+              collect(JSON.parse(data), '');
+              card._deep += ' ' + normalise(words.join(' '));
+            }
+          }));
+        }
+        if (/(^|\/)old-friends\.html$/.test(url)) {
+          list(main.querySelectorAll('#skeat-word-cards a[href]')).forEach(function (link) {
+            var target = link.getAttribute('href');
+            tasks.push(get(target).then(function (child) {
+              return Promise.all(mainText(child, target, card));
+            }));
+          });
+        }
+        return tasks;
+      }
+      var all = [];
+      shelves.forEach(function (shelf) {
+        list(shelf.querySelectorAll('.card')).forEach(function (card) {
+          var link = card.querySelector('a.card-action[href]');
+          if (!link) return;
+          var url = link.getAttribute('href');
+          card._deep = '';
+          all.push(get(url).then(function (text) {
+            return Promise.all(mainText(text, url, card));
+          }).catch(function () {
+            card._deepFailed = true;
+          }));
+        });
+      });
+      deepPending = 1;
+      Promise.all(all).then(function () {
+        deepPending = 0;
+        apply();
+      });
     }
 
     function setSearchOpen(value, restoreFocus) {
@@ -103,14 +195,39 @@
         input.focus();
       } else {
         input.value = '';
+        if (topInput) topInput.value = '';
         apply();
         if (restoreFocus) toggle.focus();
       }
     }
 
     toggle.addEventListener('click', function () { setSearchOpen(!isOpen, false); });
-    input.addEventListener('input', apply);
-    input.addEventListener('search', apply);
+    function syncFrom(source) {
+      if (source === topInput) input.value = topInput.value;
+      else if (topInput) topInput.value = input.value;
+      if (input.value.trim()) loadDeepSearch();
+      apply();
+    }
+    input.addEventListener('input', function () { syncFrom(input); });
+    input.addEventListener('search', function () { syncFrom(input); });
+    input.addEventListener('focus', loadDeepSearch);
+    if (topInput && topForm) {
+      ['input', 'search'].forEach(function (type) {
+        topInput.addEventListener(type, function () { syncFrom(topInput); });
+      });
+      topInput.addEventListener('focus', loadDeepSearch);
+      topForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        syncFrom(topInput);
+      });
+      topInput.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' || event.key === 'Esc') {
+          topInput.value = '';
+          syncFrom(topInput);
+          setSearchOpen(false, false);
+        }
+      });
+    }
     form.addEventListener('submit', function (event) {
       event.preventDefault();
       apply();

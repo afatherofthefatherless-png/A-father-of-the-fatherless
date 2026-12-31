@@ -10,7 +10,7 @@
 <link rel="preload" href="fonts/OpenDyslexic-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="library.css?v=8">
 <link rel="stylesheet" href="mini-library.css?v=14">
-<script src="library.js?v=7"></script>
+<script src="library.js?v=8"></script>
 <script src="../tools.js?v=6"></script>
 <style>
 /* Disclaimer email button */
@@ -21,10 +21,15 @@ a.credits-email::after{content:"";position:absolute;top:50%;height:46px;margin-t
 a.credits-email:hover{background:#222;border-color:#fff;color:#fff}
 a.credits-email:focus{outline:3px solid #facc15;outline-offset:3px}
 p.disclaimer-line{line-height:1.8;margin-bottom:12px}
+/* Visible Library search */
+#library-top-search-form{display:block;margin:0 0 20px;max-width:100%}
+#library-top-search{display:block;box-sizing:border-box;width:20em;max-width:100%;height:auto;min-height:0;margin:0;padding:.2em .6em;border:2px solid #fff;border-radius:8px;background:#000;color:#fff;font-family:inherit;font-size:1rem;line-height:1.5;letter-spacing:inherit}
+#library-top-search::placeholder{color:#fff;opacity:1}
 </style>
 </head>
 <body class="library-home">
 <main class="wrap">
+<form id="library-top-search-form" role="search" aria-label="Search the Library"><label class="sr-only" for="library-top-search">Search the Library</label><input id="library-top-search" type="search" placeholder="Search…" autocomplete="off"></form>
 <h1>Library</h1>
 <section class="library-intro" id="library-intro" aria-labelledby="library-intro-title"><h2 id="library-intro-title" style="margin-bottom:16px">Welcome to the Library.</h2>
 <p class="welcome">This is a learning library. Our card decks hold grammar cards and flashcards. They are here to enrich your language, one word at a time.</p>

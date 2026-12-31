@@ -4367,7 +4367,7 @@
   }
 
   /* ---------- Automatic offline saving (iOS 9 AppCache) ---------- */
-  var APP_VERSION = '86.8';
+  var APP_VERSION = '86.9';
   var ac = window.applicationCache || null;
   var offlineDetail = 'Offline cache: checking...';
   var hadOfflineCopy = false;
@@ -5563,8 +5563,26 @@
   function setupMemLevel() {
     if (!mem || !mem.words) { return; }
     mem.level = clampMemLevel(mem.level);
+    var bi = bookIndexByCode(mem.item.b);
+    var combined, hidden, i;
     mem.hidden = hiddenForLevel(mem.words, mem.level);
-    mem.bank = shuffledBank(mem.words, mem.hidden, verseKey(mem.item) + ':' + mem.level);
+    mem.reference = [
+      { text: bi >= 0 ? BOOKS[bi][1] : String(mem.item.b), hidden: true },
+      { text: String(mem.item.c), hidden: true },
+      { text: String(mem.item.v), hidden: true }
+    ];
+    mem.referenceHidden = [];
+    combined = mem.words.slice();
+    hidden = mem.hidden.slice();
+    for (i = 0; i < mem.reference.length; i++) {
+      if (mem.reference[i].hidden) {
+        mem.referenceHidden.push(i);
+        hidden.push(combined.length);
+        combined.push({ text: mem.reference[i].text });
+      }
+    }
+    mem.total = hidden.length;
+    mem.bank = shuffledBank(combined, hidden, verseKey(mem.item) + ':' + mem.level);
     mem.filled = 0;
   }
 
@@ -5709,7 +5727,8 @@
     }));
     root.appendChild(vcEl('h1', 'chapter-title', 'Memorise'));
     addMemIntro(root);
-    root.appendChild(vcEl('p', 'vc-verse-ref', verseRefText(mem.item) + '  (verse ' + (mem.index + 1) + ' of ' + chest.verses.length + ')'));
+    /* Keep the reference under the verse so the heading does not reveal hidden pieces. */
+    root.appendChild(vcEl('p', 'vc-mem-position', 'Verse ' + (mem.index + 1) + ' of ' + chest.verses.length + ' in this chest'));
     if (mem.error) {
       root.appendChild(vcEl('p', 'vc-intro', mem.error));
       return;
@@ -5749,13 +5768,35 @@
       verse.appendChild(span);
       verse.appendChild(textNode(' '));
     }
+    var reference = vcEl('span', 'vc-mem-reference');
+    var refSpan, refPiece, refOrder = 0;
+    reference.id = 'memReference';
+    reference.setAttribute('aria-label', 'Verse reference');
+    for (i = 0; i < mem.reference.length; i++) {
+      refPiece = mem.reference[i];
+      if (i === 1) { reference.appendChild(textNode(' ')); }
+      if (i === 2) { reference.appendChild(textNode(':')); }
+      if (refPiece.hidden) {
+        if (mem.filled > mem.hidden.length + refOrder) {
+          refSpan = vcEl('span', 'vc-filled', refPiece.text);
+        } else {
+          refSpan = vcEl('span', 'vc-blank', '\u00a0');
+          refSpan.setAttribute('aria-label', ['missing book name', 'missing chapter number', 'missing verse number'][i]);
+        }
+        refOrder++;
+      } else {
+        refSpan = vcEl('span', 'vc-word', refPiece.text);
+      }
+      reference.appendChild(refSpan);
+    }
+    verse.appendChild(reference);
     root.appendChild(verse);
 
     progress = vcEl('p', 'vc-progress');
     progress.id = 'memProgress';
     root.appendChild(progress);
 
-    if (mem.hidden.length) {
+    if (mem.total) {
       bank = vcEl('div', 'vc-bank');
       bank.id = 'memBank';
       for (i = 0; i < mem.bank.length; i++) {
@@ -5783,19 +5824,26 @@
   function updateMemProgress() {
     var el = $('memProgress');
     if (!el || !mem) { return; }
-    if (!mem.hidden.length) {
+    if (!mem.total) {
       setText(el, 'This verse is too short to hide any words.');
-    } else if (mem.filled >= mem.hidden.length) {
-      setText(el, mem.hidden.length === 1 ? 'Well done! The missing word is filled in.' : 'Well done! All ' + mem.hidden.length + ' missing words are filled in.');
+    } else if (mem.filled >= mem.total) {
+      setText(el, mem.total === 1 ? 'Well done! The missing word is filled in.' : 'Well done! All ' + mem.total + ' missing pieces are filled in.');
     } else {
-      setText(el, mem.filled + ' of ' + mem.hidden.length + ' missing words filled in');
+      setText(el, mem.filled + ' of ' + mem.total + (mem.total === 1 ? ' missing piece' : ' missing pieces') + ' filled in');
     }
   }
 
+  /* Fill every missing verse word in order, then the reference from left to right:
+     book name, chapter number, verse number. */
   function tapChip(chip, button) {
-    var want;
-    if (!mem || chip.used || mem.filled >= mem.hidden.length) { return; }
-    want = mem.words[mem.hidden[mem.filled]].text;
+    var want, refIndex;
+    if (!mem || chip.used || mem.filled >= mem.total) { return; }
+    if (mem.filled < mem.hidden.length) {
+      want = mem.words[mem.hidden[mem.filled]].text;
+    } else {
+      refIndex = mem.referenceHidden[mem.filled - mem.hidden.length];
+      want = mem.reference[refIndex].text;
+    }
     if (chip.text === want) {
       chip.used = true;
       mem.filled += 1;

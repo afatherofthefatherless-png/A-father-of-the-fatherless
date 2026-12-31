@@ -19,13 +19,13 @@
 
   function init() {
     /* Tools and Font are run by the shared site-wide ../tools.js. */
-    list(document.querySelectorAll('button.card-action')).forEach(function (button) {
+    function setFolder(button, open) {
+      button.setAttribute('aria-expanded', String(open));
+      document.getElementById(button.getAttribute('aria-controls')).hidden = !open;
+    }
+    list(document.querySelectorAll('.tree-toggle')).forEach(function (button) {
       button.addEventListener('click', function () {
-        var notice = document.getElementById(button.getAttribute('aria-controls'));
-        var open = button.getAttribute('aria-expanded') !== 'true';
-        button.setAttribute('aria-expanded', String(open));
-        notice.hidden = !open;
-        notice.textContent = open ? 'This is a preview. This study page is not included in the mockup.' : '';
+        setFolder(button, button.getAttribute('aria-expanded') !== 'true');
       });
     });
 
@@ -34,13 +34,14 @@
     var input = document.getElementById('library-top-search');
     var deepStarted = false;
     var deepPending = 0;
-    var shelves = list(document.querySelectorAll('.shelf'));
+    var shelves = list(document.querySelectorAll('.tree'));
     var empty = document.getElementById('emptyState');
     var status = document.getElementById('searchStatus');
+    var wasSearching = false;
 
     shelves.forEach(function (shelf) {
-      list(shelf.querySelectorAll('.card')).forEach(function (card) {
-        card._fields = list(card.querySelectorAll('h3, .blurb, .tags li')).map(function (element) {
+      list(shelf.querySelectorAll('.tree-item')).forEach(function (card) {
+        card._fields = list(card.querySelectorAll('.tree-label')).map(function (element) {
           return { element: element, text: element.textContent };
         });
       });
@@ -78,7 +79,7 @@
       var total = 0;
       shelves.forEach(function (shelf) {
         var count = 0;
-        list(shelf.querySelectorAll('.card')).forEach(function (card) {
+        list(shelf.querySelectorAll('.tree-item')).forEach(function (card) {
           var visible = !query || (!!card._deep && card._deep.indexOf(query) !== -1) || card._fields.some(function (field) {
             return normalise(field.text).indexOf(query) !== -1;
           });
@@ -86,9 +87,26 @@
           if (visible) count++;
           card._fields.forEach(function (field) { highlight(field, query); });
         });
+        list(shelf.querySelectorAll('.tree-group')).forEach(function (group) {
+          group.hidden = !list(group.querySelectorAll('.tree-item')).some(function (item) { return !item.hidden; });
+        });
+        var rows = list(shelf.querySelectorAll('.tree-group>.tree-group-inner,.tree-item'));
+        rows.forEach(function (row) { row.classList.remove('tree-last'); });
+        var shown = rows.filter(function (row) { return !row.hidden; });
+        if (shown.length) shown[shown.length - 1].classList.add('tree-last');
+        var toggle = shelf.querySelector('.tree-toggle');
+        if (toggle) {
+          if (query && !wasSearching) {
+            shelf._wasOpen = toggle.getAttribute('aria-expanded') === 'true';
+            setFolder(toggle, true);
+          } else if (!query && wasSearching) {
+            setFolder(toggle, shelf._wasOpen !== false);
+          }
+        }
         shelf.hidden = count === 0;
         total += count;
       });
+      wasSearching = !!query;
       empty.hidden = total !== 0;
       if (deepPending && total === 0 && query) {
         empty.hidden = true;
@@ -152,8 +170,16 @@
             }
           }));
         }
-        if (/(^|\/)old-friends\.html$/.test(url)) {
-          list(main.querySelectorAll('#skeat-word-cards a[href]')).forEach(function (link) {
+        if (/(^|\/)(old-friends|grammar)\.html$/.test(url)) {
+          list(main.querySelectorAll('#skeat-word-cards a[href],a.related-deck[href]')).forEach(function (link) {
+            var target = link.getAttribute('href');
+            tasks.push(get(target).then(function (child) {
+              return Promise.all(mainText(child, target, card));
+            }));
+          });
+        }
+        if (/(^|\/)further-reading\.html$/.test(url)) {
+          list(main.querySelectorAll('.tree-related a[href="sources.html"]')).forEach(function (link) {
             var target = link.getAttribute('href');
             tasks.push(get(target).then(function (child) {
               return Promise.all(mainText(child, target, card));
@@ -164,10 +190,11 @@
       }
       var all = [];
       shelves.forEach(function (shelf) {
-        list(shelf.querySelectorAll('.card')).forEach(function (card) {
-          var link = card.querySelector('a.card-action[href]');
+        list(shelf.querySelectorAll('.tree-item')).forEach(function (card) {
+          var link = card.querySelector('a.tree-row[href]');
           if (!link) return;
           var url = link.getAttribute('href');
+          if (/^https?:/.test(url)) return;
           card._deep = '';
           all.push(get(url).then(function (text) {
             return Promise.all(mainText(text, url, card));
@@ -204,12 +231,6 @@
     window.addEventListener('pageshow', function (event) {
       if (event.persisted) clearSearch();
       else apply();
-    });
-    list(document.querySelectorAll('.jump a')).forEach(function (link) {
-      link.addEventListener('click', function () {
-        var shelf = document.getElementById(link.getAttribute('href').slice(1));
-        if (shelf && shelf.hidden) clearSearch();
-      });
     });
     apply();
   }

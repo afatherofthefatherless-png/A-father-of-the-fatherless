@@ -14,7 +14,7 @@ a{color:#fff}
 .brand{display:flex;align-items:center;gap:14px;min-height:52px;font-size:1.625rem;font-weight:700;line-height:1.3;text-decoration:none;letter-spacing:.02em;word-spacing:.06em}
 .logo{width:48px;height:48px;border:2px solid #fff;flex:none;display:block}
 button,input{font-family:inherit;letter-spacing:inherit;word-spacing:inherit}
-.btn,.jump a,.back{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;min-width:52px;padding:10px 18px;border:2px solid #fff;border-radius:12px;background:#000;color:#fff;font-size:1.1875rem;line-height:1.4;text-decoration:none;cursor:pointer;max-width:100%}
+.btn,.back{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;min-width:52px;padding:10px 18px;border:2px solid #fff;border-radius:12px;background:#000;color:#fff;font-size:1.1875rem;line-height:1.4;text-decoration:none;cursor:pointer;max-width:100%}
 .tools{border-radius:6px}
 .tools svg{width:20px;height:20px}
 main{padding-top:48px;padding-bottom:64px}
@@ -24,27 +24,11 @@ h2{font-size:1.875rem}
 h3{font-size:1.625rem}
 p{margin:0 0 24px}
 .welcome{max-width:976px;margin-bottom:32px;text-wrap:pretty}
-.jump{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:48px}
-.jump a{font-size:1.3125rem;font-weight:700;min-height:60px;padding-left:12px;padding-right:12px}
 label{display:block;font-weight:700;margin-bottom:12px}
 input::placeholder{color:var(--muted);opacity:1}
 input::-webkit-search-cancel-button{display:none}
-.shelf{margin-top:64px;scroll-margin-top:24px}
-.shelf>h2{padding-bottom:16px;border-bottom:2px solid var(--line);margin-bottom:28px}
-.grid{display:grid;grid-template-columns:1fr;gap:28px}
-@media(min-width:60em){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.card{position:relative;display:flex;flex-direction:column;min-width:0;background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:28px}
-.card h3{margin-bottom:20px}
-.tags{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:0 0 24px}
-.tags li{border:1px solid var(--line);border-radius:8px;background:#000;color:#fff;padding:4px 12px;font-size:1.125rem;line-height:1.5}
-.card p{margin-bottom:28px}
 .hl{color:var(--amber);font-weight:700;text-decoration-line:underline;text-decoration-thickness:3px;text-decoration-color:var(--amber);text-underline-offset:.32em;text-decoration-skip-ink:none}
-.card-action{align-self:flex-start;margin-top:auto;display:inline-flex;align-items:center;min-height:52px;font-size:1.3125rem;line-height:1.5}
-.card-action::after{content:"";position:absolute;inset:0;border-radius:12px}
-.card:hover{border-color:#fff}
 :focus-visible{outline:3px solid #fff;outline-offset:4px}
-.card-action:focus-visible{outline:none}
-.card:has(.card-action:focus-visible){outline:3px solid #fff;outline-offset:4px}
 .empty{margin-top:40px;padding:28px;background:var(--panel);border:2px solid var(--line);border-radius:14px}
 .empty p:last-child{margin:0}
 .support{margin-top:0;padding-bottom:40px}
@@ -74,11 +58,6 @@ em,i{font-style:normal;font-weight:700}
  h1{font-size:2.5rem;margin-bottom:20px}
  h2{font-size:1.75rem}
  h3{font-size:1.625rem}
- .jump{display:flex;flex-direction:column;margin-bottom:36px;gap:12px}
- .jump a{width:100%;justify-content:flex-start;text-align:left}
- .shelf{margin-top:48px}
- .grid{gap:24px}
- .card{padding:22px}
  .support{padding-bottom:32px}
  .support-in{padding:22px}
  .support .btn{width:100%}
@@ -90,18 +69,13 @@ body.book .wrap{max-width:1224px}
 .reading{max-width:1160px}
 @media(max-width:639px){
  .wrap{padding-left:16px;padding-right:16px}
- .card{padding:20px 18px}
- .card-action{font-size:1.25rem;letter-spacing:.03em;word-spacing:.06em}
- .jump a{padding-left:16px;padding-right:16px}
 }
 
 @media(max-width:359px){
  .wrap{padding-left:12px;padding-right:12px}
- .card{padding:18px 12px}
  h1,.reading h1{font-size:1.75rem;letter-spacing:.02em}
  h2{font-size:1.625rem;letter-spacing:.02em}
  h3{font-size:1.625rem;letter-spacing:0;word-spacing:.06em}
- .jump a{padding-left:10px;padding-right:10px;letter-spacing:.02em}
 }
 
 [hidden]{display:none!important}
@@ -132,14 +106,9 @@ a,button,input{-webkit-tap-highlight-color:transparent}
 .font-list [data-set="lexend"]{font-family:"Lexend",sans-serif;font-size:1.3125rem}
 .storage-note{color:var(--muted);margin:12px 0 0}
 @container(min-width:480px){.font-list,.tools-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
-button.card-action{padding:0;border:0;background:transparent;cursor:pointer;text-align:left;font-weight:700}
-.card:has(.card-action:focus-visible){outline:3px solid #fff;outline-offset:4px}
-.preview-notice{margin:16px 0 0;padding:16px;border:1px solid var(--line);border-radius:8px;background:#000;color:var(--muted);font-size:1.125rem;line-height:1.7}
-.card .preview-notice{margin-bottom:0}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .reading blockquote{margin:32px 0;margin-left:24px;padding-left:20px}
 mark.hl{background:transparent}
-.jump a{min-width:0}
 @media(max-width:639px){
  .reading blockquote{margin-left:12px;padding-left:12px}
  .empty{padding:18px}
@@ -149,8 +118,7 @@ mark.hl{background:transparent}
  .brand{font-size:1.125rem;gap:8px}
 }
 :focus-visible{outline:3px solid #fff;outline-offset:4px}
-.card-action:focus-visible{outline:none}
-.jump a,.btn{overflow-wrap:anywhere}
+.btn{overflow-wrap:anywhere}
 
 .suggestions{margin-top:24px}
 .support .suggestions p{margin:0}
@@ -184,17 +152,12 @@ mark.hl{background:transparent}
 .font-list [data-set="opendyslexic"],.font-list [data-set="atkinson"],.font-list [data-set="comic-neue"],.font-list [data-set="lexend"]{font-size:1rem}
 
 /* Site-wide compact toolbar, dropdown and filter controls. */
-.jump{flex-direction:row;flex-wrap:wrap;gap:8px}
-.jump a{font-weight:400}
 .tools-links,.font-list{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
 .tools-links a,.font-list button{width:auto;max-width:100%;min-height:46px;min-width:44px;padding:4px 12px;justify-content:flex-start;gap:6px}
 .font-list .font-tick{display:none}
 .font-list button[aria-pressed="true"] .font-tick{display:inline}
 .tools-links a[aria-current="page"]::after{content:"✓";margin-left:2px}
 .tools-close{min-width:44px;min-height:44px;padding:4px 10px}
-@media(max-width:639px){
- .jump a{width:auto}
-}
 
 .tools-panel{width:fit-content;min-width:min(220px,100%);max-width:100%;container-type:normal}
 @media(min-width:640px){
@@ -220,14 +183,6 @@ mark.hl{background:transparent}
 .study-rule{display:block;width:168px;height:6px;border:0;margin:0 0 28px;border-radius:3px}
 .study-page-grammar .study-rule{background:var(--chalk-sky)}
 .study-page-friends .study-rule{background:var(--chalk-terracotta)}
-
-.shelf-card{border-top-width:6px}
-.shelf-card-grammar{border-top-color:var(--chalk-sky)}
-.shelf-card-friends{border-top-color:var(--chalk-terracotta)}
-.shelf-card .tags li{border-width:2px}
-.shelf-card-grammar .tag-section{border-color:var(--chalk-sky)}
-.shelf-card-friends .tag-section{border-color:var(--chalk-terracotta)}
-.shelf-card .tag-bible{border-width:1px;border-color:var(--line)}
 
 .card-jump{margin:8px 0 36px;padding:22px;background:var(--panel);border:2px solid var(--line);border-radius:14px}
 .card-jump-label{margin:0 0 14px;font-weight:700;color:#fff}
@@ -324,10 +279,6 @@ mark.hl{background:transparent}
 
 /* The 26 Letters of English and Punctuation Marks (Designer spec, updated 28 Dec 2026). Chalk Sage Green #6CC47E. Handwriting: Robin's Handwriting 1 (Set 1) SVGs. */
 
-/* Shelf card */
-.shelf-card-letters{border-top-color:var(--chalk-sage)}
-.shelf-card-letters .tag-letters{border-color:var(--chalk-sage)}
-.shelf-card-letters .tag-grammar{border-color:var(--chalk-sky)}
 
 /* Page title rule and Punctuation heading rule */
 .study-page-letters .study-rule{background:var(--chalk-sage)}
@@ -462,11 +413,82 @@ mark.hl{background:transparent}
 }
 
 /* Library tiles and study boxes fit their own text (Robin, 29 Dec). */
-.grid,.meaning-compare,.letter-pair-grid{align-items:start;}
-.card,.study-card,.meaning,.letter-specimen,.letter-card{
+.meaning-compare,.letter-pair-grid{align-items:start;}
+.study-card,.meaning,.letter-specimen,.letter-card{
   align-self:start;height:auto;min-height:0;max-height:none;overflow:visible;
 }
-.card .card-action{margin-top:0;}
-.card > :last-child{margin-bottom:0;}
-body.library-home .grid{align-items:start;}
 .letter-specimen-od .punc-specimen-pair{padding-top:20px;padding-bottom:12px;}
+
+/* Chalk folder tree */
+.tree-last::before{bottom:auto;height:50%;}
+.folder-library,.folder-library main{background:#000;color:#fff}
+.folder-library .wrap{max-width:1024px;padding-left:60px;padding-right:60px}
+.folder-library main{padding-top:20px;padding-bottom:40px}
+.folder-library main *,.folder-library .support *,.folder-library footer *{color:#fff}
+.folder-library main mark{background:transparent;color:#fff;text-decoration:underline;text-decoration-color:#fff;text-underline-offset:.15em}
+.folder-library .tree{margin:0 0 42px;padding:0;scroll-margin-top:20px}
+.folder-library .tree:last-of-type{margin-bottom:20px}
+.folder-library .tree-heading{margin:0 0 8px;padding:0;border:0;font-size:36px;line-height:1.3}
+.tree-toggle{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;width:100%;margin:0;padding:8px 0;border:0;background:transparent;color:#fff;font:inherit;letter-spacing:inherit;word-spacing:inherit;text-align:left;cursor:pointer;-webkit-appearance:none;appearance:none}
+.tree-toggle:hover,.tree-row:hover{background:#111}
+.tree-triangle{display:block;width:22px;height:22px;margin:0 18px 0 3px;-webkit-flex:none;flex:none}
+.tree-parent-icon{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;width:78px;margin-right:12px;-webkit-flex:none;flex:none}
+.tree-parent-icon img{display:block;max-width:100%;height:auto}
+.tree-parent-icon .tree-closed{display:none;width:54px}
+.tree-toggle[aria-expanded="false"] .tree-open{display:none}
+.tree-toggle[aria-expanded="false"] .tree-closed{display:block}
+.tree-toggle[aria-expanded="false"] .tree-triangle{-webkit-transform:rotate(-90deg);transform:rotate(-90deg)}
+.tree-parent-label{min-width:0}
+.tree-list,.tree-sublist{list-style:none;margin:0;padding:0}
+.tree-item,.tree-group>.tree-group-inner{position:relative;margin:0;padding:0 0 0 143px}
+.tree-item::before,.tree-group>.tree-group-inner::before{content:"";position:absolute;left:87px;top:0;bottom:0;border-left:1px solid rgba(255,255,255,.8)}
+.tree-item::after,.tree-group>.tree-group-inner::after{content:"";position:absolute;left:87px;top:0;width:41px;height:50%;border-bottom:1px solid rgba(255,255,255,.8);border-bottom-left-radius:8px;box-sizing:border-box}
+.tree-item::before{top:0}
+.tree-row{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;min-height:53px;padding:8px 8px 8px 0;border-bottom:1px solid rgba(255,255,255,.32);color:#fff;text-decoration:none;font-size:30px;line-height:1.3}
+.tree-icon{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;width:43px;margin-right:19px;-webkit-flex:none;flex:none}
+.tree-icon img{display:block;width:43px;height:auto}
+.tree-label{display:block;-webkit-flex:1;flex:1;min-width:0;margin:0;overflow-wrap:break-word;word-wrap:break-word}
+.tree-group-row .tree-label{font-size:28px;font-weight:700}
+.tree-more .tree-label{font-weight:700}
+.tree-end{display:block;width:14px;height:22px;margin-left:14px;-webkit-flex:none;flex:none}
+.tree-end-more{width:35px}
+.tree-related{margin-top:32px}
+.folder-library .tree-related a{color:#fff;text-decoration:underline}
+.tree-full{margin-top:24px}
+.related-deck{color:#fff;text-decoration:underline;text-underline-offset:.2em}
+@media(max-width:1023px){
+ .folder-library .wrap{padding-left:30px;padding-right:30px}
+ .folder-library .tree-heading{font-size:30px}
+ .tree-triangle{margin-right:10px}
+ .tree-parent-icon{width:62px;margin-right:10px}
+ .tree-item,.tree-group>.tree-group-inner{padding-left:100px}
+ .tree-item::before,.tree-group>.tree-group-inner::before,.tree-item::after,.tree-group>.tree-group-inner::after{left:66px}
+ .tree-item::after,.tree-group>.tree-group-inner::after{width:24px}
+ .tree-row{font-size:24px}
+ .tree-group-row .tree-label{font-size:23px}
+}
+@media(max-width:599px){
+ .folder-library .wrap{padding-left:16px;padding-right:16px}
+ .folder-library .tree{margin-bottom:28px}
+ .folder-library .tree-heading{font-size:24px}
+ .tree-triangle{width:16px;height:16px;margin:0 8px 0 0}
+ .tree-parent-icon{width:42px;margin-right:10px}
+ .tree-parent-icon .tree-closed{width:36px}
+ .tree-item,.tree-group>.tree-group-inner{padding-left:40px}
+ .tree-item::before,.tree-group>.tree-group-inner::before,.tree-item::after,.tree-group>.tree-group-inner::after{left:20px}
+ .tree-item::after,.tree-group>.tree-group-inner::after{width:13px}
+ .tree-row{min-height:48px;padding:9px 2px 9px 0;font-size:20px;line-height:1.4}
+ .tree-icon{width:30px;margin-right:12px}
+ .tree-icon img{width:30px}
+ .tree-group-row .tree-label{font-size:20px}
+ .tree-end{width:10px;height:16px;margin-left:10px}
+ .tree-end-more{width:25px;height:16px}
+ .folder-library .tree-full .tree-item{padding-left:40px}
+}
+
+body.folder-library main a:focus,body.folder-library main button:focus,body.folder-library main input:focus{outline:3px solid #FACC15;outline-offset:3px}
+body.folder-library main a:not(:focus-visible):focus,body.folder-library main button:not(:focus-visible):focus,body.folder-library main input:not(:focus-visible):focus{outline:none}
+body.folder-library .support a:focus,body.folder-library .support button:focus,body.folder-library .support input:focus{outline:3px solid #FACC15;outline-offset:3px}
+body.folder-library .support a:not(:focus-visible):focus,body.folder-library .support button:not(:focus-visible):focus,body.folder-library .support input:not(:focus-visible):focus{outline:none}
+body.folder-library footer a:focus,body.folder-library footer button:focus,body.folder-library footer input:focus{outline:3px solid #FACC15;outline-offset:3px}
+body.folder-library footer a:not(:focus-visible):focus,body.folder-library footer button:not(:focus-visible):focus,body.folder-library footer input:not(:focus-visible):focus{outline:none}
